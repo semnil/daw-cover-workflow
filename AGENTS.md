@@ -21,7 +21,7 @@ Override of the general language rule: every `AGENTS.md` and everything under `s
 ## Plugin
 
 - Claude Code and Codex use the same `.claude-plugin/marketplace.json`, plugin manifests and skill folders. The marketplace lists the common plugin and one plugin for each folder in `daws/`, which has the common one as a dependency. A plugin, its entry in the marketplace and the folder of its skill have the same name. Keep both descriptions the same. Keep the dependency for Claude Code and give separate install commands for both plugins in Codex.
-- Do not add a `version`. Without one, Claude Code takes the commit as the version, and every commit reaches the users.
+- The three `plugin.json` files hold one `version`, the same in all of them. Do not write it in `marketplace.json`. Claude Code updates an installed plugin only when this number changes, so **raise it in every pull request that changes a skill or a `plugin.json`**: the last number for a correction, the middle one for something new, the first one when a user has to change what they do. `tests/version_raised.py` finds a forgotten one.
 
 ## What stays out
 
@@ -43,6 +43,7 @@ Override of the general language rule: every `AGENTS.md` and everything under `s
 python3 -m unittest discover -s tests
 python3 -m unittest discover -s daws/logic-pro/tests
 python3 -m unittest discover -s daws/studio-pro/tests
+python3 tests/version_raised.py origin/main
 ```
 
 Also check that every relative link in the documents opens, headings included.

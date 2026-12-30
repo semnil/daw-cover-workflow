@@ -21,8 +21,9 @@ class Plugin(unittest.TestCase):
     def test_a_part_declares_the_common_dependency_for_claude_code(self):
         for name, plugin in PLUGINS.items(): self.assertEqual(plugin.get("dependencies", []), [] if name == COMMON else [COMMON], name)
 
-    def test_every_commit_is_a_new_version(self):
-        for part in *PLUGINS.values(), *MARKET["plugins"]: self.assertNotIn("version", part)
+    def test_one_version_and_only_in_the_plugins(self):
+        self.assertRegex(PLUGINS[COMMON]["version"], r"^\d+\.\d+\.\d+$"); self.assertEqual({plugin["version"] for plugin in PLUGINS.values()}, {PLUGINS[COMMON]["version"]})
+        for part in MARKET, *MARKET["plugins"]: self.assertNotIn("version", part)
 
     def test_each_plugin_carries_the_licence(self):
         for name, folder in FOLDERS.items(): self.assertEqual((folder / "LICENSE").read_text(), (ROOT / "LICENSE").read_text()); self.assertEqual(PLUGINS[name]["license"], "MIT")
