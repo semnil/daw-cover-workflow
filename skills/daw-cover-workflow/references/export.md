@@ -49,6 +49,8 @@ Use the same list for the whole song and add rows as it grows, so that earlier p
      python3 scripts/rebuild_blind.py made --hide /path/to/project,/path/to/temporary --show /path/to/project/own-parts -- /bin/zsh make_parts.sh OUT
      ```
 
+     If Codex reports `sandbox-exec does not work here`, the check could not run (exit 2). Use the same command in a local Mac terminal where the script can hide the original. Keep the restrictions in the script and wait for a measured result.
+
      `made` holds the sounds in use. `--hide` lists every place with the original, its stems or copies of them, `--show` only your own sounds that are needed; run `check_original.py` on them first. 0 means that the same files came out without the hidden sound. It says nothing about a file that is listed as `NOT MADE AGAIN`. Files are recognised by the end of their name, so sound kept as `.npy` is not hidden. For a sound made on the screen of the DAW, look instead at what the track and its instrument hold.
 
    When you decide to use such a part, split the check: the song without the similar parts goes to `check_original.py`, and the parts themselves are compared with the version that was examined. Before you rely on it, mix the original, the voice and the drums one by one into the song without these parts, as loud as a forgotten track, and see `FOUND` each time. When `same_sound.py` finds another sound later, examine that part again before you write down its new sum.

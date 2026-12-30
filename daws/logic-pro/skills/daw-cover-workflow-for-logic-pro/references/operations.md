@@ -76,7 +76,7 @@ The draft has more notes than the lyrics have sounds, because the voice slides. 
 1. Prepare the file: one silent event at the beginning of bar 1 of each track (controller 3, value 0), and the tracks in the order of the target tracks. One file for several tracks: drop it on the top one.
 2. Make the target tracks: `Track` → `New Tracks…` → `Software Instrument`, with the number you need. When you replace notes, read that the old ones are deleted before you drag.
 3. Put the playhead on bar 1. Drag the file from the browser on the right to the line of bar 1 on the first target track, with two points. Sometimes nothing happens, more often while the user is at work. Look, then try once more. Do not send two in one batch.
-4. A small window may ask about the tempo of the file, sometimes on another display. Look for it with `app_list_windows` about three seconds later, and press `No`.
+4. A small window may ask about the tempo of the file, sometimes on another display. Check the open windows about three seconds later (`app_list_windows` in Claude Code). If you see the tempo question, press `No`.
 5. **Read the bar in which the regions begin.** A file can land in another bar. Then undo and import again. Do not save before you see the new notes.
 6. `File` → `Import` → `MIDI File…` works too, but puts the notes on silent `GM Device` tracks. Cut them region by region, choose the target track and use `Paste at Original Position`. Delete the empty `GM Device` tracks.
 7. Export all MIDI and compare it with your file. `general` is the [folder of the general skill](../SKILL.md#scripts):
@@ -113,7 +113,7 @@ Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
 
 - **With its notes:** `Track` → `Other` → `New Track with Duplicate Settings and Content`. One track at a time: with many selected, it copies only one.
 - **Without notes:** `Track` → `Other` → `New Track with Duplicate Settings`.
-- **Name it:** click the name, `Track` → `Rename Track`, `app_type` with `mode: replace`, then **click the name of another track**. That confirms it. When the regions have the right names: select all regions, `Functions` → `Name Tracks by Region/Cell Name`; `Color Tracks by Region/Cell Color` does the same for colours.
+- **Name it:** click the name, `Track` → `Rename Track`, verify the name field has focus, replace its text (Claude Code uses `app_type` with `mode: replace`), then **click the name of another track**. That confirms it. When the regions have the right names: select all regions, `Functions` → `Name Tracks by Region/Cell Name`; `Color Tracks by Region/Cell Color` does the same for colours.
 - **Move it:** drag from the icon of one row to the icon of another. Upwards it lands above the target, downwards below it. After each move the rows between shift by one.
 - **Delete it:** select it, read its name, then `Track` → `Delete Track`. Afterwards the next track is selected.
 
@@ -274,7 +274,7 @@ python3 scripts/project_audio.py project.logicx --delete old-part.wav
 1. Decide what may go ([rule](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small)). When you keep a sound outside, compare both with `same_sound.py --print` of the general skill. Save, and make one copy of the project: its own backups hold no audio, so a wrong file comes back only from this copy.
 2. **Delete the region first, then the empty track.** Click the track name, read which regions are selected, `Edit` → `Delete`, look, `Track` → `Delete Track`. Afterwards the next track is selected: read its name before you go on.
 3. Save and run the script. Go on with files that are `unused, still registered`. `used` means that another track needs it.
-4. Open the browser on the right, press `Project`, and widen the column of the names. **Select the row by dragging its name by 1 to the right.** `app_click` often only colours it, and the next `Delete` then hits the tracks. Press the upper of the two rows of a file, the one whose name ends in `wav`. The list moves: read the name again.
+4. Open the browser on the right, press `Project`, and widen the column of the names. **Select the row by dragging its name by 1 to the right.** In Claude Code, `app_click` often only colours it, and the next `Delete` then hits the tracks. Press the upper of the two rows of a file, the one whose name ends in `wav`. The list moves: read the name again.
 5. **Before `Edit` → `Delete`, see that it will act on the browser.** The inspector must say `Region Defaults`. If it shows a region, press the row in the browser again. If that does not help, add an empty audio track: then no region is selected, and a delete that misses takes only this track. When `Edit` lists `Repeat` or `Split`, it acts on the tracks. Take a screenshot after each file.
 6. Save, run the script with `--delete` and all names. On 0, delete exactly these files from `Media/Audio Files/`, by name. Run it again: no `MISSING`.
 7. The copy of the project still holds the old sound, so no space is free yet. Make a new copy, see that it is the same, and ask before you delete the old one.
@@ -289,7 +289,7 @@ Delete old and trial tracks, and set order, colours, names, icons and hidden row
 4. **Order.** Put the same kind of instrument together. Colour and folder then take one step each.
 5. **Colour.** Select the tracks in the mixer, `Track` → `Assign Track Color…`, and drag on the colour by 4 to the right. A click changes nothing.
 6. **Folders.** `Folder Stack`, not `Summing Stack` ([why](#group-tracks)).
-7. **Icons.** Decide on the pictures before you take the screen. Then right-click the icon of a track and press the kind on the left and the picture on the right. With several tracks selected, all get it. Send `app_release` for the app first if you used background tools on it. One-colour pictures take the colour of the track.
+7. **Icons.** Decide on the pictures before you take the screen. Then right-click the icon of a track and press the kind on the left and the picture on the right. With several tracks selected, all get it. In Claude Code, send `app_release` first if you used background tools on the app. One-colour pictures take the colour of the track.
 8. **Hide.** See that the tracks are muted, then [hide them](#hide-rows).
 9. Save, and compare the tracks that stayed with the screenshots of step 1. Undo what changed. Then bounce the tracks that you moved or renamed and compare them with their accepted sound (`same_as_trial.py` of the general skill). No script compares two projects. Read the list of tracks that are gone as well.
 10. After renaming, search scripts, check lists and notes for the old names and run the checks once. Delete the screenshots and the bounced files.

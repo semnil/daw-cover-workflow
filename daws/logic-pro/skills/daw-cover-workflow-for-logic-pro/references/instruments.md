@@ -1,6 +1,6 @@
 # Logic Pro: instruments and effects
 
-The headings have the names and the order of [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#sounds). All other operations are in [operations.md](operations.md), with the language of the names used here. **Read [screen.md](screen.md) before you touch anything.** How the commands are written is in [Scripts](../SKILL.md#scripts).
+The headings have the names and the order of [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#sounds). All other operations are in [operations.md](operations.md), with the language of the names used here. **Read [screen.md](screen.md) before you touch anything.** Background and full-screen instructions here describe Claude Code. Instrument and effect controls in Codex are not verified. How the commands are written is in [Scripts](../SKILL.md#scripts).
 
 Contents: [Change an instrument](#change-an-instrument) · [Save a setting](#save-a-setting) · [Load a sound library](#load-a-sound-library) · [Play short sounds from keys](#play-short-sounds-from-keys) · [Add an effect](#add-an-effect) · [Delay left and right](#delay-left-and-right) · [List the sounds there are](#list-the-sounds-there-are)
 

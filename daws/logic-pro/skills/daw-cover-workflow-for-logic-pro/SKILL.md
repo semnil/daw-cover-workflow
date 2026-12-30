@@ -49,4 +49,4 @@ The links to the general skill lead to GitHub. When it is installed, open the sa
 
 ## What was tried
 
-The steps were done in Logic Pro 13 on a Mac, on a screen in another language. The names are those of the English screen; pressing them there is not verified. "Not verified" marks every other step that nobody has tried. An update of Logic Pro can move a menu or change the folder of a project: when something is not where a page says, look it up in the [Logic Pro User Guide](https://support.apple.com/guide/logicpro/welcome/mac).
+The Claude Code steps were tried in Logic Pro 13 on a Mac, on a screen in another language. See [Codex on a Mac](references/screen.md#codex-on-a-mac) for the separate Codex checks. The names are those of the English screen; pressing them there is not verified. "Not verified" marks every other step that nobody has tried. An update of Logic Pro can move a menu or change the folder of a project: when something is not where a page says, look it up in the [Logic Pro User Guide](https://support.apple.com/guide/logicpro/welcome/mac).
