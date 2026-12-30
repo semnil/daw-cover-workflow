@@ -4,7 +4,7 @@
 
 [DAW cover workflow](https://github.com/semnil/daw-cover-workflow/blob/main/README.ja.md) の、Logic Pro の部分。共通の側は、既にある曲のオケとガイドメロディーを、好きな DAW (音楽制作ソフト) で作り直すための物で、どの操作も、DAW に頼らない名前で呼ぶ。ここには、その操作が Logic Pro のどこにあり、何に気を付けるかを書いた。中身は 2 つ。
 
-- **Claude Code のスキル。** [`skills/daw-cover-workflow-for-logic-pro/`](skills/daw-cover-workflow-for-logic-pro/SKILL.md) (英語) に、[操作](skills/daw-cover-workflow-for-logic-pro/references/operations.md)、[音源とエフェクト](skills/daw-cover-workflow-for-logic-pro/references/instruments.md)、[画面](skills/daw-cover-workflow-for-logic-pro/references/screen.md) がある。見出しは [共通の側の一覧](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md) と同じ名前、同じ順。プロジェクトのファイルを扱うスクリプトが 2 本付く。
+- **Claude Code と Codex 用のスキル。** [`skills/daw-cover-workflow-for-logic-pro/`](skills/daw-cover-workflow-for-logic-pro/SKILL.md) (英語) に、[操作](skills/daw-cover-workflow-for-logic-pro/references/operations.md)、[音源とエフェクト](skills/daw-cover-workflow-for-logic-pro/references/instruments.md)、[画面](skills/daw-cover-workflow-for-logic-pro/references/screen.md) がある。見出しは [共通の側の一覧](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md) と同じ名前、同じ順。プロジェクトのファイルを扱うスクリプトが 2 本付く。
 - **名前と限界。** [`docs/ja/`](docs/ja/names-and-limits.md) は、[基礎知識](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/README.md) が DAW 全体の話として書いている機能を、Logic Pro に当てはめて説明する。[出典](docs/ja/sources.md) も付けた。
 
 ## 必要な物
@@ -12,21 +12,34 @@
 | 使う所 | ソフト |
 |---|---|
 | 全部 | Logic Pro の入った Mac と、共通の側 |
-| スキル | Claude Code 2.1.275 以降 |
+| スキル | Claude Code 2.1.275 以降、または Codex CLI (ターミナル版。インストールとスキルの認識を 0.177.3 で確認) |
 | スクリプト | Python 3 (標準の機能だけ)。`take_bounce.py` は [FFmpeg](https://ffmpeg.org/) も使う |
-| 画面の操作を AI に任せる | Claude Code と、その画面操作の道具 (computer use)。全部を自分で押すこともできる |
+| 画面の操作を AI に任せる | Claude Code またはデスクトップアプリ版の Codex で画面操作の道具 (Computer Use) が使えること。使えないときは自分で操作する。[確認した範囲](skills/daw-cover-workflow-for-logic-pro/references/screen.md#codex-on-a-mac) (英語) |
 
 どのソフトも、このフォルダーには入っていない。ライセンスは、それぞれ別にある。
 
 ## Claude Code に 2 つのスキルを入れる
 
-**スキルは Claude Code 専用。** ターミナルで次を実行する。共通のスキルも一緒に入る。
+ターミナルで次を実行する。共通のスキルも一緒に入る。
 
 ```bash
 claude plugin install daw-cover-workflow-for-logic-pro --marketplace semnil/daw-cover-workflow
 ```
 
-Claude Code のセッションの中では、`claude plugin` の代わりに `/plugin` と打つ。共通のスキルを Logic Pro で使うときに、Claude Code がこのスキルも読む。どちらも、ほかの AI では試していない。
+Claude Code のセッションの中では、`claude plugin` の代わりに `/plugin` と打つ。共通のスキルを Logic Pro で使うときに、Claude Code がこのスキルも読む。
+
+## Codex に 2 つのスキルを入れる
+
+[リポジトリ全体](https://github.com/semnil/daw-cover-workflow)を Git で手元にコピーし、ターミナルでリポジトリの一番上のフォルダー (`daws/logic-pro/` の 2 つ上) を開く。Logic Pro 版だけを入れても共通版は入らない。両方を順に入れる。
+
+```bash
+codex plugin marketplace add .
+codex plugin add daw-cover-workflow@daw-cover-workflow
+codex plugin add daw-cover-workflow-for-logic-pro@daw-cover-workflow
+codex plugin list --marketplace daw-cover-workflow
+```
+
+最後のコマンドで両方に `installed, enabled` と出ることを確かめる。曲の作業フォルダーで Codex CLI を開き、`/skills` で `daw-cover-workflow-for-logic-pro:daw-cover-workflow-for-logic-pro` を選ぶ。最初に「画面を操作せず、共通版と Logic Pro 版の両方を読んで、それぞれの場所を教えて」と頼む。画面を操作するときは、デスクトップアプリ版の Codex で両方のスキルと画面操作の道具が使えることを確認する。
 
 ## 限界
 

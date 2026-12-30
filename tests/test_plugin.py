@@ -18,7 +18,7 @@ class Plugin(unittest.TestCase):
                 self.assertTrue(name == COMMON or name == f"{COMMON}-for-{FOLDERS[name].name}"); self.assertEqual(plugin["repository"], "https://github.com/semnil/daw-cover-workflow")
         self.assertEqual(MARKET["description"], PLUGINS[COMMON]["description"])
 
-    def test_a_part_brings_the_common_skill_with_it(self):
+    def test_a_part_declares_the_common_dependency_for_claude_code(self):
         for name, plugin in PLUGINS.items(): self.assertEqual(plugin.get("dependencies", []), [] if name == COMMON else [COMMON], name)
 
     def test_every_commit_is_a_new_version(self):
@@ -26,6 +26,21 @@ class Plugin(unittest.TestCase):
 
     def test_each_plugin_carries_the_licence(self):
         for name, folder in FOLDERS.items(): self.assertEqual((folder / "LICENSE").read_text(), (ROOT / "LICENSE").read_text()); self.assertEqual(PLUGINS[name]["license"], "MIT")
+
+    def test_codex_installation_in_both_languages(self):
+        register = "codex plugin marketplace add ."
+        check = f"codex plugin list --marketplace {MARKET['name']}"
+        install = {name: f"codex plugin add {name}@{MARKET['name']}" for name in FOLDERS}
+        for name, folder in FOLDERS.items():
+            if name == COMMON:
+                expected = [register, install[COMMON], check, *(install[part] for part in FOLDERS if part != COMMON)]
+            else:
+                expected = [register, install[COMMON], install[name], check]
+            for readme in "README.md", "README.ja.md":
+                with self.subTest(plugin=name, readme=readme):
+                    text = (folder / readme).read_text()
+                    self.assertEqual(re.findall(r"(?m)^ *(codex plugin .*)$", text), expected)
+                    self.assertIn(f"`{name}:{name}`", text)
 
     def test_the_readme_files_install_them(self):
         def lines(path): return re.findall(r"(?m)^ *(claude plugin .*)$", path.read_text())

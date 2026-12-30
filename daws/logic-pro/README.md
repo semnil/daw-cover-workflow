@@ -4,7 +4,7 @@
 
 The part of the [DAW cover workflow](https://github.com/semnil/daw-cover-workflow) that belongs to Logic Pro. The common part rebuilds the backing track and the guide melody of an existing song in any DAW (music production software), and calls every operation by a neutral name. This folder says where each operation is in Logic Pro and what to watch out for. It holds two things:
 
-- **A skill for Claude Code.** [`skills/daw-cover-workflow-for-logic-pro/`](skills/daw-cover-workflow-for-logic-pro/SKILL.md) has the [operations](skills/daw-cover-workflow-for-logic-pro/references/operations.md), the [instruments and effects](skills/daw-cover-workflow-for-logic-pro/references/instruments.md) and the [screen](skills/daw-cover-workflow-for-logic-pro/references/screen.md), with the same headings in the same order as the [list of the common part](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md). 2 scripts help with the files of a project.
+- **A skill for Claude Code and Codex.** [`skills/daw-cover-workflow-for-logic-pro/`](skills/daw-cover-workflow-for-logic-pro/SKILL.md) has the [operations](skills/daw-cover-workflow-for-logic-pro/references/operations.md), the [instruments and effects](skills/daw-cover-workflow-for-logic-pro/references/instruments.md) and the [screen](skills/daw-cover-workflow-for-logic-pro/references/screen.md), with the same headings in the same order as the [list of the common part](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md). 2 scripts help with the files of a project.
 - **Names and limits.** [`docs/en/`](docs/en/names-and-limits.md) explains the features of Logic Pro that the [background documents](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md) speak of in general, with [sources](docs/en/sources.md).
 
 ## What you need
@@ -12,21 +12,34 @@ The part of the [DAW cover workflow](https://github.com/semnil/daw-cover-workflo
 | Needed for | Software |
 |---|---|
 | Everything | A Mac with Logic Pro, and the common part |
-| The skills | Claude Code 2.1.275 or later |
+| The skills | Claude Code 2.1.275 or later, or Codex CLI (installation and skill discovery tested with 0.177.3) |
 | The scripts | Python 3 (standard library only). `take_bounce.py` also needs [FFmpeg](https://ffmpeg.org/) |
-| Letting the assistant operate the screen | Claude Code with its computer use tools. You can also press everything yourself |
+| Letting the assistant operate the screen | Claude Code or desktop Codex with Computer Use. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow-for-logic-pro/references/screen.md#codex-on-a-mac) |
 
 None of this software is part of this folder. Each has its own licence.
 
 ## Install both skills in Claude Code
 
-**The skills are for Claude Code only.** Run this in a terminal. It installs the common skill with this one:
+Run this in a terminal. It installs the common skill with this one:
 
 ```bash
 claude plugin install daw-cover-workflow-for-logic-pro --marketplace semnil/daw-cover-workflow
 ```
 
-In a session of Claude Code, type `/plugin` instead of `claude plugin`. Claude Code reads this skill whenever the common one is used with Logic Pro. Neither was tried with any other AI assistant.
+In a session of Claude Code, type `/plugin` instead of `claude plugin`. Claude Code reads this skill whenever the common one is used with Logic Pro.
+
+## Install both skills in Codex
+
+Clone the [whole repository](https://github.com/semnil/daw-cover-workflow) with Git. Open a terminal at the repository root, two levels above `daws/logic-pro/`. Installing the Logic Pro plugin alone leaves out the common skill. Install both in order.
+
+```bash
+codex plugin marketplace add .
+codex plugin add daw-cover-workflow@daw-cover-workflow
+codex plugin add daw-cover-workflow-for-logic-pro@daw-cover-workflow
+codex plugin list --marketplace daw-cover-workflow
+```
+
+Check that the last command shows `installed, enabled` for both plugins. Start Codex CLI in the folder for your song and use `/skills` to select `daw-cover-workflow-for-logic-pro:daw-cover-workflow-for-logic-pro`. Ask Codex to read both skills and report their paths without touching the screen. For screen control, check that desktop Codex offers both skills and Computer Use.
 
 ## Limits
 
