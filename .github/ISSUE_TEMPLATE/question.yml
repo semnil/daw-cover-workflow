@@ -1,0 +1,21 @@
+name: Question
+description: Something about the workflow, the skills or the documents is unclear
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Japanese are both fine — 日本語で構いません。
+
+        **Do not attach or paste** recordings, separated sound, MIDI or lyrics of an existing song.
+  - type: textarea
+    id: question
+    attributes:
+      label: What you want to know
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What you read or tried
+      description: The page, the step or the command, with the assistant and the DAW that you use.

@@ -1,0 +1,66 @@
+name: Bug report
+description: A script, a step of a skill or a statement in the documents is wrong
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Japanese are both fine — 日本語で構いません。
+
+        **Do not attach or paste** recordings, separated sound, MIDI or lyrics of an existing song. Describe the sound in words, or give the numbers that the script printed.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where the problem is
+      options:
+        - A script
+        - A step of the common skill
+        - The part for one DAW
+        - The documents
+        - Installing or updating
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: What you expected, and what happened instead. For a document, give the page and the sentence.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The command, or what you asked the assistant to do. Take your name and the folders of your computer out of the paths.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of the script
+      description: With its exit code.
+      render: text
+  - type: input
+    id: assistant
+    attributes:
+      label: Assistant and version
+      description: What `claude --version` or `codex --version` prints. For the desktop app, say so.
+  - type: input
+    id: daw
+    attributes:
+      label: DAW, version and language of its screen
+      description: Only if the problem has to do with a DAW.
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system, Python and FFmpeg versions
+      description: Only if the problem is in a script or in the installation.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues
+          required: true
+        - label: The report holds no recording, separated sound, MIDI or lyrics of an existing song
+          required: true

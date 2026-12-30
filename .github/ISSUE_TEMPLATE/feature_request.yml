@@ -1,0 +1,36 @@
+name: Feature request
+description: A step, a check or a DAW that the workflow should cover
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: English or Japanese are both fine — 日本語で構いません。
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to do
+      description: The step of the work that is hard or missing, rather than the solution you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How you would expect it to work
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - A script
+        - The common skill
+        - A part for one DAW
+        - A DAW that has no part yet
+        - The documents
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: daw
+    attributes:
+      label: DAW and version
+      description: Only if the request has to do with a DAW.
