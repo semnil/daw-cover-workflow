@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Which audio files does a Logic Pro project hold, and may a file be deleted from it? Reads only. Needs Python 3.
+"""Check audio file references in a saved Logic Pro project. Read-only. Requires Python 3.
 
-usage: project_audio.py song.logicx                        every file in Media/Audio Files, with what the project says about it
-       project_audio.py song.logicx --delete NAME.wav ...  may these files be deleted?
-A file is in one of three states. "used": a track plays it, a muted track too. "unused, still registered": no track plays it, but the
-project still lists it, so it has to be taken out of the browser first. "not registered": the project does not know it any more.
-Only the last may be deleted, and only if nobody needs the sound: the script cannot know that. A track that is deleted moves its file from the first state to the second, not to the third.
-What is read is the project as it was SAVED (the time is printed): save first. A file that came into the folder after that is shown as
-"newer than the last save" and may not be deleted, because the project may know it by now. A project with more than one alternative is read whole,
-and a file that one of them uses is used. A sound that a sampler of the project plays counts as used too. The backups that Logic Pro keeps of earlier saves hold no audio, so going back to one of them
-does not bring a deleted file back.
-Exit status: 0 nothing is left over (with --delete: all may be deleted), 1 something is left over or missing (with --delete: one may not
-be deleted), 2 the project or a name could not be used.
+usage: project_audio.py song.logicx                        list audio files and their status
+       project_audio.py song.logicx --delete NAME.wav ...  check selected names without deleting anything
+
+Save first. The script checks the saved project, including all alternatives and sampler references.
+  used                        referenced by the project, even on a muted track
+  unused, still registered    still listed in the project browser after removal from a track
+  not registered              absent from the saved project lists
+  newer than the last save    unlisted but changed since the save. Save and check again.
+An unregistered file may still be needed elsewhere. The project's automatic backups do not restore audio.
+Exit status: 0 all files used (--delete: all selected names have status "not registered"),
+1 missing, unused, unregistered or newer files (--delete: at least one name needs review), 2 invalid project or filename.
 """
 import argparse, pathlib, plistlib, sys, time, unicodedata
 sys.dont_write_bytecode = True
@@ -60,9 +60,10 @@ def main():
             return full[len(home):] if "/" in n and plain(n) not in files and full.startswith(home) else plain(n)
         names = [named(n) for n in a.delete]; unknown = [n for n in names if n not in files]
         if unknown: stop(f"not in {folder}: {', '.join(unknown)}")
-        for n in names: print(f"{'may be deleted' if n not in states else 'NO, KEEP IT':15} {n}: {states.get(n, FREE)}")
+        for n in names: print(f"{n}: {states.get(n, FREE)}")
         kept = [n for n in names if n in states]
-        print(f"{len(names) - len(kept)} of {len(names)} may be deleted" + (f"; not {kept[0]}: {states[kept[0]]}" if kept else "")); sys.exit(bool(kept))
+        print(f"{len(names) - len(kept)} of {len(names)} not registered (excluding files newer than the last save). Check other uses before deleting any file.")
+        sys.exit(bool(kept))
     over = 0
     for state in (USED, UNUSED, NEW, FREE):
         for n, f in sorted(files.items()):

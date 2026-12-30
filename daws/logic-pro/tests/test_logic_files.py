@@ -12,9 +12,24 @@ class Projects(Case):
 
     def test_project_audio_all_used(self): self.expect(0, "project_audio.py", self.d / "clean.logicx", says="1 used")
     def test_project_audio_left_over(self): self.expect(1, "project_audio.py", self.d / "rest.logicx", says=("1 used", "1 unused but registered", "1 not registered"))
-    def test_project_audio_a_file_that_may_go(self): self.expect(0, "project_audio.py", self.d / "rest.logicx", "--delete", "c.wav", says="1 of 1 may be deleted"); self.assertTrue((self.d / "rest.logicx/Media/Audio Files/c.wav").exists())
-    def test_project_audio_a_file_in_use(self): self.expect(1, "project_audio.py", self.d / "rest.logicx", "--delete", "a.wav", says="NO, KEEP IT")
-    def test_project_audio_no_such_file(self): self.expect(2, "project_audio.py", self.d / "rest.logicx", "--delete", "d.wav", never="may be deleted  ")
+    def test_project_audio_unregistered_file(self):
+        song = self.d / "rest.logicx"
+        self.expect(0, "project_audio.py", song, "--delete", "c.wav", says=("c.wav: not registered", "1 of 1 not registered", "Check other uses"), never="may be deleted")
+        self.assertEqual((song / "Media/Audio Files/c.wav").read_bytes(), b"x" * 1000)
+
+    def test_project_audio_mixed_registration(self):
+        self.expect(1, "project_audio.py", self.d / "rest.logicx", "--delete", "b.wav", "c.wav",
+                    says=("b.wav: unused, still registered", "c.wav: not registered", "1 of 2 not registered"), never="may be deleted")
+
+    def test_project_audio_after_save(self):
+        song = project(self.d / "changed.logicx", {"a.wav": b"audio"}, ["a.wav"])
+        for name in ("MetaData.plist", "ProjectData"):
+            os.utime(song / "Alternatives/000" / name, (1, 1))
+        (song / "Media/Audio Files/new.wav").write_bytes(b"new")
+        self.expect(1, "project_audio.py", song, "--delete", "new.wav", says=("newer than the last save", "0 of 1 not registered"), never="may be deleted")
+
+    def test_project_audio_a_file_in_use(self): self.expect(1, "project_audio.py", self.d / "rest.logicx", "--delete", "a.wav", says=("a.wav: used", "0 of 1 not registered"))
+    def test_project_audio_no_such_file(self): self.expect(2, "project_audio.py", self.d / "rest.logicx", "--delete", "d.wav", says="not in", never=("may be deleted", "not registered"))
 
     def test_take_bounce(self):
         song = project(self.d / "bounce.logicx", {"bass_bip.wav": b"old"}); folder = song / "Media/Audio Files"; temporary = {**os.environ, "TMPDIR": str(self.d)}

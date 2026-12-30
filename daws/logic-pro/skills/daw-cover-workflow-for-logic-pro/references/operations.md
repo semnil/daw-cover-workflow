@@ -264,7 +264,7 @@ Select the regions and type the number of semitones into `Transpose` of the regi
 
 ## Remove unused sound
 
-A deleted track leaves its audio inside the project, on the disk and in its list. This script reads the property list of the saved project and tells which file is used. With `--delete` it only says whether these files may go; it deletes nothing.
+Deleting a track leaves its audio on disk and in the project browser. This script checks references in the saved project. With `--delete` it checks only the specified names. It never deletes files or checks whether another project needs them.
 
 ```bash
 python3 scripts/project_audio.py project.logicx
@@ -274,9 +274,9 @@ python3 scripts/project_audio.py project.logicx --delete old-part.wav
 1. Decide what may go ([rule](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small)). When you keep a sound outside, compare both with `same_sound.py --print` of the general skill. Save, and make one copy of the project: its own backups hold no audio, so a wrong file comes back only from this copy.
 2. **Delete the region first, then the empty track.** Click the track name, read which regions are selected, `Edit` → `Delete`, look, `Track` → `Delete Track`. Afterwards the next track is selected: read its name before you go on.
 3. Save and run the script. Go on with files that are `unused, still registered`. `used` means that another track needs it.
-4. Open the browser on the right, press `Project`, and widen the column of the names. **Select the row by dragging its name by 1 to the right.** In Claude Code, `app_click` often only colours it, and the next `Delete` then hits the tracks. Press the upper of the two rows of a file, the one whose name ends in `wav`. The list moves: read the name again.
+4. Open the browser on the right, press `Project`, and widen the column of the names. **Drag the filename slightly to the right to select its row.** In Claude Code, `app_click` often only colours it, and the next `Delete` then hits the tracks. Press the upper of the two rows of a file, the one whose name ends in `wav`. The list moves: read the name again.
 5. **Before `Edit` → `Delete`, see that it will act on the browser.** The inspector must say `Region Defaults`. If it shows a region, press the row in the browser again. If that does not help, add an empty audio track: then no region is selected, and a delete that misses takes only this track. When `Edit` lists `Repeat` or `Split`, it acts on the tracks. Take a screenshot after each file.
-6. Save, run the script with `--delete` and all names. On 0, delete exactly these files from `Media/Audio Files/`, by name. Run it again: no `MISSING`.
+6. Save and run the script with `--delete` and the selected filenames. Exit code 0 means only that the saved project lists none of them. If the exit code is 1 or 2, stop and resolve the reported issue. On 0, delete only the files from step 1 that you have confirmed are no longer needed elsewhere. Remove them by name from `Media/Audio Files/`. Run the script again without `--delete` and verify that the output contains no `MISSING` warning.
 7. The copy of the project still holds the old sound, so no space is free yet. Make a new copy, see that it is the same, and ask before you delete the old one.
 
 ## Tidy the project

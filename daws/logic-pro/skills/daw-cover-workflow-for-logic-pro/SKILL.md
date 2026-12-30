@@ -1,8 +1,8 @@
 ---
 name: daw-cover-workflow-for-logic-pro
 description: >-
-  Where each step of the skill daw-cover-workflow is found in Logic Pro on a Mac: menus, windows, instruments, effects, and what Logic Pro does without telling.
-  Works together with daw-cover-workflow, which holds the order of the work, the measuring and the questions for the user. This skill holds only how Logic Pro is operated.
+  Find the menus, windows, instruments and effects used by daw-cover-workflow in Logic Pro on Mac.
+  This guide covers product-specific controls and changes that occur without a warning. Use it with daw-cover-workflow for the workflow, measurements and user decisions.
   Read it first whenever a backing track, a guide melody or a cover of a song is made in Logic Pro, and before any click, drag or key there:
   split a song with Stem Splitter, turn audio into MIDI with Flex Pitch, import MIDI or sound, switch between tracks with solo, bounce in place,
   export tracks, regions, MIDI or the song, save and load settings, remove unused audio, tidy a project, make a template.
@@ -28,10 +28,10 @@ The links to the general skill lead to GitHub. When it is installed, open the sa
 |---|---|
 | Any click, key, drag or window | [Screen](references/screen.md), in full |
 | Set up a project, shift the start, split a song, turn sound into notes, put notes or sound in, save and go back | [Operations](references/operations.md), the heading of the same name |
-| Copy or group tracks, switch between rows, loop a range, hide rows | the same page |
-| Bounce one track, export the parts, the song or the notes | the same page |
-| Set fader and pan, fade the whole song, transpose the notes | the same page |
-| Remove unused sound, tidy the project, make a template | the same page |
+| Copy or group tracks, switch between rows, loop a range, hide rows | [Operations](references/operations.md) |
+| Bounce one track, export the parts, the song or the notes | [Operations](references/operations.md) |
+| Set fader and pan, fade the whole song, transpose the notes | [Operations](references/operations.md) |
+| Remove unused sound, tidy the project, make a template | [Operations](references/operations.md) |
 | Change an instrument, save or load a setting, load a sound library, play short sounds from keys, add an effect, delay left and right, list the sounds there are | [Instruments and effects](references/instruments.md) |
 | Background: what the documents of Apple say about a function, what it shares with others and what cannot be undone | [Names and limits](https://github.com/semnil/daw-cover-workflow/blob/main/daws/logic-pro/docs/en/names-and-limits.md) |
 
@@ -40,7 +40,7 @@ The links to the general skill lead to GitHub. When it is installed, open the sa
 | Script | What it does |
 |---|---|
 | `take_bounce.py` | waits for the sound of a track that was just bounced in place and copies it out, never an older one |
-| `project_audio.py` | lists the audio files of a project, tells which are used, and says whether a file may be deleted |
+| `project_audio.py` | reports file references in the saved project. It cannot check other uses or delete files |
 
 - Neither changes the project. No script reads or writes its notes, instruments or settings: compare those on the screen. The scripts need Python 3; `take_bounce.py` also needs FFmpeg.
 - `python3 scripts/NAME.py` starts in the folder of this skill. Write the places of your own files in full.
@@ -49,4 +49,4 @@ The links to the general skill lead to GitHub. When it is installed, open the sa
 
 ## What was tried
 
-The Claude Code steps were tried in Logic Pro 13 on a Mac with a Japanese interface. See [Codex on a Mac](references/screen.md#codex-on-a-mac) for the separate Codex checks. The names are those of the English screen; pressing them there is not verified. "Not verified" marks every other step that nobody has tried. An update of Logic Pro can move a menu or change the folder of a project: when something is not where a page says, look it up in the [Logic Pro User Guide](https://support.apple.com/guide/logicpro/welcome/mac).
+The Claude Code steps were tried in Logic Pro 13 on a Mac with a Japanese interface. See [Codex on a Mac](references/screen.md#codex-on-a-mac) for the separate Codex checks. The English labels come from the manual. Neither the labels nor the steps have been verified in the English interface. "Not verified" marks steps not tested on screen for this project. An update of Logic Pro can move a menu or change the folder of a project: when something is not where a page says, look it up in the [Logic Pro User Guide](https://support.apple.com/guide/logicpro/welcome/mac).
