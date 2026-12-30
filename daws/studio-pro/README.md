@@ -2,18 +2,18 @@
 
 [日本語](README.ja.md)
 
-The part of the [DAW cover workflow](https://github.com/semnil/daw-cover-workflow) that belongs to Studio Pro. The common part rebuilds the backing track and the guide melody of an existing song in any DAW (music production software), and calls every operation by a neutral name. This folder says where each operation is in Studio Pro and what to watch out for. It holds two things:
+This guide adapts the [DAW cover workflow](https://github.com/semnil/daw-cover-workflow) to Studio Pro. The common skill uses generic names for the steps to recreate a backing track and guide melody in a digital audio workstation (DAW). This guide maps those steps to Studio Pro menus and explains the limitations of each operation.
 
-- **A skill for Claude Code and Codex.** [`skills/daw-cover-workflow-for-studio-pro/`](skills/daw-cover-workflow-for-studio-pro/SKILL.md) has the [operations](skills/daw-cover-workflow-for-studio-pro/references/operations.md), the [instruments and effects](skills/daw-cover-workflow-for-studio-pro/references/instruments.md) and the [screen](skills/daw-cover-workflow-for-studio-pro/references/screen.md), with the same headings in the same order as the [list of the common part](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md). It has no script of its own.
+- **A skill for Claude Code and Codex.** [`skills/daw-cover-workflow-for-studio-pro/`](skills/daw-cover-workflow-for-studio-pro/SKILL.md) covers [operations](skills/daw-cover-workflow-for-studio-pro/references/operations.md), [instruments and effects](skills/daw-cover-workflow-for-studio-pro/references/instruments.md) and [screen controls](skills/daw-cover-workflow-for-studio-pro/references/screen.md). The operations and instruments pages follow the headings and order of the [common operations list](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md). It has no script of its own.
 - **Names and limits.** [`docs/en/`](docs/en/names-and-limits.md) has the names on the Japanese screen, and explains the features of Studio Pro that the [background documents](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md) speak of in general, with [sources](docs/en/sources.md).
 
 ## What you need
 
 | Needed for | Software |
 |---|---|
-| Everything | Studio Pro 8, and the common part. The steps were tried on a Mac |
+| Everything | Studio Pro 8, and the common `daw-cover-workflow` plugin. The steps were tried on a Mac |
 | The skills | Claude Code 2.1.275 or later, or Codex CLI (installation and skill discovery tested with 0.177.3) |
-| The scripts of the common part | Python 3 (standard library only) and [FFmpeg](https://ffmpeg.org/) |
+| Common scripts | Python 3 (standard library only) and [FFmpeg](https://ffmpeg.org/) |
 | Letting the assistant operate the screen | Claude Code or desktop Codex with Computer Use. Otherwise, operate the screen yourself. See [what was tried](skills/daw-cover-workflow-for-studio-pro/SKILL.md#what-was-tried) |
 
 None of this software is part of this folder. Each has its own licence.
@@ -45,8 +45,8 @@ This covers installation and discovery. To let Codex operate Studio Pro, use the
 
 ## Limits
 
-- The single operations were tried in Studio Pro 8.2.2 on a Mac, most of them once, in a small session. No whole song was made in it with this skill. What nobody has tried is marked "not verified".
-- The names are those of the English manual. They were tried on a Japanese screen; pressing them on an English screen is not verified. On another language or version they differ.
+- Individual steps were tested in small sessions on a Mac running Studio Pro 8.2.2, most of them once. The workflow has yet to be tested on a complete song in Studio Pro. Steps not tested on screen for this project are marked "not verified".
+- English names come from the English manual. Testing used the Japanese interface. The labels and steps in the English interface remain unverified. Labels may vary by language or version.
 - Notes, instruments and settings of a session are compared on the screen. No script reads or writes them.
 
 ## Tests
@@ -55,10 +55,10 @@ This covers installation and discovery. To let Codex operate Studio Pro, use the
 python3 -m unittest discover -s daws/studio-pro/tests
 ```
 
-The tests read the text of the skill. They use no recording and no content of Studio Pro.
+The automated tests check the wording and structure of the skill. The tests use no recordings of existing songs or content supplied with Studio Pro.
 
 ## Licence
 
-[MIT](LICENSE), for the documents and the tests. The documents were researched and written with an AI assistant, in our own words. The linked sources belong to their owners.
+The documentation and tests are available under the [MIT licence](LICENSE). The documentation was researched and written with AI assistance. It summarizes the sources without reproducing or translating their prose. Rights to the linked materials remain with their respective rights holders.
 
 Studio Pro and Fender are trademarks of Fender Musical Instruments Corporation. This is an independent project. Fender has not authorized, sponsored or approved it.

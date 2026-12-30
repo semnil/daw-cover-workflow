@@ -20,10 +20,10 @@ Length and pitch do not tell how to make a voice. What looks like a chopped voic
    ```
 
    - The first line looks for a model that is already here. Read a model of another app, never move it. When tool or model are missing, ask the user before you install them.
-   - Give the separated voice. With the whole song the language stays unclear.
-   - Give more than 20 seconds, with the quiet around it if the voice is short. A shorter piece can give another language.
-   - 0: there are words and the language is certain. 1: no words, or an uncertain language; the last line says which. A place with two languages gives 1 too: split it.
-   - Sentences such as "thank you for watching" are invented by the tool when nobody speaks.
+   - Use the isolated voice. The full mix can make the language harder to identify.
+   - Use at least 20 seconds when possible, including surrounding quiet for a short voice sample. The script accepts 4 to 120 seconds.
+   - Exit code 0 means both runs identified the same language and met the confidence and transcript checks. The result is an estimate. Exit code 1 means the speech or language checks failed. If you hear two languages, check each section separately.
+   - Sentences such as "thank you for watching" can be false detections in a passage without speech.
    - For sung lines use `--count`. It prints only the number of letters, so no lyrics get into the notes.
 
 3. Search for a page that could hold the text, from the meaning of the words, and compare. The page corrects what was heard wrongly and shows the terms of use. Send only text, never the sound, and no text at all when it is lyrics.

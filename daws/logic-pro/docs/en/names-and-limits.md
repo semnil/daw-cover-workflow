@@ -2,7 +2,7 @@
 
 [日本語](../ja/names-and-limits.md)
 
-The [background documents of the common part](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md) speak of a DAW in general. This page holds the names and the limits in Logic Pro for the items that need them. The steps on the screen are in the skill: [operations](../../skills/daw-cover-workflow-for-logic-pro/references/operations.md), [instruments and effects](../../skills/daw-cover-workflow-for-logic-pro/references/instruments.md), [screen](../../skills/daw-cover-workflow-for-logic-pro/references/screen.md).
+This page lists Logic Pro names and limitations for features covered in the [common guide](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md). For step-by-step instructions, see [operations](../../skills/daw-cover-workflow-for-logic-pro/references/operations.md), [instruments and effects](../../skills/daw-cover-workflow-for-logic-pro/references/instruments.md), [screen](../../skills/daw-cover-workflow-for-logic-pro/references/screen.md).
 
 "Vendor documentation" is what the maker writes about its own product. A "practitioner's account" is one person's experience and need not fit others.
 
@@ -58,5 +58,5 @@ What to expect from separated sound is in [B17](https://github.com/semnil/daw-co
 
 ## What could not be confirmed
 
-- Apple has not published how Stem Splitter works, nor any numbers for its performance.
+- The sources reviewed for this guide did not describe how Stem Splitter separates audio or report measurements of separation accuracy.
 - The names were checked in Apple's guides, in Japanese for the Japanese edition and in English for the English edition. Whether the actual screen shows the same names was not checked.

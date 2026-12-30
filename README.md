@@ -2,12 +2,12 @@
 
 [日本語](README.ja.md)
 
-A way to rebuild the backing track and the guide melody of an existing song in a DAW (music production software), so that people can sing over it. It holds two things:
+Use this workflow to recreate a backing track and a guide melody for vocal practice in a digital audio workstation (DAW).
 
-- **A skill for Claude Code and Codex.** [`skills/daw-cover-workflow/`](skills/daw-cover-workflow/SKILL.md) tells an AI assistant what to do, what to measure and what to ask, from the first separated sound to the finished files. Its scripts measure sound and MIDI files on your own computer: missing and extra notes, wrong pitch, level, stereo width, the start and the end of notes, clashes with the key.
-- **Background knowledge.** [`docs/en/`](docs/en/README.md) explains the terms, the order of the work, sound design, vocals, mixing and listening comparisons for a reader who starts from zero. Every item names its sources and says how strong they are.
+- **A skill for Claude Code and Codex.** [`skills/daw-cover-workflow/`](skills/daw-cover-workflow/SKILL.md) guides the assistant from source separation to file delivery. It explains when to ask the user for a decision. The included scripts check local audio and MIDI files for missing or extra notes, pitch errors, level, stereo width, note timing and clashes with the key.
+- **Background knowledge.** [`docs/en/`](docs/en/README.md) introduces beginners to terminology, production stages, sound design, recording vocals, mixing and listening comparisons. Each entry cites its sources and distinguishes how closely they agree from the type of evidence they provide.
 
-The person listens and decides. The assistant prepares, measures and operates.
+The assistant helps with preparation and measurement. It can also operate the interface when screen controls are available. You listen and decide which version to use.
 
 ## What you need
 
@@ -52,7 +52,7 @@ The documents and the scripts need no AI assistant: clone the repository, and ru
 
 The skill names the operations that a DAW has to offer, such as turning one track into sound, and does not say which menu they are in. [`references/daw.md`](skills/daw-cover-workflow/references/daw.md) lists them. Before the first song, find each of them in the manual of your DAW and write its name into the notes of your project.
 
-A skill for one DAW takes over this part. It lists the same operations with the menus and the peculiarities of that DAW. Use only the command for your assistant.
+If a dedicated skill is available for your DAW, it lists the menus and limitations for each operation. Run only the command for your assistant.
 
 - **Logic Pro:** [`daws/logic-pro/`](daws/logic-pro/README.md)
 
@@ -88,7 +88,7 @@ Every other DAW can get a folder of its own under `daws/`. [Skills for single DA
 
 - A whole song was made with one DAW only. For another, its own page says which steps were tried. Everything else is not verified.
 - The steps are written for songs in 4/4 with a constant tempo. The skill names the scripts that depend on it.
-- Most limits inside the scripts come from the accepted sound of one song. A few were chosen without a sound to check them against, and the script says so. Run a script on a part that you have accepted by ear, and see it pass, before you trust it on a new song.
+- Most thresholds come from parts approved by ear for a single song. Each script identifies any thresholds chosen without checking audio. For a different song, first run the script on a part you have approved by ear and verify that it passes.
 - No script reads or writes the notes, instruments or settings inside the project of a DAW; those are compared on the screen.
 - A song has rights of its own. Before you publish a cover, find out who manages the rights of the composition where you live. Never put the original recording, or a sound separated from it, into the finished work.
 
@@ -100,10 +100,10 @@ python3 -m unittest discover -s daws/logic-pro/tests
 python3 -m unittest discover -s daws/studio-pro/tests
 ```
 
-The tests make their own sound and MIDI files. They use no recording and no content of a DAW.
+The test code generates the audio and MIDI files it needs. The tests use no recordings of existing songs or content supplied with a DAW.
 
 ## Licence
 
-[MIT](LICENSE), for the documents and the scripts. The documents were researched and written with an AI assistant, in our own words. The linked sources belong to their owners.
+The documentation and scripts are available under the [MIT licence](LICENSE). The documentation was researched and written with AI assistance. It summarizes the sources without reproducing or translating their prose. Rights to the linked materials remain with their respective rights holders.
 
-Product names belong to their owners. This project is not connected with any of them.
+The respective rights holders retain their rights to product names. This project is independent of the companies that supply the products mentioned here.

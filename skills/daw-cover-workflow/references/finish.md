@@ -36,7 +36,7 @@ A guide alone has the same length, start and form as the backing, and the same l
    python3 scripts/finish_exports.py v01 --backing out/backing-v01.wav --guide GUIDE-A=a.wav --guide GUIDE-B=b.wav --alone HARMONY=h.wav --gain -6 --out out
    ```
 
-**Mix the voice with the same files.** In a new project, line up the parts and the voice at bar 1. Export once with the voice muted, and compare with the accepted backing: `left over` of `find_gains.py` tells whether it is the same sound: in one trial about −110 dB for the same parts, and about −30 dB when one soft hi-hat too many played. How to line them up in the DAW is not verified.
+**Mix the voice with the same files.** In a new project, line up the parts and the voice at bar 1. Export once with the voice muted, and compare with the accepted backing: `left over` of `find_gains.py` measures the residual after fitting the levels. A small residual alone cannot prove sample equality. One trial measured about −110 dB for the same parts, and about −30 dB when one soft hi-hat too many played. How to line them up in the DAW is not verified.
 
 `mix_parts.py` is for measuring. It writes 32-bit files and does not stop when the sum is too loud: do not use it for finished files.
 
@@ -58,9 +58,9 @@ Lay the part over the last version by calculation. Everything outside it stays t
    python3 scripts/only_there.py backing-v01.wav backing-v02.wav --from 90 --to 115 --trial trial.wav
    ```
 
-   0: everything outside is identical, and inside it is the accepted trial. **Then nobody has to hear the whole song again.** This does not hold for a version with changed sounds.
+   With `--trial`, exit code 0 confirms that decoded samples outside the interval match the previous version exactly. Inside, each sample matches the approved trial to within two 24-bit steps. **For this addition, you can skip another full listen.** This exception does not cover changes to existing sounds.
 5. Make the guide files from the new version, and [check before you hand over](#check-before-you-hand-over).
-6. In the DAW, delete the row with the last backing. Audio: replace the row by the sound from step 3, fader 0.0. Notes: keep the row and raise its fader by the same dB as in step 3. When the [fader](daw.md#set-fader-and-pan) ends before that, the rest has to come from the instrument or an effect (not verified).
+6. Remove the temporary backing track used for comparison in step 1. Keep the added part on its own track. For audio, replace its clip with the adjusted audio from step 3 and set its fader to 0.0 dB. For MIDI, keep the notes and raise the track fader by the amount from step 3. If the [fader](daw.md#set-fader-and-pan) cannot supply the full gain, apply the remainder at the instrument or an effect (not verified).
 
 ## Two guides at once
 

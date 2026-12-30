@@ -2,16 +2,16 @@
 
 [日本語](README.ja.md)
 
-The part of the [DAW cover workflow](https://github.com/semnil/daw-cover-workflow) that belongs to Logic Pro. The common part rebuilds the backing track and the guide melody of an existing song in any DAW (music production software), and calls every operation by a neutral name. This folder says where each operation is in Logic Pro and what to watch out for. It holds two things:
+This guide adapts the [DAW cover workflow](https://github.com/semnil/daw-cover-workflow) to Logic Pro. The common skill uses generic names for the steps to recreate a backing track and guide melody in a digital audio workstation (DAW). This guide maps those steps to Logic Pro menus and explains the limitations of each operation.
 
-- **A skill for Claude Code and Codex.** [`skills/daw-cover-workflow-for-logic-pro/`](skills/daw-cover-workflow-for-logic-pro/SKILL.md) has the [operations](skills/daw-cover-workflow-for-logic-pro/references/operations.md), the [instruments and effects](skills/daw-cover-workflow-for-logic-pro/references/instruments.md) and the [screen](skills/daw-cover-workflow-for-logic-pro/references/screen.md), with the same headings in the same order as the [list of the common part](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md). 2 scripts help with the files of a project.
+- **A skill for Claude Code and Codex.** [`skills/daw-cover-workflow-for-logic-pro/`](skills/daw-cover-workflow-for-logic-pro/SKILL.md) covers [operations](skills/daw-cover-workflow-for-logic-pro/references/operations.md), [instruments and effects](skills/daw-cover-workflow-for-logic-pro/references/instruments.md) and [screen controls](skills/daw-cover-workflow-for-logic-pro/references/screen.md). The operations and instruments pages follow the headings and order of the [common operations list](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md). The skill includes 2 scripts for working with project files.
 - **Names and limits.** [`docs/en/`](docs/en/names-and-limits.md) explains the features of Logic Pro that the [background documents](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md) speak of in general, with [sources](docs/en/sources.md).
 
 ## What you need
 
 | Needed for | Software |
 |---|---|
-| Everything | A Mac with Logic Pro, and the common part |
+| Everything | A Mac with Logic Pro, and the common `daw-cover-workflow` plugin |
 | The skills | Claude Code 2.1.275 or later, or Codex CLI (installation and skill discovery tested with 0.177.3) |
 | The scripts | Python 3 (standard library only). `take_bounce.py` also needs [FFmpeg](https://ffmpeg.org/) |
 | Letting the assistant operate the screen | Claude Code or desktop Codex with Computer Use. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow-for-logic-pro/references/screen.md#codex-on-a-mac) |
@@ -43,7 +43,7 @@ Check that the last command shows `installed, enabled` for both plugins. Start C
 
 ## Limits
 
-- The names are those of the English screen of Logic Pro 13. They were compared with the guide of Apple; pressing them on an English screen is not verified. On another language or version they differ.
+- The English names come from the English Logic Pro 13 guide. Neither the labels nor the steps have been verified in the English interface. Labels may vary by language or version.
 - The scripts look at the sound files in the folder of a project and at the property list that names them. An update of Logic Pro can change that folder. No script reads or writes the notes, instruments or settings of a project; those are compared on the screen.
 
 ## Tests
@@ -52,10 +52,10 @@ Check that the last command shows `installed, enabled` for both plugins. Start C
 python3 -m unittest discover -s daws/logic-pro/tests
 ```
 
-The tests make their own files. They use no recording and no content of Logic Pro.
+The test code generates the files it needs. The tests use no recordings of existing songs or content supplied with Logic Pro.
 
 ## Licence
 
-[MIT](LICENSE), for the documents and the scripts. The documents were researched and written with an AI assistant, in our own words. The linked sources belong to their owners.
+The documentation and scripts are available under the [MIT licence](LICENSE). The documentation was researched and written with AI assistance. It summarizes the sources without reproducing or translating their prose. Rights to the linked materials remain with their respective rights holders.
 
 Logic Pro and Mac are trademarks of Apple Inc. This is an independent project. Apple has not authorized, sponsored or approved it.

@@ -2,7 +2,7 @@
 
 [English](../en/names-and-limits.md)
 
-[共通の側の基礎知識](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/README.md) は、DAW 全体の話として書いてある。ここには、それらの項目に要る、Logic Pro での名前と限界を集めた。画面での手順は、スキルにある (英語): [操作](../../skills/daw-cover-workflow-for-logic-pro/references/operations.md)、[音源とエフェクト](../../skills/daw-cover-workflow-for-logic-pro/references/instruments.md)、[画面](../../skills/daw-cover-workflow-for-logic-pro/references/screen.md)。
+[共通版の基礎知識](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/README.md) で取り上げた機能について、Logic Pro での名称と制約をまとめた。具体的な手順は英語のスキルにある。[操作](../../skills/daw-cover-workflow-for-logic-pro/references/operations.md)、[音源とエフェクト](../../skills/daw-cover-workflow-for-logic-pro/references/instruments.md)、[画面](../../skills/daw-cover-workflow-for-logic-pro/references/screen.md)。
 
 「作った会社の説明」は、作った会社が自分の製品について書いた物。「本人の話」は、1 人の経験で、ほかの人に当てはまるとは限らない。
 
@@ -58,5 +58,5 @@
 
 ## 確かめられなかったこと
 
-- Apple は、Stem Splitter の仕組みも、成績の数字も公開していない。
+- 今回確認した資料では、Stem Splitter の音源分離の仕組みや分離精度を示す数値は確認できなかった。
 - 名前は、日本語版では Apple の日本語の案内、英語版では英語の案内で確かめた。実際の画面で同じ表示かは確かめていない。

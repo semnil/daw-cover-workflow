@@ -1,6 +1,6 @@
 {
   "name": "daw-cover-workflow",
-  "description": "Rebuild the backing track and the guide melody of an existing song in a DAW: order of the work, scripts that measure sound and MIDI, listening comparisons",
+  "description": "Plan a cover project, check audio and MIDI files locally, and compare versions by ear in a DAW.",
   "author": {
     "name": "semnil"
   },

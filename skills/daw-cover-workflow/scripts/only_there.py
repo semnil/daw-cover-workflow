@@ -1,14 +1,14 @@
 """Was a finished sound file changed in one place only? Needs Python 3 and ffmpeg.
 
 usage: only_there.py old.wav new.wav --from SECOND --to SECOND [--trial trial.wav[@START]]
-For a part that is added to a backing that was accepted by ear: when everything else is the same to the last bit, and the new
-place is the trial that was accepted, nobody has to listen to the whole song again.
+Tests for a change confined to the given interval. Decoded samples outside must match exactly.
+Only with --trial: each sample inside must match the trial to within two 24-bit steps.
 --trial   the accepted trial of that place, backing and new part together, before it was made louder for listening. START is
           the second in that file where --from begins, default 0
 Told: whether every value outside is the same, where inside the change is heard first and last (above -80 dB), and the largest
 step from the trial. A new part that is still heard at --to is reported as cut off.
 A file that the DAW exported again does not pass when a synth plays in it: it starts its waves anew each time.
-Exit status: 0 changed there and nowhere else (and it is the trial); 1 not so; 2 the input could not be used.
+Exit status: 0 the interval checks and any requested trial comparison passed, 1 a check failed, 2 unusable input.
 """
 import argparse, array, subprocess
 from midi_notes import stop
@@ -53,5 +53,5 @@ if args.trial:
     skip = round(start * rate) * channels; trial = values(path)[skip:skip + end - begin]
     if len(trial) < end - begin: stop(f"{path} holds {clock(len(trial)):.2f} s from there on, but {args.to - args.first:g} s are compared")
     far = steps(new[begin:end], trial)
-    print(f"inside: {'the trial' if far <= ROUND else 'NOT the trial'}, at most {far:.0f} steps of 24 bits apart"); bad = bad or far > ROUND
+    print(f"inside: {'within trial tolerance' if far <= ROUND else 'outside trial tolerance'}, at most {far:g} steps of 24 bits apart"); bad = bad or far > ROUND
 raise SystemExit(1 if bad else 0)

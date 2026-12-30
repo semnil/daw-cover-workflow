@@ -6,8 +6,8 @@ on the faders. mix.wav must have been made from these very files; BAR1 is where 
 Two pieces of --seconds are measured, near the start and the end of what all files share. For each part: gain on the left
 and on the right in dB, both together, and the distance to the first part, which is the number to compare with the faders.
 A shift of a few milliseconds makes such numbers worthless, so every file is first aligned with the mix (up to 0.1 s).
-"left over" is what the parts do not explain. Above -10 dB no gains are given: a part is missing, was changed by an
-effect, or is not in this mix. A limiter in the mix also adds to it.
+"left over" measures the portion of the mix the inputs do not explain. If it exceeds -10 dB, discard the printed
+gain estimates. Check the files, their timing and any processing such as limiting applied to the mix.
 Exit status: 0 measured, 2 the input could not be used, or too much is left over.
 """
 import argparse, math

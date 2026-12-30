@@ -2,7 +2,7 @@
 
 [日本語](../ja/names-and-limits.md)
 
-The [background documents of the common part](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md) speak of a DAW in general. This page holds the names and the limits in Studio Pro for the items that need them. The steps on the screen are in the skill: [operations](../../skills/daw-cover-workflow-for-studio-pro/references/operations.md), [instruments and effects](../../skills/daw-cover-workflow-for-studio-pro/references/instruments.md), [screen](../../skills/daw-cover-workflow-for-studio-pro/references/screen.md).
+This page lists Studio Pro names and limitations for features covered in the [common guide](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md). For step-by-step instructions, see [operations](../../skills/daw-cover-workflow-for-studio-pro/references/operations.md), [instruments and effects](../../skills/daw-cover-workflow-for-studio-pro/references/instruments.md), [screen](../../skills/daw-cover-workflow-for-studio-pro/references/screen.md).
 
 "Vendor documentation" is what the maker writes about its own product. "Tried" is what was seen on the screen or measured in files with version 8.2.2, in small sessions and mostly once.
 
@@ -75,7 +75,7 @@ The rule for choosing is [B32](https://github.com/semnil/daw-cover-workflow/blob
 
 The rules are [B33](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/sound.md#b33), [B7](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/sound.md#b7) and [B8](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/sound.md#b8).
 
-- **Duplicate:** on an instrument track, the copy sends its notes to the instrument of the first track. **Duplicate (Complete):** has an instrument of its own ([S004](sources.md#s004), vendor documentation). Only the complete copy has the notes (tried)
+- **Duplicate:** The new instrument track starts without notes (tried). According to the manual, notes entered on that track play through the original instrument (not verified on screen). **Duplicate (Complete):** The new track includes the notes (tried) and has its own instance of the instrument ([S004](sources.md#s004), vendor documentation).
 - **Folder Track:** mute and solo work on the tracks inside. Only when a bus is chosen on it do the tracks go through that bus. A track that is taken out afterwards keeps the bus as its output ([S005](sources.md#s005), vendor documentation)
 - The panner is "Balance" at first. "Dual" places left and right separately, and "Binaural" changes the width. On a stereo channel, "Balance" changes only the ratio of the two sides ([S006](sources.md#s006), vendor documentation)
 - **Solo Safe:** a channel in this state plays along during any solo. Effect channels are in it from the start ([S006](sources.md#s006) and [S007](sources.md#s007), vendor documentation)
@@ -121,5 +121,5 @@ What to expect from separated sound is in [B17](https://github.com/semnil/daw-co
 ## What could not be confirmed
 
 - No page on the web with the text of this licence agreement was found. It was read in the file that comes with the app.
-- The maker has not published how the separation works, nor any numbers for its performance.
+- The sources reviewed for this guide did not describe how Studio Pro separates audio or report measurements of separation accuracy.
 - The English names were checked in the manual, not on an English screen. The Japanese names in the two tables were read on the screen.

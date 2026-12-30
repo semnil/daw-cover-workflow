@@ -2,7 +2,7 @@
 
 [English](../en/names-and-limits.md)
 
-[共通の側の基礎知識](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/README.md) は、DAW 全体の話として書いてある。ここには、それらの項目に要る、Studio Pro での名前と限界を集めた。画面での手順は、スキルにある (英語): [操作](../../skills/daw-cover-workflow-for-studio-pro/references/operations.md)、[音源とエフェクト](../../skills/daw-cover-workflow-for-studio-pro/references/instruments.md)、[画面](../../skills/daw-cover-workflow-for-studio-pro/references/screen.md)。
+[共通版の基礎知識](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/README.md) で取り上げた機能について、Studio Pro での名称と制約をまとめた。具体的な手順は英語のスキルにある。[操作](../../skills/daw-cover-workflow-for-studio-pro/references/operations.md)、[音源とエフェクト](../../skills/daw-cover-workflow-for-studio-pro/references/instruments.md)、[画面](../../skills/daw-cover-workflow-for-studio-pro/references/screen.md)。
 
 「作った会社の説明」は、作った会社が自分の製品について書いた物。「試した」は、8.2.2 の画面で見たか、ファイルを測ったこと。小さなセッションで、多くは 1 回だけ試した。
 
@@ -75,7 +75,7 @@
 
 決まりは [B33](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/sound.md#b33)、[B7](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/sound.md#b7)、[B8](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/sound.md#b8)。
 
-- **複製:** 音源のトラックでは、写しの音符が、元のトラックの音源へ送られる。**複製（完全）:** 自分の音源を持つ ([S004](sources.md#s004)、作った会社の説明)。音符も写るのは、完全な写しだけ (試した)
+- **複製:** 音源トラックの音符はコピーされない (試した)。説明書によると、複製先で入力した音符は元のトラックの音源で鳴る (画面では未確認)。**複製（完全）:** 音符もコピーされ (試した)、複製先には独立した音源が割り当てられる ([S004](sources.md#s004)、作った会社の説明)
 - **フォルダートラック:** 消音とソロは、中のトラックに効く。バスを選んだときだけ、中のトラックがそのバスを通る。後で外へ出したトラックは、出口がそのバスのまま残る ([S005](sources.md#s005)、作った会社の説明)
 - 左右のつまみは、はじめは「バランス」。「デュアル」は左と右を別々に置き、「バイノーラル」は広がりを変える。ステレオのチャンネルでは、「バランス」は左右の割合だけを変える ([S006](sources.md#s006)、作った会社の説明)
 - **ソロセーフ:** これが入ったチャンネルは、どのソロの間も一緒に鳴る。効果用のチャンネルは、はじめから入っている ([S006](sources.md#s006) と [S007](sources.md#s007)、作った会社の説明)
@@ -116,10 +116,10 @@
 ## 付属の音
 
 - 契約では、Studio Pro に付いてくる音声と音楽のファイルは、商売でない目的にだけ使える。SNS に出す動画や音は、収入があっても許される。配信サービスで曲として出すことは、許されない (5.9、[S001](sources.md#s001))
-- 付属の音源を自分の音符で鳴らした音が、このファイルに当たるかは、書かれていない。SNS の外で曲を出す前に、作った会社へ聞く (推測)
+- 付属の音源を自分の音符で鳴らした音が、このファイルに当たるかは、書かれていない。SNS の外で曲を出す前に、作った会社へ聞く (推論)
 
 ## 確かめられなかったこと
 
 - この使用許諾契約の文章が載った Web ページは、見つからなかった。アプリに付いてくるファイルで読んだ。
-- 作った会社は、分割の仕組みも、成績の数字も公開していない。
+- 今回確認した資料では、Studio Pro の音源分離の仕組みや分離精度を示す数値は確認できなかった。
 - 英語の名前は説明書で確かめ、英語の画面では確かめていない。2 つの表の日本語の名前は、画面で読んだ。

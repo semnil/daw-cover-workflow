@@ -1,9 +1,9 @@
 ---
 name: daw-cover-workflow
 description: >-
-  Rebuild the backing track and the guide melody of an existing song in a DAW, so that people can sing over it. Works with any DAW.
-  Tells what to offer, measure and ask before the user has to ask, and brings scripts that measure sound and MIDI on this computer:
-  gaps in separated stems, missing and extra notes, clashes with the key, level, stereo width, tone, note length, leaks of the original, finished files.
+  Recreate a backing track and guide melody using generic DAW operations. Check the DAW-specific guide for tested steps.
+  Use the included scripts to check local audio and MIDI files for missing or extra notes, pitch errors, gaps in separated stems,
+  clashes with the key and leaks from the original recording. Measure level, stereo width, tone and note length. Check the final files.
   Use before: splitting a song into stems, turning audio into MIDI, transcribing melody, drums, chords, bass, guitar or effects by ear,
   making or changing a sound, setting level and pan, changing the key, a listening comparison, operating or changing a DAW,
   exporting, handing files over, clearing work files. Triggers: cover song, backing track, guide melody, stem, audio to MIDI, missing note,
@@ -17,7 +17,7 @@ The user listens and decides. You prepare, measure and operate. The user may kno
 
 The order of steps, the limits and the defaults in this skill can all be changed by the user. When the user's words and a step disagree, follow the user, and correct the notes of the project. Do not widen what the user said: a remark about the level is not a rule about note length.
 
-Background on terms, sound design, mixing and listening is in the [documents of this repository](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md). "Not verified" marks what nobody has tried on screen yet.
+Background on terms, sound design, mixing and listening is in the [documents of this repository](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md). "Not verified" marks steps not tested on screen for this project.
 
 **The pages name what the DAW has to do, not where it is in the menus.** Every such name is explained in [What the DAW has to do](references/daw.md). Before the first step, find the [skill for the user's DAW](references/daw.md#skills-for-single-daws).
 
@@ -172,11 +172,11 @@ A converter for one note at a time (voice, bass) does not work for chords. A bad
    - The original does not play that pitch: a mistake in the transcription. Use the pitch of the original.
    - The original plays it, and it is a `NOT in the key against` row, or you cannot tell: leave it and do step 4.
    - Other rows that agree with the original stay. Tell the user the bars and that the original has the same pitch. If the user hears them as dissonant, do step 4.
-   - Parts that have passed already are not corrected first either. Measure and tell.
-4. Give the user two rows in the DAW for the whole song: the pitch of the original, and the version that does not rub. Nothing but the pitch may differ ([copy the track](references/daw.md#copy-a-track) without its notes and put the other pitches in). Bounce it and measure pitch and level before you hand over. Say which row is the original and which bars differ. **Do not hand over the corrected version alone.**
+   - For parts the user has already approved, measure the overlap and report the notes and bars involved to the user before changing anything.
+4. Give the user two rows in the DAW for the whole song: the pitch of the original, and the version with the pitch adjusted to reduce the clash. Nothing but the pitch may differ ([copy the track](references/daw.md#copy-a-track) without its notes and put the other pitches in). Bounce it and measure pitch and level before you hand over. Say which row is the original and which bars differ. **Do not hand over the corrected version alone.**
 5. Write the chosen pitch into the MIDI file, keep the other row muted, and run step 1 again: only the places that were accepted may remain. Note them in the project and do not ask again.
 
-This finds overlapping notes only. How much a rub stands out also depends on level and sound.
+This finds overlapping notes only. How much a clash stands out also depends on level and sound.
 
 ## Prepare a listening comparison
 
@@ -267,7 +267,7 @@ When a trial made outside the DAW passes, keep that part alone, before it was mi
 python3 scripts/same_as_trial.py trial.wav export.wav --midi song.mid --track echo-left,echo-right --bpm 120
 ```
 
-When levels were accepted in a file, move them to the faders of the DAW at once: they exist only in the command that made the file. If the numbers are gone, calculate them. `against the first` is the level against the first part. Above −10 dB of `left over` a part is missing or its `@` is wrong.
+When levels were accepted in a file, move them to the faders of the DAW at once: they exist only in the command that made the file. If the numbers are gone, calculate them. `against the first` is the level against the first part. If `left over` exceeds −10 dB, discard the displayed gain estimates. Check for missing or incorrect files, misaligned start times and processing applied to the mix.
 
 ```bash
 python3 scripts/find_gains.py accepted.wav@-46 no-voice.wav GUIDE-A.wav GUIDE-B.wav
@@ -352,13 +352,13 @@ A folder for work grows by gigabytes when every export leaves copies. Nobody not
    must space: check_space.py /path/to/work ../parts /path/to/temporary
    ```
 
-3. **Keep one set of accepted parts, as FLAC.** The script compares every value with the WAV and keeps no FLAC that differs.
+3. **Keep one set of approved parts as FLAC.** The script compares the decoded WAV and FLAC samples at 24-bit precision. A match at that precision does not guarantee that all the detail of a higher-precision WAV survives. Keep the WAV if you need that precision.
 
    ```bash
    python3 scripts/to_flac.py parts/bass.wav parts/chord.wav
    ```
 
-   Then move the WAV away, change the names in the check list, and run it again: the results have to be the same. Delete a WAV that you made just now. **Ask before you delete WAV files of parts that were there before.** When a corrected part replaces an old one, keep the old one in another folder until the user has heard the whole song and it has passed, then ask. Never leave a WAV and a FLAC of the same name side by side: nobody can tell later which one is the sound in use. A WAV that was calculated can be louder than FLAC can hold; then 1 comes back. Leave it as WAV, or lower it first and note by how much.
+   After a successful conversion, move the WAV to a separate folder, change the names in the check list, and run it again: the results have to be the same. Delete a newly created WAV only if the checks still pass and you do not need the original precision. **Ask before you delete WAV files of parts that were there before.** When a corrected part replaces an old one, keep the old one in another folder until the user has heard the whole song and it has passed, then ask. Never leave a WAV and a FLAC of the same name side by side: nobody can tell later which one is the sound in use. A WAV that was calculated can be louder than FLAC can hold; then 1 comes back. Leave it as WAV, or lower it first and note by how much.
 4. **Delete at once what you made for a trial and will not use.** Ask before you delete accepted versions, trials without an answer, finished files that the user got, exports of earlier versions, copies that are the way back, and anything that you did not make. When you need space, choose by `frees` in the output of `check_space.py`: a copy made with `cp -c` shares its contents and frees nothing. `link` means that only the link goes. Keep settings, scripts, measured values and the reason why something was not used. Before you delete, see that no document, script, check list or DAW project points to the file; sound inside a project is [taken out of its list first](references/daw.md#remove-unused-sound). Then tell what was deleted and how much space it gave.
 5. **Offer to tidy the DAW project twice, before the user asks:** when the backing is complete, and when the sound is settled (end of stage 5). Show the list of what would be deleted, together with order, colours, icons, names and folders of the tracks. Delete nothing before the answer ([how](references/daw.md#tidy-the-project)).
 

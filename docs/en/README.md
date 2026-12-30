@@ -2,7 +2,7 @@
 
 [日本語](../ja/README.md)
 
-General knowledge about making a song on a computer, with sources. Use it as input when you write or review a procedure, or when you hand work to someone else. It was researched and written with an AI assistant.
+This guide covers the basics of producing music on a computer. Use it to plan or review a workflow or hand work over to someone else. Research and writing were assisted by AI.
 
 **This is general knowledge, not a set of rules.** Where it disagrees with what was decided for your own song, or with what the person you work for wants, follow those. Values and decisions of one particular song do not belong here.
 
@@ -19,9 +19,9 @@ General knowledge about making a song on a computer, with sources. Use it as inp
 ## How to use it
 
 1. Find your situation in the table below and read the items of that row
-2. Hold each of the "Questions to ask" against your procedure or plan. A question without an answer points to a possible gap
-3. Read "When it does not apply". If it describes your case, do not call it a gap
-4. Name the item number in a comment or a proposal. Do not write "must" when the only ground is an item whose support is not a primary source
+2. Review your plan using the questions under “What to check”. Flag questions you cannot answer
+3. Read “Exceptions and caveats” and address only the gaps that apply to your project
+4. Cite the item number in a review or proposal. If “Type of evidence” is anything other than “Primary sources”, the item alone cannot justify a mandatory step
 5. When you hand work to someone else, give them the place of this folder and the item numbers to read
 
 ## Choose by situation
@@ -47,19 +47,19 @@ General knowledge about making a song on a computer, with sources. Use it as inp
 
 ## What the marks mean
 
-**Agreement** tells how many people say the same thing.
+**Agreement across sources** describes how closely the sources agree on a view or practice.
 
-- **Broad agreement:** sources from different positions say the same
-- **Common practice:** many people do it, and there are other ways
-- **One school:** only some people say so
+- **Broad agreement:** sources with different perspectives reach the same conclusion
+- **Common practice:** several sources describe the practice, and alternatives exist
+- **One school:** the view or practice is specific to a particular approach
 
-**Support** tells what stands behind the sentence in bold.
+**Type of evidence** identifies what supports the statement in bold.
 
-- **Primary sources:** one of the four kinds of primary source below supports it
-- **Partly inference:** it mixes what the sources say with a thought that is not in them. That part is marked (inference)
+- **Primary sources:** the statement is supported by at least 1 of the 4 types of primary source below
+- **Partly inference:** the entry draws conclusions beyond the source material. These are marked (inference) or identified explicitly in the text
 - **Commentary only:** only explanatory articles were found
 
-There are four kinds of primary source.
+There are 4 types of primary source.
 
 - **Standard or official rule:** international standards, laws, guidelines of industry bodies
 - **Vendor documentation:** what the maker of a tool or a service says about it, such as YouTube or Spotify

@@ -7,7 +7,7 @@ Override of the general language rule: every `AGENTS.md` and everything under `s
 - Pair `README.md` with `README.ja.md`, and `docs/en/` with `docs/ja/` by file name. Change both in the same commit. Keep the headings, item numbers, bullets, links and numbers the same, and link both ways at the top.
 - The issue forms in `.github/ISSUE_TEMPLATE/` are written in English only, and say at the top that Japanese is fine too.
 - Never change or reuse the number of an item (`A1`, `B1`, `C1`, `D1`) or of a source (`S001`). Add with the next number.
-- Write every sentence in our own words. Do not paste or translate a sentence of a source. After changing a sentence, open its source and check that it still supports the sentence.
+- Summarize each source independently. Do not copy or translate its sentences. After changing a sentence, open its source and check that it still supports the sentence.
 - Name a source by title, publisher, year and link. Leave the names of authors and interviewed people out.
 - Write "(inference)" where a statement goes beyond its sources, and "not verified" where a step was not tried on screen.
 

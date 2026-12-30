@@ -2,18 +2,18 @@
 
 [English](README.md)
 
-[DAW cover workflow](https://github.com/semnil/daw-cover-workflow/blob/main/README.ja.md) の、Studio Pro の部分。共通の側は、既にある曲のオケとガイドメロディーを、好きな DAW (音楽制作ソフト) で作り直すための物で、どの操作も、DAW に頼らない名前で呼ぶ。ここには、その操作が Studio Pro のどこにあり、何に気を付けるかを書いた。中身は 2 つ。
+[DAW cover workflow](https://github.com/semnil/daw-cover-workflow/blob/main/README.ja.md) の Studio Pro 版。共通版では、音楽制作ソフト (DAW) で既存曲の伴奏とガイドメロディーを作り直す手順を、製品に依存しない操作名で示す。Studio Pro 版では、各操作に対応するメニューと注意点を説明する。
 
-- **Claude Code と Codex 用のスキル。** [`skills/daw-cover-workflow-for-studio-pro/`](skills/daw-cover-workflow-for-studio-pro/SKILL.md) (英語) に、[操作](skills/daw-cover-workflow-for-studio-pro/references/operations.md)、[音源とエフェクト](skills/daw-cover-workflow-for-studio-pro/references/instruments.md)、[画面](skills/daw-cover-workflow-for-studio-pro/references/screen.md) がある。見出しは [共通の側の一覧](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md) と同じ名前、同じ順。スクリプトは付かない。
-- **名前と限界。** [`docs/ja/`](docs/ja/names-and-limits.md) には、日本語の画面での名前がある。[基礎知識](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/README.md) が DAW 全体の話として書いている機能も、Studio Pro に当てはめて説明する。[出典](docs/ja/sources.md) も付けた。
+- **Claude Code と Codex 用のスキル。** [`skills/daw-cover-workflow-for-studio-pro/`](skills/daw-cover-workflow-for-studio-pro/SKILL.md) (英語) に、[操作](skills/daw-cover-workflow-for-studio-pro/references/operations.md)、[音源とエフェクト](skills/daw-cover-workflow-for-studio-pro/references/instruments.md)、[画面](skills/daw-cover-workflow-for-studio-pro/references/screen.md) がある。「操作」と「音源とエフェクト」の見出しは [共通版の操作一覧](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md) と同じ名称と順序で並ぶ。「画面」では画面操作の注意点を説明する。スクリプトは付かない。
+- **名前と限界。** [`docs/ja/`](docs/ja/names-and-limits.md) には、日本語の画面での名前がある。[共通版の基礎知識](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/README.md) で取り上げた機能も、Studio Pro に当てはめて説明する。[出典](docs/ja/sources.md) も付けた。
 
 ## 必要な物
 
 | 使う所 | ソフト |
 |---|---|
-| 全部 | Studio Pro 8 と、共通の側。手順は Mac で試した |
+| 共通の要件 | Studio Pro 8 と共通プラグイン `daw-cover-workflow`。手順は Mac で確認した |
 | スキル | Claude Code 2.1.275 以降、または Codex CLI (ターミナル版。インストールとスキルの認識を 0.177.3 で確認) |
-| 共通の側のスクリプト | Python 3 (標準の機能だけ) と [FFmpeg](https://ffmpeg.org/) |
+| 共通版のスクリプト | Python 3 (標準の機能だけ) と [FFmpeg](https://ffmpeg.org/) |
 | 画面の操作を AI に任せる | Claude Code またはデスクトップアプリ版の Codex で画面操作の道具 (Computer Use) が使えること。使えないときは自分で操作する。[試した範囲](skills/daw-cover-workflow-for-studio-pro/SKILL.md#what-was-tried) (英語) |
 
 どのソフトも、このフォルダーには入っていない。ライセンスは、それぞれ別にある。
@@ -45,8 +45,8 @@ codex plugin list --marketplace daw-cover-workflow
 
 ## 限界
 
-- 1 つずつの操作は、Mac の Studio Pro 8.2.2 で、小さなセッションを使って試した。ほとんどは 1 回だけ。このスキルで 1 曲を最後まで作ったことは無い。だれも試していない所には「not verified」と書いてある
-- 名前は、英語の説明書の物。試したのは日本語の画面で、英語の画面で押すことは確かめていない。ほかの言葉や版では違う
+- Mac の Studio Pro 8.2.2 で小規模なセッションを使い、個々の操作を試した。大半の操作は 1 回だけ確認した。このスキルで 1 曲を通して制作した実績はない。このプロジェクトで画面上の操作を確認していない手順には「not verified」と記した
+- 英語の項目名は英語版の説明書で確認した。操作を試したのは日本語表示の画面で、英語表示での項目名と操作は未確認。言語やバージョンによって表示が異なる場合がある
 - セッションの中の音符、音源、設定は、画面で見比べる。それらを読んだり書いたりするスクリプトは無い
 
 ## 試験
@@ -55,10 +55,10 @@ codex plugin list --marketplace daw-cover-workflow
 python3 -m unittest discover -s daws/studio-pro/tests
 ```
 
-試験は、スキルの文章を読む。録音された曲と、Studio Pro に付いてくる素材は使わない。
+自動テストではスキルの記述を検査する。既存曲の録音や Studio Pro の付属素材は使わない。
 
 ## ライセンス
 
-文書も試験も [MIT](LICENSE)。文書は、AI を使って調べ、自分たちの言葉で書いた。リンク先の出典は、それぞれの持ち主の物。
+文書とテストコードには [MIT ライセンス](LICENSE) を適用する。文書の調査と執筆には AI を使用した。出典の内容は要約し、原文の転載や翻訳はしていない。リンク先の資料に関する権利は各権利者に帰属する。
 
-Studio Pro と Fender は Fender Musical Instruments Corporation の商標。このプロジェクトは独立した物で、Fender の許可、後援、承認を受けていない。
+Studio Pro と Fender は Fender Musical Instruments Corporation の商標。このプロジェクトは独立しており、Fender の許可、後援、承認を受けていない。

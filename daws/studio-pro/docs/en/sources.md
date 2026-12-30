@@ -2,7 +2,7 @@
 
 [日本語](../ja/sources.md)
 
-For each section of [Names and limits](names-and-limits.md), the list says where in the source the statement stands and what it supports. The content is in our own words and is not a quotation. Vendor pages change with every version, so open the source again before you use a number or a name on the screen. The pages of the manual are those of version 8.2.
+For each section of [Names and limits](names-and-limits.md), the entries identify the relevant passages and summarize the claims they support. Vendor pages change with every version, so open the source again before you use a number or a name on the screen. The pages of the manual are those of version 8.2.
 
 ### S001
 

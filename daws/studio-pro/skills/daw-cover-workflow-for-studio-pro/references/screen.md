@@ -1,6 +1,6 @@
 # Studio Pro: the screen
 
-Read this directly before you operate Studio Pro, after [Operate the screen](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/screen.md), which holds the rules that do not depend on one DAW. Use the section for your assistant, then continue at [Windows](#windows). These steps were tried on a Mac with the Japanese interface of Studio Pro 8.2.2. Where an operation is in the menus is in [operations.md](operations.md) and [instruments.md](instruments.md).
+Read this directly before you operate Studio Pro, after [Operate the screen](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/screen.md), which holds the rules that do not depend on one DAW. Use the section for your assistant, then continue at [Window placement and visibility](#window-placement-and-visibility). These steps were tried on a Mac with the Japanese interface of Studio Pro 8.2.2. Where an operation is in the menus is in [operations.md](operations.md) and [instruments.md](instruments.md).
 
 ## Codex on a Mac
 
@@ -39,7 +39,7 @@ Collect these steps, ask for the full screen once and say for how long, and give
 - **After an export the Finder is in front.** Bring Studio Pro to the front before the next step, or it is refused.
 - Command and Q is refused by the tools: quit with the item in the menu of the app.
 
-## Windows
+## Window placement and visibility
 
 - `New Session` and the export windows can open on another display. An export window that was moved once opens at its new place the next time. Moving `New Session` between displays is not verified.
 - The windows of instruments and effects lie over the tracks. Close each one after use.

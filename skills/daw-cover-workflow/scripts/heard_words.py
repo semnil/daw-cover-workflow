@@ -5,14 +5,15 @@ voice.wav is the voice alone, a stem of the song. --from and --to are seconds of
 --model is a model file of whisper.cpp that knows many languages; it is only read. To find one that is here already:
   mdfind 'kMDItemFSName == "ggml-*.bin"'
 --count prints how many letters were heard, not the words: use it for sung lines, whose words must not get into notes.
-The part is read twice, the second time 0.7 s shorter at both ends. A voice gives the same letters twice (84 to 100 %). Drums and synths
-make the program invent words too, but other ones each time (at most 25 % the same). Steady noise gives the same invented words twice,
-so a part whose loudness hardly changes is not read at all. Noise that comes and goes ends as "language is not sure".
-"Thanks for watching" and the like are what the program invents when nobody speaks.
-Give 20 seconds or more, of the stem; the voice itself may be shorter. 5 or 10 seconds are easily taken for another
-language, and in a whole song the language is often not sure. The answer is 1 then.
+The second pass omits 0.7 s at each end. Both transcripts must contain at least 8 letters and reach
+a similarity score of at least 70%. Steady noise can produce the same spurious text twice,
+so the script skips audio with little variation in level.
+"Thanks for watching" and the like can be false detections in a passage without speech.
+Use 20 seconds or more of the isolated voice track when possible. The accepted range is 4 to 120 seconds.
+Short clips and full mixes can make language detection less reliable.
 Not told: whether the voice speaks or sings, and which words are wrong: expect some.
-Exit status: 0 words, and the language is sure; 1 no words, or words in a language that is not sure (two languages in one part, too); 2 the input could not be used.
+Exit status: 0 transcripts passed and both language estimates agree with confidence of at least 0.8 each,
+1 speech or language checks failed, 2 unusable input. Passing does not guarantee a correct transcript or language.
 """
 import argparse, difflib, json, pathlib, re, shutil, subprocess, tempfile
 from midi_notes import stop
@@ -60,5 +61,5 @@ print(f"{len(heard[0])} and {len(heard[1])} letters heard, {100 * same:.0f}% the
 if min(map(len, heard)) < FEW or same < SAME: print("no words that can be trusted" + ("; with 20 seconds or more there may be" if length < SHORT else "")); raise SystemExit(1)
 for start, end, text in lines[0]:
     if letters(text): print(f"  {args.first + start:6.1f} - {min(args.to, args.first + end):6.1f} s  {f'{len(letters(text))} letters' if args.count else text}")
-if one == two and min(float(first), float(second)) >= SURE: print(f"words, language {one}"); raise SystemExit(0)
+if one == two and min(float(first), float(second)) >= SURE: print(f"words, language {one} (estimated)"); raise SystemExit(0)
 print("words, but the language is not sure: two languages in this part, a part that is too short, or instruments in it"); raise SystemExit(1)

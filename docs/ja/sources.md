@@ -2,7 +2,7 @@
 
 [English](../en/sources.md)
 
-項目ごとに、どこに書いてあり、何を支えるかを書いた。内容は言い換えて書いてあり、原文の引用ではない。番号が飛んでいる所は、使わなくなった出典。会社の説明や規格は変わるので、数字や画面の名前を使う前に、出典を開き直す。
+項目ごとに、出典の該当箇所を示し、どの記述の根拠になるかを要約した。番号が飛んでいる所は、使わなくなった出典。会社の説明や規格は変わるので、数字や画面の名前を使う前に、出典を開き直す。
 
 ### S001
 
@@ -592,7 +592,7 @@ Steve Gibson & Dave Walters: Recreating Samples — Sound On Sound。2003
 
 <https://www.soundonsound.com/people/steve-gibson-dave-walters-recreating-samples>
 
-- [A31](process.md#a31) (本人の話): 見出し「The Full Range」と「Final Touches」。反対の側。元の音と自分たちの音の区別がつかなくなる所を目印にする。対象の多くは 2〜4 小節の断片
+- [A31](process.md#a31) (本人の話): 「The Full Range」と「Final Touches」。音を再現した 2 人組は、元の音と再現した音を聞き分けられなくなることを目標にした。対象の多くは 2〜4 小節の断片だった。
 - [A32](process.md#a32) (本人の話): 見出し「All Ears」。何日も聴く、中央の音を消す、片側だけ聴く、上下をしぼる、録音の情報を集める
 - [B1](sound.md#b1) (本人の話): 見出し All Ears と Plug-in Power。長く聞き込み、片側だけを聞く・中央を消すなどで音と響きを分けてから、作り方を決めること
 - [B2](sound.md#b2) (本人の話): 見出し All Ears と Getting Away With It。テンポの地図と打点の検出を使うこと。生の楽器は先に録ることが多く、組み立てはドラムから始めること
@@ -2287,7 +2287,8 @@ Mixing While Producing Music: Good or Bad Idea? — iZotope
 
 <https://www.izotope.com/en/learn/mixing-while-producing-music-good-or-bad-idea>
 
-- 「専門家の意見が分かれる所」で使っている
+- [ミックス全体への加工](process.md#mix-の間全体の出口にまとめの加工-軽い圧縮など-や大きさを上げる道具を最初から入れておくか) — 曲作りの初期に出力へ加工を重ねると、制作が進みにくくなり、仕上げに使える音量の余裕も減る。
+- [制作とミックスの順序](process.md#音作りや編曲をしながら-mix-もするかmix-を別の段に分けるか) — 制作中にどこまでミックスするかはジャンルによって異なる。
 
 ### S261
 
@@ -2295,7 +2296,7 @@ Mixing Engineers — Sound On Sound
 
 <https://www.soundonsound.com/people/mixing-engineers>
 
-- 「専門家の意見が分かれる所」で使っている
+- [最初に合わせる音](process.md#mix-はどの音から合わせ始めるか) — サビの歌から音量を決める技術者の例。
 
 ### S262
 
@@ -2303,7 +2304,7 @@ Bob Clearmountain on Mixing — Tape Op
 
 <https://tapeop.com/interviews/151/jesse-ray-ernster-bob-clearmountain-mixing>
 
-- 「専門家の意見が分かれる所」で使っている
+- [最初に合わせる音](process.md#mix-はどの音から合わせ始めるか) — ロックの曲で歌、ギターの順に調整する例。
 
 ### S263
 
@@ -2311,7 +2312,7 @@ Should you mix as you produce or after? — Wisseloord
 
 <https://wisseloord.org/?p=48245>
 
-- 「専門家の意見が分かれる所」で使っている
+- [制作中の仮ミックス](process.md#音作りや編曲をしながら-mix-もするかmix-を別の段に分けるか) — 制作中に音量と左右の位置を大まかに決める方法。
 
 ### S264
 
@@ -2319,7 +2320,7 @@ Melodyne でのタイミング修正とハモリ生成 (歌ってみた MIX の�
 
 <https://www.snrec.jp/entry/column/mix-shi-10>
 
-- 「専門家の意見が分かれる所」で使っている
+- [ハモリの作り方](process.md#ハモリは人が歌うか機械で作るか) — 機械でハモリを作ってほしいという依頼が多いという報告。
 
 ### S265
 
@@ -2327,7 +2328,7 @@ Specifying the perceptual relevance of onset transients for musical instrument i
 
 <https://oops.uni-oldenburg.de/id/eprint/3951>
 
-- 「専門家の意見が分かれる所」で使っている
+- [音の出だしと楽器の聞き分け](sound.md#似ているかどうかは出だしで決まるか音の全体で決まるか) — 要旨で、瞬間的な成分を除く場合と出だし全体を除く場合の正答率を比較している。
 
 ### S266
 
@@ -2335,7 +2336,7 @@ How to layer leads without muddying your mix — Native Instruments
 
 <https://www.native-instruments.com/blogs/blog/how-to-layer-leads>
 
-- 「専門家の意見が分かれる所」で使っている
+- [音の重ね方](sound.md#音は何枚も重ねるか1-つで作るか) — 似た音を重ねすぎると、個々の音が聞き取りにくくなる。
 
 ### S267
 
@@ -2343,7 +2344,7 @@ Q. Are there any panning rules for maintaining mono compatibility? — Sound On 
 
 <https://www.soundonsound.com/sound-advice/q-are-there-any-panning-rules-maintaining-mono-compatibility>
 
-- 「専門家の意見が分かれる所」で使っている
+- [左右の端への配置](sound.md#音を左右の端まで振り切ってよいか) — ヘッドホンでの聞こえ方を考え、左右の端を避ける技術者の例。
 
 ### S268
 
@@ -2351,7 +2352,7 @@ Report ITU-R BS.2434 — ITU-R
 
 <https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BS.2434-2018-PDF-E.pdf>
 
-- 「専門家の意見が分かれる所」で使っている
+- [配信時の音量](vocal-mix-listening.md#仕上げの音量を決まった数字に合わせるか) — 報告書の第 2 節では、配信サービスの目標音量が統一されていなかったことを説明している。
 
 ### S269
 
@@ -2359,7 +2360,7 @@ How to set up a preamp — Neumann
 
 <https://www.neumann.com/en-us/how-to-set-up-your-preamp>
 
-- 「専門家の意見が分かれる所」で使っている
+- [録音のピーク](vocal-mix-listening.md#録音の大きさを何で見るか) — 最大値を 0 dBFS より 10 dB 以上低く保つという目安。
 
 ### S270
 
@@ -2367,7 +2368,7 @@ Capture Dynamic Recordings With Gain Staging — sE Electronics
 
 <https://seelectronics.com/gain-staging-the-right-way-how-to-capture-clean-dynamic-recordings-every-time/>
 
-- 「専門家の意見が分かれる所」で使っている
+- [録音の最大値と平均値](vocal-mix-listening.md#録音の大きさを何で見るか) — 最大値は -6 dBFS まで、平均値は -18 dBFS 前後という目安。
 
 ### S271
 
@@ -2375,7 +2376,7 @@ Why Your Mixes Don't Translate (And How To Fix It) — Mastering The Mix
 
 <https://www.masteringthemix.com/blogs/learn/why-your-mixes-don-t-translate-and-how-to-fix-it>
 
-- 「専門家の意見が分かれる所」で使っている
+- [手本を聞く頻度](vocal-mix-listening.md#手本の曲をどのくらいの間隔で聞くか) — 制作中は少なくとも 15 分ごとに手本を聞くという提案。
 
 ### S272
 

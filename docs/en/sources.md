@@ -2,7 +2,7 @@
 
 [日本語](../ja/sources.md)
 
-For each item, the list says where in the source the statement stands and what it supports. The content is in our own words and is not a quotation. A gap in the numbers is a source that is no longer used. Vendor pages and standards change, so open the source again before you use a number or a name on the screen.
+For each item, the entries identify the relevant passages and summarize the claims they support. A gap in the numbers is a source that is no longer used. Vendor pages and standards change, so open the source again before you use a number or a name on the screen.
 
 ### S001
 
@@ -592,7 +592,7 @@ Steve Gibson & Dave Walters: Recreating Samples — Sound On Sound. 2003
 
 <https://www.soundonsound.com/people/steve-gibson-dave-walters-recreating-samples>
 
-- [A31](process.md#a31) (practitioner's account): headings "The Full Range" and "Final Touches". The opposite side. Their mark is the point where they can no longer tell the original sound from their own. Most of what they rebuild are fragments of 2–4 bars.
+- [A31](process.md#a31) (practitioner’s account): “The Full Range” and “Final Touches”. The 2 producers aimed to make the recreated sound indistinguishable from the original. Most excerpts were 2–4 bars long.
 - [A32](process.md#a32) (practitioner's account): heading "All Ears". Listen for days, remove the sound in the center, listen to one side only, cut the highs and the lows, collect information about the recording.
 - [B1](sound.md#b1) (practitioner's account): headings All Ears and Plug-in Power. Listen for a long time, separate the sound and the reverb by listening to one side only, removing the center and so on, and then decide how to build it.
 - [B2](sound.md#b2) (practitioner's account): headings All Ears and Getting Away With It. Use a tempo map and the detection of hits. Real instruments are often recorded first, and the assembly starts from the drums.
@@ -2287,7 +2287,8 @@ Mixing While Producing Music: Good or Bad Idea? — iZotope
 
 <https://www.izotope.com/en/learn/mixing-while-producing-music-good-or-bad-idea>
 
-- Used in "Where experts disagree".
+- [Processing the mix bus](process.md#during-the-mix-do-you-put-processing-that-holds-the-sounds-together-such-as-light-compression-or-tools-that-raise-the-level-on-the-output-of-the-whole-from-the-start) — Heavy output processing early in production can hinder progress and leave less headroom for mastering.
+- [When to mix](process.md#do-you-also-mix-while-you-do-sound-design-and-arrangement-or-make-the-mix-a-separate-stage) — The extent to which production and mixing overlap varies by genre.
 
 ### S261
 
@@ -2295,7 +2296,7 @@ Mixing Engineers — Sound On Sound
 
 <https://www.soundonsound.com/people/mixing-engineers>
 
-- Used in "Where experts disagree".
+- [Where to start a mix](process.md#from-which-sound-do-you-start-matching-in-the-mix) — One engineer starts with the vocal in the chorus.
 
 ### S262
 
@@ -2303,7 +2304,7 @@ Bob Clearmountain on Mixing — Tape Op
 
 <https://tapeop.com/interviews/151/jesse-ray-ernster-bob-clearmountain-mixing>
 
-- Used in "Where experts disagree".
+- [Where to start a mix](process.md#from-which-sound-do-you-start-matching-in-the-mix) — An engineer describes balancing vocals before guitars in rock mixes.
 
 ### S263
 
@@ -2311,7 +2312,7 @@ Should you mix as you produce or after? — Wisseloord
 
 <https://wisseloord.org/?p=48245>
 
-- Used in "Where experts disagree".
+- [Rough mixes during production](process.md#do-you-also-mix-while-you-do-sound-design-and-arrangement-or-make-the-mix-a-separate-stage) — A rough mix establishes levels and panning during production.
 
 ### S264
 
@@ -2319,7 +2320,7 @@ Melodyne でのタイミング修正とハモリ生成 (歌ってみた MIX の�
 
 <https://www.snrec.jp/entry/column/mix-shi-10>
 
-- Used in "Where experts disagree".
+- [Harmony vocals](process.md#are-the-harmony-vocals-sung-by-people-or-made-by-a-machine) — The writer reports frequent requests to generate harmonies from an existing vocal.
 
 ### S265
 
@@ -2327,7 +2328,7 @@ Specifying the perceptual relevance of onset transients for musical instrument i
 
 <https://oops.uni-oldenburg.de/id/eprint/3951>
 
-- Used in "Where experts disagree".
+- [Onsets and instrument identification](sound.md#is-similarity-decided-by-the-onset-or-by-the-whole-sound) — The abstract compares identification accuracy after removing transients or the entire onset.
 
 ### S266
 
@@ -2335,7 +2336,7 @@ How to layer leads without muddying your mix — Native Instruments
 
 <https://www.native-instruments.com/blogs/blog/how-to-layer-leads>
 
-- Used in "Where experts disagree".
+- [Layering sounds](sound.md#layer-many-sounds-or-make-it-with-one) — Stacking similar sounds can reduce clarity.
 
 ### S267
 
@@ -2343,7 +2344,7 @@ Q. Are there any panning rules for maintaining mono compatibility? — Sound On 
 
 <https://www.soundonsound.com/sound-advice/q-are-there-any-panning-rules-maintaining-mono-compatibility>
 
-- Used in "Where experts disagree".
+- [Panning to the edges](sound.md#may-a-sound-be-panned-all-the-way-to-the-left-or-right-edge) — An engineer explains why headphone listening affects the choice to avoid extreme pan positions.
 
 ### S268
 
@@ -2351,7 +2352,7 @@ Report ITU-R BS.2434 — ITU-R
 
 <https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BS.2434-2018-PDF-E.pdf>
 
-- Used in "Where experts disagree".
+- [Streaming loudness](vocal-mix-listening.md#whether-to-match-the-finished-loudness-to-a-fixed-number) — Section 2 reports that streaming services had no common loudness target.
 
 ### S269
 
@@ -2359,7 +2360,7 @@ How to set up a preamp — Neumann
 
 <https://www.neumann.com/en-us/how-to-set-up-your-preamp>
 
-- Used in "Where experts disagree".
+- [Recording peaks](vocal-mix-listening.md#what-to-look-at-to-judge-the-recording-level) — The guide recommends leaving at least 10 dB between the highest peak and 0 dBFS.
 
 ### S270
 
@@ -2367,7 +2368,7 @@ Capture Dynamic Recordings With Gain Staging — sE Electronics
 
 <https://seelectronics.com/gain-staging-the-right-way-how-to-capture-clean-dynamic-recordings-every-time/>
 
-- Used in "Where experts disagree".
+- [Peak and average recording levels](vocal-mix-listening.md#what-to-look-at-to-judge-the-recording-level) — The guide suggests peaks up to -6 dBFS and an average near -18 dBFS.
 
 ### S271
 
@@ -2375,7 +2376,7 @@ Why Your Mixes Don't Translate (And How To Fix It) — Mastering The Mix
 
 <https://www.masteringthemix.com/blogs/learn/why-your-mixes-don-t-translate-and-how-to-fix-it>
 
-- Used in "Where experts disagree".
+- [Reference listening intervals](vocal-mix-listening.md#how-often-to-listen-to-the-reference-track) — The article suggests checking the reference track at least every 15 minutes during production.
 
 ### S272
 

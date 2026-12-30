@@ -1,11 +1,11 @@
-"""Keep sounds as FLAC, which is smaller and loses nothing, and prove that it lost nothing. Needs Python 3 and ffmpeg.
+"""Convert WAV files to FLAC and verify the decoded audio at 24-bit precision. Requires Python 3 and FFmpeg.
 
 usage: to_flac.py sound.wav [sound.wav ...]
-Writes sound.flac beside each sound, reads both back and compares every sample. The scripts here read FLAC like WAV.
-DELETES NO SOUND: when the answer is 0, the WAV may go. SKILL.md says when to ask the user first.
-16-bit sounds stay 16 bits; all others become 24 bits, and what is smaller than the last of 24 bits is dropped (-138 dB).
-Exit status: 0 every FLAC holds the same sound, 1 one does not and was not kept: the sound is louder than a file with whole
-numbers can hold (only a float file can be), so its peaks would be cut off; 2 the input could not be used, or the .flac is there already.
+Writes sound.flac beside each input. Compares both files after decoding to 24-bit integer samples.
+Never deletes the input. Keep the WAV if you need higher precision. See SKILL.md before removing originals.
+16-bit input stays at 16 bits. Conversion from a higher precision to 24 bits can discard detail.
+Exit status: 0 all files matched at 24-bit precision, 1 at least one conversion was rejected because the
+input exceeded the integer range or the decoded samples differed, 2 a file could not be used or the output existed.
 """
 import argparse, pathlib, re, subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -34,7 +34,7 @@ def convert(sound, goal):
     if done.returncode or not before: half.unlink(missing_ok=True); return 2, f"{sound}: {done.stderr.strip() or 'cannot be read to its end'}"
     if before != digest(half): half.unlink(); return 1, f"{sound}: the FLAC does not hold the same sound; not kept"
     half.rename(goal)
-    return 0, f"{goal}: the same sound, {sound.stat().st_size / 2 ** 20:.0f} MB -> {goal.stat().st_size / 2 ** 20:.0f} MB"
+    return 0, f"{goal}: audio matches at 24-bit precision, {sound.stat().st_size / 2 ** 20:.0f} MB -> {goal.stat().st_size / 2 ** 20:.0f} MB"
 
 with ThreadPoolExecutor(WORKERS) as pool: answers = list(pool.map(convert, args.sounds, goals))
 for _, line in answers: print(line)
