@@ -41,7 +41,7 @@ A session is a folder. It holds the `.song` file, `Media` (imported sound), `Sam
 
 ## Shift the start
 
-- **By cutting:** go to the time of the first strong beat with the item of `Transport` that asks for a time, select one event, and cut its start at the playhead. With more than one selected the item is grey, so do it for the original and for each stem. Then set the playhead to bar 1, select only the trimmed events, and move them to the playhead with Command-L. Check the new start and end. Moving and trimming have separate undo steps.
+- **By cutting:** go to the time of the first strong beat with the item of `Transport` that asks for a time, select one event, and cut its start at the playhead. With more than one selected the item is grey, so do it for the original and for each stem. Then set the playhead to bar 1, select only the trimmed events, and move them to the playhead (command and L). Check the new start and end. Moving and trimming have separate undo steps.
 - **By `Delay`:** the inspector of a track has `Delay` in milliseconds, and a negative number plays it earlier (not verified, and so is whether an export holds it).
 
 After cutting, bar 1 is at 0 in the session. The file on the disk still has its empty time: keep its number for `@` and `--bar1`.
@@ -49,24 +49,24 @@ After cutting, bar 1 is at 0 in the session. The file on the disk still has its 
 ## Split a song
 
 1. Select the original and choose `Separate Stems`. It needs an extension that is installed separately. Take vocals, drums, bass, guitar, piano and other. The computing is done on this computer.
-2. The stems arrive in a folder track under the original, and the event of the original is muted. Check that all six files cover the source. Their sum can differ from the original, so keep it. To hear the original again, select the event and take its mute off (shift and M).
+2. The stems arrive in a folder track under the original, and the event of the original is muted. Check that all six files cover the source. Their sum is not exactly the original, so keep the original. To hear the original again, select the event and take its mute off (shift and M).
 3. **Do not use the items named after Moises.** They send the sound to a server. The licence agreement says so in section 9.3 ([sources](https://github.com/semnil/daw-cover-workflow/blob/main/daws/studio-pro/docs/en/sources.md#s001)).
 4. Single drums out of the drum stem: no such function was found. Separate them with another app on this computer.
 5. Words at the end of a line, sung softly, can be missing in the stem of the voice. [Measure the gaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/melody.md#measure-gaps-in-the-separated-voice) before you trust it.
 
 ## Turn sound into notes
 
-- **Voice and bass:** select the stem and choose `Extract Note`. A new track with a simple sound holds the notes. Check starts separately from pitch. One correctly pitched test note started about 132 ms late. In a voice, notes are missing and some have the wrong name; in a bass, some are an octave off. Count first ([when to use it](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#start-with-the-converter-of-the-daw)).
-- **Drums:** select the drum stem and choose `Extract Drum`. All kit pieces are in one track, which plays a drum kit that came with Studio Pro. There are too many notes, and the low part of a snare is written as a kick. Picking by strength does not remove those: correct them with [Drums](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/drums.md). `Explode Pitches to Tracks` splits by pitch. Check for extra notes near each hit before splitting. In a test, 16 hits gave 29 notes. Splitting kept all 29, including the extras.
-- **Chords:** `Detect Chords`, then `Extract to Chord Track`. It writes names, one after the other. A single C major chord gave C. Which notes sound has to be measured ([Chords](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md)).
+- **Voice and bass:** select the stem and choose `Extract Note`. A new track with a simple sound holds the notes. Check the starts apart from the pitch: a note with the right pitch can begin more than a tenth of a second late. In a voice, notes are missing and some have the wrong name; in a bass, some are an octave off. Count first ([when to use it](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#start-with-the-converter-of-the-daw)).
+- **Drums:** select the drum stem and choose `Extract Drum`. All kit pieces are in one track, which plays a drum kit that came with Studio Pro. There are too many notes, and the low part of a snare is written as a kick. Picking by strength does not remove those: correct them with [Drums](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/drums.md). One hit can also give two notes, such as a hi-hat and a snare. `Explode Pitches to Tracks` makes one track for each pitch and keeps these extra notes: take them out first.
+- **Chords:** `Detect Chords`, then `Extract to Chord Track`. It writes names, one after the other. Which notes sound has to be measured ([Chords](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md)).
 
 ## Put notes or sound in
 
 ### A MIDI file
 
-**For a new session in Codex**, open the MIDI file from `File`. Decline the General MIDI instruments if you will assign your own. Check the new session and count its tracks before saving to a fresh folder. Both tracks opened without instruments in the test. Check the session rate before adding audio. Continue at step 4.
+**As a new session:** open the MIDI file from `File`. Decline the General MIDI instruments if you will assign your own: the tracks then have none. Count the tracks, and save into a new folder. Check the sample rate of the session before you add a sound. Continue at step 4.
 
-**For an existing session**, use the browser with these steps. Dropping a multitrack MIDI file from the browser is not verified with Codex.
+**Into an existing session:** use the browser. Dragging from it is not verified with Codex.
 
 1. Open the tab for files in the browser and find the file.
 2. Drag it to the empty space below the last track, to the line of bar 1. Let go when the small display shows `1.01.01.00`. Each track of the file becomes a track with its name.
@@ -80,13 +80,13 @@ After cutting, bar 1 is at 0 in the session. The file on the disk still has its 
    python3 "$general/scripts/same_midi.py" exported.mid mine.mid
    ```
 
-**Avoid `Session` import for multitrack MIDI.** With an empty instrument track selected and the playhead at bar 1, only the first track of the file was added. Check which tracks are new. Old tracks can make the total look right. If the file is grey, show all documents. Entering its path in the Mac file chooser also worked in Codex.
+**Do not import a MIDI file with several tracks through the menu `Session`.** Only the first track of the file arrives, on the selected track at the playhead. Check which tracks are new: the old ones can make the number look right. When the file is grey, let the file window show all documents, or enter the path of the file there.
 
 ### A sound
 
 1. Drag the file from the browser to the empty space below the last track. It makes a new audio track. Several files at once make several tracks.
 2. **It lies where you let go, not at bar 1.** Set the playhead to bar 1, select the event, and move it to the playhead (command and L).
-3. **Avoid menu import onto a selected audio track.** A new event can cover an existing one without warning. With only instrument tracks present, importing two WAV files together from `Session` at bar 1 created two new audio tracks there. Check both starts and track names before continuing.
+3. **Do not import a sound through the menu while an audio track is selected.** The new event lies on top of the one that is there, and no message appears. Undo it. When the session has only tracks of notes, each file gets a new audio track at the playhead: check the starts and the names.
 4. Studio Pro does not ask about the tempo of the sound. It shows a guess in red in the inspector, which changes nothing while `Tempo` of the track is `Don't Follow` (stated in the manual).
 5. Is it copied? The preferences have a choice for external files under `Locations`, in the part for your own data. When it is set to copy always, saving puts the file into `Media`. Otherwise it is only linked: copy it with `Copy External Files` in the menu of the `Pool` before you delete the file outside.
 
@@ -95,16 +95,16 @@ After cutting, bar 1 is at 0 in the session. The file on the disk still has its 
 - Save before every larger change. The time of the `.song` file tells whether it was saved. Autosave runs every few minutes, but not while the song plays, and puts its versions into `History`. A right click on the session in the list of recent files shows them.
 - `Save New Version` keeps the present state under a name, and `Restore Version` brings one back (not verified). **All versions share the same sound files:** they do not bring back a deleted sound.
 - **For a full copy,** first choose `Copy External Files`: a sound that is only linked lies outside the folder. Then save, close the session and copy its folder. Open the copy once and see that no sound is missing. Whether it reads its own sound files or still those of the first folder is not verified.
-- `Save to New Folder` switched the active session to the new location. Check its path. The copy reopened with the six separated tracks and the effect intact. Keep the original until you verify every audio file in the copy. Saving under another name alone does not collect the audio ([saving options](https://github.com/semnil/daw-cover-workflow/blob/main/daws/studio-pro/docs/en/names-and-limits.md#ways-of-going-back)).
+- With `Save to New Folder` you go on in the copy: check its path. It opens with its tracks and effects. Keep the original until you have checked that every sound is in the copy. Saving under another name alone does not collect the audio ([saving options](https://github.com/semnil/daw-cover-workflow/blob/main/daws/studio-pro/docs/en/names-and-limits.md#ways-of-going-back)).
 - `History` lists the steps since the session was opened, and closing the session clears it. Faders and mutes in the console are in it only while `Enable Undo` is on in the preferences, `Advanced`, then the console (stated in the manual). [Hiding](#hide-rows) has a list of its own.
-- Closing asks whether to save changes. Quit with the item in the menu of the app. In [Codex](screen.md#codex-on-a-mac), check the running apps without reopening Studio Pro.
+- Closing asks whether to save changes. Quit with the item in the menu of the app, and see that it has ended: `pgrep -lf "Studio Pro 8.app/Contents/MacOS"`, or the list of running apps in [Codex](screen.md#codex-on-a-mac).
 
 ## Copy a track
 
 - **With its notes:** `Duplicate (Complete)`. The copy has the instrument, the effects and all other settings of the track, and its name ends in a number.
 - **Without notes:** `Duplicate`. **The copy of an instrument track then plays through the instrument of the first one** (stated in the manual; not verified). For another sound, make a complete copy and change the instrument there.
 - **Name it:** double-click the name, type, press Return.
-- **Check the channel name separately.** Renaming an audio track also renamed its channel in the test. An instrument channel can keep the instrument name, such as `Impact St 1`. One of the two lists of [`Export Stems`](#export-the-parts) uses it. Select the track and choose the item of `Track` that gives the name to the channel. It works on the selected track only.
+- **Check the name of the channel too.** An audio track passes a new name on to its channel. The channel of an instrument can keep the name of the instrument, such as `Impact St 1`. One of the two lists of [`Export Stems`](#export-the-parts) uses it. Select the track and choose the item of `Track` that gives the name to the channel. It works on the selected track only.
 - **Move it:** drag the head of the track. **Delete it:** select it, read its name, then remove it with the item in `Track`.
 
 ## Group tracks
@@ -122,7 +122,7 @@ What becomes a row, what to check and what to write for the user is in [Prepare 
 |---|---|
 | Click `S` | adds this row to those that play. For a guide over the song |
 | Option and click `S` | only this row plays. For changing between rows |
-| Command and click `S` | clears all solos. In the console the same click again restored the previous solos |
+| Command and click `S` | takes off all solos. In the console, the same click again brings them back |
 | Up and down arrow | moves the solo to the next row, also while the song plays. Only with `Solo Follows Selection`, see below |
 
 - **How to see it.** The row that plays has a filled `S`. While a solo is on, `M` of all other rows is red. It goes off with the solo, so do not press it.
@@ -139,7 +139,7 @@ What becomes a row, what to check and what to write for the user is in [Prepare 
 ## Loop a range
 
 - Select the parts or events of these bars. In `Transport`, set the loop to the selection and switch the loop on. A bar above the tracks shows the range. The button `Loop` in the transport bar, or the key /, switches it on and off.
-- Press P to set the left and right boundaries to the selection. P alone did not turn the loop on. Check the loop button before pressing /. Drawing at the upper edge of the ruler is not verified.
+- Press P to set the left and right boundaries to the selection. P does not switch the loop on: look at the button before you press /. Drawing at the upper edge of the ruler is not verified.
 - **An export can take the loop as its range** ([below](#export-the-whole-song)).
 
 ## Hide rows
@@ -161,21 +161,21 @@ Select the part and choose `Bounce Selection` (command and B). What is in the so
 | Begins | where the part begins: needs `@` when that is not bar 1 | where the event begins |
 | Ends | where the part ends: **the end of an echo is cut off** | at the end of a bar |
 
-- Look in `Bounces` for the new 32-bit float file. Check its name and length. An audio bounce kept the event name after the track was renamed and added `(2)` to an existing name.
+- The file is in `Bounces` and has 32 bits (float). A bounced part has the name of the track. A bounced event has the name of the event, even when the track is called something else, and gets `(2)` when that name is there already.
 - To keep the end of an echo, make the part longer before you bounce, or [export the track](#export-the-parts) with `Auto Tail`.
-- For an audio event with effects, use `Bounce to New Track`. With `Beat Delay` on the channel, the new file contained echoes during a gap that was silent in the source. Check the original event mute before playing both tracks.
+- `Bounce to New Track` puts the effects into a bounced event as well. See whether the first event is muted before you play both tracks.
 - To go back, delete the new track, take the mute of the part off (shift and M), and [remove the file](#remove-unused-sound).
 
 ## Export the parts
 
-`Export Stems` offers two lists. **A tick does not guarantee a file.** Two ticked instrument tracks without assigned instruments produced no WAV files. Check the assignments, then compare the files with the expected list.
+`Export Stems` writes one file for each ticked row. It offers two lists, with different contents. **A track of notes without an instrument gives no file, even when it is ticked:** compare the files with your list.
 
 | | `Tracks` | `Channels` |
 |---|---|---|
 | Name of the file | your prefix, ` - `, and the name of the track | the same with the name of the channel |
 | Fader, pan and effects | in it | in it |
 | **Level of `Main Out`** | **in it** | **not in it** |
-| Fade on `Main Out` | in it | absent (inference) |
+| Fade on `Main Out` | in it | not in it (inference) |
 
 - **For the checks and the calculated sum, take `Channels`.** With no output effects, give the steady level of `Main Out` to `join_parts.py` with `--gain`. Check the [fade](#fade-the-whole-song) separately. With `Tracks`, leave out both `--gain` and `--fade`.
 - [Give the names of the tracks to their channels](#copy-a-track) first, or the files are called after the instruments.
@@ -211,7 +211,7 @@ python3 "$general/scripts/wait_exports.py" song/Stems "v01 - bass" "v01 - chord"
 - `Session Content` ends with the last event. With `Between Session Start/End Marker`, put the end marker a bar after the last sound has died away (not verified).
 - Whether `Session Content` begins at bar 1 when the first sound comes later is not verified. [The silent event at bar 1](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#put-notes-or-sound-in) of the tracks with notes makes it unimportant. Without it, compare the length of the file with the length that you expect.
 - When a message about clipping appears, the file is damaged at its loudest places. Let it be deleted, lower the level, and export again.
-- Check the actual frame count when files must line up exactly. For a fixed range without a tail, multiply seconds by the export rate in Hz. An 8-second mix and stems exported at 48 kHz from a session opened from MIDI had 383998 frames. A mix from a new 48 kHz session had the expected 384000. Check each file before trimming or aligning it. For a WAV with `time_base` equal to 1 divided by `sample_rate`, `duration_ts` is the frame count. Replace the example name with the actual export.
+- **A file can be a few frames shorter than its range,** also when the window shows the full length. Count the frames when files must line up exactly. For a fixed range without a tail, there should be the seconds times the export rate in Hz. For a WAV with `time_base` equal to 1 divided by `sample_rate`, `duration_ts` is the frame count. Write the name of your file for `mix.wav`.
 
   ```bash
   ffprobe -v error -select_streams a:0 -show_entries stream=sample_rate,time_base,duration_ts -of default=noprint_wrappers=1 "mix.wav"
@@ -223,13 +223,13 @@ python3 "$general/scripts/wait_exports.py" song/Stems "v01 - bass" "v01 - chord"
 
 - **All:** `File` → `Convert To`, then the MIDI file. Tempo and the names of the tracks are in it, and the notes keep place, pitch and strength.
 - **Some:** right-click the parts and choose `Export Selection`, then the standard MIDI file (not verified).
-- **Check what was written.** With `Convert To`, hiding a drum track and, separately, muting it both left all 29 notes in the file. With `Follow Global Transpose` on for one instrument and the global setting at +1, the exported pitches stayed unchanged. With the setting back at 0, raising one selected note in the piano roll changed just that note in the file. Compare the export with `same_midi.py` and check [playback pitch](#transpose-the-notes) in the audio.
+- **Hidden and muted tracks are in the file of `Convert To` as well.** The global transposition is not: the file keeps the written pitches. A note that you move in the piano roll is moved in the file too. Compare the file with `same_midi.py`, and check the [pitch that sounds](#transpose-the-notes) in the exported sound.
 
 ## Set fader and pan
 
-- **Fader.** Double-click the number, check for a cursor, type and press Return. Read the value after leaving the field. In Codex, typing −6 dB left the previous −7.2 dB on the display. Use the confirmed value. The top of the fader is +10 dB.
+- **Fader:** double-click the number, check for a cursor, type and press Return. Read the number again after you left the field: it can still be the old one. The top of the fader is +10 dB.
 - **Pan:** press or drag on the line of the panner. It shows `<C>` in the middle, then `L` or `R` with a number up to 100. A double click on that number did not open it. A double click on the panner opens a larger one, and a number can be entered (stated in the manual).
-- **At R56 the left side of a stereo channel measured about 7.16 dB below centre and the right side was unchanged.** A sound that is only on the left is silent at the right end. The general skill’s `mix_parts.py` uses a different pan law. Give it both sides as `=LEFT/RIGHT` in dB. Use the formula below for an estimate and the measured levels for a closer match.
+- **A stereo channel at R56 plays the left side about 7 dB softer and the right side as before.** Nothing moves over from the other side: a sound that is only on the left is silent at the right end. `mix_parts.py` of the general skill calculates another knob, so give it both sides as `=LEFT/RIGHT` in dB. The formula is close. Measure the file when the level has to be exact.
 
   | Knob | Approximate change on the side turned away from |
   |---|---|
@@ -239,7 +239,7 @@ python3 "$general/scripts/wait_exports.py" song/Stems "v01 - bass" "v01 - chord"
   | R56 | −7.1 dB on the left |
 
   With the fader at −3 dB and R50, that is `=-9/-3`.
-- That is `Balance`, the kind that a channel has at first. A right click on the panner offers `Dual` and `Binaural`, which work in another way (not verified). The centred mono test signal measured about −3 dB on each side relative to the mono input.
+- That is `Balance`, the kind that a channel has at first. A right click on the panner offers `Dual` and `Binaural`, which work in another way (not verified). A mono sound in the middle is about 3 dB softer on each side than in its file.
 - The level of the whole is the fader of `Main Out`.
 
 ## Fade the whole song
@@ -250,11 +250,11 @@ python3 "$general/scripts/wait_exports.py" song/Stems "v01 - bass" "v01 - chord"
 4. Between two points the level falls in a straight line in dB. For a bend, set points between, or drag the handle in the middle of the line (stated in the manual).
 5. Play the end and compare with your table.
 
-The whole mix and `Tracks` of `Export Stems` include the fade. In a mix with a straight line from 0 to −12 dB over two seconds, the level fell about 3 dB every half second. The fade may be absent from `Channels` (inference from the steady level). Compare the exported sound before applying a fade. The `--fade` option of `join_parts.py` fades out at the end. It cannot reproduce an arbitrary line that stops at −12 dB. Never apply a fade twice. The points stay on their bars when the tempo changes.
+The fade is in an export of the whole song and in `Tracks` of `Export Stems`. `Channels` does not have it (inference from the level of `Main Out`): measure the files before you add a fade by calculation, and never apply both. `--fade` of `join_parts.py` only fades to silence at the end. It cannot make a line that stops earlier, such as at −12 dB. The points stay on their bars when the tempo changes.
 
 ## Transpose the notes
 
-1. In the inspector of every track of notes except the drums, switch `Follow Global Transpose` on. It was off on the checked MIDI track even when the file was opened as a session. If the inspector is closed, open it with F4. If the track controls are collapsed, double-click the divider to expand them. See that it is off on the drums, on the original and on its stems.
+1. In the inspector of every track of notes except the drums, switch `Follow Global Transpose` on. **It is off on tracks that came from a MIDI file,** also when the file was opened as a session: nothing would move, and no message appears. If the inspector is closed, open it with F4. If the track controls are collapsed, double-click the divider to expand them. See that it is off on the drums, on the original and on its stems.
 2. Set `Transpose` in the transport bar, from −12 to +12 semitones. Scroll over the number.
 3. [Export the parts](#export-the-parts) and [measure](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/key.md#measure-the-change): the drums stay, everything else moves by the same amount.
 

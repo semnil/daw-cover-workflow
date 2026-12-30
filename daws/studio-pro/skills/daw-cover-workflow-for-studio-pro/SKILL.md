@@ -41,7 +41,7 @@ The links to the general skill lead to GitHub. When it is installed, open the sa
 |---|---|
 | `Export Range` is still at the loop of another session | [Export the whole song](references/operations.md#export-the-whole-song) |
 | Exported parts hold the level of the output, or not, depending on the list | [Export the parts](references/operations.md#export-the-parts) |
-| A ticked instrument track produces no WAV file | [Export the parts](references/operations.md#export-the-parts) |
+| A ticked track without an instrument gives no file | [Export the parts](references/operations.md#export-the-parts) |
 | The end of an echo is cut off | [Bounce one track](references/operations.md#bounce-one-track), [Export the parts](references/operations.md#export-the-parts) |
 | Tracks from a MIDI file do not follow a change of key | [Transpose the notes](references/operations.md#transpose-the-notes) |
 | A MIDI import loses tracks or a MIDI export keeps muted notes | [Put notes or sound in](references/operations.md#a-midi-file), [Export the notes](references/operations.md#export-the-notes) |
@@ -61,6 +61,6 @@ This part has no script of its own. No script reads or writes a session or a pre
 Individual operations were tried on a Mac with the Japanese interface of Studio Pro 8.2.2, most only once.
 
 - **Claude Code** used eight bars of a song for shifting the start, splitting, extracting notes, looping, exporting MIDI and transposing, and a small session with computed sounds for the other steps.
-- **Codex with Computer Use** used generated MIDI and audio for session setup and saving, import, editing, solo and loop, local separation and extraction, transposition, `Mai Tai`, `Beat Delay`, bounces, volume automation and exports. See [Codex on a Mac](references/screen.md#codex-on-a-mac). Recording, online services, deletion, restoring backups, storing presets or templates, loading libraries or external instruments and assigning sampler pads are not verified with Codex.
+- **Desktop Codex with Computer Use** used generated MIDI and audio for session setup and saving, import, editing, solo and loop, local separation and extraction, transposition, `Mai Tai`, `Beat Delay`, bounces, volume automation and exports. See [Codex on a Mac](references/screen.md#codex-on-a-mac). Recording, online services, deletion, restoring backups, storing presets or templates, loading libraries or external instruments and assigning sampler pads are not verified with Codex.
 
-**No whole song was made in Studio Pro with this skill.** Steps marked "not verified" still need checking. The English names come from the [manual](https://fenderstudiopromanual.fender.com/en/). An English screen, Windows and Linux are not verified. Check the manual again if a menu moves.
+**No whole song was made in Studio Pro with this skill.** "Not verified" marks every other step that nobody has tried, and "stated in the manual" what the maker says and nobody has checked. The English names come from the [manual](https://fenderstudiopromanual.fender.com/en/). An English screen, Windows and Linux are not verified. Check the manual again if a menu moves.

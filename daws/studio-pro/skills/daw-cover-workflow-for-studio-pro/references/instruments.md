@@ -6,9 +6,9 @@ Contents: [Change an instrument](#change-an-instrument) · [Save a setting](#sav
 
 ## Change an instrument
 
-**Codex on a Mac.** For an unassigned track, open the console (F3) and use the + in the instrument list. Search for `Mai Tai`, check the highlighted result and press Return. Select the loaded instrument below the track name and verify the assignment. A browser drag did not give a confirmed result in Codex. Check the list before trying again to avoid adding a second instance.
+**With Codex:** open the console (F3) and press the + in the list of instruments. Search for the name, such as `Mai Tai`, check the highlighted result and press Return. Then choose the instrument below the name of the track, and check that it is there. Look at the list before you try again, or a second one is added. Dragging from the browser is not verified with Codex.
 
-**From the browser**
+**From the browser:**
 
 1. Open the tab for instruments in the browser. It can be sorted by maker. Below each instrument are its patches.
 2. Drag the instrument or the patch onto the head of the track. When the track has one already, a small menu offers `Replace`, `Combine` and `Keep` (stated in the manual). Take `Replace`: `Combine` plays both.
@@ -23,8 +23,8 @@ Contents: [Change an instrument](#change-an-instrument) · [Save a setting](#sav
 
 - **The same note can sound an octave higher or lower with another patch.** In `Mai Tai`, look at `Octave` of the oscillators: at 8' it plays the written pitch, at 16' an octave below it, at 4' an octave above. Scroll over the knob for one step. Always [measure the new sound](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/tone.md#measure-a-new-sound-first).
 - **Many patches bring their own delay and reverb.** Switch both off in the window before you compare.
-- In Codex, changing the waveform of `Osc 1`, enabling `Osc 2` and scrolling `Octave` were visible on screen. Read the controls back. The `*` by the preset name shows a change but does not identify it.
-- Other `Mai Tai` controls are described in the manual (not verified). `Noise` switches the noise source on or off. `Amp Env` sets the start, held level and end of a note. `Env 2` controls the filter. `Spread` on the first oscillator detunes voices. `Velocity` sets how far soft notes are lowered. `Bend` sets the pitch bend range. Random phase changes the start point of the waves.
+- After you change a control, read it on the screen. The `*` behind the name of the setting tells that something changed, and not what.
+- `Osc 1` and `Osc 2` of `Mai Tai` switch the two oscillators on and off. Its other controls after the manual (not verified): `Noise` switches the noise source on or off. `Amp Env` sets the start, held level and end of a note. `Env 2` controls the filter. `Spread` on the first oscillator detunes voices. `Velocity` sets how far soft notes are lowered. `Bend` sets the pitch bend range. Random phase changes the start point of the waves.
 
 ## Save a setting
 
@@ -58,7 +58,8 @@ The order of the work and the measuring are in [Short sounds in a sampler](https
 
 ## Add an effect
 
-In Codex, check the channel name in the console, press + at `Inserts`, search for `Beat Delay`, check the highlighted result and press Return. Verify the effect on that channel. The browser route is to open the effects tab, search for the name and drag it onto `Inserts`.
+- **From the browser:** open the tab for effects, search for the name, and drag it onto `Inserts` of the channel in the console.
+- **With Codex:** read the name of the channel in the console, press the + at `Inserts`, search for the name, check the highlighted result and press Return. See that the effect is on that channel.
 
 | What | Where |
 |---|---|
@@ -66,7 +67,7 @@ In Codex, check the channel name in the console, press + at `Inserts`, search fo
 | Louder or softer, one side inverted, sides swapped | `Mixtool`: `Gain`, `Ø Invert Left`, `Ø Invert Right`, `Swap Channels`. A double click on the number of `Gain` opens it. The manual does not describe it; the names are in English on the Japanese screen too |
 | Widen one band | no effect for it was found. The `Binaural` panner widens everything |
 
-Effects are in both lists of `Export Stems`, in the whole song, and in a bounced part. For an audio event, [the bounce command](operations.md#bounce-one-track) determines whether the effects are printed.
+Effects are in both lists of `Export Stems`, in the whole song, and in a bounced part. In a bounced event they are only after [`Bounce to New Track`](operations.md#bounce-one-track).
 
 ## Delay left and right
 
@@ -74,7 +75,7 @@ An [echo](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cove
 
 | Control | Value |
 |---|---|
-| `Ping-Pong` | `Sum` takes both sides of the source together. `2-Ch` was selectable in Codex. Keeping the inputs separate is stated in the manual, not verified in the audio |
+| `Ping-Pong` | `Sum`: both sides of the source go in together. `2-Ch` takes them in as they are (stated in the manual; not verified in the sound) |
 | `Width` | 100 %. With less, the answers move to the middle |
 | `Beats` | the distance to the first answer, as a note value |
 | `Pong-Factor` | the distance to the second answer. At its first value, that one comes half of `Beats` after the first |
@@ -82,7 +83,6 @@ An [echo](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cove
 | `Feedback` | the loss from answer to answer |
 | `Mix` | the level of the answers |
 
-- In Codex the window showed `2-Ch` and a changed `Feedback` value. Check the echo in exported sound before relying on the displayed settings.
 - **`Mix` at 30 % does not make the source softer.** Other values are not verified: measure the source once with the effect and once without.
 - The side that does not answer is silent at that moment.
 - `Beats` did not open with a double click, and typed characters went to the window as shortcuts. Use its list or drag.

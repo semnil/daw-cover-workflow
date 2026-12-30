@@ -14,7 +14,7 @@
 | 全部 | Studio Pro 8 と、共通の側。手順は Mac で試した |
 | スキル | Claude Code 2.1.275 以降、または Codex CLI (ターミナル版。インストールとスキルの認識を 0.177.3 で確認) |
 | 共通の側のスクリプト | Python 3 (標準の機能だけ) と [FFmpeg](https://ffmpeg.org/) |
-| 画面の操作を AI に任せる | Claude Code または Codex で画面操作の道具 (Computer Use) が使え、操作を許可していること。使えないときは自分で操作する。[試した範囲](skills/daw-cover-workflow-for-studio-pro/SKILL.md#what-was-tried) (英語) |
+| 画面の操作を AI に任せる | Claude Code またはデスクトップアプリ版の Codex で画面操作の道具 (Computer Use) が使えること。使えないときは自分で操作する。[試した範囲](skills/daw-cover-workflow-for-studio-pro/SKILL.md#what-was-tried) (英語) |
 
 どのソフトも、このフォルダーには入っていない。ライセンスは、それぞれ別にある。
 
@@ -41,7 +41,7 @@ codex plugin list --marketplace daw-cover-workflow
 
 最後のコマンドで両方に `installed, enabled` と出ることを確かめる。曲の作業フォルダーで Codex CLI を開き、`/skills` で `daw-cover-workflow-for-studio-pro:daw-cover-workflow-for-studio-pro` を選ぶ。最初に「画面を操作せず、共通版と Studio Pro 版の両方を読んで、それぞれの場所を教えて」と頼む。後で両方を新しくするときは、`codex plugin marketplace upgrade daw-cover-workflow` を実行する。
 
-CLI で確認できるのは、インストールとスキルの認識まで。画面を操作するには、今の Codex で Computer Use が使えるかを確かめる。試した操作と制約は [Mac での Codex](docs/ja/names-and-limits.md#mac-での-codex) にある。
+ここで確かめられるのは、インストールとスキルの認識まで。Codex に Studio Pro の画面を操作させるときは、デスクトップアプリ版を使い、Computer Use が使えるかを確かめる。気を付けることは [Mac での Codex](docs/ja/names-and-limits.md#mac-での-codex) にある。
 
 ## 限界
 
