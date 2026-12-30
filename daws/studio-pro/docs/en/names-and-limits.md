@@ -51,6 +51,14 @@ The manual gives no name for these items. They are described in the skill by the
 | gives the name of a track to its channel | `トラック` → `トラック名をチャンネルに適用` |
 | edits the automation of the volume | right click on the fader → `オートメーション "ボリューム" を編集` |
 
+## Codex on a Mac
+
+[Computer Use](../../skills/daw-cover-workflow-for-studio-pro/references/screen.md#codex-on-a-mac) was tried on the Japanese screen of Studio Pro 8.2.2 (build 115879) with generated audio and MIDI. The observations below apply to these small sessions. Accuracy on a whole song and sound quality by ear are not verified.
+
+- Menus were accessible even when track controls appeared only in the picture. After `AXError.failure`, check the screen before repeating a click. Full screen helped with some controls. Dialogs could still refuse clicks.
+- Check the folder every time you start a session. Cancelling after choosing another folder left the previous destination in place. When Return did nothing, keypad Enter worked. Check the settings again before importing.
+- After export, Finder may be in front. Before continuing, check the session name. After quitting, check the running apps without opening Studio Pro again.
+
 ## Ways of going back
 
 The rule for choosing is [B32](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/sound.md#b32).

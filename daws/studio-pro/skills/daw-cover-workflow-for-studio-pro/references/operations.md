@@ -37,6 +37,8 @@ Which file to use, and whom not to give the project to, is in [Begin a song](htt
 4. The audio device is in the preferences, under `Audio Setup`. The inputs and outputs of the session are in `Session Setup`, `Audio I/O Setup` (stated in the manual).
 5. A file with another sample rate: convert the file, not the session. `Convert Files` in the menu of the `Pool` does it (not verified), or FFmpeg before the import.
 
+If the lower fields are out of sight, start with an empty session in a new folder. Before importing, check the rate, resolution and stretch switch in `Session Setup` and the tempo and time signature in the transport bar. Read the tempo again after leaving the field.
+
 A session is a folder. It holds the `.song` file, `Media` (imported sound), `Samples` (sound inside samplers), `Bounces`, `Stems`, `Mixdown` and `History` (earlier versions).
 
 ## Shift the start
@@ -92,7 +94,7 @@ After cutting, bar 1 is at 0 in the session. The file on the disk still has its 
 - `Save New Version` keeps the present state under a name, and `Restore Version` brings one back (not verified). **All versions share the same sound files:** they do not bring back a deleted sound.
 - **For a full copy,** first choose `Copy External Files`: a sound that is only linked lies outside the folder. Then save, close the session and copy its folder. Open the copy once and see that no sound is missing. Whether it reads its own sound files or still those of the first folder is not verified. `Save to New Folder` makes a copy with the sounds in use, and from then on you work in the new one (not verified).
 - `History` lists the steps since the session was opened, and closing the session clears it. Faders and mutes in the console are in it only while `Enable Undo` is on in the preferences, `Advanced`, then the console (stated in the manual). [Hiding](#hide-rows) has a list of its own.
-- Closing asks whether to save changes. Quit with the item in the menu of the app, and see that it has ended: `pgrep -lf "Studio Pro 8.app/Contents/MacOS"`.
+- Closing asks whether to save changes. Quit with the item in the menu of the app. In [Codex](screen.md#codex-on-a-mac), check the running apps without reopening Studio Pro.
 
 ## Copy a track
 

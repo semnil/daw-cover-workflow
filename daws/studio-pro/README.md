@@ -14,7 +14,7 @@ The part of the [DAW cover workflow](https://github.com/semnil/daw-cover-workflo
 | Everything | Studio Pro 8, and the common part. The steps were tried on a Mac |
 | The skills | Claude Code 2.1.275 or later, or Codex CLI (installation and skill discovery tested with 0.177.3) |
 | The scripts of the common part | Python 3 (standard library only) and [FFmpeg](https://ffmpeg.org/) |
-| Letting the assistant operate the screen | Claude Code with Computer Use. Otherwise, operate the screen yourself. See [what was tried](skills/daw-cover-workflow-for-studio-pro/SKILL.md#what-was-tried) |
+| Letting the assistant operate the screen | Claude Code or Codex with Computer Use and your permission. Otherwise, operate the screen yourself. See [what was tried](skills/daw-cover-workflow-for-studio-pro/SKILL.md#what-was-tried) |
 
 None of this software is part of this folder. Each has its own licence.
 
@@ -39,7 +39,9 @@ codex plugin add daw-cover-workflow-for-studio-pro@daw-cover-workflow
 codex plugin list --marketplace daw-cover-workflow
 ```
 
-Check that the last command shows `installed, enabled` for both plugins. Start Codex CLI in the folder for your song and use `/skills` to select `daw-cover-workflow-for-studio-pro:daw-cover-workflow-for-studio-pro`. Ask Codex to read both skills and report their paths without touching the screen. To update both later, run `codex plugin marketplace upgrade daw-cover-workflow`. Screen control with Codex was not tried in Studio Pro.
+Check that the last command shows `installed, enabled` for both plugins. Start Codex CLI in the folder for your song and use `/skills` to select `daw-cover-workflow-for-studio-pro:daw-cover-workflow-for-studio-pro`. Ask Codex to read both skills and report their paths without touching the screen. To update both later, run `codex plugin marketplace upgrade daw-cover-workflow`.
+
+The CLI check covers installation and discovery. To control Studio Pro, check that the current Codex session offers Computer Use. See [Codex on a Mac](docs/en/names-and-limits.md#codex-on-a-mac) for the steps tried on screen and their limits.
 
 ## Limits
 

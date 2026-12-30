@@ -56,4 +56,9 @@ This part has no script of its own. No script reads or writes a session or a pre
 
 ## What was tried
 
-The single operations were tried with Claude Code in Studio Pro 8.2.2 on a Mac with a Japanese interface, most of them once. Shifting the start, splitting, turning sound into notes, looping, exporting MIDI and transposing were tried on eight bars of a song, the others in a small session with computed sounds. **No whole song was made in Studio Pro with this skill.** The names are those of the English manual; pressing them on an English screen is not verified. "Not verified" marks every other step that nobody has tried, and "stated in the manual" what the maker says and nobody has checked. Windows and Linux were not tried. An update can move a menu: when something is not where a page says, look it up in the [manual](https://fenderstudiopromanual.fender.com/en/).
+Individual operations were tried on a Mac with the Japanese interface of Studio Pro 8.2.2, most only once.
+
+- **Claude Code** used eight bars of a song for shifting the start, splitting, extracting notes, looping, exporting MIDI and transposing, and a small session with computed sounds for the other steps.
+- **Codex with Computer Use** used generated MIDI and audio for session setup and saving, import, editing, solo and loop, local separation and extraction, transposition, `Mai Tai`, `Beat Delay`, bounces, volume automation and exports. See [Codex on a Mac](references/screen.md#codex-on-a-mac). Recording, online services, deletion, restoring backups, storing presets or templates, loading libraries or external instruments and assigning sampler pads are not verified with Codex.
+
+**No whole song was made in Studio Pro with this skill.** Steps marked "not verified" still need checking. The English names come from the [manual](https://fenderstudiopromanual.fender.com/en/). An English screen, Windows and Linux are not verified. Check the manual again if a menu moves.
