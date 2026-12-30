@@ -35,7 +35,10 @@ SHORTEST = 5        # seconds: the match counts against a whole window, so the s
 
 FLOATS, LONG = ctypes.POINTER(ctypes.c_float), ctypes.c_long
 class Pair(ctypes.Structure): _fields_ = [("real", FLOATS), ("imaginary", FLOATS)]
-vdsp = ctypes.CDLL("/System/Library/Frameworks/Accelerate.framework/Accelerate")
+try: vdsp = ctypes.CDLL("/System/Library/Frameworks/Accelerate.framework/Accelerate")
+except OSError:     # not on macOS: the help opens all the same
+    if {"-h", "--help"} & set(sys.argv): print(__doc__); sys.exit(0)
+    stop("this script needs macOS")
 def declare(name, *kinds, result=None):
     call = getattr(vdsp, "vDSP_" + name); call.argtypes, call.restype = kinds, result
     return call

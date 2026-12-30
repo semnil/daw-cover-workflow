@@ -59,6 +59,8 @@ class Files(made.Case):
     def test_check_original_finds_a_copy_under_other_sound(self): self.expect(1, "check_original.py", self.d / "leak.wav", self.d / "original.wav", says="FOUND")
     @MAC
     def test_check_original_no_such_file(self): self.expect(2, "check_original.py", self.d / "none.wav", self.d / "original.wav")
+    @unittest.skipIf(platform.system() == "Darwin", "what happens without macOS")
+    def test_check_original_without_macos(self): self.expect(2, "check_original.py", self.d / "clean.wav", self.d / "original.wav", says="needs macOS")
 
 
 class HandingOver(made.Case):

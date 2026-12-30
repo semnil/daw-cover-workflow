@@ -20,7 +20,7 @@ AI は準備と測定を補助し、画面操作の機能が使える環境で�
 | 画面の操作を AI に任せる | Claude Code またはデスクトップアプリ版の Codex で画面操作の道具 (Computer Use) が使えること。使えないときは自分で操作する。[確認した範囲](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac) (英語) |
 | 声が何を話しているかを調べる | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) の `whisper-cli` と、そのモデル |
 
-スクリプトを動かして確かめたのは macOS だけ。`run_checks.py` は Windows では動かない。
+スクリプトの試験は macOS と Linux で走らせている。Windows では試していない。`run_checks.py` は Windows では動かない。
 
 どのソフトも、このリポジトリには入っていない。ライセンスは、それぞれ別にある。FFmpeg は、作り方によって LGPL か GPL になる。
 

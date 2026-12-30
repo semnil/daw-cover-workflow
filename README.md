@@ -20,7 +20,7 @@ The assistant helps with preparation and measurement. It can also operate the in
 | Letting the assistant operate the screen | Claude Code or desktop Codex with Computer Use. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac) |
 | Finding out what a voice says | `whisper-cli` from [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and one of its models |
 
-The scripts were run on macOS only. `run_checks.py` cannot run on Windows.
+The tests of the scripts run on macOS and Linux. Windows was not tried, and `run_checks.py` cannot run there.
 
 None of this software is part of the repository. Each has its own licence: FFmpeg comes under the LGPL or the GPL, depending on the build.
 
