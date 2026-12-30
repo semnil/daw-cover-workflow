@@ -16,8 +16,8 @@ The [general skill](https://github.com/semnil/daw-cover-workflow/blob/main/skill
 
 ## Before the first step
 
-1. Look for `daw-cover-workflow` in the list of skills. When it is missing, tell the user, and offer to install it as its [README](https://github.com/semnil/daw-cover-workflow/blob/main/README.md) says. With this skill alone you can operate Logic Pro, but the order of the work and nearly all checks are missing.
-2. Read the general skill, then this page.
+1. Find the common skill in the list by its exact name, `daw-cover-workflow` or `daw-cover-workflow:daw-cover-workflow` in a plugin listing. In Codex, installing this part alone leaves out the common skill. If it is missing, explain which checks are unavailable and offer the [installation steps](https://github.com/semnil/daw-cover-workflow/blob/main/README.md). Wait for it before starting the combined workflow.
+2. Read the general skill by its listed name, then continue here. If it sent you here, it is already loaded.
 3. Directly before the first click, key or drag, read [Operate the screen](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/screen.md) of the general skill, then [the screen of Logic Pro](references/screen.md).
 
 The links to the general skill lead to GitHub. When it is installed, open the same file in its folder instead.

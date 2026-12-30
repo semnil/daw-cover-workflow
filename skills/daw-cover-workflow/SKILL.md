@@ -19,7 +19,11 @@ The order of steps, the limits and the defaults in this skill can all be changed
 
 Background on terms, sound design, mixing and listening is in the [documents of this repository](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md). "Not verified" marks what nobody has tried on screen yet.
 
-**The pages name what the DAW has to do, not where it is in the menus.** Every such name is explained in [What the DAW has to do](references/daw.md). Before the first step, look in the list of skills for one whose name begins with `daw-cover-workflow-for-` and ends with the DAW of the user. When there is one, read it now, and look up each operation there under the same name. When there is none, [fill in the list](references/daw.md) with the manual of the DAW.
+**The pages name what the DAW has to do, not where it is in the menus.** Every such name is explained in [What the DAW has to do](references/daw.md). Before the first step, find the [skill for the user's DAW](references/daw.md#skills-for-single-daws).
+
+1. Form its name from `daw-cover-workflow-for-` and the DAW name in lower case with hyphens. Match the whole name in the available skills. For a listing like `plugin:skill` in Codex, compare the part after the colon and check that the plugin has the same name. Use the full listed name to load it.
+2. Read the matching skill once per DAW and look up each operation there. Use each skill's own listed folder for its references and scripts. If you started in the other skill, continue there without loading this one again.
+3. If there is no match, [fill in the list](references/daw.md) from the manual of the DAW.
 
 The steps were tried in one DAW only. In any other they are not verified.
 
