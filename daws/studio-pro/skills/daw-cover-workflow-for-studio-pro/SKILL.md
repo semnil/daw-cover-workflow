@@ -43,6 +43,7 @@ The links to the general skill lead to GitHub. When it is installed, open the sa
 | Exported parts hold the level of the output, or not, depending on the list | [Export the parts](references/operations.md#export-the-parts) |
 | The end of an echo is cut off | [Bounce one track](references/operations.md#bounce-one-track), [Export the parts](references/operations.md#export-the-parts) |
 | Tracks from a MIDI file do not follow a change of key | [Transpose the notes](references/operations.md#transpose-the-notes) |
+| A MIDI import loses tracks or a MIDI export keeps muted notes | [Put notes or sound in](references/operations.md#a-midi-file), [Export the notes](references/operations.md#export-the-notes) |
 | An imported sound lies on top of another one | [Put notes or sound in](references/operations.md#put-notes-or-sound-in) |
 | Muting the output takes off every solo | [Switch between rows](references/operations.md#switch-between-rows) |
 | A template holds the notes and sounds of the old song | [Make a template](references/operations.md#make-a-template) |

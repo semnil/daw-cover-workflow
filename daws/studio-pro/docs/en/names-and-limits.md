@@ -17,6 +17,7 @@ The skill uses the English names of the manual. The right side was read on the s
 | `New Session` | `新規...` |
 | `Stretch Audio Files to Session Tempo` | `オーディオファイルをテンポにストレッチ` |
 | `Save New Version` / `Restore Version` | `新規バージョンを保存...` / `バージョンを復元...` |
+| `Save to New Folder` | `新規フォルダーに保存` |
 | `Save as Template` | `テンプレートとして保存...` |
 | `Convert To` | `変換先` |
 | `Remove Unused Files` / `Copy External Files` | `使用されていないファイルを削除` / `外部ファイルをコピー...` |
@@ -69,6 +70,8 @@ The rule for choosing is [B32](https://github.com/semnil/daw-cover-workflow/blob
 - **Autosave:** does not run while the song plays ([S002](sources.md#s002), vendor documentation)
 - **History:** the list of the steps since the document was opened. It is cleared when you close it, and stays when you save ([S003](sources.md#s003), vendor documentation)
 
+After **Save to New Folder**, check the active path. The copy reopened with all 6 separated tracks and the effect. Whether every file can be read without the original folder is not verified. Keep the originals.
+
 ## Copying, grouping and pan
 
 The rules are [B33](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/sound.md#b33), [B7](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/sound.md#b7) and [B8](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/sound.md#b8).
@@ -77,6 +80,8 @@ The rules are [B33](https://github.com/semnil/daw-cover-workflow/blob/main/docs/
 - **Folder Track:** mute and solo work on the tracks inside. Only when a bus is chosen on it do the tracks go through that bus. A track that is taken out afterwards keeps the bus as its output ([S005](sources.md#s005), vendor documentation)
 - The panner is "Balance" at first. "Dual" places left and right separately, and "Binaural" changes the width. On a stereo channel, "Balance" changes only the ratio of the two sides ([S006](sources.md#s006), vendor documentation)
 - **Solo Safe:** a channel in this state plays along during any solo. Effect channels are in it from the start ([S006](sources.md#s006) and [S007](sources.md#s007), vendor documentation)
+
+For a listening comparison, check the parts after copying. `Duplicate` gave an empty instrument track and `Duplicate (Complete)` kept the notes. Command-clicking solo in the console cleared the solos and repeating it restored them. P set the loop boundaries without starting the loop. Use / to switch it on or off.
 
 ## Importing and exporting
 
@@ -89,11 +94,19 @@ The rules are [B34](https://github.com/semnil/daw-cover-workflow/blob/main/docs/
 - **Session Content:** counts only the events on the tracks, not markers or automation. **Auto Tail:** works only with this range ([S011](sources.md#s011), vendor documentation)
 - **Bounce Selection:** effects, volume and pan are in the sound of a part with notes, and the new track begins with volume and pan at their first values ([S012](sources.md#s012), vendor documentation)
 
+### Which tracks survive import and export
+
+- For a new session, open the MIDI file from `File`. Declining the General MIDI instruments left both tracks unassigned. After `Convert To`, `same_midi.py` matched the starts, lengths, pitches and velocities of all 8 notes on 2 tracks. Importing the same file from `Session` into an empty instrument track at bar 1 added only the first track (4 notes).
+- With only instrument tracks present, importing 2 WAV files together from `Session` at bar 1 created 2 audio tracks. Check for overlap when an audio track is selected.
+- Check the MIDI file separately from the sound. Hiding the hi-hat track and muting it in separate exports both left all 29 drum notes in the MIDI file.
+
 ## Transposing
 
 The steps for the key are in the [skill](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/key.md).
 
 - **Global Transpose:** from −12 to +12 semitones, for tracks with notes and tracks with sound, as far as "Follow Global Transpose" is on ([S013](sources.md#s013), vendor documentation)
+
+Check the sounding key in exported audio. On a track opened from MIDI, `Follow Global Transpose` was off. Turning it on and setting the global shift to +1 left all 8 exported MIDI pitches unchanged. With the shift back at 0, raising the first note in the piano roll changed only that note from MIDI 69 to 70 in the file.
 
 ## Separation and assistants
 
@@ -103,6 +116,12 @@ What to expect from separated sound is in [B17](https://github.com/semnil/daw-co
 - **What stays on the computer:** taking out notes and drums, separating stems, and finding chords run locally, and no sound is sent (section 9.1 of the licence agreement, [S001](sources.md#s001))
 - **What is sent:** the functions of Moises work on servers in the United States and get the sound (section 9.3, [S001](sources.md#s001))
 - **What is sent, too:** Studio Assistant works in the cloud and gets data of the session (section 9.5, [S001](sources.md#s001))
+
+### Checks on generated sounds
+
+- Keep the original. All 6 stems covered the full 8 seconds, but their sum differed from the input. The difference was about −32.34 dB relative to the input. This does not measure how well real instruments are separated.
+- Check the timing even when the pitches match. For 4 notes each at 440 Hz and 220 Hz, all 8 pitches matched. The largest start errors were about 9.4 ms and 132.3 ms respectively. A single C major chord appeared as C on the chord track.
+- Count hits before splitting by pitch. For 16 identical hits there were 16 hi-hat and 13 snare notes. Both appeared near 13 of the hits. `Explode Pitches to Tracks` kept all 29 notes, including the extra detections.
 
 ## Supplied sounds
 
