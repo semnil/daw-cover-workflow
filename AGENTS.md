@@ -41,6 +41,7 @@ Override of the general language rule: every `AGENTS.md` and everything under `s
 ```bash
 python3 -m unittest discover -s tests
 python3 -m unittest discover -s daws/logic-pro/tests
+python3 -m unittest discover -s daws/studio-pro/tests
 ```
 
 Also check that every relative link in the documents opens, headings included.

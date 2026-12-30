@@ -68,11 +68,25 @@ A skill for one DAW takes over this part. It lists the same operations with the 
   codex plugin add daw-cover-workflow-for-logic-pro@daw-cover-workflow
   ```
 
+- **Studio Pro:** [`daws/studio-pro/`](daws/studio-pro/README.md)
+
+  Claude Code (installs both skills)
+
+  ```bash
+  claude plugin install daw-cover-workflow-for-studio-pro --marketplace semnil/daw-cover-workflow
+  ```
+
+  Codex (install the common skill first)
+
+  ```bash
+  codex plugin add daw-cover-workflow-for-studio-pro@daw-cover-workflow
+  ```
+
 Every other DAW can get a folder of its own under `daws/`. [Skills for single DAWs](skills/daw-cover-workflow/references/daw.md#skills-for-single-daws) says how to write one.
 
 ## Limits
 
-- The steps were tried with one DAW only. With any other they are not verified.
+- A whole song was made with one DAW only. For another, its own page says which steps were tried. Everything else is not verified.
 - The steps are written for songs in 4/4 with a constant tempo. The skill names the scripts that depend on it.
 - Most limits inside the scripts come from the accepted sound of one song. A few were chosen without a sound to check them against, and the script says so. Run a script on a part that you have accepted by ear, and see it pass, before you trust it on a new song.
 - No script reads or writes the notes, instruments or settings inside the project of a DAW; those are compared on the screen.
@@ -83,6 +97,7 @@ Every other DAW can get a folder of its own under `daws/`. [Skills for single DA
 ```bash
 python3 -m unittest discover -s tests
 python3 -m unittest discover -s daws/logic-pro/tests
+python3 -m unittest discover -s daws/studio-pro/tests
 ```
 
 The tests make their own sound and MIDI files. They use no recording and no content of a DAW.

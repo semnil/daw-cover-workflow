@@ -1,0 +1,101 @@
+"""The text of the skill. The names of the operations, the links to the general skill and the calls of its scripts
+are checked against that skill, at the root of this repository."""
+import pathlib, re, unittest
+from made import ROOT, SKILL
+
+TEXTS = [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md"))]
+WEB, GENERAL = "https://github.com/semnil/daw-cover-workflow/blob/main/", ROOT.parents[1]; THERE = GENERAL / "skills" / "daw-cover-workflow"
+
+
+def anchors(path): return {re.sub(r"[^\w\- ]", "", line.lstrip("#").strip().lower()).replace(" ", "-") for line in path.read_text().splitlines() if re.match(r"#+ ", line)}
+def links(path): return re.findall(r"\]\(([^)]+)\)", path.read_text())
+def blocks(path): return re.findall(r"```(?:bash|text)\n(.*?)```", path.read_text(), re.S)
+def calls(path): return [(line.strip(), *call) for block in blocks(path) for line in block.splitlines() for call in re.findall(r"python3 (\S+?)(\w+\.py)\"? (.*)", line)]
+def options(words): return re.findall(r"(?<!\S)--[a-z][a-z0-9-]*", words)
+
+
+class Texts(unittest.TestCase):
+    def leads(self, there, anchor):
+        self.assertTrue(there.exists(), there)
+        if anchor: self.assertIn(anchor, anchors(there))
+
+    def test_the_head_of_the_skill(self):
+        head = (SKILL / "SKILL.md").read_text().split("---")[1]; name = re.search(r"(?m)^name: *(.+)$", head)[1]; description = " ".join(head.partition("description: >-")[2].split())
+        self.assertEqual(name, SKILL.name); self.assertGreater(len(description), 200); self.assertLessEqual(len(description), 1024)
+
+    def test_every_link_leads_somewhere(self):
+        """inside this skill, or in the repository by its address: this skill is installed without the rest"""
+        for path in TEXTS:
+            for target in links(path):
+                if target.startswith("https://"): continue
+                with self.subTest(text=path.name, link=target): name, _, anchor = target.partition("#"); there = (path.parent / name).resolve() if name else path; self.assertTrue(there.is_relative_to(SKILL)); self.leads(there, anchor)
+
+    def test_every_link_by_address_leads_somewhere(self):
+        targets = [(path, target) for path in TEXTS for target in links(path) if "/semnil/" in target]; self.assertGreater(len(targets), 10)
+        for path, target in targets:
+            with self.subTest(text=path.name, link=target): self.assertTrue(target.startswith(WEB)); name, _, anchor = target[len(WEB):].partition("#"); self.leads(GENERAL / name, anchor)
+
+    def test_no_command_of_its_own(self):
+        """This part has no script: a command without the folder of the general skill would lead nowhere"""
+        self.assertFalse((SKILL / "scripts").exists()); self.assertEqual([call[0] for path in TEXTS for call in calls(path) if "$general" not in call[1]], [])
+
+    def test_every_command_of_the_general_skill_in_an_example_exists(self):
+        others = [call for path in TEXTS for call in calls(path) if "$general" in call[1]]; self.assertTrue(others)
+        for line, folder, name, words in others:
+            with self.subTest(line=line):
+                self.assertEqual(folder, '"$general/scripts/'); script = THERE / "scripts" / name; self.assertTrue(script.exists())
+                for option in options(words): self.assertIn(f'"{option}"', script.read_text())
+
+    def test_every_script_that_is_named_exists(self):
+        """in the general skill, with the options that stand beside its name"""
+        for path in TEXTS:
+            for name, words in set(re.findall(r"\b(\w+\.py)\b([^`\n]*)", path.read_text())):
+                if name == "NAME.py": continue
+                with self.subTest(text=path.name, script=name):
+                    script = THERE / "scripts" / name; self.assertTrue(script.exists())
+                    for option in options(words): self.assertIn(f'"{option}"', script.read_text())
+
+    def test_each_block_of_commands_stands_alone(self):
+        """A shell forgets a variable from one call to the next, and .. of an installed skill can lead elsewhere"""
+        for path in TEXTS:
+            self.assertNotIn("../daw-cover-workflow", path.read_text())
+            for block in blocks(path):
+                for name in set(re.findall(r"\$\{?(\w+)", block)):
+                    with self.subTest(text=path.name, variable=name): self.assertRegex(block.partition("$" + name)[0], rf"(?m)(?:^|[ ;]){name}=\S")
+
+    def test_english_only(self):
+        for path in [*TEXTS, *pathlib.Path(__file__).parent.glob("*.py")]:
+            with self.subTest(text=path.name): self.assertIsNone(re.search(r"[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]", path.read_text()))
+
+
+class Operations(unittest.TestCase):
+    """The names of references/daw.md of the general skill, under which its pages send the reader here"""
+    def headings(self): return [name for page in ("operations.md", "instruments.md") for name in re.findall(r"(?m)^## (.+)$", (SKILL / "references" / page).read_text()) if name != "Where things are"]
+
+    def test_the_same_names_in_the_same_order(self):
+        wanted = re.findall(r"(?m)^### (.+)$", (THERE / "references" / "daw.md").read_text()); self.assertGreater(len(wanted), 20); self.assertEqual(self.headings(), wanted)
+
+    def test_every_operation_is_in_the_contents(self):
+        """of its page, in the same order"""
+        for page in ("operations.md", "instruments.md"):
+            text = (SKILL / "references" / page).read_text(); line = next(line for line in text.splitlines() if line.startswith("Contents:")); self.assertEqual(re.findall(r"\]\(#([\w-]+)\)", line), [re.sub(r" ", "-", name.lower()) for name in re.findall(r"(?m)^## (.+)$", text)], page)
+
+    def test_no_name_from_the_screen_is_in_the_general_skill(self):
+        """Names in backticks that begin with a capital letter. Single letters are left out: scripts print L and R"""
+        def names(paths): return {name for path in paths for name in re.findall(r"`([A-Z][^`\n]+)`", re.sub(r"```.*?```", "", path.read_text(), flags=re.S))}
+        self.assertGreater(len(names(TEXTS)), 80); self.assertEqual(names([THERE / "SKILL.md", *(THERE / "references").glob("*.md")]) & names(TEXTS) - {"AXWindow"}, set())      # AXWindow is an answer of the tools
+
+
+class Names(unittest.TestCase):
+    """The tables that lead from the names of the skill to those on the Japanese screen"""
+    def rows(self, language): return re.findall(r"(?m)^\| (`.+?) \| (`.+?) \|$", (ROOT / "docs" / language / "names-and-limits.md").read_text())
+
+    def test_the_same_table_in_both_languages(self): self.assertGreater(len(self.rows("en")), 20); self.assertEqual(self.rows("en"), self.rows("ja"))
+
+    def test_every_name_of_the_table_is_used_in_the_skill(self):
+        """and has as many names beside it. A name that the skill gave up would stay in the table without a use"""
+        text = "".join(path.read_text() for path in TEXTS)
+        for left, right in self.rows("en"):
+            with self.subTest(row=left):
+                self.assertEqual(left.count("` / `"), right.count("` / `"))
+                for name in re.findall(r"`([^`]+)`", left): self.assertIn(f"`{name}`", text)

@@ -1,0 +1,59 @@
+---
+name: daw-cover-workflow-for-studio-pro
+description: >-
+  Where each step of the skill daw-cover-workflow is found in Studio Pro 8 (the DAW that was called Studio One before): menus, windows, instruments, effects,
+  and what Studio Pro does without telling. Works together with daw-cover-workflow, which holds the order of the work, the measuring and the questions for the user.
+  This skill holds only how Studio Pro is operated. Read it first whenever a backing track, a guide melody or a cover of a song is made in Studio Pro,
+  and before any click, drag or key there: separate stems, extract notes or drums, import MIDI or sound, switch between tracks with solo, bounce a selection,
+  export stems, the mixdown or MIDI, save presets, remove unused files, pack folders, make a template.
+  Triggers: Studio Pro, Fender Studio Pro, Studio One, .song file, Export Stems, Bounce Selection, Global Transpose, Mai Tai, Presence, Impact, Beat Delay, Mixtool.
+  Not for: other DAWs, the mastering page, the show page.
+---
+
+# Studio Pro for the DAW cover workflow
+
+The [general skill](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md), `daw-cover-workflow`, tells what to do and when, what to measure and what to ask. It names what a DAW has to do, and not where that is. This skill has the same names and tells where it is in Studio Pro. You need both.
+
+## Before the first step
+
+1. Find the common skill in the list by its exact name, `daw-cover-workflow` or `daw-cover-workflow:daw-cover-workflow` in a plugin listing. In Codex, installing this part alone leaves out the common skill. If it is missing, explain which checks are unavailable and offer the [installation steps](https://github.com/semnil/daw-cover-workflow/blob/main/README.md). Wait for it before starting the combined workflow.
+2. Read the general skill by its listed name, then continue here. If it sent you here, it is already loaded.
+3. Directly before the first click, key or drag, read [Operate the screen](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/screen.md) of the general skill, then [the screen of Studio Pro](references/screen.md).
+
+The links to the general skill lead to GitHub. When it is installed, open the same file in its folder instead.
+
+## What to read
+
+| What comes next | Page |
+|---|---|
+| Any click, key, drag or window | [Screen](references/screen.md), in full |
+| Set up a project, shift the start, split a song, turn sound into notes, put notes or sound in, save and go back | [Operations](references/operations.md), the heading of the same name |
+| Copy or group tracks, switch between rows, loop a range, hide rows | the same page |
+| Bounce one track, export the parts, the song or the notes | the same page |
+| Set fader and pan, fade the whole song, transpose the notes | the same page |
+| Remove unused sound, tidy the project, make a template | the same page |
+| Change an instrument, save or load a setting, load a sound library, play short sounds from keys, add an effect, delay left and right, list the sounds there are | [Instruments and effects](references/instruments.md) |
+| What an item is called on a Japanese screen; what the maker says about a function; what the licence agreement allows | [Names and limits](https://github.com/semnil/daw-cover-workflow/blob/main/daws/studio-pro/docs/en/names-and-limits.md) |
+
+## What goes wrong without a message
+
+| What | Where |
+|---|---|
+| `Export Range` is still at the loop of another session | [Export the whole song](references/operations.md#export-the-whole-song) |
+| Exported parts hold the level of the output, or not, depending on the list | [Export the parts](references/operations.md#export-the-parts) |
+| The end of an echo is cut off | [Bounce one track](references/operations.md#bounce-one-track), [Export the parts](references/operations.md#export-the-parts) |
+| Tracks from a MIDI file do not follow a change of key | [Transpose the notes](references/operations.md#transpose-the-notes) |
+| An imported sound lies on top of another one | [Put notes or sound in](references/operations.md#put-notes-or-sound-in) |
+| Muting the output takes off every solo | [Switch between rows](references/operations.md#switch-between-rows) |
+| A template holds the notes and sounds of the old song | [Make a template](references/operations.md#make-a-template) |
+
+## Scripts
+
+This part has no script of its own. No script reads or writes a session or a preset: compare those on the screen.
+
+- **The scripts belong to the general skill.** A command that calls one sets `general` to the folder of that skill first. Write the folder that was shown when that skill was loaded: it differs from computer to computer and changes with an update. Do not go there from this folder with `..`: the two are installed apart from each other.
+- Exit status: 0 passed, 1 something was found, 2 it could not be measured. 2 does not mean passed.
+
+## What was tried
+
+The single operations were tried with Claude Code in Studio Pro 8.2.2 on a Mac with a Japanese interface, most of them once. Shifting the start, splitting, turning sound into notes, looping, exporting MIDI and transposing were tried on eight bars of a song, the others in a small session with computed sounds. **No whole song was made in Studio Pro with this skill.** The names are those of the English manual; pressing them on an English screen is not verified. "Not verified" marks every other step that nobody has tried, and "stated in the manual" what the maker says and nobody has checked. Windows and Linux were not tried. An update can move a menu: when something is not where a page says, look it up in the [manual](https://fenderstudiopromanual.fender.com/en/).

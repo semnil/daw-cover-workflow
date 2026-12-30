@@ -25,7 +25,7 @@ Background on terms, sound design, mixing and listening is in the [documents of 
 2. Read the matching skill once per DAW and look up each operation there. Use each skill's own listed folder for its references and scripts. If you started in the other skill, continue there without loading this one again.
 3. If there is no match, [fill in the list](references/daw.md) from the manual of the DAW.
 
-The steps were tried in one DAW only. In any other they are not verified.
+As a whole, the steps were tried in one DAW only. For another, its skill says what was tried there. Everything else is not verified.
 
 ## What the project has to provide
 

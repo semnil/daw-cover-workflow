@@ -68,11 +68,25 @@ codex plugin list --marketplace daw-cover-workflow
   codex plugin add daw-cover-workflow-for-logic-pro@daw-cover-workflow
   ```
 
+- **Studio Pro:** [`daws/studio-pro/`](daws/studio-pro/README.ja.md)
+
+  Claude Code (両方が入る)
+
+  ```bash
+  claude plugin install daw-cover-workflow-for-studio-pro --marketplace semnil/daw-cover-workflow
+  ```
+
+  Codex (先に共通版を入れる)
+
+  ```bash
+  codex plugin add daw-cover-workflow-for-studio-pro@daw-cover-workflow
+  ```
+
 ほかの DAW の分も、`daws/` の下にフォルダーを作って足せる。書き方は [Skills for single DAWs](skills/daw-cover-workflow/references/daw.md#skills-for-single-daws) (英語) にある。
 
 ## 限界
 
-- 手順を試したのは 1 つの DAW だけ。ほかの DAW では確かめていない
+- 1 曲を最後まで作ったのは、1 つの DAW だけ。ほかの DAW でどの手順を試したかは、その DAW のページに書いてある。それ以外は確かめていない
 - 手順は、4 分の 4 拍子で、テンポが変わらない曲に向けて書いてある。どのスクリプトがこれに頼るかは、スキルに書いてある
 - スクリプトの中の線の値は、ほとんどを、1 つの曲の合格した音から決めた。音で確かめずに決めた物も少しあり、そのスクリプトの説明に書いてある。新しい曲では、耳で合格にしたパートに先に掛け、合格が出ることを確かめてから使う
 - DAW のプロジェクトの中の音符、音源、設定を、読んだり書いたりするスクリプトは無い。それらは画面で見比べる
@@ -83,6 +97,7 @@ codex plugin list --marketplace daw-cover-workflow
 ```bash
 python3 -m unittest discover -s tests
 python3 -m unittest discover -s daws/logic-pro/tests
+python3 -m unittest discover -s daws/studio-pro/tests
 ```
 
 試験は、使う音と MIDI を自分で作る。録音された曲と、DAW に付いてくる素材は使わない。

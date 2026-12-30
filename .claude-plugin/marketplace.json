@@ -14,6 +14,11 @@
       "name": "daw-cover-workflow-for-logic-pro",
       "source": "./daws/logic-pro",
       "description": "The Logic Pro part of the DAW cover workflow: where each operation is, what to watch out for. Use with daw-cover-workflow. In Codex, install both plugins separately"
+    },
+    {
+      "name": "daw-cover-workflow-for-studio-pro",
+      "source": "./daws/studio-pro",
+      "description": "The Studio Pro part of the DAW cover workflow: where each operation is, what to watch out for. Use with daw-cover-workflow. In Codex, install both plugins separately"
     }
   ]
 }
