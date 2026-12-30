@@ -1,0 +1,55 @@
+name: Test
+
+# Runs the tests of the common part and of both DAW parts, the check for a forgotten version, and the test of
+# dependabot-auto-merge.yml. Two scripts of the common part need macOS, so their tests are skipped on Linux.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install FFmpeg on Linux
+        if: runner.os == 'Linux'
+        timeout-minutes: 10
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends ffmpeg
+      - name: Install FFmpeg on macOS
+        if: runner.os == 'macOS'
+        timeout-minutes: 15
+        run: brew install ffmpeg
+      - name: Common part
+        run: python3 -m unittest discover -s tests
+      - name: Logic Pro part
+        run: python3 -m unittest discover -s daws/logic-pro/tests
+      - name: Studio Pro part
+        run: python3 -m unittest discover -s daws/studio-pro/tests
+
+  repository:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the version check compares with an older commit
+          persist-credentials: false
+      - name: Version raised with a changed skill
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || 'origin/main' }}
+        run: python3 tests/version_raised.py "$BASE"
+      - name: Auto-merge of Dependabot pull requests
+        run: bash .github/tests/dependabot-auto-merge-test.sh
