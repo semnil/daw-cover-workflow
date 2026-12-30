@@ -1,0 +1,108 @@
+"""The text of the skill, what holds for every script, and that no text is made for one DAW"""
+import ast, concurrent.futures, pathlib, re, subprocess, sys, unittest
+from made import ROOT, SCRIPTS, SKILL
+
+SHARED = "midi_notes.py", "sound.py"         # used by the others, no commands of their own
+TEXTS, ALL = [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md"))], sorted(SCRIPTS.glob("*.py")); COMMANDS = [path for path in ALL if path.name not in SHARED]
+# the common documents, without the lists of sources: the title of a source can hold the name of a DAW
+DOCUMENTS = [*sorted(ROOT.glob("README*.md")), ROOT / "AGENTS.md", *(path for path in sorted((ROOT / "docs").rglob("*.md")) if path.name != "sources.md")]
+PRODUCTS = r"\bLogic\b|\.logicx|GarageBand|Pro Tools|Cubase|Nuendo|Ableton|(?i:\breaper\b)|Studio (?:One|Pro)\b|FL Studio|Bitwig|Cakewalk|Digital Performer|Performer Lite"
+# what one of them calls its functions, files and instruments, and the shape of a menu path
+NAMES = r"ProjectData|_bip|Stereo Out\b|Flex Pitch|Smart Tempo|Track Stack|Summing Stack|Stem Splitter|Smart Control|Channel EQ|Stereo Delay|\bES2\b|Alchemy|Retro Synth|Kontakt"
+ON_SCREEN = r"\bSampler\b|` → `|`[MS]`"
+
+
+def anchors(path): return {re.sub(r"[^\w\- ]", "", line.lstrip("#").strip().lower()).replace(" ", "-") for line in path.read_text().splitlines() if re.match(r"#+ ", line)}
+def found(words, path): return [part[0] for part in re.finditer(rf".{{0,40}}(?:{words}).{{0,40}}", common(path), re.ASCII)]
+def common(path): return re.sub(r"(?ms)^- \*\*[^*\n]+:\*\* \[`daws/.*?^  ```bash\n.*?^  ```\n", "", path.read_text()) if path.parent == ROOT else path.read_text()      # without the list of parts in the README
+
+
+class Texts(unittest.TestCase):
+    def test_the_head_of_the_skill(self):
+        head = (SKILL / "SKILL.md").read_text().split("---")[1]; name = re.search(r"(?m)^name: *(.+)$", head)[1]; description = " ".join(head.partition("description: >-")[2].split())
+        self.assertEqual(name, SKILL.name); self.assertGreater(len(description), 200); self.assertLessEqual(len(description), 1024)
+
+    def test_every_link_leads_somewhere(self):
+        for path in TEXTS:
+            for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+                if target.startswith("https://"): continue
+                with self.subTest(text=path.name, link=target):
+                    name, _, anchor = target.partition("#"); there = (path.parent / name).resolve() if name else path; self.assertTrue(there.is_relative_to(SKILL) and there.exists())
+                    if anchor: self.assertIn(anchor, anchors(there))
+
+    def test_every_script_that_is_named_exists(self):
+        for path in TEXTS:
+            for name in set(re.findall(r"\b\w+\.py\b", path.read_text())):
+                with self.subTest(text=path.name, script=name): self.assertTrue((SCRIPTS / name).exists())
+
+    def test_every_command_in_an_example_exists(self):
+        """the script at the place that is written, and each of its options"""
+        for path in TEXTS:
+            for block in re.findall(r"```(?:bash|text)\n(.*?)```", path.read_text(), re.S):
+                for line in block.splitlines():
+                    call = re.search(r"(?<!\S)(?:python3 (\S+/))?(\w+\.py) (.*)", line.strip())
+                    if not call: continue
+                    script = SKILL / (call[1] or "scripts/") / call[2]
+                    with self.subTest(text=path.name, line=line.strip()):
+                        self.assertTrue(script.exists())
+                        for option in re.findall(r"(?<!\S)--[a-z][a-z0-9-]*", call[3]): self.assertIn(f'"{option}"', script.read_text())
+
+    def test_words_that_a_shell_would_change_are_quoted(self):
+        """a->b would write into a file b, and kick*,hat* fails in zsh when no file has such a name"""
+        texts = {path: path.read_text() for path in TEXTS}; texts.update({path: ast.get_docstring(ast.parse(path.read_text())) or "" for path in ALL})
+        for path, text in texts.items():
+            for word in re.findall(r"(?<!\S)\[?([^\s`]*(?:(?<!\*)\*,\S|\w->\w)[^\s`]*)", text): self.assertIn(word[0], "'\"", f"{path.name}: {word}")
+
+    def test_english_only(self):
+        for path in [*TEXTS, *ALL, *pathlib.Path(__file__).parent.glob("*.py")]:
+            with self.subTest(text=path.name): self.assertIsNone(re.search(r"[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]", path.read_text()))
+
+
+class AnyDaw(unittest.TestCase):
+    """What is true of one DAW only stands in a skill of its own"""
+    def test_the_skill_names_no_daw(self):
+        for path in [*TEXTS, *ALL]:
+            with self.subTest(text=path.name): self.assertEqual(found(f"{PRODUCTS}|{NAMES}|{ON_SCREEN}", path), [])
+
+    def test_the_documents_name_no_daw(self):
+        for path in DOCUMENTS:
+            with self.subTest(text=str(path.relative_to(ROOT))): self.assertEqual(found(f"{PRODUCTS}|{NAMES}", path), [])
+
+    def test_the_readme_lists_every_part(self):
+        parts = sorted(path.name for path in (ROOT / "daws").iterdir() if path.is_dir()); self.assertTrue(parts)
+        for path in ROOT.glob("README*.md"): self.assertEqual(sorted(re.findall(r"(?m)^- \*\*[^*\n]+:\*\* \[`daws/([\w-]+)/`\]", path.read_text())), parts); self.assertNotIn("](daws/", common(path))
+
+    def test_the_words_are_found(self):
+        """also beside letters that are not Latin, and not where they only look alike"""
+        for text in ("In Logic Pro", "\u66f2\u306fLogic\u3067", "song.logicx", "REAPER", "Studio One", "Stereo Out", "ES2"): self.assertIsNotNone(re.search(f"{PRODUCTS}|{NAMES}", text, re.ASCII), text)
+        for text in ("the logic of it", "daw-cover-workflow-for-logic-pro", "a studio"): self.assertIsNone(re.search(f"{PRODUCTS}|{NAMES}", text, re.ASCII), text)
+
+    def test_the_rule_for_the_skill_of_a_daw(self):
+        """SKILL.md sends the reader there before the first step, and names the form of its name"""
+        text = (SKILL / "SKILL.md").read_text(); self.assertIn("`daw-cover-workflow-for-`", text); self.assertIn("references/daw.md#skills-for-single-daws", text); self.assertEqual(text.count("tried in one DAW only"), 1)
+
+
+class Scripts(unittest.TestCase):
+    def test_help(self):
+        with concurrent.futures.ThreadPoolExecutor(2) as pool: done = list(pool.map(lambda path: subprocess.run([sys.executable, "-B", str(path), "--help"], capture_output=True, text=True), COMMANDS))
+        for path, one in zip(COMMANDS, done):
+            with self.subTest(script=path.name): self.assertEqual(one.returncode, 0, one.stderr); self.assertIn("usage", one.stdout)
+
+    def test_every_script_is_tested(self):
+        tests = "".join(path.read_text() for path in pathlib.Path(__file__).parent.glob("test_*.py") if path.name != pathlib.Path(__file__).name)
+        for path in COMMANDS:
+            with self.subTest(script=path.name): self.assertTrue(path.name in tests)
+
+    def test_a_script_that_writes_looks_for_an_older_file_first(self):
+        for path in ALL:
+            text = path.read_text()
+            if re.search(r"\.write_bytes\(|, \"wb\"\)|\"-y\"", text): self.assertRegex(text, r"\bunused\(|\bexists\(", path.name)
+
+    @unittest.skipUnless(hasattr(sys, "stdlib_module_names"), "needs Python 3.10")
+    def test_only_the_standard_library_is_used(self):
+        own = {path.stem for path in ALL}
+        for path in ALL:
+            for part in ast.walk(ast.parse(path.read_text())):
+                names = [one.name for one in part.names] if isinstance(part, ast.Import) else [part.module] if isinstance(part, ast.ImportFrom) else []
+                for name in names:
+                    with self.subTest(script=path.name, module=name): self.assertIn(name.split(".")[0], {*sys.stdlib_module_names, *own})

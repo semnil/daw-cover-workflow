@@ -1,0 +1,52 @@
+---
+name: daw-cover-workflow-for-logic-pro
+description: >-
+  Where each step of the skill daw-cover-workflow is found in Logic Pro on a Mac: menus, windows, instruments, effects, and what Logic Pro does without telling.
+  Works together with daw-cover-workflow, which holds the order of the work, the measuring and the questions for the user. This skill holds only how Logic Pro is operated.
+  Read it first whenever a backing track, a guide melody or a cover of a song is made in Logic Pro, and before any click, drag or key there:
+  split a song with Stem Splitter, turn audio into MIDI with Flex Pitch, import MIDI or sound, switch between tracks with solo, bounce in place,
+  export tracks, regions, MIDI or the song, save and load settings, remove unused audio, tidy a project, make a template.
+  Triggers: Logic Pro, .logicx, Flex Pitch, Stem Splitter, Track Stack, Bounce in Place, Stereo Out, ES2, Sampler, Stereo Delay, Kontakt in Logic Pro.
+  Not for: other DAWs.
+---
+
+# Logic Pro for the DAW cover workflow
+
+The [general skill](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md), `daw-cover-workflow`, tells what to do and when, what to measure and what to ask. It names what a DAW has to do, and not where that is. This skill has the same names and tells where it is in Logic Pro. You need both.
+
+## Before the first step
+
+1. Look for `daw-cover-workflow` in the list of skills. When it is missing, tell the user, and offer to install it as its [README](https://github.com/semnil/daw-cover-workflow/blob/main/README.md) says. With this skill alone you can operate Logic Pro, but the order of the work and nearly all checks are missing.
+2. Read the general skill, then this page.
+3. Directly before the first click, key or drag, read [Operate the screen](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/screen.md) of the general skill, then [the screen of Logic Pro](references/screen.md).
+
+The links to the general skill lead to GitHub. When it is installed, open the same file in its folder instead.
+
+## What to read
+
+| What comes next | Page |
+|---|---|
+| Any click, key, drag or window | [Screen](references/screen.md), in full |
+| Set up a project, shift the start, split a song, turn sound into notes, put notes or sound in, save and go back | [Operations](references/operations.md), the heading of the same name |
+| Copy or group tracks, switch between rows, loop a range, hide rows | the same page |
+| Bounce one track, export the parts, the song or the notes | the same page |
+| Set fader and pan, fade the whole song, transpose the notes | the same page |
+| Remove unused sound, tidy the project, make a template | the same page |
+| Change an instrument, save or load a setting, load a sound library, play short sounds from keys, add an effect, delay left and right, list the sounds there are | [Instruments and effects](references/instruments.md) |
+| Background: what the documents of Apple say about a function, what it shares with others and what cannot be undone | [Names and limits](https://github.com/semnil/daw-cover-workflow/blob/main/daws/logic-pro/docs/en/names-and-limits.md) |
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `take_bounce.py` | waits for the sound of a track that was just bounced in place and copies it out, never an older one |
+| `project_audio.py` | lists the audio files of a project, tells which are used, and says whether a file may be deleted |
+
+- Neither changes the project. No script reads or writes its notes, instruments or settings: compare those on the screen. The scripts need Python 3; `take_bounce.py` also needs FFmpeg.
+- `python3 scripts/NAME.py` starts in the folder of this skill. Write the places of your own files in full.
+- **The other scripts belong to the general skill.** A command that calls one sets `general` to the folder of that skill first. Write the folder that was shown when that skill was loaded: it differs from computer to computer and changes with an update. Do not go there from this folder with `..`: the two are installed apart from each other.
+- Exit status: 0 passed, 1 something was found, 2 it could not be measured. 2 does not mean passed.
+
+## What was tried
+
+The steps were done in Logic Pro 13 on a Mac, on a screen in another language. The names are those of the English screen; pressing them there is not verified. "Not verified" marks every other step that nobody has tried. An update of Logic Pro can move a menu or change the folder of a project: when something is not where a page says, look it up in the [Logic Pro User Guide](https://support.apple.com/guide/logicpro/welcome/mac).

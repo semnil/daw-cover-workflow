@@ -1,0 +1,206 @@
+# What the DAW has to do
+
+Read this before the first step of a song, and look up a name here whenever a page sends you to one. The other pages name an operation and do not say where it is in the menus, because every DAW puts it elsewhere.
+
+- **The DAW has a skill of its own** ([its name](#skills-for-single-daws)): read it before the first step, and look the same name up there.
+- **It has none:** before the first step, go through this list with the manual of the DAW, in the language of the user, so that the names match the screen. For every name write into the notes of the project: where it is, the answer to each "Find out", and what you do where it is missing. What the manual does not answer, try with one short note and measure. Then tell the user what is missing.
+
+Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-start) · [Split](#split-a-song) · [Turn sound into notes](#turn-sound-into-notes) · [Put notes or sound in](#put-notes-or-sound-in) · [Save and go back](#save-and-go-back) · Listen: [Copy a track](#copy-a-track) · [Group tracks](#group-tracks) · [Switch between rows](#switch-between-rows) · [Loop a range](#loop-a-range) · [Hide rows](#hide-rows) · Sound out: [Bounce one track](#bounce-one-track) · [Export the parts](#export-the-parts) · [Export the whole song](#export-the-whole-song) · [Export the notes](#export-the-notes) · Level: [Fader and pan](#set-fader-and-pan) · [Fade](#fade-the-whole-song) · [Transpose](#transpose-the-notes) · Clean up: [Remove unused sound](#remove-unused-sound) · [Tidy](#tidy-the-project) · [Template](#make-a-template) · Sounds: [Change an instrument](#change-an-instrument) · [Save a setting](#save-a-setting) · [Library](#load-a-sound-library) · [Short sounds](#play-short-sounds-from-keys) · [Effects](#add-an-effect) · [Delay](#delay-left-and-right) · [What is there](#list-the-sounds-there-are)
+
+| Word | Meaning here | Other names for it |
+|---|---|---|
+| region | a block of notes or sound on a track | clip, event, part, item |
+| row | a track, or a folder of tracks, as one line of the track list | |
+| folder | several tracks shown as one row | group, stack |
+| output | the last fader, through which the whole song goes | master, main |
+| bounce | make sound out of a track inside the DAW | render, freeze |
+| setting | the values of all knobs of an instrument or effect, saved under a name | preset |
+| patch | a setting that came with the DAW or an instrument | preset |
+
+## Begin
+
+### Set up a project
+
+- **For:** the grid of bars on which everything is compared.
+- **Find out:** where tempo, metre, key, sample rate, audio input and output are set. What happens to a file with another sample rate: the file has to be converted, the project stays as it is.
+
+### Shift the start
+
+- **For:** bringing bar 1 of the original and its stems to the bar line, while your own notes stay on it.
+- **Find out:** is there a delay for each track or region, and in which unit? Does an export hold it?
+- **Without it:** cut off the empty time before bar 1 in a copy of the file (`ffmpeg -ss SECONDS -i FILE -c:a pcm_s24le COPY.wav`), or move the region with snapping switched off. Bar 1 of the copy is at 0, so it needs no `@` and no `--bar1`; the uncut file keeps its number.
+
+### Split a song
+
+- **For:** a draft of each part, and something to compare with.
+- **Find out:** which parts can be had? Can the drums be split once more into kit pieces? **Does it work on this computer only?** The original must not be sent away.
+- **Without it:** a separation function of another app on this computer.
+
+### Turn sound into notes
+
+- **For:** a first draft of the notes ([when to use it](../SKILL.md#start-with-the-converter-of-the-daw)).
+- **Find out:** is there one for a single line (voice, bass), one for drums, and one for chords (names only, or notes)? Where do the notes go?
+- **Without it:** for voice and bass, another DAW or app on this computer. For chords and patterns that repeat at least three times, list the pitches with `pitch_table.py` and write the notes from that list. For drums, write one bar and correct it with `check_hits.py`.
+
+### Put notes or sound in
+
+- **For:** notes that were corrected in a MIDI file, candidates for a sound, the original.
+- **Find out:** where does a dropped file land? Does the DAW ask about the tempo of the file (keep that of the project)? On which instrument do the notes end up? Is a sound copied into the project, or only linked?
+- **Always:** put a silent event at the beginning of bar 1 of each track (controller 3, value 0). Without it, a DAW can leave out the empty time before the first note. Read the bar in which the regions begin, then export the notes and compare them with your file (`same_midi.py`).
+
+### Save and go back
+
+- **For:** a way back before every larger change.
+- **Find out:** is the project a file or a folder, and are its sounds inside? How do you see that it was saved? Does the DAW keep earlier saves, and with the sounds? What is missing in the undo list? A fader may be.
+- **Without it:** a copy of the whole project, sounds included, before every larger change.
+
+## Listen
+
+### Copy a track
+
+- **For:** another sound for the same notes, next to the old one.
+- **Find out:** with its notes and without them. Does the copy hold instrument, effects, fader and pan? How is the new name confirmed?
+
+### Group tracks
+
+- **For:** several tracks of one sound that are switched together.
+- **Find out:** does a folder change where its tracks send their sound? Take the kind that does not: a fader or an effect of the folder would change the sound without anything to see on the track. If there is only the other kind, leave its fader at 0 without effects, and measure once that the sound stays the same. Can a folder be taken apart without losing the tracks?
+- **Without it:** bounce the tracks into one sound for the comparison.
+
+### Switch between rows
+
+- **For:** every [listening comparison](../SKILL.md#prepare-a-listening-comparison): the user changes between the original, the present sound and the new sound while the song plays.
+- **Find out:** which key or click sets solo on one row and takes it off all others, and which one leaves the others as they are? Both are needed: the first to change between rows, the second for a guide over the song. How does the user see which row plays? Does a muted row play when it gets solo, and is it muted again afterwards? Do hidden rows play?
+- **Try it yourself** with the output muted before you hand over: play, switch in turns, stop.
+- **Without it:** one row at a time with mute.
+
+### Loop a range
+
+- **For:** hearing the same bars again and again.
+- **Find out:** how the first and the last bar are set, and how to see that the loop is on.
+
+### Hide rows
+
+- **For:** a screen that shows only the rows of the comparison.
+- **Find out:** how to bring all of them back. Does hiding mute?
+- **Without it:** move the rows to the top.
+
+## Sound out
+
+### Bounce one track
+
+- **For:** measuring your own sound, and keeping the sound of a part that passed.
+- **Find out:** **are fader, pan and effects in it? Is the level of the output in it?** Try each one alone: bounce, change only the fader of the track by −6 dB, bounce again, and compare the levels (`max_volume` of `volumedetect` in FFmpeg). Then the same with the pan, an effect, and the fader of the output. Does the file begin at bar 1, or where the notes begin (then it needs `@`)? Is the end of an echo cut off? Where does the file go, and what is it called when one of that name is there already? Does the sound take the place of the notes, so that you have to undo?
+- **Without it:** put solo on the track and [export the whole song](#export-the-whole-song). Then level, effects and fade of the output are in it: leave out `--gain` and `--fade` when you add such parts.
+
+### Export the parts
+
+- **For:** all parts as single files: for the checks, and as stems.
+- **Find out:** two kinds are common. An export of regions begins where the region begins and may lack fader and pan. An export of tracks may hold them, and begins where you set the start: choose bar 1. Which one is it? Is the level of the output in it? What are the files called (`wait_exports.py` needs the names)? Is the end of an echo cut off? Is the level changed (normalize: switch it off)?
+- **Without it:** bounce the tracks one by one.
+
+### Export the whole song
+
+- **For:** comparing the DAW with the calculated sum.
+- **Find out:** file type, bits, sample rate, start and end, normalize. Which of them come back to another value by themselves?
+- **Choose:** WAV, 24 bits, the rate of the project, normalize off, from bar 1 to a bar after the last sound has died away, the same for all files.
+
+### Export the notes
+
+- **For:** checking what is really in the project, and handing over the MIDI.
+- **Find out:** are muted tracks in it? Are the names of the tracks in it? Does it hold a [transposition](#transpose-the-notes)?
+
+## Level
+
+### Set fader and pan
+
+- **For:** the level and the side of each part.
+- **Find out:** where does the fader end? **What does the pan do:** which numbers has it, does it lower one side, or raise the other too? `mix_parts.py` calculates one kind, a knob from −64 to 63 that only makes the other side softer.
+- **With another kind of pan** (not verified in any DAW): take a recorded sound, no synth, in a file that holds the pan, once in the middle and once turned. `mix_parts.py middle.wav --like turned.wav --out try.wav` prints the dB of both sides; write them as `=LEFT/RIGHT`. Exit status 1 with a rest at many places: the knob moves sound from one side to the other, and no such pair of numbers fits. Then use only sound that already holds its pan.
+
+### Fade the whole song
+
+- **For:** a song that gets softer at its end. The user has to hear it in the DAW.
+- **Find out:** can the fader of the output follow a line? Is the fade in an export of the whole song? It is not in parts that do not pass the output.
+- **Always:** write its shape down first: the dB at the start, at the end and at three or four places between. Never apply it twice, in the DAW and by calculation.
+- **Without it:** the calculated fade, played as a sound on a row of its own.
+
+### Transpose the notes
+
+- **For:** another [key](key.md).
+- **Find out:** how to move all regions except the drums at once, and how to see by how much they were moved.
+- **Without it:** change the numbers of the notes in the MIDI file and put it in again.
+
+## Clean up
+
+### Remove unused sound
+
+- **For:** space. In many DAWs, a deleted track leaves its sound in the project.
+- **Find out:** where does the DAW list the sounds of the project, and does it show which are used?
+- **Order:** first the region, then the track, then the entry in that list, save, and only then the file. Before that, make one copy of the project and look whether another track plays the same file.
+
+### Tidy the project
+
+- **For:** a project in which others, and you in a month, find their way.
+- **When:** offer it at two moments: when the backing is complete, and when the sound is settled. At other times old tracks stay, muted. Show the list of what would go and wait for the answer.
+- **How:** save and copy the project. Write the list of tracks to keep first: those in the export, the guides, the original for comparisons. Mute alone does not decide. Delete the rest, put the same kind of instrument together, then set colours, folders, icons and hidden rows. Afterwards bounce the tracks that you moved or renamed and compare them with their accepted sound (`same_as_trial.py`). Search scripts, check lists and notes for old names.
+
+### Make a template
+
+- **For:** names, order, folders, colours and icons for the next song. Do it when the user asks.
+- **How:** work on a copy, never on the song. Nothing of the old song may stay in it: notes, sounds, instruments, effects, levels, undo history, the folder for recordings.
+- **Without it:** begin with an empty project and the list of the track names.
+
+## Sounds
+
+### Change an instrument
+
+- **For:** a [sound that fits](tone.md).
+- **Find out for each instrument:** how single waves are switched off; where the level of a held note (sustain), the end after the key is up (release), the speed of the start (attack), the filter with its own envelope, the effect of velocity, the range of the pitch bend, the start point of the waves, and detuning are.
+- **After loading a patch,** look at the channel for sends and a pan that you did not set, and at the name of the track.
+
+### Save a setting
+
+- **For:** the way back to an accepted sound ([how to use it](tone.md#keep-the-settings-of-an-accepted-sound)).
+- **Find out:** which command saves under a new name, and which writes over the old one? Does loading the same name again really load it?
+- **Without it:** write down the value of every knob.
+
+### Load a sound library
+
+- **For:** recorded instruments of other makers.
+- **Find out:** which keys only switch the way of playing? Which effects are on at first? How do you see that loading has ended?
+- **Always:** read the [terms of use](tone.md#choose-another-instrument) first. Do not bounce before loading has ended.
+
+### Play short sounds from keys
+
+- **For:** drums and other single sounds ([steps](tone.md#short-sounds-in-a-sampler)).
+- **Find out:** can a sound play to its end although the note is short? How far does the instrument lower soft notes? Does it keep a volume that came from outside (controller 7)?
+- **Without it:** put the sounds on an audio track.
+
+### Add an effect
+
+- **For:** an equalizer; an effect that widens only one band; one that inverts one side.
+- **Find out:** is the effect in each kind of export?
+
+### Delay left and right
+
+- **For:** an [echo](effects.md#measure-echoes-left-and-right) that answers left and right in turns.
+- **Find out:** can each side have its own input, and can the answer of one side go to the other? Does the knob for the amount make the source softer?
+- **Without it:** one track for each side, with the answers as notes.
+
+### List the sounds there are
+
+- **For:** knowing what is there [before you suggest buying anything](voice.md#before-you-suggest-tools-look-at-what-is-there).
+- **Find out:** in which folders the DAW keeps its sounds and patches.
+
+## Skills for single DAWs
+
+What is true of one DAW only stands in a skill of its own: `daw-cover-workflow-for-` and the name of the DAW in small letters, with hyphens. Look for it in the list of skills. It works together with this one and does not replace it. This skill names no DAW, so that no page seems to be made for one of them.
+
+To write such a skill:
+
+- **Headings.** Take the names of this list as `##` headings, all of them, in the same order. They may be spread over several pages. A page may begin with a section of its own, such as a table of the menus. Where the DAW lacks an operation, keep the heading and say what to do instead.
+- **Contents.** Write only what this skill cannot know: where the operation is, what the DAW calls it, the answers to "Find out", and what goes wrong without a message. Link here for the purpose and the measuring. Give its screen a page of its own.
+- **Plugin.** Make it a plugin that names `daw-cover-workflow` as a dependency. Both are then installed together.
+- **Tried or not.** Name the version, the system and the language of the screen on which it was done, and mark every other step "not verified".
+- **Scripts.** Bring one only for what the scripts here cannot do, such as looking into the folder of a project. Read no format that the maker of the DAW does not document. A command that calls a script from here takes the folder of this skill from a variable that it sets itself, not from `..`: the two are installed apart from each other.

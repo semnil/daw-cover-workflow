@@ -1,0 +1,116 @@
+# Check exported sound
+
+Read this before you write a check list, when parts are added, and when a row fails or cannot be measured. Commands start in the folder of the skill. Exit codes, `--bar1` and candidates are explained in [Use the scripts](../SKILL.md#use-the-scripts).
+
+## Write a check list
+
+Do not run the checks one after another. Write one per line into a file, and they run side by side. One failure gives 1, something that could not be measured 2. `--help` shows the form.
+
+```bash
+python3 scripts/run_checks.py checks.txt
+```
+
+**Do not move, replace or delete a file while the checks run.** On a busy computer they take several times as long: look at `uptime` before you stop them.
+
+Use the same list for the whole song and add rows as it grows, so that earlier parts are measured each time. Paths count from the folder of the list.
+
+**Put a mark in front of the name.** `must` is for what is wrong when it is found, `hint` for what has to be looked into first. The last line counts them apart. A row without a mark counts as `must`.
+
+| Mark | Checks |
+|---|---|
+| `must` | what compares with your own notes and accepted sound: missing and extra notes, pitch and place, silence, clipping, uneven level of the same note (`note_levels.py`), difference from an accepted trial; also a leak of the original, the length of single notes (`note_times.py`), and free space |
+| `hint` | what compares with the original: level, sound, width, echo; candidates from stems (`only_one_sounds.py`), length of chords (`note_ends.py`), decay of drums (`hit_decay.py`) |
+
+`hint` does not mean "need not be corrected". A missing sound sometimes shows only as a difference of level. Find out which sound differs. When it is only the level, see [how far to go](mix.md#how-far-to-go). Everything else is to be corrected.
+
+**`known`** marks a row that was examined and may stay. Write the reason above it, then run once with `--accept NAME`. The result of that moment is stored; later the same result passes, and another one fails with `NOT AS ACCEPTED`.
+
+- The reason says **which sound is missing or too much**, not only a number. If you cannot write that, you are not finished. Measure it, do not guess.
+- On your own you may accept only small differences of level and what comes from the way of measuring. A real difference from the original in notes, length, place, pitch, sound, space or width is corrected, or left by a decision of the user. Write the date of the answer into the reason.
+- When you change a sound, measure the old reasons again.
+
+## What goes into the list
+
+1. **Is the original in it?** Give the original and every stem that was split from it. Files that begin inside the song need `--start` with the second in the song.
+
+   ```bash
+   python3 scripts/check_original.py backing.wav original.wav@0.05 vocals.wav@0.05 drums.wav@0.05
+   ```
+
+   Before you rely on it for a new song, mix the original into your file as loud as a forgotten track would be, and see `FOUND`. A copy moved by up to 0.1 s is found. A quiet one, or one with another pitch or speed, is not. `ok` is therefore no proof.
+
+   When `FOUND` appears, do not use the file until you know that the original is not in it:
+
+   - Look in the DAW for an original that is not muted and for a solo that was left.
+   - Measure the parts one by one, also those that are `ok` but `only alike`. A part alone has rests and can pass, while the same part inside the song fails.
+   - A part made of the same sample as the original, or calculated very close to it, gives `FOUND` without holding the original. For a sound made by a script, make it again while the original cannot be read:
+
+     ```bash
+     python3 scripts/rebuild_blind.py made --hide /path/to/project,/path/to/temporary --show /path/to/project/own-parts -- /bin/zsh make_parts.sh OUT
+     ```
+
+     `made` holds the sounds in use. `--hide` lists every place with the original, its stems or copies of them, `--show` only your own sounds that are needed; run `check_original.py` on them first. 0 means that the same files came out without the hidden sound. It says nothing about a file that is listed as `NOT MADE AGAIN`. Files are recognised by the end of their name, so sound kept as `.npy` is not hidden. For a sound made on the screen of the DAW, look instead at what the track and its instrument hold.
+
+   When you decide to use such a part, split the check: the song without the similar parts goes to `check_original.py`, and the parts themselves are compared with the version that was examined. Before you rely on it, mix the original, the voice and the drums one by one into the song without these parts, as loud as a forgotten track, and see `FOUND` each time. When `same_sound.py` finds another sound later, examine that part again before you write down its new sum.
+
+   ```text
+   must original: check_original.py no-drums.wav original.wav@0.05 vocals.wav@0.05 drums.wav@0.05
+   must drums-proven: same_sound.py ../parts/kick.flac=SUM ../parts/snare.flac=SUM
+   ```
+
+   `python3 scripts/same_sound.py --print FILE` prints the `SUM`.
+2. **All parts together:** silent parts, sound in bars without notes, a mix that is louder than its parts, forgotten parts (only with `--mix`). Silence points to a wrong key number or a knob at its end. Extra sound points to the metronome, a solo, or a track that was not muted. Two files with swapped names are not noticed.
+
+   ```bash
+   python3 scripts/check_export.py song.mid --bpm 120 bass=bass.wav kick=kick.wav@-16 --mix mix.wav
+   ```
+
+3. **Pitch and place.** `--repeat` groups bars with the same pattern: `9-40/4` means that bars 9 to 40 repeat every four bars. Only what comes three times or more is measured. **For sound exported from the DAW that holds these notes, write `--repeat auto`**: the script finds the equal bars in the MIDI. Do not use `auto` on a stem of the original, because the draft would then count as right.
+
+   ```bash
+   python3 scripts/check_notes.py song.mid bass.wav --tracks bass --bpm 120 --repeat auto
+   python3 scripts/check_hits.py drums.mid kick.wav --bpm 120 --bar1 -16 --repeat 9-72/2 --tracks kick --only --export
+   ```
+
+   `--only` says that the file holds just that drum. A low note (below A3) that is wrong in the same way in every repeat is found only where it should be silent.
+4. **Mistakes in the notes themselves.** Checks 1 to 3 compare with your notes and pass even when those are wrong. A pattern copied to the end goes on where the original has stopped. Give one stem of the original and all of your parts that are in it. Do not give two whole mixes: other instruments would hide it.
+
+   ```bash
+   python3 scripts/only_one_sounds.py original-guitar.wav@0.05 gtr-1.wav gtr-2.wav gtr-slide.wav --bpm 120 --louder 8
+   ```
+
+   - `only in mine`: a candidate to delete. **First measure the same pitch in the song before the split**: stems lose the end of a note.
+   - `only in the original`: a missing note, an echo, or another instrument.
+   - Anything shorter than four sixteenths, and a second pitch over a sound of yours, does not appear here. Use check 5.
+5. **What sounds although no note says so.** Run `check_notes.py` on the same stem, with the song before the split and with your whole mix.
+
+   ```bash
+   python3 scripts/check_notes.py song.mid original-guitar.wav --tracks gtr-1,gtr-2 --bpm 120 --bar1 0.05 --repeat 9-24/4 --repeat 33-40,57-64/4 --song no-voice.wav --mix mix.wav
+   ```
+
+   `NOT IN YOUR MIX, or too weak`: 6 dB louder in the song. `your mix has it`: the sound of another part that leaked into the stem. **Do not call it a leak only because something sounds there**: compare the level. Rows with `overtone?` (with `--all`) are mostly a matter of sound, but can hide a missing note: look at those with the largest difference first.
+6. **Settings** of all instruments and effects in use. No script reads them: compare them in their windows ([how](tone.md#keep-the-settings-of-an-accepted-sound)).
+7. **Accepted trials:** `same_as_trial.py`. Drums that keep their sound and are only played in another way: `same_hits.py` ([how](tone.md#short-sounds-in-a-sampler)).
+8. **Level of the whole song**, a few bars at a time, in bands (`band_levels.py`). Add the parts first.
+
+   ```bash
+   python3 scripts/mix_parts.py bass.wav kick.wav@-16 hat.wav@-16=-5 perc.wav@-16=-6/1 --out mix.wav --replace
+   ```
+
+   - Make `mix.wav` anew whenever a part has changed; `--replace` writes over the old one.
+   - Parts [exported as regions](daw.md#export-the-parts) can lack fader and pan. Write the dB behind `=`, and the [number of the pan knob](daw.md#set-fader-and-pan) behind a comma (`=0,-32`). For a drum whose values you do not know, `--like` takes an earlier mix and calculates them; this does not work for synths. Parts exported as tracks can hold both already: writing them again applies them twice.
+   - **When a new sound is missing, stop. Do not use the old one silently.** A program of your own that adds the parts has to compare the names in the newest MIDI with the files, and stop on missing, old and unused ones.
+   - Put "add, check, delete the sum" into one script per version, so that one command does it all. Two runs at once would delete each other's sum. Begin the script with this line:
+
+     ```bash
+     shlock -f run.lock -p $$ || { echo "another run is not finished yet"; exit 2; }; trap "rm -f run.lock" EXIT
+     ```
+
+9. **Width** at the same places (`band_levels.py` with `--side --low`), note by note (`note_sides.py`), hit by hit (`hit_width.py`). See [Level and width](mix.md).
+10. **Kick and snare** (`hit_balance.py`, [how](mix.md#strength-of-one-drum-hit)), and after a change of sound also `hit_decay.py` ([how](tone.md#does-a-drum-stay-too-long)).
+11. **Length of the notes.** `note_times.py` for one note at a time, `note_ends.py` for chords ([how](tone.md#match-the-length)). Lengths that differ on purpose appear too: let the user decide, and write reason and date into the list.
+
+## When a check fails
+
+- A silent part: see whether the key numbers of the drums hold sounds, and whether the knobs for wave form or width of a synth stand at their end.
+- A sound is not always the one you chose. `check_hits.py` gives 0 when another drum plays at the right place. Compare the levels in bands with the file of the chosen sound: a hi-hat without treble points to a wrong key number.

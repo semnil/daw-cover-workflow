@@ -1,0 +1,332 @@
+# Logic Pro: operations
+
+The headings have the names and the order of [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md), which tells what each operation is for. The operations with instruments and effects are in [instruments.md](instruments.md). **Read [screen.md](screen.md) before you touch anything.** How the commands are written is in [Scripts](../SKILL.md#scripts).
+
+The names are those of the English screen of Logic Pro 13. Pressing them on an English screen is not verified. On another language or version the names differ: open the [Logic Pro User Guide](https://support.apple.com/guide/logicpro/welcome/mac) of Apple in the language of the user, and search for the operation. For Japanese, for example, put `ja-jp/` behind `support.apple.com/`.
+
+Contents: [Where things are](#where-things-are) · Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-start) · [Split](#split-a-song) · [Turn sound into notes](#turn-sound-into-notes) · [Put notes or sound in](#put-notes-or-sound-in) · [Save and go back](#save-and-go-back) · Listen: [Copy a track](#copy-a-track) · [Group tracks](#group-tracks) · [Switch between rows](#switch-between-rows) · [Loop a range](#loop-a-range) · [Hide rows](#hide-rows) · Sound out: [Bounce one track](#bounce-one-track) · [Export the parts](#export-the-parts) · [Export the whole song](#export-the-whole-song) · [Export the notes](#export-the-notes) · Level: [Fader and pan](#set-fader-and-pan) · [Fade](#fade-the-whole-song) · [Transpose](#transpose-the-notes) · Clean up: [Remove unused sound](#remove-unused-sound) · [Tidy](#tidy-the-project) · [Template](#make-a-template)
+
+## Where things are
+
+| Place | What is there |
+|---|---|
+| `File` → `Import` | `Audio File…`, `MIDI File…` |
+| `File` → `Export` | `Selection as MIDI File…`, `All MIDI Tracks as MIDI File…`, `N Regions as Audio Files…`, `N Tracks as Audio Files…` |
+| `File` → `Bounce` | `Project or Section…`, `Track in Place…`, `And Replace All Tracks…` |
+| `Track` | `New Tracks…`, `Rename Track`, `Assign Track Color…`, `Assign Track Icon…`, `Delete Unused Tracks`, `Replace or Double Drum Track…`, `Create Track Stack…` |
+| `Edit` above the track list | `Cut`, `Paste at Original Position`. It holds other items than `Edit` at the top of the screen |
+| `Functions` above the track list | `Stem Splitter…`, `Name Tracks by Region/Cell Name`, `Color Tracks by Region/Cell Color` |
+| Region inspector | `Mute`, `Transpose`, `Delay` |
+| Right click on a region | `Analyze Chords` |
+| Display in the middle | position, tempo, metre, key. Double-click the position and type a bar number to go there |
+
+- `M` below the name of a track is mute, `S` is solo. The output of the song is the channel `Stereo Out`. A loop is called cycle.
+- Clicking the name of a track selects all its regions.
+- The metronome is on when its button is filled, not when only its outline has a colour. **While it is on, its click gets into an export.**
+- Several channels of the mixer can be selected at once. An effect that you add then goes into all of them.
+
+## Set up a project
+
+Which file to use, and whom not to give the project to, is in [Begin a song](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#set-up).
+
+1. Choose `Empty Project`, or a [template](#make-a-template). Set tempo, sample rate, and the audio input and output that the project names under `Details`.
+2. Save it under its name at once.
+3. Import the original. When its sample rate differs from that of the project, Logic Pro asks: choose `Convert File` and keep the project as it is.
+4. Set the key in the display.
+
+**Before you make a new project for a trial, tell the user that they will have to press `Delete` once at the end.** Closing a project that was never saved asks whether to keep it.
+
+## Shift the start
+
+Select the original and its stems, and set `Delay` in the region inspector to minus the empty time before the first strong beat. `Delay` counts ticks, 960 per beat: `ticks = seconds × tempo ÷ 60 × 960`. The picture does not move, the sound does. Leave `Delay` at 0 for the guide and for all parts of your own.
+
+In the background, drag the number up or down, then read it: large steps first, short ones to finish.
+
+## Split a song
+
+1. Select the original and choose `Functions` → `Stem Splitter…`. Take `Vocals`, `Drums`, `Bass`, `Guitar`, `Piano`, `Other`, then `Apply`. It takes about a minute and works on this Mac.
+2. The stems arrive in one folder, and the original is muted.
+3. Set `Delay` of the stems ([above](#shift-the-start)).
+4. For single drums, select the drum stem and split it again with the preset `Drums (Individual Kit Pieces)`. `Delay` is back at 0: set it again.
+
+## Turn sound into notes
+
+**Voice and bass, one note at a time: `Flex Pitch`.**
+
+1. Double-click the region so that the audio editor opens below.
+2. Press the Flex button of the editor and choose `Turn on Flex`. The analysis takes some seconds.
+3. Choose `Flex Pitch` in the list of modes.
+4. In the editor choose `Edit` → `Create MIDI Track from Flex Pitch Data`. A new track holds the notes.
+5. Select the region and [export it](#export-the-notes) with `Selection as MIDI File…`.
+
+The draft has more notes than the lyrics have sounds, because the voice slides. It is late by the `Delay` that you set.
+
+**Drums: one kit piece at a time.**
+
+1. Select the track of the kit piece and choose `Track` → `Replace or Double Drum Track…`.
+2. Set `Mode` to `Doubling`. Set `Instrument` to the entry for other sounds: the named ones may ask to download content. Begin with a `Relative Threshold` near −24 dB.
+3. Export the notes, and correct them with [Drums](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/drums.md). MIDI made this way is late by the same time as the sound it came from.
+
+**Chords: names only.** Right-click the region of the original and choose `Analyze Chords`. The chord track then shows a name for each bar. In sections where the harmony changes its pattern, some names are wrong. Which notes sound, where, and in how many instruments has to be measured ([Chords](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md)).
+
+## Put notes or sound in
+
+### A MIDI file
+
+1. Prepare the file: one silent event at the beginning of bar 1 of each track (controller 3, value 0), and the tracks in the order of the target tracks. One file for several tracks: drop it on the top one.
+2. Make the target tracks: `Track` → `New Tracks…` → `Software Instrument`, with the number you need. When you replace notes, read that the old ones are deleted before you drag.
+3. Put the playhead on bar 1. Drag the file from the browser on the right to the line of bar 1 on the first target track, with two points. Sometimes nothing happens, more often while the user is at work. Look, then try once more. Do not send two in one batch.
+4. A small window may ask about the tempo of the file, sometimes on another display. Look for it with `app_list_windows` about three seconds later, and press `No`.
+5. **Read the bar in which the regions begin.** A file can land in another bar. Then undo and import again. Do not save before you see the new notes.
+6. `File` → `Import` → `MIDI File…` works too, but puts the notes on silent `GM Device` tracks. Cut them region by region, choose the target track and use `Paste at Original Position`. Delete the empty `GM Device` tracks.
+7. Export all MIDI and compare it with your file. `general` is the [folder of the general skill](../SKILL.md#scripts):
+
+   ```bash
+   general="FOLDER OF THE GENERAL SKILL"
+   python3 "$general/scripts/same_midi.py" exported.mid mine.mid
+   ```
+
+**One note:** select it in the event list by place and pitch, and delete it. For its velocity, drag the number in the column `Val` up or down.
+
+### A sound
+
+**From bar 1:** select the track above, `Track` → `New Audio Track`, find the file under `All Files` in the browser, and drag its name to bar 1. Logic Pro copies it into the project (`Media/Audio Files/`). Before you delete the file outside, compare the sound of both (`same_sound.py --print A B`, a [script of the general skill](../SKILL.md#scripts)), save, and see `used` in [`project_audio.py`](#remove-unused-sound).
+
+Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
+
+## Save and go back
+
+- Save, and make one copy of the project, before long work and before you delete a lot. Logic Pro keeps up to ten earlier saves (`File` → `Revert to`; not verified on screen). They hold no audio.
+- `Save` cannot be pressed: usually another window is selected. Click a track name and try again.
+- The time of `Alternatives/000/ProjectData` inside the project tells whether it was saved. After `cmd+s` that file can be gone for some seconds. Wait until it is back:
+
+  ```bash
+  f=project.logicx/Alternatives/000/ProjectData; until [ -f "$f" ]; do sleep 1; done; stat -f %Sm "$f"
+  ```
+
+- **Undo:** choose the item in `Edit` by its full name, such as `Undo Bounce Track in Place`. When the name does not show, click a track name or wait some seconds. Do not press an undo whose name you cannot read. A fader does not appear in the undo list.
+- **A copy** takes almost no room: `cp -cR project.logicx /path/to/temporary/copy.logicx`. When you open a copy, or an older state, and Logic Pro asks whether to open an auto-saved version, read the two times in the window. Take your own save when it is newer.
+- Close a copy that was only for a trial with `Don’t Save`.
+- Quit from the menu. See that it has ended: `pgrep -lf "Logic Pro.app/Contents/MacOS"`.
+
+## Copy a track
+
+- **With its notes:** `Track` → `Other` → `New Track with Duplicate Settings and Content`. One track at a time: with many selected, it copies only one.
+- **Without notes:** `Track` → `Other` → `New Track with Duplicate Settings`.
+- **Name it:** click the name, `Track` → `Rename Track`, `app_type` with `mode: replace`, then **click the name of another track**. That confirms it. When the regions have the right names: select all regions, `Functions` → `Name Tracks by Region/Cell Name`; `Color Tracks by Region/Cell Color` does the same for colours.
+- **Move it:** drag from the icon of one row to the icon of another. Upwards it lands above the target, downwards below it. After each move the rows between shift by one.
+- **Delete it:** select it, read its name, then `Track` → `Delete Track`. Afterwards the next track is selected.
+
+## Group tracks
+
+A `Track Stack` is a folder that holds several tracks in one row.
+
+- Select all of them in the mixer, `Track` → `Create Track Stack…` → `Folder Stack` → `Create`. Name it.
+- Do not make a folder of one track and drag the others in later: that does not work in the background.
+- `Flatten Stack` takes a folder apart and keeps the tracks.
+- **`Folder Stack`, not `Summing Stack`:** the second changes the output of the tracks.
+- When +6 dB on a fader are not enough: `Create Track Stack…` → `Summing Stack` on that one row gives a second fader. Take `M` off inside. Hand this over without saving, and undo it afterwards step by step with `Edit`. `Flatten Stack` would leave the output of the rows on a bus.
+
+## Switch between rows
+
+What becomes a row, what to check and what to write for the user is in [Prepare a listening comparison](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#prepare-a-listening-comparison).
+
+1. Take a screenshot of the present state and save: cycle and its range, faders, `S`, `M`.
+2. Add the rows, next to each other. Add an empty track for the original just above them and [drag the sound in](#a-sound); leave the old row of the original muted.
+   - **When only the pitch of notes differs**, add no sound. Select the present row, [copy it](#copy-a-track) without notes, name the new row, and put a MIDI file with the other pitches at bar 1. Bounce it and measure pitch and level before you hand over.
+3. Put tracks that belong to one row into a [folder](#group-tracks).
+4. Make start and level equal. For empty time at the beginning of the original, lower [`Delay`](#shift-the-start). Then measure and move only the faders of the rows that you added. For a folder, move the faders of the tracks inside by the same amount.
+   - Do this before you set `S`: undoing a bounce can take `S` away. Delete the `_bip.wav` afterwards.
+   - To play a row on one side, drag its pan knob. The further it is turned, the softer it sounds at the same fader: measure again.
+5. [Hide](#hide-rows) what is not needed, and make the rows high and wide enough to see the waves.
+6. Make a [cycle](#loop-a-range).
+7. Select one track only. With many selected, one `S` goes to all.
+8. Try the switch without sound: mute `Stereo Out`, play, press `S` in turns, stop, unmute.
+   - Pressing play while it plays starts again from the beginning of the range: use stop.
+   - A row that plays has a green meter; regions of a silent row are grey. An open folder shows neither: look at the rows inside. A closed folder can stay dark although it plays.
+   - A meter takes some seconds to fall. The number above it stays.
+9. Set `S` on the first row only, see that `Stereo Out` is not muted, and save.
+
+### What to tell the user
+
+- **What to press.** Space starts; the row with `S` plays first. To change, hold `Option` and click the `S` that is not yellow yet: the other `S` go off. The same click on a yellow `S` turns all off (this is in the [help of Apple](https://support.apple.com/guide/logicpro/mute-and-solo-channel-strips-lgcpbc21a09d/mac); not verified here).
+- **How to see it.** The row with the yellow `S` plays. A green meter moves in it, or in the rows inside its folder.
+- **With no `S` at all, hidden rows play too.** Hiding does not mute.
+
+**Inside the backing** no `S` is set, and `new sound` and `original` have `M`:
+
+- Space starts the backing with `sound now`. No row should have a yellow `S`.
+- Press `M` on `sound now` and take `M` off `new sound` to hear the new one; the other way round to go back. `M` is on when the button is filled.
+- For the original, press only its `S`. Press it again to return to the backing. While `S` is on, the `M` of that row goes off by itself and other `M` letters blink. Both are right; do not touch `M`.
+
+A muted row plays as soon as it gets `S`. Its `M` returns when `S` goes off. **Pressing `M` after that takes the mute away.**
+
+**A guide with the song:** the folder that `Stem Splitter…` made serves as the song without the voice. Solo the folder, mute the voice inside, and solo the guide too, without taking its `M` off. Tell the user to leave the `S` of the folder on, and to press only the `S` of the guide, without `Option`, to hear the song with and without it. A new part over a finished backing is switched in the same way: the `S` of the backing stays on.
+
+### Afterwards
+
+**Put everything back after the answer.** Without `S`, old and new sound play together, and an original left in its row gets into the next export.
+
+- Take off all `S` and the cycle.
+- Delete the row of the original **that you added**. The older, muted row of the original stays.
+- New sound not chosen: delete the rows that you added, see that the present sound is not muted, and [remove the audio from the project](#remove-unused-sound). In a folder, delete the added tracks one by one; the folder goes with the last one. Whether deleting the row of the folder deletes the tracks inside is not verified. When an older track lies in it, take the folder apart with `Flatten Stack` first.
+- New sound chosen: unmute it, **mute the old track and keep it**. When the new sound covers only the bars that were heard, replace it by one for the whole song first. When both folders hold a copy of another drum, do not mute the whole old folder, or that drum is gone: mute only the replaced track in it, and delete the copy in the new folder.
+- Give the rows names that tell the part. Then search all scripts and check lists for the old name.
+- Leave the fader of an accepted row as it was heard.
+- `Track` → `Unhide All Tracks`, and set height and width back.
+
+## Loop a range
+
+With about 36 bars on the screen, drag over the upper half of the ruler from the first line to the last, and read both bars. When you see the whole song, a drag can be off by a bar. To move one end, take it just inside the yellow range. When the range is grey (cycle off), draw a new one.
+
+## Hide rows
+
+- Open the folder in the mixer, select all channels to keep with their contents, `Track` → `Hide Unselected Tracks`. When the folder is closed, its contents disappear too.
+- `Track` → `Hide/Show Selected Tracks` hides the selected ones. See that they are muted first, because afterwards you cannot.
+- `Track` → `Unhide All Tracks` brings them back.
+
+## Bounce one track
+
+`File` → `Bounce` → `Track in Place…` makes one track into sound and needs no save window. While you try sounds, use it for one track at a time.
+
+1. Save first. Muted tracks give no sound: take `M` off while you measure.
+2. Click the name of the track, `Track in Place…`, `OK`.
+3. **The sound already holds the fader and the pan of its track, but not the level of `Stereo Out`.** Note the fader before you measure, and add the result to it. To compare a bounced track with a file from the whole project, add the dB of `Stereo Out` to the bounced one. If you forget it, no error appears.
+4. **Do not choose the file by its name.** The first is `NAME_bip.wav`. While that one is there, the next becomes `NAME_bip_1.wav`, and you measure the old sound again. The script waits for the new one and copies it. Run `start` once before the first bounce, and `take` after each `OK`.
+
+   ```bash
+   python3 scripts/take_bounce.py start song.logicx
+   python3 scripts/take_bounce.py take song.logicx chord=trial/chord-2.wav
+   ```
+
+5. Undo, so that the notes come back. Do not save before that. Then look at the knobs of the instrument, not only at the name of its setting: undoing can bring back the setting that was loaded before, while the screen shows the new name. Load the right one again if needed ([how](instruments.md#save-a-setting)), and save.
+6. `_bip.wav` stays after the undo. Delete what you have copied, every time.
+7. For several tracks, do the first one step by step. Read the name in the small window before `OK`, and read the rows again after the undo: the list can move by one row. Then send the rest in one go. Choose the undo by its full name, so that nothing else is undone when a bounce did not happen.
+
+**All tracks at once:** save, then `File` → `Bounce` → `And Replace All Tracks…` → `OK`. Copy the new files, then undo. **Do not save before the undo**, or the project keeps sound in place of all notes. Save again afterwards, compare the settings in their windows, and delete the new files from the project.
+
+## Export the parts
+
+There are two kinds with different contents.
+
+| | `N Regions as Audio Files…` | `N Tracks as Audio Files…` |
+|---|---|---|
+| Begins | where the region begins: needs `@` with a negative value | all at bar 1 |
+| Fader and pan | not in it | in it with `Include Volume/Pan Automation` |
+
+- **Tracks:** select them, then `File` → `Export` → `N Tracks as Audio Files…`. Switch on `Include Audio Tail` and `Include Volume/Pan Automation`, switch off `Normalize`, choose 24-bit, and empty the `Custom` field of the file name.
+- **Regions:** read the number of selected regions in the inspector (`N selected`). The number in the menu item can be wrong for regions.
+- After a restart, folder, file name and file type are back at their first values. The windows remember the last values otherwise. Read them every time.
+
+## Export the whole song
+
+Take away the selection of regions first, then `File` → `Bounce` → `Project or Section…`.
+
+| Field | Choose | Watch out |
+|---|---|---|
+| File type | WAVE | the first value is AIFF |
+| Bit depth, sample rate | 24-bit, the rate of the project | |
+| Normalize | off | it is on at first and changes the level |
+| Start, end | bar 1, and a bar after the last sound has died away. The same for all files | they follow the selected region. Read them every time |
+
+## Export the notes
+
+- One region: `File` → `Export` → `Selection as MIDI File…`. All: `All MIDI Tracks as MIDI File…`.
+- **It leaves muted tracks out without a word.**
+- It fills a short way from one pitch bend to the next with steps. `same_midi.py` of the general skill does not count that as a difference.
+- Whether the file holds the value of `Transpose` is not verified.
+
+## Set fader and pan
+
+- The numbers of volume and pan can be typed after a double click, once the field shows a blue frame. Without the frame, the characters work as shortcuts and can start a recording. The Return that confirms the number needs the full screen.
+- In the background, drag pan up or down, then read it.
+- A fader does not appear in the undo list. Read the name of the channel and write down the number before you drag. It ends at +6 dB.
+- **The pan knob goes from −64 to +63 and makes only the other side softer.** `mix_parts.py` of the general skill calculates this kind, the one that a stereo track gets at first; other kinds are not verified.
+- The level of the whole is the fader of `Stereo Out`.
+
+## Fade the whole song
+
+Put the fade into the volume of `Stereo Out`. Background tools are enough.
+
+1. When the fade is also calculated for the finished file, write its shape down first: the dB at the start, at the end and at three or four places between.
+2. `Mix` → `Create Track Automation` → `Create Volume Fade-Out on Main Output`. A row `Stereo Out` appears with a line. Its length cannot be chosen. If it fits, you are done.
+3. Otherwise remove the points of this row with `Mix` → `Delete Automation`. Which of the entries in there leaves the other tracks alone is not verified; `Delete All Track Automation` does not. **Do not drag points**: with the wrong tool in hand, a drag deletes them.
+4. Show only the last bars. See that the row `Stereo Out` is selected.
+5. For each point: press in the lower half of the ruler, drag the fader of `Stereo Out`, read the number, `Mix` → `Create Track Automation` → `Create 1 Automation Point for Visible Parameter`. The fader moves further the lower it stands.
+6. Move the playhead between points and compare with your table.
+7. Hide the automation, play the end, look at the meter, save.
+
+From now on the fader of `Stereo Out` follows the line: to change the level, change the points. An export of the whole song holds the fade. A backing added from parts does not, so it needs the same shape by calculation. Never apply both.
+
+## Transpose the notes
+
+Select the regions and type the number of semitones into `Transpose` of the region inspector: double-click, type, Return. This needs the full screen. Read the number of selected regions. Afterwards the names of the regions show the change, for example `(-2)`. Do not stop there: [measure](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/key.md#measure-the-change).
+
+## Remove unused sound
+
+A deleted track leaves its audio inside the project, on the disk and in its list. This script reads the property list of the saved project and tells which file is used. With `--delete` it only says whether these files may go; it deletes nothing.
+
+```bash
+python3 scripts/project_audio.py project.logicx
+python3 scripts/project_audio.py project.logicx --delete old-part.wav
+```
+
+1. Decide what may go ([rule](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small)). When you keep a sound outside, compare both with `same_sound.py --print` of the general skill. Save, and make one copy of the project: its own backups hold no audio, so a wrong file comes back only from this copy.
+2. **Delete the region first, then the empty track.** Click the track name, read which regions are selected, `Edit` → `Delete`, look, `Track` → `Delete Track`. Afterwards the next track is selected: read its name before you go on.
+3. Save and run the script. Go on with files that are `unused, still registered`. `used` means that another track needs it.
+4. Open the browser on the right, press `Project`, and widen the column of the names. **Select the row by dragging its name by 1 to the right.** `app_click` often only colours it, and the next `Delete` then hits the tracks. Press the upper of the two rows of a file, the one whose name ends in `wav`. The list moves: read the name again.
+5. **Before `Edit` → `Delete`, see that it will act on the browser.** The inspector must say `Region Defaults`. If it shows a region, press the row in the browser again. If that does not help, add an empty audio track: then no region is selected, and a delete that misses takes only this track. When `Edit` lists `Repeat` or `Split`, it acts on the tracks. Take a screenshot after each file.
+6. Save, run the script with `--delete` and all names. On 0, delete exactly these files from `Media/Audio Files/`, by name. Run it again: no `MISSING`.
+7. The copy of the project still holds the old sound, so no space is free yet. Make a new copy, see that it is the same, and ask before you delete the old one.
+
+## Tidy the project
+
+Delete old and trial tracks, and set order, colours, names, icons and hidden rows. Background tools are enough, except for the pictures of the icons. When to offer it is in [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#tidy-the-project).
+
+1. Save, make one copy of the project, and take screenshots of the mixer with all tracks that stay: name, `M`, `S`, fader, pan, instrument, effects.
+2. **Write the list of tracks to keep first:** those in the export, the guides, the original for comparisons. `M` alone does not decide: kept rows can be muted.
+3. **Delete.** First remove the regions of the rows that go, and only of those, from the bottom to the top: click the name, `Edit` → `Delete`. Rows stay in place, so one screen can go in one batch. Read the names in the answers, and see in a screenshot that only these regions are gone. `is disabled` in an answer means that nothing was deleted. Then select a track that stays, and press `Track` → `Delete Unused Tracks` once. **It deletes every track without a region, selected or not**, also one that you have not filled yet. When such a track has to stay, use `Track` → `Delete Track` for each of the others instead. Remove the audio as [above](#remove-unused-sound), from step 3 on.
+4. **Order.** Put the same kind of instrument together. Colour and folder then take one step each.
+5. **Colour.** Select the tracks in the mixer, `Track` → `Assign Track Color…`, and drag on the colour by 4 to the right. A click changes nothing.
+6. **Folders.** `Folder Stack`, not `Summing Stack` ([why](#group-tracks)).
+7. **Icons.** Decide on the pictures before you take the screen. Then right-click the icon of a track and press the kind on the left and the picture on the right. With several tracks selected, all get it. Send `app_release` for the app first if you used background tools on it. One-colour pictures take the colour of the track.
+8. **Hide.** See that the tracks are muted, then [hide them](#hide-rows).
+9. Save, and compare the tracks that stayed with the screenshots of step 1. Undo what changed. Then bounce the tracks that you moved or renamed and compare them with their accepted sound (`same_as_trial.py` of the general skill). No script compares two projects. Read the list of tracks that are gone as well.
+10. After renaming, search scripts, check lists and notes for the old names and run the checks once. Delete the screenshots and the bounced files.
+
+## Make a template
+
+Names, order, folders, colours and icons of a finished song make a template for the next one. Do it when the user asks. The song itself is not touched: work on a copy.
+
+**Do not take instruments out of the copy one by one.** Channels that no track uses keep the old instrument, and the next new track may get it. Empty the copy, then import only the frame from the song.
+
+1. **Copy.** Save the song and close it. Then open the copy, and see its name in the title.
+
+   ```bash
+   cp -c song.logicx/Alternatives/000/ProjectData /path/to/temporary/before
+   cp -c -R song.logicx /path/to/temporary/frame.logicx
+   ```
+
+   The first file is there to see in step 10 that the song has not changed.
+2. **Empty it.** `Track` → `Unhide All Tracks`. `Edit` → `Select` → `All`, look, `Edit` → `Delete`. `Track` → `Delete Unused Tracks`; the selected row and `Stereo Out` stay. In the browser under `Project`, select one file as [above](#remove-unused-sound), then all, and delete them.
+3. **Import the frame.** Under `All Files`, select the song (do not open it) and press `Import…`. Mark `I/O` for the tracks to keep and `Automation` for the folders, each with a drag of 1 to the right, then `Add`. Names, icons, colours, folders and mutes come along; instruments, effects and regions do not. **`I/O` brings fader and pan too.** Delete the row that was left from step 2.
+4. **Names.** Open the folders, see in the channel that no row has an instrument, effect or send, and take words of the old song out of the names.
+5. **Values.** `Mix` → `Delete Automation` → `Delete All Track Automation`. Unfold all folders, and set every fader to 0.0 and every pan to the middle.
+6. **History.** `Edit` → `Delete Undo History` → `Delete`, save, and close. The history holds the settings of the old song. Then, inside the copy only (read the path before you press Return):
+
+   ```bash
+   rm -r "/path/to/temporary/frame.logicx/Media" "/path/to/temporary/frame.logicx/Alternatives/000/Project File Backups"
+   plutil -remove ExternalRecordPath "/path/to/temporary/frame.logicx/Resources/ProjectInformation.plist"
+   ```
+
+   `ExternalRecordPath` is the folder for recordings. It still points into the old song.
+7. **Check.** No script looks into an empty project. Open the copy again, unfold and unhide everything, and see in the mixer: no instrument, effect or send, every fader at 0.0, every pan in the middle, nothing on `M` and `S` that should not be there. See that there are no regions, that `Edit` → `Undo History` is empty, and that the browser lists no sound under `Project`. Read the names of the tracks for words of the old song.
+8. **Put it in place** with `cp -R` into `~/Music/Audio Music Apps/Project Templates/`.
+9. **Try it.** `File` → `New from Template…` → `My Templates` → `Choose`. See all rows, and `Project` as the folder under `File` → `Project Settings` → `Recording…`. Close it without a change. If a window asks whether to save, the user presses `Delete`. Remove the empty `Autosave` folder that may be inside the template now (`rmdir`).
+10. **See that the song has not changed** before you open it again. Delete copy and `before` only when this prints `same`:
+
+    ```bash
+    cmp song.logicx/Alternatives/000/ProjectData /path/to/temporary/before && echo same
+    ```
+
+**Begin a song with it:** choose it under `My Templates`, set tempo, key, metre and sample rate below (they show the values of the old song; changing them there is not verified), press `Choose`, and save under a new name at once. Delete rows one by one with `Delete Track`. `Delete Unused Tracks` would remove all empty rows.

@@ -1,0 +1,50 @@
+"""Scripts that compare the tone of a part with the original, with an accepted trial, or with the sound before"""
+import made
+from made import BASS, CHORD, LEAD, SONG, again, louder, midi, noise, play, strike, write
+
+
+class Tone(made.Case):
+    """tone_compare, same_as_trial, new_sound, guide_sound, harmony_level, echo_sides, sound_shape"""
+    @classmethod
+    def make(cls):
+        d = cls.d; harmony = [(s, l, p - 5) for s, l, p in LEAD]; source = [(4 * b, .5, 60) for b in range(16)]; midi(d / "song.mid", {**SONG, "harmony": harmony, "ping": source})
+        write(d / "lead.wav", play(LEAD)); write(d / "dull.wav", play(LEAD, .25, overtones=1)); write(d / "soft.wav", play(LEAD, .1)); write(d / "octave.wav", play(LEAD, shift=-12)); write(d / "dies.wav", play(LEAD, fall=60))
+        write(d / "uneven.wav", play(LEAD, change={k: -8 for k in range(64) if k % 16 in (3, 4, 10, 11, 12, 13)})); write(d / "harmony.wav", play(harmony)); write(d / "harmony-soft.wav", play(harmony, .08))
+        echo = lambda left, right: play([(s + .75, l, p) for s, l, p in source], left, right)
+        write(d / "echo.wav", play(source) + echo(.08, .01)); write(d / "echo-other-side.wav", play(source) + echo(.01, .08)); write(d / "dry.wav", play(source)); write(d / "few.wav", play(LEAD[:3]), seconds=2)
+        crash = [(0, 1, 49), (16, 1, 49), (32, 1, 49), (48, 1, 49)]; write(d / "crash.wav", strike(crash, noise(6, 10, 0, 9))); write(d / "crash-cut.wav", strike(crash, noise(1, 10, 0, 9)))
+
+    def pair(self, status, script, trial, **says): return self.expect(status, script, self.d / "lead.wav", self.d / trial, "--midi", self.d / "song.mid", "--track", "lead", "--bpm", 120, **says)
+    def test_tone_compare_equal(self): self.pair(0, "tone_compare.py", "lead.wav")
+    def test_tone_compare_overtones_are_missing(self): self.pair(1, "tone_compare.py", "dull.wav", says="*")
+    def test_tone_compare_no_such_file(self): self.pair(2, "tone_compare.py", "none.wav")
+    def test_same_as_trial_equal(self): self.pair(0, "same_as_trial.py", "lead.wav")
+    def test_same_as_trial_softer(self): self.pair(1, "same_as_trial.py", "soft.wav", says="*")
+    def test_same_as_trial_no_such_file(self): self.pair(2, "same_as_trial.py", "none.wav")
+
+    def new(self, status, sound, **says): return self.expect(status, "new_sound.py", self.d / "song.mid", f"lead={self.d / 'lead.wav'},{self.d / sound}", "--bpm", 120, **says)
+    def test_new_sound_plays_the_same(self): self.new(0, "soft.wav")
+    def test_new_sound_an_octave_too_low(self): self.new(1, "octave.wav", says="octave")
+    def test_new_sound_no_such_file(self): self.new(2, "none.wav")
+
+    def guide(self, status, sound, **says): return self.expect(status, "guide_sound.py", self.d / "song.mid", f"lead={self.d / sound}", "--bpm", 120, **says)
+    def test_guide_sound_even(self): self.guide(0, "lead.wav")
+    def test_guide_sound_high_and_low_notes_differ(self): self.guide(1, "uneven.wav", says="*")
+    def test_guide_sound_no_such_file(self): self.guide(2, "none.wav")
+
+    def harmony(self, status, sound, **says): return self.expect(status, "harmony_level.py", self.d / "song.mid", f"harmony={self.d / sound}", f"lead={self.d / 'lead.wav'}", "--bpm", 120, **says)
+    def test_harmony_level_as_loud(self): self.harmony(0, "harmony.wav")
+    def test_harmony_level_too_soft(self): self.harmony(1, "harmony-soft.wav")
+    def test_harmony_level_no_such_file(self): self.harmony(2, "none.wav")
+
+    def echo(self, status, *files, **says): return self.expect(status, "echo_sides.py", self.d / "song.mid", *(self.d / f for f in files), "--track", "ping", "--with", "none", "--bpm", 120, "--gaps", 8, **says)
+    def test_echo_sides_found(self): self.echo(0, "echo.wav", says="3 later left")
+    def test_echo_sides_none(self): self.echo(1, "dry.wav", says="none found")
+    def test_echo_sides_the_same_in_the_trial(self): self.echo(0, "echo.wav", "echo.wav")
+    def test_echo_sides_on_the_other_side(self): self.echo(1, "echo.wav", "echo-other-side.wav")
+    def test_echo_sides_no_such_file(self): self.echo(2, "none.wav")
+
+    def shape(self, status, sound, **says): return self.expect(status, "sound_shape.py", f"crash={self.d / 'crash.wav'},{self.d / sound}", "--bpm", 120, **says)
+    def test_sound_shape_equal(self): self.shape(0, "crash.wav", says="0 move")
+    def test_sound_shape_cut_off(self): self.shape(1, "crash-cut.wav", says="weaker")
+    def test_sound_shape_no_such_file(self): self.shape(2, "none.wav")

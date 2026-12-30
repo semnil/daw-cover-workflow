@@ -1,0 +1,17 @@
+{
+  "name": "daw-cover-workflow",
+  "description": "Rebuild the backing track and the guide melody of an existing song in a DAW: order of the work, scripts that measure sound and MIDI, listening comparisons",
+  "author": {
+    "name": "semnil"
+  },
+  "homepage": "https://github.com/semnil/daw-cover-workflow",
+  "repository": "https://github.com/semnil/daw-cover-workflow",
+  "license": "MIT",
+  "keywords": [
+    "daw",
+    "cover-song",
+    "backing-track",
+    "midi",
+    "music-production"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "daw-cover-workflow-for-logic-pro",
+  "description": "The Logic Pro part of the DAW cover workflow: where each operation is, what to watch out for. Installs the plugin daw-cover-workflow with it",
+  "author": {
+    "name": "semnil"
+  },
+  "homepage": "https://github.com/semnil/daw-cover-workflow/tree/main/daws/logic-pro",
+  "repository": "https://github.com/semnil/daw-cover-workflow",
+  "license": "MIT",
+  "keywords": [
+    "logic-pro",
+    "daw",
+    "cover-song",
+    "backing-track",
+    "midi"
+  ],
+  "dependencies": [
+    "daw-cover-workflow"
+  ]
+}

@@ -1,0 +1,83 @@
+# Logic Pro: instruments and effects
+
+The headings have the names and the order of [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#sounds). All other operations are in [operations.md](operations.md), with the language of the names used here. **Read [screen.md](screen.md) before you touch anything.** How the commands are written is in [Scripts](../SKILL.md#scripts).
+
+Contents: [Change an instrument](#change-an-instrument) · [Save a setting](#save-a-setting) · [Load a sound library](#load-a-sound-library) · [Play short sounds from keys](#play-short-sounds-from-keys) · [Add an effect](#add-an-effect) · [Delay left and right](#delay-left-and-right) · [List the sounds there are](#list-the-sounds-there-are)
+
+## Change an instrument
+
+Take a patch that came with Logic Pro, change only the values that do not fit, and [save the result](#save-a-setting) as a setting of your own.
+
+1. Select the track, then `Library` → `Plug-in Presets` → folder → name. Read the name in the answer: the list scrolls by itself. The list inside the `Sampler` window cannot be used in the background.
+2. **Look at the channel.** Loading a patch can bring a send to a bus and a pan along. Take out what is not wanted. Loading can also rename the track, so find it by its number too.
+3. Open the window of the instrument and change one value at a time.
+
+- **A single wave in ES2:** switch the others off, and see on the screen that their numbers are grey. Moving the balance to one end leaves some of the others in.
+- More overtones in ES2: `drive`.
+- Detuned voices are called `Unison` and `Detune`, moving pitch `Pitch Mod`.
+
+## Save a setting
+
+1. Open the window of the instrument, then its `Settings` pop-up menu → `Save Setting As`, and give a new name. Do the same for each effect that belongs to the sound. `Save Setting` without `As` writes over the old one. Then save the project.
+2. **`Compare`** in the window switches between the present knobs and what was last saved with the project. It does not tell whether the setting under its name is the same: load it and compare the sound ([how](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/tone.md#keep-the-settings-of-an-accepted-sound)).
+3. **Load.** To load a setting that is selected already, press next and then previous in the window, or choose another one first in the browser: pressing the selected row again loads nothing. In the background: previous, then next, in the open window. **This does not work for `Sampler`: [use a new name](#play-short-sounds-from-keys).**
+
+## Load a sound library
+
+Kontakt was tried. Inside its window, background tools can press the filters and the pictures of the products, but not double-click, scroll or drag. Playing Kontakt from a program without a window gave no sound.
+
+1. Decide the way of playing first. Low keys often switch it, for example open or muted strings. Look them up in the manual and put that key before the notes in the MIDI. When you are not sure, measure all bars with both.
+2. In the background: put Kontakt on a track, put the notes in, open the window, set the filters.
+3. Wait until the number of presets stops growing. While it grows, the rows move.
+4. Ask for the full screen. Press the product, double-click the instrument, and wait until the progress window is gone.
+5. Close welcome windows. Switch off effects and doubling that you do not want. Their place differs from product to product.
+6. For the next one, copy the track with its notes, name it at once, and double-click another instrument in the library: it replaces the first one. Look at the name in the list of instruments on the left. Its effects are back at their first state.
+7. Give the screen back. Bounce in the background, once the memory number has stopped growing.
+
+## Play short sounds from keys
+
+Single hits go into `Sampler` and are played by MIDI notes. The order of the work and the measuring are in [Short sounds in a sampler](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/tone.md#short-sounds-in-a-sampler).
+
+1. **Make an instrument** by dragging the sounds into the `Sampler` window (not verified): one sound per key, played to its end whatever the length of the note. Put it under `~/Music/Audio Music Apps/Sampler Instruments/`. Do not move the sounds afterwards.
+2. **Save a changed instrument under a new name.** Logic Pro remembers what it loaded, and the old contents can come back. Whether the new version plays is measured.
+3. **Make an empty track for the notes** from a `Sampler` track without effects: [copy it](operations.md#copy-a-track) without notes.
+4. **`Sampler` does not lower soft notes as far as their number says.** Put the same sound on several ranges of velocity, each lower range with a lower volume. Volumes go in steps of 1 dB, so about half a dB stays. A range can only lower: when your own curve falls less steeply than that of `Sampler`, soft notes stay too soft (calculated; not verified in Logic Pro).
+
+**A row can become much softer by itself**, also after it has passed.
+
+- **See it:** play a few bars and stop, select the row, and read the number on the right above its fader (the peak). Compare with `max_volume` of the same seconds of the accepted sound (`ffmpeg -t SECONDS -i FILE.flac -af volumedetect -f null -`). Stop before the next hit begins. More than 0.5 dB: measure all hits with `same_hits.py` of the general skill.
+- **Cause:** `Sampler` remembers a MIDI volume (controller 7) that came from outside. Neither the fader nor the window shows it. Whether other instruments do the same is not verified.
+- **Sign:** the same wave, the same dB off at every strength, and an unchanged fader.
+- **Correct:** select the row and send controller 7 with 127 to the MIDI input of Logic Pro. Whether it reaches other rows too is not verified: measure them afterwards. Or make a new track from a row with the same setting that plays correctly, put the notes in, copy name, fader and pan, and mute the old one. Loading the setting again does not help.
+
+## Add an effect
+
+The slot `Audio FX` answers `cannotComplete`, but its list opens. Take a screenshot, type the name into the search field, address the field by its number, and press the entry. The entries move after each use. The slot named `EQ` adds a `Channel EQ` with one click.
+
+| What | Where |
+|---|---|
+| Equalizer | `Channel EQ`. The `Gain` slider on its right moves everything |
+| Widen one band | `Imaging` → `Stereo Spread`. This effect is in a region export; fader and pan are not |
+| Invert one side | `Phase Invert` in the `Gain` effect, for the right channel only |
+
+## Delay left and right
+
+A delay that answers left and right in turns can be made with one `Stereo Delay`. The names are those of its window; the values are to be measured afterwards. Making it by hand in the window is not verified.
+
+| Control | Value |
+|---|---|
+| `Input` | on the left `Left`, on the right `Off`. With both on, the two sides answer together |
+| `Tempo Sync` | on |
+| `Note`, `Deviation` | the same on both sides, so that the distance is the one that you measured |
+| `Feedback` | 0 on both sides |
+| `Crossfeed Left to Right`, `Crossfeed Right to Left` | the same: the loss from answer to answer (71 is 3 dB) |
+| `Output Mix` | the same on both sides: the level of the first answer. At m it is `20 × log10(m ÷ (100 − m))` dB against the source. Take the first value from this formula, then measure |
+
+- **`Output Mix` makes the source softer**, by `20 × log10(1 − m ÷ 100)` dB (−3.7 dB at 35). Give it back with the `Gain` slider of a `Channel EQ` behind the delay. Calculate it beforehand to save one bounce.
+- When the same sound plays on two tracks, left and right, both get the same delay.
+
+## List the sounds there are
+
+```bash
+ls /Applications /Library/Audio/Plug-Ins/Components "/Library/Application Support/Logic" "/Library/Audio/Apple Loops/Apple" ~/Music/"Logic Pro Library.bundle" /Volumes
+```

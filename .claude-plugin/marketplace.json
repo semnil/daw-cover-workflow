@@ -1,0 +1,19 @@
+{
+  "name": "daw-cover-workflow",
+  "description": "Rebuild the backing track and the guide melody of an existing song in a DAW: order of the work, scripts that measure sound and MIDI, listening comparisons",
+  "owner": {
+    "name": "semnil"
+  },
+  "plugins": [
+    {
+      "name": "daw-cover-workflow",
+      "source": "./",
+      "description": "Rebuild the backing track and the guide melody of an existing song in a DAW: order of the work, scripts that measure sound and MIDI, listening comparisons"
+    },
+    {
+      "name": "daw-cover-workflow-for-logic-pro",
+      "source": "./daws/logic-pro",
+      "description": "The Logic Pro part of the DAW cover workflow: where each operation is, what to watch out for. Installs the plugin daw-cover-workflow with it"
+    }
+  ]
+}

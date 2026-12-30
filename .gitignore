@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Sound, MIDI and DAW projects stay out of this repository. The tests make their own.
+*.wav
+*.aif
+*.aiff
+*.flac
+*.mp3
+*.m4a
+*.mid
+*.logicx
+*.pst
+*.acp
+*.cst
