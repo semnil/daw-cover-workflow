@@ -26,7 +26,7 @@
 claude plugin install daw-cover-workflow-for-logic-pro --marketplace semnil/daw-cover-workflow
 ```
 
-Claude Code のセッションの中では、`claude plugin` の代わりに `/plugin` と打つ。共通のスキルを Logic Pro で使うときに、Claude Code がこのスキルも読む。
+Claude Code のセッションの中では、`claude plugin` の代わりに `/plugin` と打つ。共通のスキルを Logic Pro で使うときに、Claude Code がこのスキルも読む。後で両方を新しくするときは、`claude plugin marketplace update daw-cover-workflow`、`claude plugin update daw-cover-workflow@daw-cover-workflow`、`claude plugin update daw-cover-workflow-for-logic-pro@daw-cover-workflow` の順に実行し、Claude Code を起動し直す。
 
 ## Codex に 2 つのスキルを入れる
 
@@ -39,7 +39,7 @@ codex plugin add daw-cover-workflow-for-logic-pro@daw-cover-workflow
 codex plugin list --marketplace daw-cover-workflow
 ```
 
-最後のコマンドで両方に `installed, enabled` と出ることを確かめる。曲の作業フォルダーで Codex CLI を開き、`/skills` で `daw-cover-workflow-for-logic-pro:daw-cover-workflow-for-logic-pro` を選ぶ。最初に「画面を操作せず、共通版と Logic Pro 版の両方を読んで、それぞれの場所を教えて」と頼む。画面を操作するときは、デスクトップアプリ版の Codex で両方のスキルと画面操作の道具が使えることを確認する。
+最後のコマンドで両方に `installed, enabled` と出ることを確かめる。曲の作業フォルダーで Codex CLI を開き、`/skills` で `daw-cover-workflow-for-logic-pro:daw-cover-workflow-for-logic-pro` を選ぶ。最初に「画面を操作せず、共通版と Logic Pro 版の両方を読んで、それぞれの場所を教えて」と頼む。後で両方を新しくするときは、`codex plugin marketplace upgrade daw-cover-workflow` を実行する。画面を操作するときは、デスクトップアプリ版の Codex で両方のスキルと画面操作の道具が使えることを確認する。
 
 ## 限界
 

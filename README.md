@@ -32,7 +32,7 @@ This repository is a plugin marketplace for Claude Code and Codex. Run this in a
 claude plugin install daw-cover-workflow --marketplace semnil/daw-cover-workflow
 ```
 
-In a session of Claude Code, type `/plugin` instead of `claude plugin`. The skill is then offered in every project.
+In a session of Claude Code, type `/plugin` instead of `claude plugin`. The skill is then offered in every project. To update later, run `claude plugin marketplace update daw-cover-workflow`, then `claude plugin update daw-cover-workflow@daw-cover-workflow`, and restart Claude Code. A plugin for one DAW needs an update command of its own.
 
 ## Install the skill in Codex
 

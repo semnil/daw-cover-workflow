@@ -32,7 +32,7 @@
 claude plugin install daw-cover-workflow --marketplace semnil/daw-cover-workflow
 ```
 
-Claude Code のセッションの中では、`claude plugin` の代わりに `/plugin` と打つ。入れると、どのプロジェクトでもスキルが使える。
+Claude Code のセッションの中では、`claude plugin` の代わりに `/plugin` と打つ。入れると、どのプロジェクトでもスキルが使える。後で新しくするときは、`claude plugin marketplace update daw-cover-workflow`、`claude plugin update daw-cover-workflow@daw-cover-workflow` の順に実行し、Claude Code を起動し直す。DAW ごとのプラグインには、別に更新のコマンドが要る。
 
 ## Codex にスキルを入れる
 

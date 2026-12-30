@@ -26,7 +26,7 @@ Run this in a terminal. It installs the common skill with this one:
 claude plugin install daw-cover-workflow-for-logic-pro --marketplace semnil/daw-cover-workflow
 ```
 
-In a session of Claude Code, type `/plugin` instead of `claude plugin`. Claude Code reads this skill whenever the common one is used with Logic Pro.
+In a session of Claude Code, type `/plugin` instead of `claude plugin`. Claude Code reads this skill whenever the common one is used with Logic Pro. To update both later, run `claude plugin marketplace update daw-cover-workflow`, then `claude plugin update daw-cover-workflow@daw-cover-workflow` and `claude plugin update daw-cover-workflow-for-logic-pro@daw-cover-workflow`, and restart Claude Code.
 
 ## Install both skills in Codex
 
@@ -39,7 +39,7 @@ codex plugin add daw-cover-workflow-for-logic-pro@daw-cover-workflow
 codex plugin list --marketplace daw-cover-workflow
 ```
 
-Check that the last command shows `installed, enabled` for both plugins. Start Codex CLI in the folder for your song and use `/skills` to select `daw-cover-workflow-for-logic-pro:daw-cover-workflow-for-logic-pro`. Ask Codex to read both skills and report their paths without touching the screen. For screen control, check that desktop Codex offers both skills and Computer Use.
+Check that the last command shows `installed, enabled` for both plugins. Start Codex CLI in the folder for your song and use `/skills` to select `daw-cover-workflow-for-logic-pro:daw-cover-workflow-for-logic-pro`. Ask Codex to read both skills and report their paths without touching the screen. To update both later, run `codex plugin marketplace upgrade daw-cover-workflow`. For screen control, check that desktop Codex offers both skills and Computer Use.
 
 ## Limits
 
