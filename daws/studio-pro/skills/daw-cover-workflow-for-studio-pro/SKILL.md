@@ -41,6 +41,7 @@ The links to the general skill lead to GitHub. When it is installed, open the sa
 |---|---|
 | `Export Range` is still at the loop of another session | [Export the whole song](references/operations.md#export-the-whole-song) |
 | Exported parts hold the level of the output, or not, depending on the list | [Export the parts](references/operations.md#export-the-parts) |
+| A ticked instrument track produces no WAV file | [Export the parts](references/operations.md#export-the-parts) |
 | The end of an echo is cut off | [Bounce one track](references/operations.md#bounce-one-track), [Export the parts](references/operations.md#export-the-parts) |
 | Tracks from a MIDI file do not follow a change of key | [Transpose the notes](references/operations.md#transpose-the-notes) |
 | A MIDI import loses tracks or a MIDI export keeps muted notes | [Put notes or sound in](references/operations.md#a-midi-file), [Export the notes](references/operations.md#export-the-notes) |

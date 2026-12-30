@@ -161,24 +161,25 @@ Select the part and choose `Bounce Selection` (command and B). What is in the so
 | Begins | where the part begins: needs `@` when that is not bar 1 | where the event begins |
 | Ends | where the part ends: **the end of an echo is cut off** | at the end of a bar |
 
-- The file is in `Bounces`, has the name of the track, and has 32 bits (float). What it is called when that name is there already is not verified.
+- Look in `Bounces` for the new 32-bit float file. Check its name and length. An audio bounce kept the event name after the track was renamed and added `(2)` to an existing name.
 - To keep the end of an echo, make the part longer before you bounce, or [export the track](#export-the-parts) with `Auto Tail`.
-- `Bounce to New Track` puts the effects into a bounced event as well (not verified).
+- For an audio event with effects, use `Bounce to New Track`. With `Beat Delay` on the channel, the new file contained echoes during a gap that was silent in the source. Check the original event mute before playing both tracks.
 - To go back, delete the new track, take the mute of the part off (shift and M), and [remove the file](#remove-unused-sound).
 
 ## Export the parts
 
-`Export Stems` writes one file for each row. It offers two lists, with different contents:
+`Export Stems` offers two lists. **A tick does not guarantee a file.** Two ticked instrument tracks without assigned instruments produced no WAV files. Check the assignments, then compare the files with the expected list.
 
 | | `Tracks` | `Channels` |
 |---|---|---|
 | Name of the file | your prefix, ` - `, and the name of the track | the same with the name of the channel |
 | Fader, pan and effects | in it | in it |
-| **Level of `Main Out`, and its fade** | **in it** | **not in it** (the fade: inference) |
+| **Level of `Main Out`** | **in it** | **not in it** |
+| Fade on `Main Out` | in it | absent (inference) |
 
-- **For the checks and the calculated sum, take `Channels`:** give the level of `Main Out` with `--gain` and the fade with `--fade`. With `Tracks`, leave both out.
+- **For the checks and the calculated sum, take `Channels`.** With no output effects, give the steady level of `Main Out` to `join_parts.py` with `--gain`. Check the [fade](#fade-the-whole-song) separately. With `Tracks`, leave out both `--gain` and `--fade`.
 - [Give the names of the tracks to their channels](#copy-a-track) first, or the files are called after the instruments.
-- All files of one export begin at the same moment, which is bar 1 when the first event is there. Their level is not changed.
+- All files of one export begin at the same moment, which is bar 1 when the first event is there. Check the level against the chosen list and the [length against the range](#export-the-whole-song).
 - The button for the active ones leaves out muted tracks. A track of which only the part is muted stays ticked, and gives silence.
 
 | Field | Choose | Watch out |
@@ -188,7 +189,7 @@ Select the part and choose `Bounce Selection` (command and B). What is in the so
 | `Auto Tail` | on | off at first: the end of an echo is cut off. With it, each file has its own length |
 | Publishing | nothing | the other choices send the files away |
 
-An older file of the same name stays, and the new one gets `(2)`. Move the older files away. Start this script in the background, and press the export button after that:
+Use a new folder or a fresh prefix. An existing name can give the new file a `(2)` suffix, which the script will not count under the old name. Start this script in the background before pressing the export button.
 
 ```bash
 general="FOLDER OF THE GENERAL SKILL"
@@ -210,7 +211,13 @@ python3 "$general/scripts/wait_exports.py" song/Stems "v01 - bass" "v01 - chord"
 - `Session Content` ends with the last event. With `Between Session Start/End Marker`, put the end marker a bar after the last sound has died away (not verified).
 - Whether `Session Content` begins at bar 1 when the first sound comes later is not verified. [The silent event at bar 1](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#put-notes-or-sound-in) of the tracks with notes makes it unimportant. Without it, compare the length of the file with the length that you expect.
 - When a message about clipping appears, the file is damaged at its loudest places. Let it be deleted, lower the level, and export again.
-- Afterwards the Finder comes to the front.
+- Check the actual frame count when files must line up exactly. For a fixed range without a tail, multiply seconds by the export rate in Hz. An 8-second mix and stems exported at 48 kHz from a session opened from MIDI had 383998 frames. A mix from a new 48 kHz session had the expected 384000. Check each file before trimming or aligning it. For a WAV with `time_base` equal to 1 divided by `sample_rate`, `duration_ts` is the frame count. Replace the example name with the actual export.
+
+  ```bash
+  ffprobe -v error -select_streams a:0 -show_entries stream=sample_rate,time_base,duration_ts -of default=noprint_wrappers=1 "mix.wav"
+  ```
+
+- Finder can come to the front afterwards.
 
 ## Export the notes
 
@@ -220,11 +227,11 @@ python3 "$general/scripts/wait_exports.py" song/Stems "v01 - bass" "v01 - chord"
 
 ## Set fader and pan
 
-- **Fader:** double-click the number, type, press Return. It ends at +10 dB.
+- **Fader.** Double-click the number, check for a cursor, type and press Return. Read the value after leaving the field. In Codex, typing −6 dB left the previous −7.2 dB on the display. Use the confirmed value. The top of the fader is +10 dB.
 - **Pan:** press or drag on the line of the panner. It shows `<C>` in the middle, then `L` or `R` with a number up to 100. A double click on that number did not open it. A double click on the panner opens a larger one, and a number can be entered (stated in the manual).
-- **A stereo channel at R56 plays the left side at 44 % and the right side as before.** Nothing moves over from the other side: a sound that is only on the left is silent at the right end. `mix_parts.py` of the general skill calculates another knob, so give it both sides as `=LEFT/RIGHT` in dB:
+- **At R56 the left side of a stereo channel measured about 7.16 dB below centre and the right side was unchanged.** A sound that is only on the left is silent at the right end. The general skill’s `mix_parts.py` uses a different pan law. Give it both sides as `=LEFT/RIGHT` in dB. Use the formula below for an estimate and the measured levels for a closer match.
 
-  | Knob | The side turned away from |
+  | Knob | Approximate change on the side turned away from |
   |---|---|
   | n of 100 | `20 × log10(1 − n ÷ 100)` dB |
   | R25 | −2.5 dB on the left |
@@ -232,18 +239,18 @@ python3 "$general/scripts/wait_exports.py" song/Stems "v01 - bass" "v01 - chord"
   | R56 | −7.1 dB on the left |
 
   With the fader at −3 dB and R50, that is `=-9/-3`.
-- That is `Balance`, the kind that a channel has at first. A right click on the panner offers `Dual` and `Binaural`, which work in another way (not verified). A mono channel has a pan law of −3 dB (stated in the manual; not verified).
+- That is `Balance`, the kind that a channel has at first. A right click on the panner offers `Dual` and `Binaural`, which work in another way (not verified). The centred mono test signal measured about −3 dB on each side relative to the mono input.
 - The level of the whole is the fader of `Main Out`.
 
 ## Fade the whole song
 
 1. Write the shape down first: the dB at the start, at the end and at three or four places between.
-2. In the console, right-click the fader of `Main Out` and choose the item that edits the automation of its volume. A row for `Main Out` appears below the tracks, with a line.
+2. In the console, right-click the fader of `Main Out` and choose the item that edits the automation of its volume. If the menu stays open, check the highlighted command before using the arrows and Return. A row for `Main Out` appears below the tracks, with a line.
 3. Click on the line to set a point. Right-click the point and type its dB.
 4. Between two points the level falls in a straight line in dB. For a bend, set points between, or drag the handle in the middle of the line (stated in the manual).
 5. Play the end and compare with your table.
 
-The fade is in an export of the whole song and in `Tracks` of `Export Stems`. A backing added from `Channels` does not have it, so it needs the same shape by calculation. Never apply both. The points stay on their bars when the tempo changes.
+The whole mix and `Tracks` of `Export Stems` include the fade. In a mix with a straight line from 0 to −12 dB over two seconds, the level fell about 3 dB every half second. The fade may be absent from `Channels` (inference from the steady level). Compare the exported sound before applying a fade. The `--fade` option of `join_parts.py` fades out at the end. It cannot reproduce an arbitrary line that stops at −12 dB. Never apply a fade twice. The points stay on their bars when the tempo changes.
 
 ## Transpose the notes
 

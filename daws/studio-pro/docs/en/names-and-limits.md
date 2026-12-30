@@ -94,11 +94,24 @@ The rules are [B34](https://github.com/semnil/daw-cover-workflow/blob/main/docs/
 - **Session Content:** counts only the events on the tracks, not markers or automation. **Auto Tail:** works only with this range ([S011](sources.md#s011), vendor documentation)
 - **Bounce Selection:** effects, volume and pan are in the sound of a part with notes, and the new track begins with volume and pan at their first values ([S012](sources.md#s012), vendor documentation)
 
+### Instruments and effects in Codex
+
+Use the + in the instrument list of the console for `Mai Tai` and the + at `Inserts` on the target channel for `Beat Delay`. Search, check the selected result and press Return. Assign the instrument to the track. After a browser drag in Codex, the assignment could not be confirmed. The waveform and octave changed on screen. The delay showed `2-Ch` and `Feedback` at 19.50%. These are display checks. To check the effect in the file, listen or measure during a gap in the source.
+
 ### Which tracks survive import and export
 
 - For a new session, open the MIDI file from `File`. Declining the General MIDI instruments left both tracks unassigned. After `Convert To`, `same_midi.py` matched the starts, lengths, pitches and velocities of all 8 notes on 2 tracks. Importing the same file from `Session` into an empty instrument track at bar 1 added only the first track (4 notes).
 - With only instrument tracks present, importing 2 WAV files together from `Session` at bar 1 created 2 audio tracks. Check for overlap when an audio track is selected.
 - Check the MIDI file separately from the sound. Hiding the hi-hat track and muting it in separate exports both left all 29 drum notes in the MIDI file.
+
+### Checks on the exported sound
+
+| Check | What to compare |
+|---|---|
+| Bounce | `Bounce Selection` replaced an audio event on its track. For MIDI it created an audio track and muted the part. With `Bounce to New Track` and `Beat Delay`, echoes were present at 1.1–1.2 seconds where the source was silent. Check the event name and any `(2)` suffix in `Bounces`. |
+| Files and length | 2 checked tracks without instruments produced no WAV files. For an 8-second range, the 44.1 kHz bounce had 352800 frames (32-bit float). The 48 kHz mix and stems at 24 bits had 383998 frames. A mix from a new 48 kHz session had 384000. Check the [frame count](../../skills/daw-cover-workflow-for-studio-pro/references/operations.md#export-the-whole-song), especially when changing rates. |
+| Level | After an attempt to type −6 dB, the main fader still showed −7.2 dB. The track export was about 7.18 dB below the channel export. At R56 the stereo left side fell by about 7.16 dB from centre and the right stayed level. Centred mono gave about −3 dB on each side. |
+| Fade | With a straight line from 0 to −12 dB between 4 and 6 seconds, the mix measured about −1.5, −4.5, −7.5 and −10.5 dB relative to the source at 4.25, 4.75, 5.25 and 5.75 seconds. Whether channel exports omit this automation is not verified. |
 
 ## Transposing
 
