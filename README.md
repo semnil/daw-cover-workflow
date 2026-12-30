@@ -34,19 +34,19 @@ claude plugin install daw-cover-workflow --marketplace semnil/daw-cover-workflow
 
 In a session of Claude Code, type `/plugin` instead of `claude plugin`. The skill is then offered in every project.
 
-The documents and the scripts need no AI assistant: clone the repository, and run a script with `--help`.
-
 ## Install the skill in Codex
 
-Clone this repository with Git. Open a terminal at the repository root. Install the common plugin first. If [your DAW](#use-it-with-your-daw) has a plugin, run its Codex command next.
+Run this in a terminal. If [your DAW](#use-it-with-your-daw) has a plugin, run its Codex command next.
 
 ```bash
-codex plugin marketplace add .
+codex plugin marketplace add semnil/daw-cover-workflow
 codex plugin add daw-cover-workflow@daw-cover-workflow
 codex plugin list --marketplace daw-cover-workflow
 ```
 
-Check that the last command shows `installed, enabled` for the common plugin. Start Codex CLI in the folder for your song and use `/skills` to select `daw-cover-workflow:daw-cover-workflow`. After updating the checkout, repeat `codex plugin add` for each plugin you use. Codex runs the installed copy. To use Computer Use, open the project in desktop Codex and check that the skills and screen tools are available there.
+Check that the last command shows `installed, enabled` for the common plugin. Start Codex CLI in the folder for your song and use `/skills` to select `daw-cover-workflow:daw-cover-workflow`. To update later, run `codex plugin marketplace upgrade daw-cover-workflow`. To use Computer Use, open the project in desktop Codex and check that the skills and screen tools are available there.
+
+The documents and the scripts need no AI assistant: clone the repository, and run a script with `--help`.
 
 ## Use it with your DAW
 

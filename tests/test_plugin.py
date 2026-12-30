@@ -28,7 +28,7 @@ class Plugin(unittest.TestCase):
         for name, folder in FOLDERS.items(): self.assertEqual((folder / "LICENSE").read_text(), (ROOT / "LICENSE").read_text()); self.assertEqual(PLUGINS[name]["license"], "MIT")
 
     def test_codex_installation_in_both_languages(self):
-        register = "codex plugin marketplace add ."
+        register = "codex plugin marketplace add semnil/daw-cover-workflow"
         check = f"codex plugin list --marketplace {MARKET['name']}"
         install = {name: f"codex plugin add {name}@{MARKET['name']}" for name in FOLDERS}
         for name, folder in FOLDERS.items():

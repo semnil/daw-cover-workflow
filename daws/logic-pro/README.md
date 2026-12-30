@@ -30,10 +30,10 @@ In a session of Claude Code, type `/plugin` instead of `claude plugin`. Claude C
 
 ## Install both skills in Codex
 
-Clone the [whole repository](https://github.com/semnil/daw-cover-workflow) with Git. Open a terminal at the repository root, two levels above `daws/logic-pro/`. Installing the Logic Pro plugin alone leaves out the common skill. Install both in order.
+Run this in a terminal. In Codex, installing the Logic Pro plugin alone leaves out the common skill. Install both in order.
 
 ```bash
-codex plugin marketplace add .
+codex plugin marketplace add semnil/daw-cover-workflow
 codex plugin add daw-cover-workflow@daw-cover-workflow
 codex plugin add daw-cover-workflow-for-logic-pro@daw-cover-workflow
 codex plugin list --marketplace daw-cover-workflow

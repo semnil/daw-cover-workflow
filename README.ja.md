@@ -34,19 +34,19 @@ claude plugin install daw-cover-workflow --marketplace semnil/daw-cover-workflow
 
 Claude Code のセッションの中では、`claude plugin` の代わりに `/plugin` と打つ。入れると、どのプロジェクトでもスキルが使える。
 
-文書とスクリプトは、AI が無くても使える。リポジトリを clone し、スクリプトに `--help` を付けると使い方が出る。
-
 ## Codex にスキルを入れる
 
-このリポジトリを Git で手元にコピーし、ターミナルでリポジトリの一番上のフォルダーを開く。まず共通版を入れる。専用版がある場合は、続けて[自分の DAW](#自分の-daw-で使う) の Codex の行も実行する。
+ターミナルで次を実行する。[自分の DAW](#自分の-daw-で使う) の専用版があれば、続けてその Codex の行も実行する。
 
 ```bash
-codex plugin marketplace add .
+codex plugin marketplace add semnil/daw-cover-workflow
 codex plugin add daw-cover-workflow@daw-cover-workflow
 codex plugin list --marketplace daw-cover-workflow
 ```
 
-最後のコマンドで共通版に `installed, enabled` と出ることを確かめる。曲の作業フォルダーで Codex CLI を開き、`/skills` で `daw-cover-workflow:daw-cover-workflow` を選ぶ。手元のコピーを更新したら、使っている各プラグインの `codex plugin add` をもう一度実行する。Codex はインストール時のコピーを使う。画面を操作するときは、デスクトップアプリ版の Codex でプロジェクトを開き、スキルと画面操作の道具が使えることを確認する。
+最後のコマンドで共通版に `installed, enabled` と出ることを確かめる。曲の作業フォルダーで Codex CLI を開き、`/skills` で `daw-cover-workflow:daw-cover-workflow` を選ぶ。後で新しくするときは、`codex plugin marketplace upgrade daw-cover-workflow` を実行する。画面を操作するときは、デスクトップアプリ版の Codex でプロジェクトを開き、スキルと画面操作の道具が使えることを確認する。
+
+文書とスクリプトは、AI が無くても使える。リポジトリを clone し、スクリプトに `--help` を付けると使い方が出る。
 
 ## 自分の DAW で使う
 

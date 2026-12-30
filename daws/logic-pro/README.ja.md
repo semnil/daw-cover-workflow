@@ -30,10 +30,10 @@ Claude Code のセッションの中では、`claude plugin` の代わりに `/p
 
 ## Codex に 2 つのスキルを入れる
 
-[リポジトリ全体](https://github.com/semnil/daw-cover-workflow)を Git で手元にコピーし、ターミナルでリポジトリの一番上のフォルダー (`daws/logic-pro/` の 2 つ上) を開く。Logic Pro 版だけを入れても共通版は入らない。両方を順に入れる。
+ターミナルで次を実行する。Codex では、Logic Pro 版だけを入れても共通版は入らない。両方を順に入れる。
 
 ```bash
-codex plugin marketplace add .
+codex plugin marketplace add semnil/daw-cover-workflow
 codex plugin add daw-cover-workflow@daw-cover-workflow
 codex plugin add daw-cover-workflow-for-logic-pro@daw-cover-workflow
 codex plugin list --marketplace daw-cover-workflow

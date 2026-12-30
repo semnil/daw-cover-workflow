@@ -1,6 +1,6 @@
 # Logic Pro: operations
 
-The headings have the names and the order of [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md), which tells what each operation is for. The operations with instruments and effects are in [instruments.md](instruments.md). **Read [screen.md](screen.md) before you touch anything.** How the commands are written is in [Scripts](../SKILL.md#scripts).
+The headings have the names and the order of [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md), which tells what each operation is for. The operations with instruments and effects are in [instruments.md](instruments.md). **Read [screen.md](screen.md) before you touch anything.** Background and full-screen instructions here describe Claude Code. For Codex, see [what was tried](screen.md#codex-on-a-mac). How the commands are written is in [Scripts](../SKILL.md#scripts).
 
 The names are those of the English screen of Logic Pro 13. Pressing them on an English screen is not verified. On another language or version the names differ: open the [Logic Pro User Guide](https://support.apple.com/guide/logicpro/welcome/mac) of Apple in the language of the user, and search for the operation. For Japanese, for example, put `ja-jp/` behind `support.apple.com/`.
 
