@@ -1,7 +1,7 @@
 name: Test
 
 # Runs the tests of the common part and of both DAW parts, the check for a forgotten version, and the test of
-# dependabot-auto-merge.yml. Two scripts of the common part need macOS, so their tests are skipped on Linux.
+# dependabot-auto-merge.yml. Three scripts of the common part need macOS, so their tests are skipped on Linux.
 on:
   push:
     branches: [main]
@@ -34,9 +34,12 @@ jobs:
         run: brew install ffmpeg
       - name: Common part
         run: python3 -m unittest discover -s tests
+      # A failure in one part does not hide the result of the others.
       - name: Logic Pro part
+        if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s daws/logic-pro/tests
       - name: Studio Pro part
+        if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s daws/studio-pro/tests
 
   repository:
