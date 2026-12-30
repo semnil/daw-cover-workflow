@@ -7,7 +7,7 @@ Use this workflow to recreate a backing track and a guide melody for vocal pract
 - **A skill for Claude Code and Codex.** [`skills/daw-cover-workflow/`](skills/daw-cover-workflow/SKILL.md) guides the assistant from source separation to file delivery. It explains when to ask the user for a decision. The included scripts check local audio and MIDI files for missing or extra notes, pitch errors, level, stereo width, note timing and clashes with the key.
 - **Background knowledge.** [`docs/en/`](docs/en/README.md) introduces beginners to terminology, production stages, sound design, recording vocals, mixing and listening comparisons. Each entry cites its sources and distinguishes how closely they agree from the type of evidence they provide.
 
-The assistant helps with preparation and measurement. It can also operate the interface when screen controls are available. You listen and decide which version to use.
+The assistant helps with preparation and measurement. It can also operate the interface when screen controls are available. The user listens and decides which version to use.
 
 ## What you need
 
