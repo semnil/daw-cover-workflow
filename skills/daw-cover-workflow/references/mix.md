@@ -85,6 +85,8 @@ What is left after that can come from a treatment of the whole original. Do not 
 
 ## Strength of one drum hit
 
+First [restore missing notes and verify the new output](export.md#check-every-midi-note-against-audio). A note may stand out because the sounds around it are absent. Compare level and tone again in the restored passage before changing either.
+
 For [one note or hit that stands out](../SKILL.md#identify-passages-to-revisit), compare the attack and body separately with similar events. Measure the peak and average power over matching windows in each aligned sound. Keep the level differences relative to neighbouring events. Do not normalize each event or turn down the whole track to fix one note.
 
 For an isolated part in 4/4 at a steady tempo, `note_levels.py` can flag level changes among at least five comparable repetitions with matching pitch, length and velocity. It groups simultaneous notes and skips some overlaps. Locate the actual event within the reported bar before marking it. Check unique or skipped events directly in the audio.

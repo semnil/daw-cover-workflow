@@ -18,6 +18,14 @@ class Melody(made.Case):
     def notes(self, status, sound, **more): return self.expect(status, "check_notes.py", self.d / "song.mid", self.d / sound, "--bpm", 120, "--repeat", "1-16/4", "--tracks", "lead", **more)
     def test_check_notes_all_there(self): self.notes(0, "lead.wav")
     def test_check_notes_a_missing_note(self): self.notes(1, "lead-hole.wav", says=("bar 1 4-1", "silent"))
+    def test_missing_key_and_local_accent_are_independent(self):
+        silent_key = [i for i, (_, _, pitch) in enumerate(LEAD) if pitch == 72]
+        self.assertEqual(len(silent_key), 4)
+        for name, missing in (("unmapped.wav", silent_key), ("restored.wav", [])):
+            write(self.d / name, play(LEAD, without=missing, change={10: 6}))
+            self.notes(1 if missing else 0, name, says="4 silent" if missing else "0 in trouble")
+            self.levels(1, name, says="6.0 dB")
+
     def test_check_notes_no_such_track(self): self.expect(2, "check_notes.py", self.d / "song.mid", self.d / "lead.wav", "--bpm", 120, "--repeat", "1-16/4", "--tracks", "guide")
 
     def times(self, status, sound, **more): return self.expect(status, "note_times.py", self.d / "lead.wav", self.d / sound, "--midi", self.d / "song.mid", "--track", "lead", "--bpm", 120, **more)

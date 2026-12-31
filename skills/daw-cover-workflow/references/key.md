@@ -33,6 +33,8 @@ It does not tell:
 - noise without a pitch: 2 comes back
 - how the sound changed. An effect that does not follow the pitch makes it different. Let the user hear it once.
 
+Check the playable range and [verify every event in the exported material](export.md#check-every-midi-note-against-audio) using the effective pitches and unchanged drum map. A trial covers only its sample. For a full key change cover the whole song.
+
 ## When the key really changes
 
 Keep the old version and its check list. If the saved trial matches the chosen key and current material, continue from that copy. Check what was already shifted before applying any change. For the new version export a complete set and run `check_key.py` on each. The check list compares with the old MIDI, so `check_notes.py` would fail: export the MIDI after the change and use it in the list. See first whether the exported MIDI [holds the transposition](daw.md#export-the-notes). If not, change the numbers of the notes in the file. Let the user hear the chosen sounds in the new key.

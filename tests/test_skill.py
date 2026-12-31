@@ -107,6 +107,25 @@ class Texts(unittest.TestCase):
         for path in ROOT.glob("README*.md"):
             self.assertIn("skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening", path.read_text())
 
+    def test_check_each_midi_event_before_balancing_the_draft(self):
+        skill = (SKILL / "SKILL.md").read_text()
+        draft = skill.split("## From stems to a playable draft\n", 1)[1].split("\n## ", 1)[0]
+        link = "export.md#check-every-midi-note-against-audio"
+        self.assertLess(draft.index("#change-an-instrument"), draft.index(link))
+        self.assertLess(draft.index(link), draft.index("#identify-passages-to-revisit"))
+        checks = draft.split("### Identify passages to revisit\n", 1)[1].split("\n### ", 1)[0]
+        self.assertLess(checks.index("neighbouring notes"), checks.index("timbre"))
+        for page in ("daw", "mix", "tone", "key"):
+            with self.subTest(page=page):
+                self.assertIn(link, (SKILL / "references" / (page + ".md")).read_text())
+        export = (SKILL / "references" / "export.md").read_text()
+        notes = export.split("## Check every MIDI note against audio\n", 1)[1].split("\n## ", 1)[0]
+        for item in ("whole song", "every instrument", "key map", "playable range", "transposition",
+                     "routing", "each chord", "check_export.py", "check_notes.py", "check_hits.py",
+                     "unverified", "re-export", "incomplete"):
+            with self.subTest(item=item):
+                self.assertIn(item, notes)
+
     def test_listening_markers_follow_corrections_and_survive_the_save(self):
         text = (SKILL / "SKILL.md").read_text()
         draft = text.split("## From stems to a playable draft\n", 1)[1].split("\n## ", 1)[0]

@@ -51,6 +51,8 @@ flowchart TD
 
 制作を依頼すると、AI は [分離した音源から音を鳴らせる下書きを作る](skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft)（英語）。対象の各パートを MIDI（音符や演奏のデータ）にして楽器を割り当てる。音の出るタイミングや音の重なりを原曲と比べ、誤りを直して再確認する。利用者が許可した範囲で、指定の中断点を守り、工程ごとに指示を待たずに進める。
 
+全曲・全楽器を対象に、AI は [鳴るはずの MIDI の音符と楽器が実際に出した音を一つずつ照合する](skills/daw-cover-workflow/references/export.md#check-every-midi-note-against-audio)（英語）。抜けた音を直して再度書き出し、復旧を確かめてから、突出する音の音量や音色を合わせる。未確認の音があれば下書きは未完とする。
+
 不協和音や打音の過不足、単音だけが大きく聞こえる箇所が残ったら、AI は [試聴時にすぐ移動できる目印を付ける](skills/daw-cover-workflow/references/daw.md#mark-passages-for-listening)（英語）。確認できた事実と原因の推定を分け、既存のマーカーや範囲を保ち、保存後に各位置へ移動できるか確かめる。
 
 AI は [試聴前の暫定版を保存して作業を止める](skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening)（英語）。制作した伴奏とガイドメロディーは一緒に鳴る状態にする。原曲と分離した音源は制作したトラックとは別のグループにまとめ、ミュート（消音）する。そのうえで非表示にするか、グループを折りたたむ。ガイドのトラック名と、伴奏を鳴らしたままガイドだけを消したり戻したりする方法を伝える。各パートの合否は利用者が聴いて決める。

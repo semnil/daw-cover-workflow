@@ -74,7 +74,7 @@ The draft has more notes than the lyrics have sounds, because the voice slides. 
 
 **Chords: names only.** Right-click the region of the original and choose `Analyze Chords`. The chord track then shows a name for each bar. In sections where the harmony changes its pattern, some names are wrong. Which notes sound, where, and in how many instruments has to be measured ([Chords](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md)).
 
-For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the timing against the aligned stem after accounting for `Delay`. Keep a suitable `Software Instrument` track or [put the notes on one](#a-midi-file). A silent `GM Device` track still needs an instrument. [Check the patch and channel](instruments.md#change-an-instrument). Correct [timing and overlaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#check-note-timing-and-overlaps), [set up the draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) and [mark passages for listening](#mark-passages-for-listening) before you [save and verify the project](#save-and-go-back).
+For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the timing against the aligned stem after accounting for `Delay`. Keep a suitable `Software Instrument` track or [put the notes on one](#a-midi-file). A silent `GM Device` track still needs an instrument. [Check the patch and channel](instruments.md#change-an-instrument). [Check every note in the instrument output](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/export.md#check-every-midi-note-against-audio). Correct [timing and overlaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#check-note-timing-and-overlaps), [set up the draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) and [mark passages for listening](#mark-passages-for-listening) before you [save and verify the project](#save-and-go-back).
 
 ## Put notes or sound in
 
@@ -281,6 +281,8 @@ Put the fade into the volume of `Stereo Out`. Background tools are enough.
 From now on the fader of `Stereo Out` follows the line: to change the level, change the points. An export of the whole song holds the fade. A backing added from parts does not, so it needs the same shape by calculation. Never apply both.
 
 ## Transpose the notes
+
+For [missing notes after a key change](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/export.md#check-every-midi-note-against-audio), read `Transpose` on each affected region and compare the actual pitch with the instrument range. Check whether the [MIDI export](#export-the-notes) already includes the shift before applying it in a check.
 
 Select the regions and type the number of semitones into `Transpose` of the region inspector: double-click, type, Return. This needs the full screen. Read the number of selected regions. Afterwards the names of the regions show the change, for example `(-2)`. Do not stop there: [measure](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/key.md#measure-the-change).
 

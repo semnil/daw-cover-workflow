@@ -6,6 +6,8 @@ Contents: [Change an instrument](#change-an-instrument) · [Save a setting](#sav
 
 ## Change an instrument
 
+For [notes that do not sound](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/export.md#check-every-midi-note-against-audio), check the instrument below the track name and the matching channel in the console. Verify the assigned keys in the instrument window, including any keys that change the playing style. Check the [track and global transposition](operations.md#transpose-the-notes) before changing the map.
+
 **With Codex:** open the console (F3) and press the + in the list of instruments. Search for the name, such as `Mai Tai`, check the highlighted result and press Return. Then choose the instrument below the name of the track, and check that it is there. Look at the list before you try again, or a second one is added. Dragging from the browser is not verified with Codex.
 
 **From the browser:**

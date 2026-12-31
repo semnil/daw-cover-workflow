@@ -166,7 +166,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **For:** a [sound that fits](tone.md).
 - **Find out for each instrument:** how single waves are switched off; where the level of a held note (sustain), the end after the key is up (release), the speed of the start (attack), the filter with its own envelope, the effect of velocity, the range of the pitch bend, the start point of the waves, and detuning are.
-- **After loading a patch,** look at the channel for sends and a pan that you did not set, and at the name of the track.
+- **After loading a patch,** look at the channel for sends and a pan that you did not set, and at the name of the track. [Verify all affected notes in the actual output](export.md#check-every-midi-note-against-audio), including the extremes of the range.
 
 ### Save a setting
 

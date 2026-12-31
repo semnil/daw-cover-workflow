@@ -6,6 +6,8 @@ Contents: [Change an instrument](#change-an-instrument) · [Save a setting](#sav
 
 ## Change an instrument
 
+For [notes that do not sound](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/export.md#check-every-midi-note-against-audio), check that the region reached the intended `Software Instrument` track, its channel and the loaded patch. Check the playable keys and [region transposition](operations.md#transpose-the-notes). Compare the instrument channel with its bus and `Stereo Out`.
+
 Take a patch that came with Logic Pro, change only the values that do not fit, and [save the result](#save-a-setting) as a setting of your own.
 
 1. Select the track, then `Library` → `Plug-in Presets` → folder → name. Read the name in the answer: the list scrolls by itself. The list inside the `Sampler` window cannot be used in the background.

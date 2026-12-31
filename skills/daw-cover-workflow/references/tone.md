@@ -8,6 +8,8 @@ Contents: [Order](#order-of-the-work) · [Length](#match-the-length) · [Accepte
 
 Use the sections for the problem at hand. Separate a required correction from a proposed improvement. For the latter, agree which difference matters and how to judge it in the whole backing before trying settings.
 
+Before adjusting a single accent, [verify the surrounding notes in the instrument output](export.md#check-every-midi-note-against-audio). Restore missing sounds first. Compare the corrected passage with the original and stem, then adjust the note's level and tone only if the difference remains.
+
 Before you make anything:
 
 1. Choose the bars of the original to compare with, if possible without drums and voice.

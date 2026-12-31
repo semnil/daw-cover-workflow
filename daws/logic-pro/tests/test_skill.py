@@ -139,6 +139,13 @@ class Operations(unittest.TestCase):
         self.assertIn("`Position`", before)
         self.assertIn("playhead position", after)
 
+    def test_instruments_and_transposition_require_a_note_check(self):
+        link = WEB + "skills/daw-cover-workflow/references/export.md#check-every-midi-note-against-audio"
+        for page, heading in (("instruments", "Change an instrument"), ("operations", "Transpose the notes")):
+            with self.subTest(operation=heading):
+                text = (SKILL / "references" / (page + ".md")).read_text()
+                self.assertIn(link, text.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0])
+
     def test_entry_and_setup_refer_to_the_project_folder_check(self):
         link = WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-folder"
         self.assertIn(link, links(SKILL / "SKILL.md"))
