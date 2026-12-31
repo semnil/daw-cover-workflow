@@ -16,6 +16,13 @@ def options(words): return re.findall(r"(?<!\S)--[a-z][a-z0-9-]*", words)
 
 
 class Texts(unittest.TestCase):
+    def test_echo_corrections_check_the_combined_return(self):
+        page = (SKILL / "references" / "instruments.md").read_text()
+        section = page.partition("## Delay left and right\n")[2].split("\n## ", 1)[0]
+        self.assertIn("combined return", section)
+        self.assertIn("shared delay twice", section)
+        self.assertNotIn("both get the same delay", section)
+
     def leads(self, there, anchor):
         self.assertTrue(there.exists(), there)
         if anchor: self.assertIn(anchor, anchors(there))

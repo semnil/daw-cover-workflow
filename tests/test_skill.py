@@ -227,6 +227,15 @@ class Texts(unittest.TestCase):
             with self.subTest(rule=rule):
                 self.assertIn(rule, check)
 
+    def test_echo_corrections_keep_the_original_attack(self):
+        page = (SKILL / "references" / "tone.md").read_text()
+        row = next(line for line in page.splitlines() if line.startswith("| Echo |"))
+        self.assertIn("delayed copy", row)
+        self.assertIn("fresh attack", row)
+        self.assertNotIn("notes of the echo", row)
+        effects = (SKILL / "references" / "effects.md").read_text()
+        self.assertIn("Avoid doubling a shared delay", effects)
+
     def test_chord_sources_are_checked_before_tracks_are_split(self):
         link = "chords.md#trace-a-chord-across-stems"
         main = (SKILL / "SKILL.md").read_text().split("## From stems to a playable draft\n")[1]

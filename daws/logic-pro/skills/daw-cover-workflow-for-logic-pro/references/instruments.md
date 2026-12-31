@@ -76,7 +76,7 @@ A delay that answers left and right in turns can be made with one `Stereo Delay`
 | `Output Mix` | the same on both sides: the level of the first answer. At m it is `20 × log10(m ÷ (100 − m))` dB against the source. Take the first value from this formula, then measure |
 
 - **`Output Mix` makes the source softer**, by `20 × log10(1 − m ÷ 100)` dB (−3.7 dB at 35). Give it back with the `Gain` slider of a `Channel EQ` behind the delay. Calculate it beforehand to save one bounce.
-- When the same sound plays on two tracks, left and right, both get the same delay.
+- If two tracks carry the left and right sides of one sound, check their [combined return against the original](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/effects.md#measure-echoes-left-and-right). Match the timing on each side. Do not apply a shared delay twice.
 
 ## List the sounds there are
 

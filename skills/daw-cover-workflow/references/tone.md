@@ -52,7 +52,7 @@ Before changing a part, check the relevant findings together, including missing 
 | Length of the note | how long the key is down | `note_times.py` for one note at a time, `note_ends.py` for chords | the MIDI note |
 | Release | what sounds after the key is up | `step_levels.py`, level between the notes | the instrument |
 | Decay | how fast it gets softer while the key is down | `tone_compare.py`, `+60` to `+240` (`.`: the note has ended) | the instrument; note by note see item 6 |
-| Echo | the same sound again a little later | [echoes](effects.md#measure-echoes-left-and-right) | the notes of the echo, or the effect |
+| Echo | a delayed copy of the source | [echoes](effects.md#measure-echoes-left-and-right) | adjust the delay or the offset copy. Add a MIDI note only for a [fresh attack in the original](chords.md#trace-a-chord-across-stems) |
 
 1. **When two separations are available, first measure how far they differ.** Do not aim finer than that. `note_ends.py` measures it by itself and passes 20 ms or this difference, whichever is larger. For `note_times.py` give it two stems ([Bass](bass.md), item 4).
 2. Use comparable repeats where available. Verify candidate endings against a second observation such as the unsplit recording. Without reliable repeats or an independent comparison, listen to individual events and record uncertainty rather than forcing a correction.
