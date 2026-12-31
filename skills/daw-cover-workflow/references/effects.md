@@ -58,7 +58,7 @@ An echo can answer on the left at one time and on the right at the next. Measure
 
 ## Make a guitar
 
-Choose from everything that the user allows ([instruments](tone.md#choose-another-instrument)). Ask the user whether the guitar is made with software or played and recorded.
+Choose among the sounds of the DAW in stage 4, and from everything that the user allows in stage 5 ([instruments](tone.md#choose-another-instrument)). Ask the user whether the guitar is made with software or played and recorded.
 
 After you wrote the notes, compare them with the guitar stem in both directions, as in [Chords](chords.md), item 5. A guitar that skips this keeps its gaps up to the finished backing.
 

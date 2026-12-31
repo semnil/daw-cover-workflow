@@ -110,9 +110,11 @@ Read this when a sound that you calculated has passed and a synth is to play it.
 
 ## Choose another instrument
 
+In [stage 4](../SKILL.md#stages-of-a-song), choose among the sounds that come with the DAW. Others are tried in stage 5, for the parts that [the user decided on](../SKILL.md#decide-on-stage-5).
+
 **Start from the accepted sound and change one part at a time.** When you are told to change everything, change one part first, let the user hear it with the whole song, and agree on how to go on. A sound chosen by similar averages can pass every check and still fit badly: space, echo and width that were built around the old sound are gone.
 
-There are two ways to get closer. When the first is enough, say whether you tried the second.
+There are two ways to get closer: the first belongs to stage 4, the second to stage 5. When the first is enough, say whether you tried the second.
 
 1. Add the reverb, echo and width of the original to the present sound.
 2. Try another instrument. **Do not narrow the candidates on your own.** Everything that the user allows is a candidate. When you want to leave some out, give the reason before you begin and wait for the answer.

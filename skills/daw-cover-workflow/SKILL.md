@@ -66,8 +66,8 @@ Look here when a song begins and when a stage ends. How far the song is belongs 
 | 1 | Find out who manages the rights | the manager is known for every author | whether to go on | an arrangement, translation or new lyrics are wanted |
 | 2 | Tempo and sections | the original and the metronome stay together to the end, and the sections are listed with bar numbers | to listen to the [section borders](references/start.md#tempo-and-sections) and to a trial of a few bars | notes drift later in the song: measure the tempo again |
 | 3 | Guide melody | it fits the original, and every difference between notes and sounds of the lyrics is explained line by line | who sings what; whether it passes; after that, who sings, who plays and which key, as far as it is still open | a line cannot be explained |
-| 4 | Drums, bass, chords, effects | the song works without the original | after each part, whether it passes; which sounds may be left out; at the end, whether to [tidy the project](references/daw.md#tidy-the-project) | a check after an export finds missing or extra sounds |
-| 5 | Settle sound, note length, left and right, rhythm and melody against the original | the user hears the whole backing and says that a voice may be recorded over it | what was corrected; after how many parts to hear the whole song; at the end, whether to [tidy the project](references/daw.md#tidy-the-project) | a new sound is not better than the old one: put the old one back |
+| 4 | Drums, bass, chords and effects with the sounds that come with the DAW, matched to the original in rhythm, melody, note length, left and right, and space | the song works without the original, and the user hears the whole backing and either says that a voice may be recorded over it or names parts to improve | after each part, whether it passes; which sounds may be left out; at the end, [whether to do stage 5](#decide-on-stage-5) and whether to [tidy the project](references/daw.md#tidy-the-project) | a check after an export finds missing or extra sounds |
+| 5 | Only when it was decided: compare the named parts with another instrument, or with another way to make the sound | only better sounds were taken over, and the user hears the whole backing and says that a voice may be recorded over it | whether the new sound is better than the present one; after how many parts to hear the whole song; at the end, whether to [tidy the project](references/daw.md#tidy-the-project) | a new sound is not better than the old one: put the old one back |
 | 6 | Package for the singer | everything to hand over is there | whether to ask the singer now | a [new version](references/finish.md#when-there-is-a-new-version-after-the-handover) is made |
 | 7 | Singer, conditions, key | the singer agrees, and key and harmony are settled | who asks the singer | the key changes: follow [the key](references/key.md), then export again |
 | 8 | Record, clean, tune the voice | not verified | not verified | not verified |
@@ -75,9 +75,29 @@ Look here when a song begins and when a stage ends. How far the song is belongs 
 | 10 | Publish | not verified | whether it may be published | not verified |
 
 - Before you do a whole song, take eight bars in which everything plays through stages 2 to 4. Trouble shows up while it is still cheap to correct.
-- Note length and stereo width are matched part by part inside stage 4 ([length](references/tone.md#match-the-length), [chords](references/chords.md)). Stage 5 settles what is left.
+- **Stage 4 uses only the sounds that come with the DAW, and finishes everything that needs no other instrument:** rhythm, melody, [note length](references/tone.md#match-the-length), stereo width ([chords](references/chords.md)), and the reverb and echo that a part has in the original. Whatever is left for stage 5 stays undone in a song that skips it. Sounds that the maker of the DAW offers free of charge count as part of the DAW. When nothing in it suits a part, use the nearest sound and name the part at the end. [Voices that are not sung](references/voice.md) are outside this rule.
 - **Before the first step of a new song, ask three things at once: who sings, who plays an instrument, and which key.** Offer with each of them "I do not know yet; decide when the guide melody is finished". A key that changes later means exporting the whole backing again. When the guide has passed, ask again what stayed open, and show the lowest note, the highest note and the notes that are held long for each singer. If the key is still open, go on in the key of the original. Do not ask about metre and tempo: measure them.
 - A [template](references/daw.md#make-a-template) that holds only the frame of tracks saves the setup of the next song.
+
+### Decide on stage 5
+
+Ask once, at the end of stage 4. The user decides.
+
+1. Let the user hear the whole backing and name the parts to improve. Add the parts that still measure differently, and say what differs.
+2. List what could be tried for each of them:
+   - instruments that the user owns ([how to list them](references/voice.md#before-you-suggest-tools-look-at-what-is-there)), with their [terms of use](references/tone.md#choose-another-instrument)
+   - for short sounds such as a single drum hit, a calculated sound ([compare it](references/tone.md#compare-the-first-moment-of-a-drum), [play it from notes](references/tone.md#short-sounds-in-a-sampler))
+3. Suggest what the table says, with the reason. Say that stage 4 used only the sounds of the DAW, and name the instruments that were not tried.
+
+| Situation | Suggest |
+|---|---|
+| No part to improve | skip stage 5 |
+| A part to improve, and an instrument that may be used for it | do it for that part only |
+| No other instrument, but the part is a short sound | try a calculated sound only |
+| No other instrument and no other way | skip it, and keep the difference in the notes of the project |
+| Worth doing, but the key is still open | wait for the key: a sound can stop fitting in another key. Go on at once if the user prefers it, and with drums, which [do not move with the key](references/key.md) |
+
+Without stage 5, go on with the sounds of stage 4. When the voice is in and a part does not fit, ask, and do stage 5 for that part.
 
 ## Find what to read
 
@@ -360,7 +380,7 @@ A folder for work grows by gigabytes when every export leaves copies. Nobody not
 
    After a successful conversion, move the WAV to a separate folder, change the names in the check list, and run it again: the results have to be the same. Delete a newly created WAV only if the checks still pass and you do not need the original precision. **Ask before you delete WAV files of parts that were there before.** When a corrected part replaces an old one, keep the old one in another folder until the user has heard the whole song and it has passed, then ask. Never leave a WAV and a FLAC of the same name side by side: nobody can tell later which one is the sound in use. A WAV that was calculated can be louder than FLAC can hold; then 1 comes back. Leave it as WAV, or lower it first and note by how much.
 4. **Delete at once what you made for a trial and will not use.** Ask before you delete accepted versions, trials without an answer, finished files that the user got, exports of earlier versions, copies that are the way back, and anything that you did not make. When you need space, choose by `frees` in the output of `check_space.py`: a copy made with `cp -c` shares its contents and frees nothing. `link` means that only the link goes. Keep settings, scripts, measured values and the reason why something was not used. Before you delete, see that no document, script, check list or DAW project points to the file; sound inside a project is [taken out of its list first](references/daw.md#remove-unused-sound). Then tell what was deleted and how much space it gave.
-5. **Offer to tidy the DAW project twice, before the user asks:** when the backing is complete, and when the sound is settled (end of stage 5). Show the list of what would be deleted, together with order, colours, icons, names and folders of the tracks. Delete nothing before the answer ([how](references/daw.md#tidy-the-project)).
+5. **Offer to tidy the DAW project twice, before the user asks:** when the backing is complete (end of stage 4), and at the end of stage 5 if it was done. Show the list of what would be deleted, together with order, colours, icons, names and folders of the tracks. Delete nothing before the answer ([how](references/daw.md#tidy-the-project)).
 
 ## Keep the notes of the project up to date
 
