@@ -21,6 +21,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Set up a project
 
+- **Before creating or opening a project:** [confirm the project folder](start.md#choose-the-project-folder). Find out whether the DAW adds a folder of its own and where to read the saved location.
 - **For:** the grid of bars on which everything is compared.
 - **Find out:** where tempo, metre, key, sample rate, audio input and output are set. What happens to a file with another sample rate: the file has to be converted, the project stays as it is.
 

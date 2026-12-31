@@ -29,11 +29,11 @@ A project is called a Session, a region is an Event (sound) or a Part (notes), a
 
 ## Set up a project
 
-Which file to use, and whom not to give the project to, is in [Begin a song](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#set-up).
+First [check the user's chosen project folder](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-folder). For the source and sharing limits, see [Begin a song](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#set-up).
 
-1. `New Session`. **Read every field, also those further down:** folder, tempo and others can hold the values of the last session. Set name, folder, `Sample Rate`, `Resolution` (24 bits), tempo, time signature and key signature.
-2. **Switch off `Stretch Audio Files to Session Tempo`.** Otherwise an imported file that names its tempo is stretched. If the lower fields are out of sight, start with an empty session in a new folder. Check the rate, resolution and stretch switch in `Session Setup` and the tempo and time signature in the transport bar. Read the tempo again after leaving the field.
-3. [Put the original in](#a-sound). In the inspector of its track, set `Tempo` to `Don't Follow`.
+1. In `New Session`, [check the folder](screen.md#codex-on-a-mac) against the agreed path, including the session name. **Read every field, also those further down:** folder, tempo and others can hold the values of the last session. Set name, folder, `Sample Rate`, `Resolution` (24 bits), tempo, time signature and key signature.
+2. **Switch off `Stretch Audio Files to Session Tempo`.** Otherwise an imported file that names its tempo is stretched. If the lower fields are out of sight, use an empty session at the agreed location. Check the rate, resolution and stretch switch in `Session Setup` and the tempo and time signature in the transport bar. Read the tempo again after leaving the field.
+3. Verify the folder containing the saved `.song` file. If the original is needed, [put it in](#a-sound) and in the inspector of its track set `Tempo` to `Don't Follow`.
 4. The audio device is in the preferences, under `Audio Setup`. The inputs and outputs of the session are in `Session Setup`, `Audio I/O Setup` (stated in the manual).
 5. A file with another sample rate: convert the file, not the session. `Convert Files` in the menu of the `Pool` does it (not verified), or FFmpeg before the import.
 
@@ -64,7 +64,7 @@ After cutting, bar 1 is at 0 in the session. The file on the disk still has its 
 
 ### A MIDI file
 
-**As a new session:** open the MIDI file from `File`. Decline the General MIDI instruments if you will assign your own: the tracks then have none. Count the tracks, and save into a new folder. Check the sample rate of the session before you add a sound. Continue at step 4.
+**As a new session:** open the MIDI file from `File`. Decline the General MIDI instruments if you will assign your own: the tracks then have none. Count the tracks, save in the [chosen folder](#set-up-a-project) and verify the saved path. Check the sample rate of the session before you add a sound. Continue at step 4.
 
 **Into an existing session:** use the browser. Dragging from it is not verified with Codex.
 
@@ -95,7 +95,7 @@ After cutting, bar 1 is at 0 in the session. The file on the disk still has its 
 - Save before every larger change. The time of the `.song` file tells whether it was saved. Autosave runs every few minutes, but not while the song plays, and puts its versions into `History`. A right click on the session in the list of recent files shows them.
 - `Save New Version` keeps the present state under a name, and `Restore Version` brings one back (not verified). **All versions share the same sound files:** they do not bring back a deleted sound.
 - **For a full copy,** first choose `Copy External Files`: a sound that is only linked lies outside the folder. Then save, close the session and copy its folder. Open the copy once and see that no sound is missing. Whether it reads its own sound files or still those of the first folder is not verified.
-- With `Save to New Folder` you go on in the copy: check its path. It opens with its tracks and effects. Keep the original until you have checked that every sound is in the copy. Saving under another name alone does not collect the audio ([saving options](https://github.com/semnil/daw-cover-workflow/blob/main/daws/studio-pro/docs/en/names-and-limits.md#ways-of-going-back)).
+- With `Save to New Folder` you go on in the copy. [Check the destination](#set-up-a-project) before saving and verify the path afterwards. It opens with its tracks and effects. Keep the original until you have checked that every sound is in the copy. Saving under another name alone does not collect the audio ([saving options](https://github.com/semnil/daw-cover-workflow/blob/main/daws/studio-pro/docs/en/names-and-limits.md#ways-of-going-back)).
 - `History` lists the steps since the session was opened, and closing the session clears it. Faders and mutes in the console are in it only while `Enable Undo` is on in the preferences, `Advanced`, then the console (stated in the manual). [Hiding](#hide-rows) has a list of its own.
 - Closing asks whether to save changes. Quit with the item in the menu of the app, and see that it has ended: `pgrep -lf "Studio Pro 8.app/Contents/MacOS"`, or the list of running apps in [Codex](screen.md#codex-on-a-mac).
 

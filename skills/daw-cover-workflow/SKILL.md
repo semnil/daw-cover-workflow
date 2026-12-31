@@ -29,6 +29,8 @@ As a whole, the steps were tried in one DAW only. For another, its skill says wh
 
 ## What the project has to provide
 
+**Before starting or resuming a song, [confirm the project folder](references/start.md#choose-the-project-folder).** The user chooses it before analysis, trials or any DAW session. Never start in a temporary location.
+
 **Start with the intended use.** Read the project's own notes first. Who needs what, how close should it be, what must stay unchanged, and who decides? Check dates or revision limits if agreed. Ask only for missing answers that affect the next work. Measure what you can. The table is a lookup list, not a questionnaire. Examples supply no values for a song.
 
 Keep decisions with the part or file version they cover. Distinguish a working assumption, a decision, an open question and something that does not apply. For an open question, note what waits for it and what can go ahead. On resuming, match the saved project, files and check list to the last decision before picking up the next step. Recheck only decisions affected by a change.
@@ -48,7 +50,7 @@ Keep decisions with the part or file version they cover. Distinguish a working a
 | Use, decision maker, what must stay, agreed omissions and differences, scope and reason for each decision | planning, the check list and resuming work |
 | The check list, with coverage, gaps and reasons for accepted differences | [export](references/export.md) |
 | Level of the output bus, version number of the files, what was handed to whom | [finish](references/finish.md) |
-| Where backups go | clearing work files |
+| User-chosen project folder, its resolved path and where backups go | setup, saving, resuming and cleanup |
 
 ## Fixed points
 
@@ -65,6 +67,7 @@ Read this when starting or resuming a song and when a stage ends. Mark progress 
 
 | No. | Stage | It ends when | Ask the user | Go back when |
 |---|---|---|---|---|
+| Before work | [Choose the project folder](references/start.md#choose-the-project-folder) | the user has selected a persistent location and `check_project_folder.py` passes | where to keep the project if no valid choice is recorded | a path is temporary, uncertain, inaccessible or different from the agreed location |
 | 1 | Rights and material | the user has confirmed the manager for every author and the material that may be used | whether to go on | the use changes or an arrangement, translation or new words are wanted |
 | 2 | Tempo and sections | timing holds to the end, the sections are listed and the limits of the checks are known | to listen to the [section borders](references/start.md#tempo-and-sections) | timing drifts or the source changes |
 | 2a | [Choose the production DAW](references/start.md#choose-the-production-daw) | the user's choice and usable version are recorded for this project | which DAW to use if still open | the choice becomes unavailable or a required operation cannot be done |
@@ -124,7 +127,7 @@ Find the row, then read the linked section before you act. The steps of each par
 | What comes next | Read first |
 |---|---|
 | Any operation of the DAW | [What the DAW has to do](references/daw.md), then the same name in the [skill of the DAW](references/daw.md#skills-for-single-daws) |
-| Begin a song | [Set up](references/start.md#set-up) |
+| Begin or resume a song | [Choose the project folder](references/start.md#choose-the-project-folder), then [set up](references/start.md#set-up) |
 | Start production, including a short trial or a backing without a guide | [Choose the production DAW](references/start.md#choose-the-production-daw) |
 | Tempo, bar 1, sections | [Tempo and sections](references/start.md#tempo-and-sections) |
 | Split the original | [Split a song](references/start.md#split-a-song), for a separated voice [measure gaps](references/melody.md#measure-gaps-in-the-separated-voice) |
@@ -155,7 +158,7 @@ Find the row, then read the linked section before you act. The steps of each par
 
 ## Use the scripts
 
-All commands start in the folder of this skill. The scripts need Python 3 and FFmpeg, and send nothing anywhere. `--help` prints the usage. Exceptions: `heard_words.py` needs a local `whisper-cli` and model on macOS; `check_original.py`, `rebuild_blind.py` and `check_space.py` need macOS; `run_checks.py` cannot run on Windows. Automated tests run on macOS and Linux. That does not verify the DAW steps on both. Checks using beats assume constant tempo and 4/4. Check [timing](references/start.md#tempo-and-sections) before using them.
+Run the commands below from the skill folder. Substitute full paths in the [chosen project folder](references/start.md#choose-the-project-folder) for example inputs and outputs. Keep project data out of the skill folder. The scripts need Python 3 and FFmpeg, and send nothing anywhere. `--help` prints the usage. Exceptions: `heard_words.py` needs a local `whisper-cli` and model on macOS; `check_original.py`, `rebuild_blind.py` and `check_space.py` need macOS; `run_checks.py` cannot run on Windows. Automated tests run on macOS and Linux. That does not verify the DAW steps on both. Checks using beats assume constant tempo and 4/4. Check [timing](references/start.md#tempo-and-sections) before using them.
 
 **Choose checks by what is present and what each one can measure.** Use the supplied script where it fits. Read its `--help` for inputs and limits. Do not invent a measurement on the spot or judge a table by eye. For gaps use an independent comparison, including listening where appropriate. Record the scope and result separately. Leave anything still in doubt open.
 
@@ -397,7 +400,7 @@ A folder for work grows by gigabytes when every export leaves copies. Nobody not
 2. Check space for the planned exports and backups on each destination. On macOS, `check_space.py` warns below 20 GB free or above 10 GB per folder by default. Set `--min-free` and `--max-folder` in GB for this job. Elsewhere check available space locally. Resolve storage warnings before more writes. Keep storage separate from the audio checks.
 
    ```bash
-   python3 scripts/check_space.py /path/to/work /path/to/parts /path/to/temporary --min-free 20 --max-folder 10
+   python3 scripts/check_space.py /path/to/project /path/to/backups --min-free 20 --max-folder 10
    ```
 
 3. **Use FLAC for accepted parts when its precision is sufficient.** The script compares the decoded WAV and FLAC samples at 24-bit precision. A match at that precision does not guarantee that all the detail of a higher-precision WAV survives. Keep the WAV if you need that precision.

@@ -2,6 +2,8 @@
 
 Read this in full directly before you operate a DAW, and before you decide to give the user a list of steps instead. Read the [skill of the DAW](daw.md#skills-for-single-daws) too. Check which tools this session offers. A terminal that runs the scripts may have no access to the screen.
 
+For project dialogs, compare the full path with the [chosen project folder](start.md#choose-the-project-folder) before confirming. Check the saved location again before importing anything. A matching name alone is insufficient.
+
 ## Take over the screen
 
 Use the mode available in this session for every screen step, including screenshots and checks before export. If you cannot see a state, ask the user to verify it. Apply display placement instructions only when the user has chosen a display and it is available. Follow platform examples only where the named controls exist.

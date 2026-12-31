@@ -11,10 +11,13 @@ The assistant helps with preparation and measurement. It can also operate the in
 
 ## How a song goes
 
+Before starting a song, [choose a permanent project folder](skills/daw-cover-workflow/references/start.md#choose-the-project-folder). The assistant waits for your choice before analysis, checks the path for temporary locations and verifies where the DAW actually saved the project before importing files.
+
 Start with the intended use and what must stay unchanged. The chart shows the usual order. In the project notes, distinguish decisions from working assumptions and record what can proceed while an answer is missing. On resuming, check the current files and version before repeating work.
 
 ```mermaid
 flowchart TD
+    location["Choose the project folder"] --> first
     subgraph first["Before the backing"]
         direction LR
         rights["1. Rights"] --> tempo["2. Tempo<br>and sections"] --> chooseDaw["2a. Choose the<br>production DAW"] --> guide["3. Guide<br>melody"]

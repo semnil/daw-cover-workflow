@@ -27,11 +27,11 @@ Contents: [Where things are](#where-things-are) · Begin: [Set up](#set-up-a-pro
 
 ## Set up a project
 
-Which file to use, and whom not to give the project to, is in [Begin a song](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#set-up).
+First [check the user's chosen project folder](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-folder). For the source and sharing limits, see [Begin a song](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#set-up).
 
 1. Choose `Empty Project`, or a [template](#make-a-template). Set tempo, sample rate, and the audio input and output that the project names under `Details`.
-2. Save it under its name at once.
-3. Import the original. When its sample rate differs from that of the project, Logic Pro asks: choose `Convert File` and keep the project as it is.
+2. Save under the agreed name and location. Verify the saved project path before importing anything.
+3. If needed, import the original. When its sample rate differs from that of the project, Logic Pro asks: choose `Convert File` and keep the project as it is.
 4. Set the key in the display.
 
 **Before you make a new project for a trial, tell the user that they will have to press `Delete` once at the end.** Closing a project that was never saved asks whether to keep it.
@@ -105,7 +105,7 @@ Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
   ```
 
 - **Undo:** choose the item in `Edit` by its full name, such as `Undo Bounce Track in Place`. When the name does not show, click a track name or wait some seconds. Do not press an undo whose name you cannot read. A fader does not appear in the undo list.
-- **A copy** takes almost no room: `cp -cR project.logicx /path/to/temporary/copy.logicx`. When you open a copy, or an older state, and Logic Pro asks whether to open an auto-saved version, read the two times in the window. Take your own save when it is newer.
+- **A copy** takes almost no room: `cp -cR project.logicx /path/to/project/copies/copy.logicx`. When you open a copy, or an older state, and Logic Pro asks whether to open an auto-saved version, read the two times in the window. Take your own save when it is newer.
 - Close a copy that was only for a trial with `Don’t Save`.
 - Quit from the menu. See that it has ended: `pgrep -lf "Logic Pro.app/Contents/MacOS"`.
 
@@ -204,7 +204,7 @@ With about 36 bars on the screen, drag over the upper half of the ruler from the
 6. The `_bip.wav` file stays after the undo. Identify the file that was just copied and follow the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small) before [removing unused sound](#remove-unused-sound).
 7. For several tracks, verify the first one step by step. Read the rows again after every undo. The list can move by one row. Stop if the selection or focus changes unexpectedly.
 
-**All tracks at once:** save, then `File` → `Bounce` → `And Replace All Tracks…` → `OK`. Copy the new files, then undo. **Do not save before the undo**, or the project keeps sound in place of all notes. Save again afterwards, compare the settings in their windows, and delete the new files from the project.
+**All tracks at once:** save, then `File` → `Bounce` → `And Replace All Tracks…` → `OK`. Copy the new files, then undo. **Do not save before the undo**, or the project keeps sound in place of all notes. Save again afterwards, compare the settings in their windows, and follow the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small) for the new files.
 
 ## Export the parts
 
@@ -301,11 +301,11 @@ Names, order, folders, colours and icons of a finished song make a template for 
 
 **Do not take instruments out of the copy one by one.** Channels that no track uses keep the old instrument, and the next new track may get it. Empty the copy, then import only the frame from the song.
 
-1. **Copy.** Save the song and close it. Then open the copy, and see its name in the title.
+1. **Copy.** Save the song and close it. Use a fresh, empty folder for the copies inside the chosen project folder, outside the source package. After copying, open the copy and verify its full path before editing.
 
    ```bash
-   cp -c song.logicx/Alternatives/000/ProjectData /path/to/temporary/before
-   cp -c -R song.logicx /path/to/temporary/frame.logicx
+   cp -c song.logicx/Alternatives/000/ProjectData /path/to/project/copies/before
+   cp -c -R song.logicx /path/to/project/copies/frame.logicx
    ```
 
    The first file is there to see in step 10 that the song has not changed.
@@ -316,8 +316,8 @@ Names, order, folders, colours and icons of a finished song make a template for 
 6. **History.** `Edit` → `Delete Undo History` → `Delete`, save, and close. The history holds the settings of the old song. Then, inside the copy only (read the path before you press Return):
 
    ```bash
-   rm -r "/path/to/temporary/frame.logicx/Media" "/path/to/temporary/frame.logicx/Alternatives/000/Project File Backups"
-   plutil -remove ExternalRecordPath "/path/to/temporary/frame.logicx/Resources/ProjectInformation.plist"
+   rm -r "/path/to/project/copies/frame.logicx/Media" "/path/to/project/copies/frame.logicx/Alternatives/000/Project File Backups"
+   plutil -remove ExternalRecordPath "/path/to/project/copies/frame.logicx/Resources/ProjectInformation.plist"
    ```
 
    `ExternalRecordPath` is the folder for recordings. It still points into the old song.
@@ -327,7 +327,7 @@ Names, order, folders, colours and icons of a finished song make a template for 
 10. **See that the song has not changed** before you open it again. Delete copy and `before` only when this prints `same`:
 
     ```bash
-    cmp song.logicx/Alternatives/000/ProjectData /path/to/temporary/before && echo same
+    cmp song.logicx/Alternatives/000/ProjectData /path/to/project/copies/before && echo same
     ```
 
 **Begin a song with it:** choose it under `My Templates`, set tempo, key, metre and sample rate below (they show the values of the old song; changing them there is not verified), press `Choose`, and save under a new name at once. Delete rows one by one with `Delete Track`. `Delete Unused Tracks` would remove all empty rows.

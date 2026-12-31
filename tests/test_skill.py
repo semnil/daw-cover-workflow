@@ -22,6 +22,14 @@ class Texts(unittest.TestCase):
         head = (SKILL / "SKILL.md").read_text().split("---")[1]; name = re.search(r"(?m)^name: *(.+)$", head)[1]; description = " ".join(head.partition("description: >-")[2].split())
         self.assertEqual(name, SKILL.name); self.assertGreater(len(description), 200); self.assertLessEqual(len(description), 1024)
 
+    def test_project_folder_precedes_work(self):
+        stages = (SKILL / "SKILL.md").read_text().split("## Stages of a song", 1)[1].split("| 1 |", 1)[0]
+        self.assertIn("references/start.md#choose-the-project-folder", stages)
+        self.assertIn("check_project_folder.py", stages)
+        folder = (SKILL / "references" / "start.md").read_text().split("## Choose the project folder", 1)[1].split("\n## ", 1)[0]
+        calls = [line for line in folder.splitlines() if "python3 scripts/check_project_folder.py" in line]
+        self.assertEqual(["--actual" in line for line in calls], [False, True])
+
     def test_choose_the_production_daw_between_analysis_and_the_guide(self):
         steps = (SKILL / "SKILL.md").read_text()
         stages = re.findall(r"^\| (\d+[a-z]?) \| (.*?) \|", steps, re.M)
@@ -94,7 +102,7 @@ class AnyDaw(unittest.TestCase):
         for text in ("the logic of it", "daw-cover-workflow-for-logic-pro", "a studio"): self.assertIsNone(re.search(f"{PRODUCTS}|{NAMES}", text, re.ASCII), text)
 
     def test_the_rule_for_the_skill_of_a_daw(self):
-        """SKILL.md sends the reader there before the first step, and names the form of its name"""
+        """SKILL.md sends the reader there before operating a DAW, and names the form of its name"""
         text = (SKILL / "SKILL.md").read_text(); self.assertIn("`daw-cover-workflow-for-`", text); self.assertIn("references/daw.md#skills-for-single-daws", text); self.assertEqual(text.count("tried in one DAW only"), 1)
 
 

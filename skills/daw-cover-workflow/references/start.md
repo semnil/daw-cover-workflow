@@ -2,10 +2,32 @@
 
 Read this for the project, the tempo, the sections and the first separation. How the DAW does it is in [What the DAW has to do](daw.md). Some steps touch the screen: read [Screen](screen.md) before the first click.
 
+## Choose the project folder
+
+**Before work starts, ask the user where to keep this project and wait for their choice.** Reuse an explicit choice for this project only after checking it again. A launch folder, the source file's location, a DAW default or a recent folder is not consent. This comes before analysis, notes, trials, templates and opening or creating a DAW project.
+
+1. Show the full proposed folder, including any name the DAW will append. Use a persistent location the user can reopen. Reject temporary or automatically cleared storage, even for the first trial. Never fall back to a temporary folder when access fails.
+2. Check the user's choice from the common skill folder. Use absolute paths. Only the last folder may be new. The check resolves links and tests access without creating the project. It rejects known temporary locations such as `/tmp`, `/var/tmp` and the folders named by `TMPDIR`, `TMP` and `TEMP`. It cannot detect every cleanup policy or grant the DAW access.
+
+   ```bash
+   python3 scripts/check_project_folder.py "/path/to/chosen project"
+   ```
+
+3. Continue only on exit 0 and a confirmed persistent location. If a link points somewhere unexpected, show the resolved path and ask again. Record the resolved path. Keep analysis files, trials, the session and the work needed to resume under the chosen folder. If the DAW creates the session folder itself, agree on its full path inside the project and check that path separately. Scripts may use temporary storage internally for disposable data.
+4. Before confirming a create or save dialog, compare the full destination with the agreed path. After saving, read the actual project folder independently from the DAW or the saved project on disk. Compare it with the recorded resolved path **before importing or editing**. Do the same on resuming, changing DAWs or saving a copy to work in. Check a new destination with the user first.
+
+   ```bash
+   python3 scripts/check_project_folder.py "/path/to/recorded project" --actual "/path/read/from/disk"
+   ```
+
+5. If either check fails or the actual path is unknown, stop project work. Show the user what was expected and what was found. For existing work in a temporary location, keep it open and intact. Ask for a permanent destination and permission to save a complete copy with its media. Verify the copy's path and references before continuing. Leave the original in place.
+
 ## Set up
 
+Check the [project folder](#choose-the-project-folder) first.
+
 1. Use a local file confirmed for this purpose, for example a purchased recording. Check [stage 1](../SKILL.md#stages-of-a-song) first. If the material or the user's confirmation is missing, pause dependent work. Do not record a streaming service.
-2. Start with [timing and sections](#tempo-and-sections). Use the local files directly where possible. If analysis needs a DAW, use a permitted one in a separate working copy. Keep the results for the [production choice](#choose-the-production-daw) without committing to that DAW.
+2. Start with [timing and sections](#tempo-and-sections). Use the local files directly where possible. If analysis needs a DAW, use a permitted one in a separate working copy inside the chosen folder. Keep the results for the [production choice](#choose-the-production-daw) without committing to that DAW.
 3. Distinguish the source key from the singer's target key. Mark any temporary choice in the notes. Do not share a project containing the original or separated audio.
 
 ## Tempo and sections
@@ -23,7 +45,7 @@ After analysis, summarize what the project needs. If the request ends with analy
 2. Check the selected DAW first. If the choice is open, compare [available, permitted tools](#available-tools). Match the needs found in analysis to the relevant operations, such as timing changes, editing, included sounds and the required exports. Check the [DAW skill or manual](daw.md) for support and limitations.
 3. Keep a choice that still works without asking again. Otherwise explain the differences that matter, recommend a fit and let the user choose. With one suitable option, ask whether to use it. With none, explain what is missing. Hold production until the choice is settled.
 4. Record the chosen DAW and version in the project notes. For an existing production project, check the saved version before continuing. For a [change during production](../SKILL.md#change-the-daw), protect the existing work first.
-5. For a new project, [set it up](daw.md#set-up-a-project) with the agreed sample rate and audio devices or use a [template](daw.md#make-a-template). Save it under its own name. If needed, [import the reference](daw.md#put-notes-or-sound-in) for local comparison only. Apply the recorded timing and check alignment through the end before the trial.
+5. For a new project, [set it up](daw.md#set-up-a-project) with the agreed sample rate and audio devices or use a [template](daw.md#make-a-template). Save it under its own name and [verify the actual folder](#choose-the-project-folder). If needed, [import the reference](daw.md#put-notes-or-sound-in) for local comparison only. Apply the recorded timing and check alignment through the end before the trial.
 
 ## Split a song
 

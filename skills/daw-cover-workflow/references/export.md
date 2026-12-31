@@ -1,6 +1,6 @@
 # Check exported sound
 
-Read this before you write a check list, when parts are added, and when a row fails or cannot be measured. Commands start in the folder of the skill. Exit codes, `--bar1` and candidates are explained in [Use the scripts](../SKILL.md#use-the-scripts).
+Read this before you write a check list, when parts are added, and when a row fails or cannot be measured. Invoke the script from the skill folder with the full path to the check list in the [chosen project folder](start.md#choose-the-project-folder). Exit codes, `--bar1` and candidates are explained in [Use the scripts](../SKILL.md#use-the-scripts).
 
 ## Write a check list
 
@@ -15,7 +15,7 @@ First identify the part, version, intended use and coverage of each check.
 Write the runnable checks one per line. They run side by side. Exit 1 flags findings and 2 means measurement failed. Never turn 2 into a pass. A clean list covers only the included checks. `--help` shows the form.
 
 ```bash
-python3 scripts/run_checks.py checks.txt
+python3 scripts/run_checks.py /path/to/project/checks.txt
 ```
 
 **Do not move, replace or delete a file while the checks run.** On a busy computer they take several times as long: look at `uptime` before you stop them.

@@ -75,6 +75,12 @@ class Operations(unittest.TestCase):
     def test_the_same_names_in_the_same_order(self):
         wanted = re.findall(r"(?m)^### (.+)$", (THERE / "references" / "daw.md").read_text()); self.assertGreater(len(wanted), 20); self.assertEqual(self.headings(), wanted)
 
+    def test_entry_and_setup_refer_to_the_project_folder_check(self):
+        link = WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-folder"
+        self.assertIn(link, links(SKILL / "SKILL.md"))
+        setup = (SKILL / "references" / "operations.md").read_text().split("## Set up a project", 1)[1].split("\n## ", 1)[0]
+        self.assertIn(link, setup)
+
     def test_comparison_and_bounce_refer_to_the_cleanup_rules(self):
         text = (SKILL / "references" / "operations.md").read_text()
         for heading in ("Switch between rows", "Bounce one track"):

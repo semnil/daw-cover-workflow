@@ -9,7 +9,7 @@ Length and pitch do not tell how to make a voice. What looks like a chopped voic
 1. Look at a picture of the sound: time from left to right, pitch from bottom to top. Bright lines that bend together for a second or two, with rests between them, can be speech. Singing without gaps looks alike, so the picture alone does not decide.
 
    ```bash
-   ffmpeg -ss 90 -t 14 -i voice.wav -lavfi "aformat=channel_layouts=mono,showspectrumpic=s=1400x360:legend=0:scale=log:stop=5000:drange=70" /path/to/temporary/voice.png
+   ffmpeg -ss 90 -t 14 -i voice.wav -lavfi "aformat=channel_layouts=mono,showspectrumpic=s=1400x360:legend=0:scale=log:stop=5000:drange=70" /path/to/project/voice.png
    ```
 
 2. For speech, if the local tool and model are available on macOS, use `heard_words.py` as a second opinion. Otherwise use listening and mark uncertain words or language as such.
@@ -36,7 +36,7 @@ Length and pitch do not tell how to make a voice. What looks like a chopped voic
 Match the time of every phrase before the user listens. **Do not decide the end by level alone**: a low note of another instrument can stay in the stem and look like the voice. Look at both, one above the other, over the same time.
 
 ```bash
-python3 scripts/two_pictures.py voice.wav@100.5 trial.wav@10.5 --seconds 4.4 --out /path/to/temporary/pair.png
+python3 scripts/two_pictures.py voice.wav@100.5 trial.wav@10.5 --seconds 4.4 --out /path/to/project/pair.png
 ```
 
 - The original is above, yours below. A vertical line stands every half second. A voice is many lines that bend together. A low note that stayed is one or two straight lines at the bottom.
