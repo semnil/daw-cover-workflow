@@ -64,12 +64,13 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Group tracks
 
-- **For:** several tracks of one sound that are switched together.
+- **For:** separating reference audio from generated tracks in the [draft](../SKILL.md#set-up-the-draft-for-listening), or switching several tracks together in a comparison.
 - **Find out:** does a folder change where its tracks send their sound? Take the kind that does not: a fader or an effect of the folder would change the sound without anything to see on the track. If there is only the other kind, leave its fader at 0 without effects, and measure once that the sound stays the same. Can a folder be taken apart without losing the tracks?
-- **Without it:** bounce the tracks into one sound for the comparison.
+- **Without it:** keep references and generated tracks in separate, clearly labelled blocks. Keep each guide editable and independently switchable. A bounce can stand in for a group during a comparison only.
 
 ### Switch between rows
 
+- **For the [draft](../SKILL.md#set-up-the-draft-for-listening):** find how to mute and restore just the guide while the generated backing keeps playing with no solos. Verify both states and leave the guide enabled.
 - **For:** every [listening comparison](../SKILL.md#prepare-a-listening-comparison): the user changes between the original, the present sound and the new sound while the song plays.
 - **Find out:** which key or click sets solo on one row and takes it off all others, and which one leaves the others as they are? Both are needed: the first to change between rows, the second for a guide over the song. How does the user see which row plays? Does a muted row play when it gets solo, and is it muted again afterwards? Do hidden rows play?
 - **Try it yourself** with the output muted before you hand over: play, switch in turns, stop.
@@ -82,9 +83,9 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Hide rows
 
-- **For:** a screen that shows only the rows of the comparison.
+- **For:** keeping muted references out of the way in the [draft](../SKILL.md#set-up-the-draft-for-listening) or showing just the rows of a comparison.
 - **Find out:** how to bring all of them back. Does hiding mute?
-- **Without it:** move the rows to the top.
+- **Without it:** collapse the muted reference group or move it below the working tracks. Keep the controls the user needs in view.
 
 ## Sound out
 

@@ -74,7 +74,7 @@ The draft has more notes than the lyrics have sounds, because the voice slides. 
 
 **Chords: names only.** Right-click the region of the original and choose `Analyze Chords`. The chord track then shows a name for each bar. In sections where the harmony changes its pattern, some names are wrong. Which notes sound, where, and in how many instruments has to be measured ([Chords](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md)).
 
-For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the timing against the aligned stem after accounting for `Delay`. Keep a suitable `Software Instrument` track or [put the notes on one](#a-midi-file). A silent `GM Device` track still needs an instrument. [Check the patch and channel](instruments.md#change-an-instrument), then [save and verify the project](#save-and-go-back).
+For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the timing against the aligned stem after accounting for `Delay`. Keep a suitable `Software Instrument` track or [put the notes on one](#a-midi-file). A silent `GM Device` track still needs an instrument. [Check the patch and channel](instruments.md#change-an-instrument). Correct [timing and overlaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#check-note-timing-and-overlaps) and [set up the draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) before you [save and verify the project](#save-and-go-back).
 
 ## Put notes or sound in
 
@@ -127,6 +127,8 @@ Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
 
 ## Group tracks
 
+For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening), [rename the guide](#copy-a-track) after loading the patch. Recheck the track name and channel. Keep the original and the folder from `Stem Splitter…` separate from the generated parts. Use `Folder Stack` for visual grouping where needed. Keep the guide accessible outside the muted references. Check mute and solo before you [hide the reference rows](#hide-rows).
+
 A `Track Stack` is a folder that holds several tracks in one row.
 
 - Select all of them in the mixer, `Track` → `Create Track Stack…` → `Folder Stack` → `Create`. Name it.
@@ -137,7 +139,9 @@ A `Track Stack` is a folder that holds several tracks in one row.
 
 ## Switch between rows
 
-What becomes a row, what to check and what to write for the user is in [Prepare a listening comparison](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#prepare-a-listening-comparison).
+**For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) before listening:** clear all `S` buttons, including those in folders. Keep the generated backing and guide unmuted. Tell the user to click `M` on the named guide track once to mute it and again to restore it. Check both states with `Stereo Out` muted, restore the guide, stop and restore the output before saving. The full sequence is not verified on screen.
+
+**For later comparisons:** what becomes a row, what to check and what to write for the user is in [Prepare a listening comparison](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#prepare-a-listening-comparison).
 
 1. Take a screenshot of the present state and save: cycle and its range, faders, `S`, `M`.
 2. Add the rows, next to each other. Add an empty track for the original just above them and [drag the sound in](#a-sound); leave the old row of the original muted.

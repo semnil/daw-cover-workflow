@@ -65,7 +65,7 @@ For production, follow the [playable draft steps](https://github.com/semnil/daw-
 - **Drums:** select the drum stem and choose `Extract Drum`. All kit pieces are in one track, which plays a drum kit that came with Studio Pro. There are too many notes, and the low part of a snare is written as a kick. Picking by strength does not remove those: correct them with [Drums](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/drums.md). One hit can also give two notes, such as a hi-hat and a snare. `Explode Pitches to Tracks` makes one track for each pitch and keeps these extra notes: take them out first.
 - **Chords:** `Detect Chords`, then `Extract to Chord Track`. It writes names, one after the other. Which notes sound has to be measured ([Chords](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md)).
 
-For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the instrument below each track name. Reuse a suitable instrument from `Extract Note` or `Extract Drum`. For an unassigned track, choose an existing instrument or [add one](instruments.md#change-an-instrument). Verify the assignment on the intended track, then [save and verify the session](#save-and-go-back).
+For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the instrument below each track name. Reuse a suitable instrument from `Extract Note` or `Extract Drum`. For an unassigned track, choose an existing instrument or [add one](instruments.md#change-an-instrument). Verify the assignment on the intended track. Correct [timing and overlaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#check-note-timing-and-overlaps) and [set up the draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) before you [save and verify the session](#save-and-go-back).
 
 ## Put notes or sound in
 
@@ -116,6 +116,8 @@ For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/
 
 ## Group tracks
 
+For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening), [rename the guide and check its channel](#copy-a-track). Keep the original and the folder from `Separate Stems` apart from the generated tracks. Use `Pack Folder` where needed, leaving the routing unchanged. Check that the guide is outside the muted references before you [hide the reference tracks](#hide-rows).
+
 - Select the tracks and choose `Pack Folder`. The folder has no output of its own at first, so the sound does not change its way. Leave it like that: only choosing a bus on the folder changes it.
 - `S` and `M` of the folder act on all tracks inside.
 - **There is no item that takes a folder apart.** Open it, select a track outside first and then only the one that you want, and drag its head above the folder. While the folder is selected too, the whole folder moves.
@@ -123,7 +125,9 @@ For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/
 
 ## Switch between rows
 
-What becomes a row, what to check and what to write for the user is in [Prepare a listening comparison](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#prepare-a-listening-comparison).
+**For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) before listening:** clear all `S` buttons and verify the actual mutes, including hidden rows. Keep the generated backing and guide unmuted. Tell the user to click `M` on the named guide track once to mute it and again to restore it. The folder's `M` affects its other tracks too. For a silent check, record the level of `Main Out`, lower its fader as described below, check both states, restore the guide, stop and restore the level before saving. The full sequence is not verified on screen.
+
+**For later comparisons:** what becomes a row, what to check and what to write for the user is in [Prepare a listening comparison](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#prepare-a-listening-comparison).
 
 | Action | Effect |
 |---|---|

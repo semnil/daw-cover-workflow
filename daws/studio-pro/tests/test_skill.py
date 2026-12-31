@@ -103,6 +103,20 @@ class Operations(unittest.TestCase):
         self.assertIn("instruments.md#change-an-instrument", notes)
         self.assertIn("](#save-and-go-back)", notes)
 
+    def test_draft_controls_are_separate_from_comparisons(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        target = WEB + "skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening"
+        for heading in ("Turn sound into notes", "Group tracks", "Switch between rows"):
+            section = text.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0]
+            with self.subTest(operation=heading):
+                self.assertIn(target, section)
+        group = text.split("## Group tracks\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("](#hide-rows)", group)
+        switch = text.split("## Switch between rows\n", 1)[1].split("\n## ", 1)[0]
+        draft = next(line for line in switch.splitlines() if target in line)
+        self.assertIn("`M`", draft)
+        self.assertIn("`S`", draft)
+
     def test_entry_and_setup_refer_to_the_project_folder_check(self):
         link = WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-folder"
         self.assertIn(link, links(SKILL / "SKILL.md"))

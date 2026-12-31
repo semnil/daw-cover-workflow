@@ -87,6 +87,26 @@ class Texts(unittest.TestCase):
         for path in ROOT.glob("README*.md"):
             self.assertIn("skills/daw-cover-workflow/SKILL.md" + anchor, path.read_text())
 
+    def test_draft_requires_corrections_and_a_separate_listening_decision(self):
+        text = (SKILL / "SKILL.md").read_text()
+        draft = text.split("## From stems to a playable draft\n", 1)[1].split("\n## ", 1)[0]
+        steps = draft.split("\n### ", 1)[0]
+        for step in ("#change-an-instrument", "#check-note-timing-and-overlaps", "#set-up-the-draft-for-listening",
+                     "#save-and-go-back", "Stop before listening"):
+            self.assertIn(step, steps)
+            steps = steps.split(step, 1)[1]
+        timing = draft.split("### Check note timing and overlaps\n", 1)[1].split("\n### ", 1)[0]
+        self.assertIn("note_times.py", timing)
+        self.assertIn("#look-for-clashes-before-anybody-listens", timing)
+        self.assertIn("#scope-of-a-check-run", timing)
+        setup = draft.split("### Set up the draft for listening\n", 1)[1]
+        for required in ("Guide Melody", "#group-tracks", "#hide-rows", "#switch-between-rows",
+                         "Clear all solos", "backing and guide together", "Mute the original and all stems"):
+            with self.subTest(required=required):
+                self.assertIn(required, setup)
+        for path in ROOT.glob("README*.md"):
+            self.assertIn("skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening", path.read_text())
+
     def test_every_link_leads_somewhere(self):
         for path in TEXTS:
             for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):

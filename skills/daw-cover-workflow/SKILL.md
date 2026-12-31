@@ -200,16 +200,32 @@ When developing a new measurement outside the song workflow, check the following
 
 ## From stems to a playable draft
 
-**For production, continue from separation through MIDI, instrument assignment, saving and verification without asking to proceed between steps or stems.** Start here too if the stems already exist. A progress update or a short technical test does not require a reply. Respect an explicit stop, a requested checkpoint or a narrower task such as analysis or separation alone.
+**For production, continue from separation through MIDI, instrument assignment, corrections, setup and saving without asking to proceed between steps or stems.** Start here too if the stems already exist. A progress update or a short technical test does not require a reply. Respect an explicit stop, a requested checkpoint or a narrower task such as analysis or separation alone.
 
 Keep the [setup checks](references/start.md#set-up), [production DAW choice](references/start.md#choose-the-production-daw) and [screen permissions](references/screen.md#take-over-the-screen). When asking for input access, describe the operations through saving and checking, and their expected duration. Stay within the permission granted. Stop screen input if permission ends, the target is uncertain or the user is listening. Never infer permission from silence.
 
 1. **Account for each requested stem.** Check alignment, identify its parts and [reuse verified work](#avoid-repeating-work). Resume at the first missing step for each part. Keep the original and stems muted outside comparisons.
 2. **Make editable MIDI.** [Check the converter](#start-with-the-converter-of-the-daw) on a representative passage, then continue across the requested range. Use the part references to resolve gaps. Check note or hit timing, pitch or drum mapping, and missing or extra events. Chord names alone do not supply notes. Mark uncertain passages. For silence or material without a MIDI part, record why and continue.
 3. **[Assign an instrument](references/daw.md#change-an-instrument)** to each MIDI part. Keep a suitable existing assignment or use a provisional sound included with the DAW. Use a guide sound for sung lines. Check the destination, note placement and signal from the intended instrument with reference audio muted. Correct silent or misrouted tracks before counting them as playable.
-4. **[Save and verify](references/daw.md#save-and-go-back)** in the chosen project folder. Preserve accepted versions. Confirm the save, the intended tracks, MIDI and assignments. Record the saved version, coverage and checks by part. If one part is blocked, keep it pending with the reason and finish the independent work that is still permitted. Do not continue past a stop that applies to the whole task.
+4. **[Check note timing and overlaps](#check-note-timing-and-overlaps)** against the reference and across parts. Correct errors and recheck the result. Getting a signal from each instrument is only a routing check.
+5. **[Set up the draft for listening](#set-up-the-draft-for-listening)** and [save and verify](references/daw.md#save-and-go-back) in the chosen project folder. Preserve accepted versions. Confirm the saved version, tracks, MIDI, assignments and playback state. Record coverage and checks by part. If a part is blocked, keep it pending with the reason and finish the independent work still permitted. A stop for the whole task takes priority.
 
-Report the verified parts and remaining gaps together. Mark a verified draft **ready for listening**. Only the user can accept it. Keep the guide and backing decisions separate and follow the [listening checks](#prepare-a-listening-comparison) before asking for a verdict.
+**Stop before listening.** Report the saved version as a provisional draft, the corrections and the guide controls. If required work or verification is missing, report an incomplete draft and the affected passages. Only the user can accept the guide or the backing. Wait for the user to resume before starting a [listening comparison](#prepare-a-listening-comparison) or further production.
+
+### Check note timing and overlaps
+
+- Compare actual note starts and releases with the aligned original throughout the requested range. Use the stems to isolate parts and check uncertain attacks against the full recording. Compare MIDI positions with the sound the assigned instrument produces. Check a shared offset, tempo drift and instrument attack before moving individual notes. Preserve timing heard in the original, including deliberate departures from the grid.
+- For a single line, [compare the two sounds](references/bass.md) with `note_times.py` where applicable. It measures starts after gaps and reports medians. Inspect individual outliers, connected notes, [chords](references/chords.md) and [drums](references/drums.md) separately. A matching average cannot clear a passage.
+- [Check overlaps](#look-for-clashes-before-anybody-listens) in the current guide, harmony and backing together. Inspect wrong pitches, extra notes and releases that run into the next chord. Check overlaps within one track and audible tails separately. Correct confirmed transcription or playback errors. Preserve dissonance present in the original. Record ambiguous bars for comparison after the user resumes. Protect accepted parts.
+- [Recheck affected passages and interacting parts](references/export.md#scope-of-a-check-run) on the corrected version, including the sound after any instrument change. Keep unresolved timing and pitch differences visible in the report.
+
+### Set up the draft for listening
+
+1. Name each generated guide by its role in the user's language, for example **Guide Melody**. Distinguish multiple lines. Keep the reference vocal clearly labelled as a reference. Verify names after assigning instruments and update any MIDI track mappings and check lists that use them.
+2. [Group tracks](references/daw.md#group-tracks) by origin. Keep the original and all separated audio together, apart from the generated backing and guides. Reuse suitable groups and preserve routing, levels and edits. Keep the guide visible and independently switchable.
+3. Clear all solos, including hidden tracks and groups. Mute the original and all stems and any unused alternatives. Verify silence before [hiding or collapsing the reference group](references/daw.md#hide-rows). Visibility alone cannot confirm silence.
+4. Enable the generated backing and guide together when both are in scope. With monitoring silenced safely, check routing and signal before the muted output over a passage where both play. [Mute only the guide](references/daw.md#switch-between-rows), verify that the backing continues, then restore the guide and verify both. Stop playback and restore the monitoring level before saving. For a narrower request, check just the requested parts.
+5. In the report, give the exact guide track name, how to mute it and how to bring it back without interrupting the backing. Use the controls for the saved state. This setup applies to the draft before listening. For a later backing-only export, [check the exclusions](#before) again.
 
 ## Start with the converter of the DAW
 
@@ -228,7 +244,7 @@ A converter for one note at a time (voice, bass) does not work for chords. A bad
 
 ## Look for clashes before anybody listens
 
-**After you made notes of any part, check that they fit the key of the song and what sounds at the same time.** Parts that were each measured correctly can still rub against each other, and nobody sees that in a single part. Do not correct a rubbing place at once. Look closely at the original there, and let the user compare. Songs that are dissonant on purpose are different.
+**After you made notes of any part, check that they fit the key of the song and what sounds at the same time.** Parts that were each measured correctly can still rub against each other. Check the original before changing a note. For a [draft before listening](#from-stems-to-a-playable-draft), do steps 1–3 and recheck corrections now. Defer steps 4–5 and any listening decision until the user resumes.
 
 1. Use `clashes.py` for major or natural minor in the supported metre. Run each key separately with `--bars`. Use `--skip` for unpitched or unused tracks and `--voices` for melodies sung together. Where the key is unclear or the scale does not fit, check the overlapping sounds in context. A count of out-of-key notes cannot settle the key or the intent.
 
@@ -248,7 +264,7 @@ A converter for one note at a time (voice, bass) does not work for chords. A bad
 4. Give the user two rows in the DAW for the whole song: the pitch of the original, and the version with the pitch adjusted to reduce the clash. Nothing but the pitch may differ ([copy the track](references/daw.md#copy-a-track) without its notes and put the other pitches in). Bounce it and measure pitch and level before you hand over. Say which row is the original and which bars differ. **Do not hand over the corrected version alone.**
 5. Write the chosen pitch into the MIDI file, keep the other row muted, and run step 1 again: only the places that were accepted may remain. Note them in the project and do not ask again.
 
-This finds overlapping notes only. How much a clash stands out also depends on level and sound.
+`clashes.py` compares written notes on different tracks. Check the actual sound for bends, releases and level differences. Look for unintended overlaps within each track separately.
 
 ## Prepare a listening comparison
 
@@ -293,6 +309,7 @@ Say beforehand that the difference is small, and offer "the same, or I cannot te
 
 ### Guides
 
+- The [saved draft](#set-up-the-draft-for-listening) uses the generated backing with the guide enabled. The comparison options below apply only when the user resumes for listening.
 - Use the guide alone to diagnose a detail. Judge it with the backing the singer will use. Early on, use the original without voice locally if available. For a folder of stems, solo the folder and the guide and mute the voice inside.
 - Do not make song and guide equally loud. Leave the fader of the guide, and set the song to the level at which the guide was decided.
 - Make it long enough that the guide of every singer appears.
