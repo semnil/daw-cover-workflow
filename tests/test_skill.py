@@ -43,6 +43,14 @@ class Texts(unittest.TestCase):
         self.assertLess(rate.index("### Use the DAW for conversion"), rate.index("### Verify the working file"))
         self.assertIn("ffprobe", rate.split("### Verify the working file", 1)[1])
 
+    def test_rate_in_all_delivery_examples(self):
+        finish = (SKILL / "references" / "finish.md").read_text()
+        examples = re.findall(r"python3 scripts/(?:join_parts|finish_exports)\.py .*", finish)
+        self.assertTrue(examples)
+        for command in examples:
+            with self.subTest(command=command):
+                self.assertIn("--rate", command)
+
     def test_choose_the_production_daw_between_analysis_and_the_guide(self):
         steps = (SKILL / "SKILL.md").read_text()
         stages = re.findall(r"^\| (\d+[a-z]?) \| (.*?) \|", steps, re.M)

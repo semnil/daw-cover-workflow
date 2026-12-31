@@ -74,6 +74,42 @@ class HandingOver(made.Case):
         self.expect(0, "join_parts.py", self.d / "backing.wav", self.parts / "chord.wav", f"{self.parts / 'bass.wav'}=-2", "--gain", -1, "--length", 32, "--fade", "29+3")
         out = self.d / "out"; out.mkdir(); self.expect(0, "finish_exports.py", "v01", "--backing", self.d / "backing.wav", "--guide", f"A={self.d / 'guide.wav'}", "--out", out)
         self.assertTrue([f for f in out.iterdir() if "v01" in f.name])
+
+    def test_project_rate_for_measurement_and_delivery(self):
+        def check(path, rate, frames):
+            text = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
+                                            "stream=sample_rate,duration_ts", "-of", "csv=p=0", path], text=True)
+            self.assertEqual(text.strip(), f"{rate},{frames}")
+
+        for rate in (44100, 48000, 96000):
+            with self.subTest(rate=rate):
+                folder = self.d / str(rate)
+                folder.mkdir()
+                part, guide, mix, backing = [folder / name for name in ("part.wav", "guide.wav", "mix.wav", "backing.wav")]
+                write(part, [(0, noise(.1, 0, rate=rate), .1, .1)], seconds=.5, rate=rate)
+                write(guide, [(0, noise(.1, 0, rate=rate, seed=2), .1, .1)], seconds=.5, rate=rate)
+                self.expect(0, "mix_parts.py", part, f"{guide}@-0.25", "--out", mix)
+                check(mix, rate, rate * 3 // 4)
+                if rate != 48000:
+                    self.expect(2, "join_parts.py", backing, part, says="48000 Hz")
+                    self.assertFalse(backing.exists())
+                options = [] if rate == 48000 else ["--rate", rate]
+                self.expect(0, "join_parts.py", backing, part, *options)
+                check(backing, rate, rate // 2)
+                self.expect(0, "finish_exports.py", "v01", "--backing", backing, "--guide", f"A={guide}", "--out", folder, *options)
+                check(folder / "backing-a-v01.wav", rate, rate // 2)
+                check(folder / "a-v01.wav", rate, rate // 2)
+
+    def test_project_rate_mismatch_is_only_mixed_for_measurement(self):
+        other = self.d / "other.wav"
+        write(other, [(0, noise(.1, 0, rate=44100), .1, .1)], seconds=.5, rate=44100)
+        part, mix = self.parts / "bass.wav", self.d / "different.wav"
+        self.expect(2, "join_parts.py", mix, other, part, "--rate", 44100, says="44100 Hz")
+        self.assertFalse(mix.exists())
+        self.expect(0, "mix_parts.py", other, part, "--out", mix)
+        rate = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=sample_rate", "-of", "csv=p=0", mix], text=True)
+        self.assertEqual(rate.strip(), "48000")
+
     def test_join_parts_no_such_file(self): self.expect(2, "join_parts.py", self.d / "x.wav", self.parts / "none.wav")
     def test_finish_exports_no_such_file(self): out = self.d / "out2"; out.mkdir(); self.expect(2, "finish_exports.py", "v01", "--backing", self.d / "none.wav", "--guide", f"A={self.d / 'guide.wav'}", "--out", out)
 

@@ -16,7 +16,7 @@ mix_parts.py makes a sum for measuring, with the pan knob and without a limit of
 Exit status: 0 made and checked, 2 something is wrong with the input or the result.
 """
 import argparse, os, re, subprocess, tempfile
-from finish_exports import fits, join, sound
+from finish_exports import fits, join
 from midi_notes import stop
 from sound import source
 
@@ -28,15 +28,17 @@ def main():
     if os.path.exists(args.out): stop(f"already there, use a new version: {args.out}")
     fade = re.fullmatch(r"(\d+(?:\.\d+)?)\+(\d+(?:\.\d+)?)", args.fade) if args.fade else None
     if args.fade and not fade: stop(f"--fade {args.fade}: write FROM+LONG in seconds, for example 201.5+3")
-    parts = []
+    parts, ends = [], []
     for text in args.parts:
         place, equal, own = text.rpartition("=")
         try: gain = float(own) if equal else 0
         except ValueError: place, equal, gain = text, "", 0
-        path, bar1 = source(place if equal else text); fits(path, args.rate); parts.append((path, bar1, args.gain + gain))
-        if sound(path)["codec_name"] not in ("flac", "pcm_s24le", "pcm_s16le"): stop(f"{path}: make a FLAC of it first (to_flac.py): a file with decimal numbers can be too loud for one")
+        path, bar1 = source(place if equal else text); info = fits(path, args.rate)
+        if info["codec_name"] not in ("flac", "pcm_s24le", "pcm_s16le"): stop(f"{path}: make a FLAC of it first (to_flac.py): a file with decimal numbers can be too loud for one")
+        parts.append((path, bar1, args.gain + gain))
+        ends.append(float(info["duration"]) - bar1)
     if len({os.path.realpath(path) for path, _, _ in parts}) < len(parts): stop("a part is given twice")
-    longest = max(float(sound(path)["duration"]) - bar1 for path, bar1, _ in parts); length = round((longest if args.length is None else args.length) * args.rate) / args.rate
+    longest = max(ends); length = round((longest if args.length is None else args.length) * args.rate) / args.rate
     if longest > length + 1e-6: stop(f"a part is {longest:g} s long, longer than --length {length:g}")
     with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(args.out))) as work:
         files = []

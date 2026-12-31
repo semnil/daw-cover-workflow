@@ -24,34 +24,36 @@ A guide alone has the same length, start and form as the backing, and the same l
 - **Processing on the combined output, shared effects or moving levels that separate files cannot capture:** render the whole through that processing before approval. Have the user hear that file and deliver the approved render. Check any separately rendered guide mixes in their own right. Do not claim that adding the separate tracks reproduces the mix. This path is not verified on screen.
 - **Independent parts that add up to the mix:** use the steps below. Check that the sum reflects the signal path heard at approval. If it does not, use the whole render instead.
 
+For both `join_parts.py` and `finish_exports.py`, use stereo files at the [agreed rate](start.md#choose-the-project-sample-rate). The examples use the default of 48 kHz. For another rate, replace `48000` in each command with the agreed rate in Hz, for example `--rate 44100`. This checks the input files without converting them.
+
 1. Before the user hears the whole song, settle the form of the finished file: type, start (bar 1), end (after the last sound has died away), [level](mix.md#level-of-the-whole). A [fade at the end](daw.md#fade-the-whole-song) is in the DAW by then.
 2. When a part passes in the DAW, [bounce it](daw.md#bounce-one-track) once and keep it. The checks run on this sound.
 3. For the final listening candidate, add the kept sounds and lower the sum by the dB of the output. This holds for bounced tracks that hold their fader and pan and not the level of the output; [find out](daw.md#bounce-one-track) what yours hold. When they lack fader or pan, keep the sound from an [export that holds them](daw.md#export-the-parts) instead. When they passed the output, leave out `--gain` and `--fade`. It works while the output has no effect. The parts can stay FLAC. The folder `out` has to exist.
 
    ```bash
-   python3 scripts/join_parts.py out/backing-v01.wav parts/*.flac --gain -6 --length 210 --fade 201.5+3
+   python3 scripts/join_parts.py out/backing-v01.wav parts/*.flac --rate 48000 --gain -6 --length 210 --fade 201.5+3
    ```
 
 4. Compare the calculated fade and levels with the intended result. Have the user approve the resulting whole, then keep that file for this version.
-5. Use `finish_exports.py` only for aligned stereo files at the same sample rate and guides without effects or moving volume. Supply `--gain` only for output level missing from the guides. The script defaults to 48 kHz. For a different [agreed rate](start.md#choose-the-project-sample-rate), pass that rate in Hz with `--rate`.
+5. Use `finish_exports.py` only for aligned files and guides without effects or moving volume. Supply `--gain` only for output level missing from the guides.
 
    ```bash
-   python3 scripts/finish_exports.py v01 --backing out/backing-v01.wav --guide GUIDE-A=a.wav --guide GUIDE-B=b.wav --alone HARMONY=h.wav --gain -6 --out out
+   python3 scripts/finish_exports.py v01 --backing out/backing-v01.wav --guide GUIDE-A=a.wav --guide GUIDE-B=b.wav --alone HARMONY=h.wav --rate 48000 --gain -6 --out out
    ```
 
 **Use the accepted backing for recording.** If the singer needs separate parts, verify alignment and compare the result with the accepted backing. A small residual from `find_gains.py` alone cannot prove sample equality. Setting up the recording project is not verified.
 
-`mix_parts.py` is for measuring. It writes 32-bit files and does not stop when the sum is too loud: do not use it for finished files.
+`mix_parts.py` is for measuring. It keeps the common rate of the parts. If rates differ, its 32-bit measurement file uses 48 kHz. Check mismatches before delivery. The script does not stop when the sum is too loud. Do not use it for finished files.
 
 ## Add one more part later
 
 Use addition only when the new part does not change processing elsewhere. Otherwise use the [whole render](#use-the-accepted-sound-itself) path and check the affected mix.
 
 1. For listening, put the last backing and the new part on two rows of the DAW and set solo on **both**, otherwise the backing plays twice. Tell the user to leave the solo of the backing on and to switch only that of the new part, with the [click that leaves the other solos on](daw.md#switch-between-rows). Keep the fader of the backing at 0.0 and set the level with the new part alone. When it passes, make one trial with this level for step 4, and keep the new part alone.
-2. Make a version with a new number. Leave the old one as it is.
+2. Make a version with a new number. Leave the old one as it is. Use the [agreed rate](#use-the-accepted-sound-itself) of the backing in place of `48000`.
 
    ```bash
-   python3 scripts/join_parts.py backing-v02.wav backing-v01.wav voice.wav@-90
+   python3 scripts/join_parts.py backing-v02.wav backing-v01.wav voice.wav@-90 --rate 48000
    ```
 
 3. Add the same part to the stems. When the output lowers the whole, stems are louder than the backing by that amount: raise the part by the same dB.

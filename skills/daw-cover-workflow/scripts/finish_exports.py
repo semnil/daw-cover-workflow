@@ -24,12 +24,20 @@ from midi_notes import stop
 NEAR, FAR = 2.5, -7.5           # dB added when two guides lean to the sides: with both sides together as loud as in the middle
 
 def sound(path):
-    done = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=codec_name,sample_rate,channels,bits_per_raw_sample,duration", "-of", "json", path], capture_output=True)
-    streams = json.loads(done.stdout or b"{}").get("streams")
-    return streams[0] if streams else stop(f"cannot read {path}")
+    done = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
+                           "stream=codec_name,sample_rate,channels,bits_per_raw_sample,duration:format=duration", "-of", "json", path], capture_output=True)
+    data = json.loads(done.stdout or b"{}")
+    if done.returncode or not data.get("streams"): stop(f"cannot read {path}")
+    info = data["streams"][0]
+    if "duration" not in info and "duration" in data.get("format", {}):
+        info["duration"] = data["format"]["duration"]
+    return info
 
 def fits(path, rate):
-    if (sound(path)["sample_rate"], sound(path)["channels"]) != (str(rate), 2): stop(f"{path}: must be {rate} Hz stereo")
+    info = sound(path)
+    if (info["sample_rate"], info["channels"]) != (str(rate), 2): stop(f"{path}: must be {rate} Hz stereo")
+    if "duration" not in info: stop(f"{path}: cannot measure duration")
+    return info
 
 def peak(path):
     text = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -109,10 +117,9 @@ def main():
     if not os.path.isdir(args.out): stop(f"no such folder: {args.out}")
     voices = args.guide + args.alone; names = [name for name, _ in voices]
     if len({name.lower() for name in names}) < len(names): stop("each NAME may be given once")
-    for path in (args.backing, *(path for _, path in voices)): fits(path, args.rate)
-    length = sound(args.backing)["duration"]
+    length = fits(args.backing, args.rate)["duration"]
     for _, path in voices:
-        if float(sound(path)["duration"]) > float(length): stop(f"{path}: longer than {args.backing}")
+        if float(fits(path, args.rate)["duration"]) > float(length): stop(f"{path}: longer than {args.backing}")
     alone = [f"{name.lower()}-{args.version}.wav" for name in names]; mixes = [f"backing-{name.lower()}-{args.version}.wav" for name, _ in args.guide]
     both = [f"backing-guides-{args.version}.wav"] * (len(args.guide) == 2); song = [f"song-{args.version}.mid"] * bool(args.midi); outs = alone + mixes + both + song
     found = [x for x in outs if os.path.exists(os.path.join(args.out, x))]
