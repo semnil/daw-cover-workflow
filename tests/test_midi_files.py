@@ -39,6 +39,17 @@ class SameMidi(made.Case):
         made.midi(cls.d / "lost.mid", {**made.SONG, "bass": made.BASS[:-1]}); made.midi(cls.d / "short.mid", {**made.SONG, "lead": [(s, l / 2, p) for s, l, p in made.LEAD]})
 
     def test_the_order_of_the_tracks_does_not_matter(self): self.expect(0, "same_midi.py", self.d / "exported.mid", self.d / "source.mid")
+
+    def test_transferred_notes_appear_once_on_the_intended_midi_track(self):
+        short, held = made.LEAD[::2], made.LEAD[1::2]
+        expected = made.midi(self.d / "intended.mid", {"short": short, "held": held})
+        for label, notes, status in (("split", held, 0), ("doubled", held + short[:1], 1),
+                                     ("misplaced", held[1:] + short[:1], 1)):
+            with self.subTest(label=label):
+                moved = made.midi(self.d / (label + ".mid"), {"held": notes, "short": short})
+                self.expect(status, "same_midi.py", moved, expected,
+                            says="only in the exported file" if status else "the same as the sources")
+
     def test_a_lost_note(self): self.expect(1, "same_midi.py", self.d / "lost.mid", self.d / "source.mid", says="bass")
     def test_shorter_notes(self): self.expect(1, "same_midi.py", self.d / "short.mid", self.d / "source.mid", says="lead")
     def test_not_a_midi_file(self): (self.d / "junk.mid").write_bytes(b"junk"); self.expect(2, "same_midi.py", self.d / "junk.mid", self.d / "source.mid", says="not a MIDI file")

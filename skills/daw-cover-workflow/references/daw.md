@@ -59,7 +59,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Copy a track
 
-- **For:** another sound for the same notes, next to the old one.
+- **For:** another sound for the same notes, next to the old one. For [short and sustained parts](chords.md#check-extra-notes-in-a-mixed-stem), verify independent instruments and outputs before changing settings. Check that copied notes do not play twice.
 - **Find out:** with its notes and without them. Does the copy hold instrument, effects, fader and pan? How is the new name confirmed?
 
 ### Group tracks

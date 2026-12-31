@@ -137,6 +137,20 @@ class Operations(unittest.TestCase):
             self.assertIn(step, draft)
             draft = draft.split(step, 1)[1]
 
+    def test_split_mixed_part_is_checked_in_midi_channels_and_main_output(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        draft = text.split("## Turn sound into notes\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("#split-a-mixed-part", draft)
+        split = text.partition("### Split a mixed part\n")[2].split("\n## ", 1)[0]
+        for item in ("`Duplicate (Complete)`", "independent instrument", "copied events",
+                     "previous event", "record enable", "monitoring", "#export-the-notes",
+                     "same_midi.py", "count", "pitch", "start", "end", "velocity",
+                     "fresh prefix", "`Channels`", "#export-the-whole-song", "`Main Out`",
+                     "`Adjust Loudness` off", "#switch-between-rows",
+                     WEB + "skills/daw-cover-workflow/references/chords.md#compare-revisions-at-the-same-positions"):
+            with self.subTest(item=item):
+                self.assertIn(item, split)
+
     def test_listening_markers_use_a_separate_track_and_check_jumps(self):
         text = (SKILL / "references" / "operations.md").read_text()
         section = text.split("## Mark passages for listening\n", 1)[1].split("\n## ", 1)[0]

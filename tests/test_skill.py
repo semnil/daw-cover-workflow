@@ -204,6 +204,20 @@ class Texts(unittest.TestCase):
             self.assertIn(step, check)
             check = check.split(step, 1)[1]
 
+    def test_compare_mixed_stem_revisions_on_fixed_evidence(self):
+        chords = (SKILL / "references" / "chords.md").read_text()
+        anchor = "#compare-revisions-at-the-same-positions"
+        self.assertIn(anchor, chords.split("### Compare revisions", 1)[0])
+        self.assertIn("chords.md" + anchor, (SKILL / "references" / "mix.md").read_text())
+        check = chords.partition("### Compare revisions at the same positions\n")[2]
+        for rule in ("destination or omission", "omitted positions", "unchanged passages",
+                     "reference gain", "pitch bands", "time windows", "decision rules",
+                     "attack", "held level", "decay", "absolute errors", "medians",
+                     "regressions", "both channels", "cancellation", "fresh mix",
+                     "both versions", "saved listening level", "borderline"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, check)
+
     def test_listening_markers_follow_corrections_and_survive_the_save(self):
         text = (SKILL / "SKILL.md").read_text()
         draft = text.split("## From stems to a playable draft\n", 1)[1].split("\n## ", 1)[0]
