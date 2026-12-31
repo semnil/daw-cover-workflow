@@ -52,6 +52,15 @@ Keep decisions with the part or file version they cover. Distinguish a working a
 | Level of the output bus, version number of the files, what was handed to whom | [finish](references/finish.md) |
 | User-chosen project folder, its resolved path and where backups go | setup, saving, resuming and cleanup |
 
+## Avoid repeating work
+
+Before starting a costly step, check the project notes and the actual files. What is the next decision, what evidence already answers it and what would have to change if the answer changed? Use the existing notes and check list. Keep the file version, relevant settings and coverage with each result.
+
+- Reuse work only when the inputs, method, settings and required coverage still match. A matching file name or an accepted warning alone cannot establish that. Resolve an uncertain match before relying on it.
+- Collect compatible corrections before editing or exporting. Separate changes when the user needs to hear their effects individually. Postpone work that depends on an open decision when it would have to be redone.
+- Follow the effects of a change through the workflow. A level edit can affect a shared effect, the mix and delivered files without changing the source analysis. A different start time affects timing comparisons even if the notes are unchanged.
+- Check live state when it matters. Always verify the actual destination and selection before writing, recheck alignment after import, and [check the final version](references/export.md#scope-of-a-check-run). Keep listening decisions, required corrections and permissions distinct.
+
 ## Fixed points
 
 - **The sound of the original recording never gets into the finished work.** Sound separated from it is the same thing, and so is one drum hit cut out of it and played by a sampler. For measuring and comparing it may be used on this computer.
@@ -80,9 +89,9 @@ Read this when starting or resuming a song and when a stage ends. Mark progress 
 | 9 | Mix, then master | not verified | not verified | not verified |
 | 10 | Publish | not verified | whether it may be published | not verified |
 
-- **Test the costly uncertainties early.** After analysis and the DAW choice, try the requested parts on a representative passage and let the user hear it before producing the whole song. Eight bars with the important parts together often suffice. Use separate passages when they never play together, or the whole of a short piece. Include difficult transitions. A trial covers only what was heard and checked. A rough pass through the whole can help with structure but is optional.
+- **Test the costly uncertainties early.** After analysis and the DAW choice, try the requested parts on a representative passage and let the user hear it before producing the whole song. Eight bars with the important parts together often suffice. Use separate passages when they never play together, or the whole of a short piece. Include difficult transitions. Extend a successful trial in place when possible. A trial covers only what was heard and checked. Try a rough pass through the whole only if it can answer a remaining question about structure.
 - **Stage 4 uses only the sounds that come with the DAW, and finishes everything that needs no other instrument:** rhythm, melody, [note length](references/tone.md#match-the-length), stereo width ([chords](references/chords.md)), and the reverb and echo that a part has in the original. Whatever is left for stage 5 stays undone in a song that skips it. Sounds that the maker of the DAW offers free of charge count as part of the DAW. When nothing in it suits a part, use the nearest sound and name the part at the end. [Voices that are not sung](references/voice.md) are outside this rule.
-- Ask together about any unknown singers, players and key. Allow "decide after the guide". Check availability and range early when someone else is involved. After the guide passes, show each singer's range and long notes and revisit only open decisions. Work in the original key provisionally if needed. Measure metre and tempo.
+- Ask together about any unknown singers, players and key. Allow "decide after the guide". Check availability and range early when someone else is involved. After the guide passes, show each singer's range and long notes and revisit only open decisions. Work in the original key provisionally if needed. Use the timing verified in stage 2 when available.
 - Agree how often to listen to the whole. Keep decisions by part even when reviewing several together. [Offer to tidy](#keep-the-work-folder-small) when there is something new to clear.
 - A [template](references/daw.md#make-a-template) that holds only the frame of tracks saves the setup of the next song.
 
@@ -90,7 +99,7 @@ Read this when starting or resuming a song and when a stage ends. Mark progress 
 
 Ask once at the end of stage 4. Only the user selects parts. If the recorded voice later reveals a new problem, reopen the choice only for that part. A required correction stays due even if the user skips optional comparisons.
 
-1. Let the user hear the whole backing and name the parts to improve. Show other measured differences separately. For each proposed trial say what should improve, how to tell, and when to stop. Respect any agreed time or attempt limit. If the user hears no improvement, keep the present sound.
+1. Use the whole-backing listen at the end of stage 4 to identify parts to improve. If the user already heard this version, ask only for missing decisions. Show other measured differences separately. For each proposed trial say what should improve, how to tell, and when to stop. Respect any agreed time or attempt limit. If the user hears no improvement, keep the present sound.
 2. List what could be tried for each of them:
    - instruments that the user owns ([how to list them](references/start.md#available-tools)), with their [terms of use](references/tone.md#choose-another-instrument)
    - for short sounds such as a single drum hit, a calculated sound ([compare it](references/tone.md#compare-the-first-moment-of-a-drum), [play it from notes](references/tone.md#short-sounds-in-a-sampler))
@@ -370,10 +379,10 @@ For a simple gain change, try `volume` in FFmpeg and measure before setting it i
 
 ### After
 
-Choose from this table using the [check list rules](references/export.md#write-a-check-list). Include every applicable check, including those for earlier parts. Do not schedule drum checks for a song without drums. Keep gaps in required checks visible even when no script can run.
+Use this table to build the [check list](references/export.md#write-a-check-list). During corrections, [check affected results](references/export.md#scope-of-a-check-run). For a finished version include every applicable check, including those for earlier parts. Do not schedule drum checks for a song without drums. Keep gaps in required checks visible even when no script can run.
 
 ```bash
-python3 scripts/run_checks.py checks.txt
+python3 scripts/run_checks.py /path/to/project/checks.txt
 ```
 
 | No. | Question | Script |

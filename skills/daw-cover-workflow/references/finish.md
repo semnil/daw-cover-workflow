@@ -4,7 +4,7 @@ Use this page to prepare a checked version for practice, recording or later work
 
 ## Agree on what to hand over
 
-Agree on the recipient, purpose, version and format. Use only the rows needed. For a provisional copy, state which decisions are open and what could change. A singer working in the same project may need no separate delivery.
+Use any earlier decisions about the recipient, purpose, version and format. Settle any missing details before rendering. Use only the rows needed. For a provisional copy, state which decisions are open and what could change. A singer working in the same project may need no separate delivery.
 
 | File | For |
 |---|---|
@@ -13,7 +13,7 @@ Agree on the recipient, purpose, version and format. Use only the rows needed. F
 | Backing with guide, one per part | singers: one file is enough to practise |
 | Stems, MIDI | mix, video, later changes |
 
-Confirm the destination before sending anything. Leave any lyrics to the people involved. Never distribute reference recordings, separated audio or a project containing them.
+Prepare a shared file once for recipients who need the same version and format. Reuse the [completed checks](export.md#scope-of-a-check-run) where they still apply. Confirm the destination and permission for each recipient before sending anything. Leave any lyrics to the people involved. Never distribute reference recordings, separated audio or a project containing them.
 
 A guide alone has the same length, start and form as the backing, and the same level as inside "backing with guide".
 
@@ -135,7 +135,7 @@ Compare the new sound with what each recipient actually received. If their audio
 
 Tell the user which version is ready for which use. Keep approval of notes and timing, approval for recording and permission to publish separate. Reuse each answer while it applies.
 
-1. Summarize the current backing and any known differences. At the end of stage 4 [decide on stage 5](../SKILL.md#decide-on-stage-5). A skipped comparison leaves the current sound in place.
+1. Summarize the current backing and any known differences. Use the [stage 5 decision](../SKILL.md#decide-on-stage-5) from the end of stage 4. Ask only if it is missing. A skipped comparison leaves the current sound in place.
 2. Follow [Before recording](../SKILL.md#before-recording). Agree who records what, the files to use, how to align and return the recording, and whether a short test is needed. Early discussions of availability or range need not wait until this point.
 3. For mixing and mastering, pass on the chosen files and any intended differences. If a part no longer fits with the voice, return to it only as agreed. Have the user judge the finished sound before deciding whether to publish. Check the intended use and rights again before publication.
 

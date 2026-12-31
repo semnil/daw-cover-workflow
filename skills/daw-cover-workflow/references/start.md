@@ -27,7 +27,7 @@ Read this for the project, the tempo, the sections and the first separation. How
 Check the [project folder](#choose-the-project-folder) first.
 
 1. Use a local file confirmed for this purpose, for example a purchased recording. Check [stage 1](../SKILL.md#stages-of-a-song) first. If the material or the user's confirmation is missing, pause dependent work. Do not record a streaming service.
-2. Start with [timing and sections](#tempo-and-sections). Use the local files directly where possible. If analysis needs a DAW, use a permitted one in a separate working copy inside the chosen folder. Keep the results for the [production choice](#choose-the-production-daw) without committing to that DAW.
+2. Start with [timing and sections](#tempo-and-sections). Use the local files directly where possible. If analysis needs a DAW, use a compatible session already prepared for this project when available. Create a working session in the chosen folder only when needed. Protect existing work. Leave the [production choice](#choose-the-production-daw) open.
 3. Distinguish the source key from the singer's target key. Mark any temporary choice in the notes. Do not share a project containing the original or separated audio.
 
 ## Tempo and sections
@@ -45,18 +45,19 @@ After analysis, summarize what the project needs. If the request ends with analy
 2. Check the selected DAW first. If the choice is open, compare [available, permitted tools](#available-tools). Match the needs found in analysis to the relevant operations, such as timing changes, editing, included sounds and the required exports. Check the [DAW skill or manual](daw.md) for support and limitations.
 3. Keep a choice that still works without asking again. Otherwise explain the differences that matter, recommend a fit and let the user choose. With one suitable option, ask whether to use it. With none, explain what is missing. Hold production until the choice is settled.
 4. Record the chosen DAW and version in the project notes. For an existing production project, check the saved version before continuing. For a [change during production](../SKILL.md#change-the-daw), protect the existing work first.
-5. For a new project, [set it up](daw.md#set-up-a-project) with the agreed sample rate and audio devices or use a [template](daw.md#make-a-template). Save it under its own name and [verify the actual folder](#choose-the-project-folder). If needed, [import the reference](daw.md#put-notes-or-sound-in) for local comparison only. Apply the recorded timing and check alignment through the end before the trial.
+5. When the chosen DAW and session match, continue in the verified session. Keep existing imports, timing and section markers. Otherwise [set up a project](daw.md#set-up-a-project) with the agreed sample rate and devices or use a [template](daw.md#make-a-template). Save and [verify the actual folder](#choose-the-project-folder). Carry over compatible files and analysis results. A change of DAW alone does not require fresh analysis.
+6. [Import the reference](daw.md#put-notes-or-sound-in) only if needed and missing. Use the recorded timing and check alignment through the end after any transfer or change. Before the trial, resolve gaps that affect it.
 
 ## Split a song
 
-1. Choose the parts you need to hear separately. Use [local separation](daw.md#split-a-song) only after confirming that the audio stays on this computer. If this cannot be established, leave that tool unused. Compare with the unsplit original where possible and record any remaining gaps. Mute reference tracks outside comparisons.
-2. Record the start of each stem and check it against the original as in [Tempo and sections](#tempo-and-sections).
+1. Identify all the parts needed for the planned checks. Reuse matching stems with verified coverage. For missing material, group compatible requests in one pass where possible. Use [local separation](daw.md#split-a-song) only after confirming that the audio stays on this computer. If this cannot be established, leave that tool unused. Compare with the unsplit original where possible and record any remaining gaps. Mute reference tracks outside comparisons.
+2. For new stems, record each start and check alignment as in [Tempo and sections](#tempo-and-sections).
 3. Split drums further only if separate kit pieces help and the tool supports it. Check alignment again.
 4. If using a separated voice, [check for gaps](melody.md#measure-gaps-in-the-separated-voice) before trusting it.
 
 ## Available tools
 
-Before suggesting a different tool, identify the missing capability and check what the user can and wants to use. Limit the search to relevant tools. Use the platform's own inventory where available. The commands below are examples for a Mac only.
+Before suggesting a different tool, identify the missing capability and check what the user can and wants to use. Limit the search to relevant tools. Use the project's current inventory or the platform's own list where available. Repeat the search only for missing or outdated details. The commands below are examples for a Mac only.
 
 1. Read the list of equipment and software that the user keeps, if there is one. A program can be installed without a licence, so the lists below do not decide.
 2. List what is installed, and the [sounds of the DAW](daw.md#list-the-sounds-there-are). For example, on a Mac:

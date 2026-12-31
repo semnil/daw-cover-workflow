@@ -2,9 +2,17 @@
 
 Read this before you write a check list, when parts are added, and when a row fails or cannot be measured. Invoke the script from the skill folder with the full path to the check list in the [chosen project folder](start.md#choose-the-project-folder). Exit codes, `--bar1` and candidates are explained in [Use the scripts](../SKILL.md#use-the-scripts).
 
+## Scope of a check run
+
+Use the [reuse rules](../SKILL.md#avoid-repeating-work) to plan checks before exporting.
+
+- **Working correction.** Run the affected commands and any comparisons that depend on the result. Include shared effects, the combined output and interactions with earlier parts when affected. Run individual checks directly or give a working list its own output folder. Keep the full list and its reports intact. A partial run cannot pass the whole version.
+- **Finished version.** Run the complete applicable list on the exact files being approved. Use that result for the same unchanged files at handover if the checks, coverage and purpose still match. Verify the files actually delivered. Check any conversion or new combination separately.
+- **New result.** If a required check was missing, failed to measure or no longer applies to the current inputs, resolve the gap before approval. A saved finding is never a substitute for running the check. Group reviewed findings from the same list into one `--accept` run with comma-separated names when all are ready.
+
 ## Write a check list
 
-First identify the part, version, intended use and coverage of each check.
+First identify the part, version, intended use and coverage of each check. Use one result for overlapping questions only when it answers all of them. Keep independent checks for different failure modes.
 
 | Situation | Action |
 |---|---|
