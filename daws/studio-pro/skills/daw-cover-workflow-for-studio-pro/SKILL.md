@@ -18,7 +18,7 @@ The [general skill](https://github.com/semnil/daw-cover-workflow/blob/main/skill
 
 1. Find the common skill in the list by its exact name, `daw-cover-workflow` or `daw-cover-workflow:daw-cover-workflow` in a plugin listing. In Codex, installing this part alone leaves out the common skill. If it is missing, explain which checks are unavailable and offer the [installation steps](https://github.com/semnil/daw-cover-workflow/blob/main/README.md). Wait for it before starting the combined workflow.
 2. Read the general skill by its listed name, then continue here. If it sent you here, it is already loaded.
-3. Before starting or resuming a song, follow the common [project folder check](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-folder).
+3. Before starting or resuming a song, follow the common [project folder check](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-folder). Before creating a project, importing, converting or separating audio, follow the [sample rate decision](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate).
 4. Directly before the first click, key or drag, read [Operate the screen](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/screen.md) of the general skill, then [the screen of Studio Pro](references/screen.md).
 
 The links to the general skill lead to GitHub. When it is installed, open the same file in its folder instead.

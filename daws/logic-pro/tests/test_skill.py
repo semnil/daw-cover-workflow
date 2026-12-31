@@ -81,9 +81,13 @@ class Operations(unittest.TestCase):
 
     def test_setup_and_split_use_the_common_rate_decision(self):
         text = (SKILL / "references" / "operations.md").read_text()
-        for heading in ("Set up a project", "Split a song"):
-            section = text.split("## " + heading, 1)[1].split("\n## ", 1)[0]
-            self.assertIn(WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate", section)
+        decision = WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate"
+        with self.subTest(page="SKILL.md"):
+            self.assertIn(decision, links(SKILL / "SKILL.md"))
+        for heading in ("Set up a project", "Split a song", "Make a template"):
+            with self.subTest(operation=heading):
+                section = text.split("## " + heading, 1)[1].split("\n## ", 1)[0]
+                self.assertIn(decision, section)
 
         setup = text.split("## Set up a project", 1)[1].split("\n## ", 1)[0]
         self.assertIn(WEB + "skills/daw-cover-workflow/references/start.md#use-the-daw-for-conversion", setup)

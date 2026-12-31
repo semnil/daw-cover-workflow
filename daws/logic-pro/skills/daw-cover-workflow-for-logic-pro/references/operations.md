@@ -47,7 +47,7 @@ In the background, drag the number up or down, then read it: large steps first, 
 
 Check the [agreed rate and working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate) before splitting.
 
-1. Select the original and choose `Functions` → `Stem Splitter…`. Take `Vocals`, `Drums`, `Bass`, `Guitar`, `Piano`, `Other`, then `Apply`. It takes about a minute and works on this Mac.
+1. Select the region for the verified working file and choose `Functions` → `Stem Splitter…`. Take `Vocals`, `Drums`, `Bass`, `Guitar`, `Piano`, `Other`, then `Apply`. It takes about a minute and works on this Mac.
 2. The stems arrive in one folder, and the original is muted.
 3. Set `Delay` of the stems ([above](#shift-the-start)).
 4. For single drums, select the drum stem and split it again with the preset `Drums (Individual Kit Pieces)`. `Delay` is back at 0: set it again.

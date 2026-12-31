@@ -51,7 +51,7 @@ After cutting, bar 1 is at 0 in the session. The file on the disk still has its 
 
 Check the [agreed rate and working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate) before splitting.
 
-1. Select the original and choose `Separate Stems`. It needs an extension that is installed separately. Take vocals, drums, bass, guitar, piano and other. The computing is done on this computer.
+1. Select the event for the verified working file and choose `Separate Stems`. It needs an extension that is installed separately. Take vocals, drums, bass, guitar, piano and other. The computing is done on this computer.
 2. The stems arrive in a folder track under the original, and the event of the original is muted. Check that all six files cover the source. Their sum is not exactly the original, so keep the original. To hear the original again, select the event and take its mute off (shift and M).
 3. **Do not use the items named after Moises.** They send the sound to a server. The licence agreement says so in section 9.3 ([sources](https://github.com/semnil/daw-cover-workflow/blob/main/daws/studio-pro/docs/en/sources.md#s001)).
 4. Single drums out of the drum stem: no such function was found. Separate them with another app on this computer.
@@ -67,7 +67,7 @@ Check the [agreed rate and working file](https://github.com/semnil/daw-cover-wor
 
 ### A MIDI file
 
-**As a new session:** open the MIDI file from `File`. Decline the General MIDI instruments if you will assign your own: the tracks then have none. Count the tracks, save in the [chosen folder](#set-up-a-project) and verify the saved path. Check the sample rate of the session before you add a sound. Continue at step 4.
+**As a new session:** confirm the [project sample rate](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate) first, then open the MIDI file from `File`. Decline the General MIDI instruments if you will assign your own: the tracks then have none. Count the tracks, save in the [chosen folder](#set-up-a-project) and verify the saved path. Check that the session uses the agreed rate before adding audio. Continue at step 4.
 
 **Into an existing session:** use the browser. Dragging from it is not verified with Codex.
 
@@ -297,5 +297,5 @@ When to offer it is in [What the DAW has to do](https://github.com/semnil/daw-co
 5. Delete the copy.
 
 - **Sounds that stay in a template still point into the old session.** Saving the new session copies them only when the preferences say so ([A sound](#a-sound)).
-- Begin a song with it: choose it, set tempo, key and folder in the same window. With another tempo, notes and points stay on their bars, and sounds keep their seconds.
+- Begin a song with it: confirm the [project sample rate](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate) first. Choose the template, set tempo, key and folder in the same window, then [check the rate and saved location](#set-up-a-project) before import or editing. With another tempo, notes and points stay on their bars, and sounds keep their seconds.
 - The files are in your user data folder under `templates` (the preferences show the folder under `Locations`): one `.songtemplate` and one `.data` for each. Delete both to remove a template.
