@@ -1,5 +1,5 @@
 """Scripts that join, convert, compare or guard finished files"""
-import os, platform, shutil, subprocess, sys, unittest
+import os, platform, subprocess, sys, unittest
 import made
 from made import BASS, CHORD, LEAD, SONG, again, louder, midi, noise, play, tone, write
 
@@ -144,8 +144,17 @@ class Lists(made.Case):
 
     @MAC
     def test_check_space(self):
-        folder = self.d / "work"; folder.mkdir(); (folder / "a.bin").write_bytes(b"x" * 100000); room = shutil.disk_usage(self.d).free > 25 * 1024 ** 3
-        self.expect(0 if room else 1, "check_space.py", folder); self.expect(2, "check_space.py", self.d / "no-folder")
+        folder = self.d / "work"; folder.mkdir()
+        self.expect(0, "check_space.py", folder, "--min-free", 0.001, "--max-folder", 0.00001)
+        (folder / "a.bin").write_bytes(bytes(range(256)) * 400)
+        self.expect(1, "check_space.py", folder, "--max-folder", 0.00001, says="MORE THAN")
+        self.expect(1, "check_space.py", folder, "--min-free", 10**9, says="LESS THAN")
+        self.expect(2, "check_space.py", self.d / "no-folder")
+
+    def test_space_limits_must_be_positive_and_finite(self):
+        for option in "--min-free", "--max-folder":
+            for value in ("0", "-1", "nan", "inf"):
+                self.expect(2, "check_space.py", self.d, option, value, says="positive")
 
     def blind(self, status, name, program, original, **says):
         """A project with one original and one sound of its own; program makes OUT/a.wav in a shell"""

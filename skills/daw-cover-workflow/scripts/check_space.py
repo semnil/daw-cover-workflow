@@ -1,20 +1,29 @@
 """Is there room on the disk, and have the folders used for work grown too large? Needs Python 3 and macOS. DELETES NOTHING.
 
-usage: check_space.py FOLDER [FOLDER ...]
+usage: check_space.py FOLDER [FOLDER ...] [--min-free GB] [--max-folder GB]
 FOLDER is a place where sounds are written during the work, such as the working folder or the folder of the exports.
 Prints the free space of the disk, the size of each folder, and what is largest in it by name and by kind of file. Links are
 not followed: "link" is behind the name, and deleting it leaves the sound it points to.
 "frees" is what deleting this one entry alone gives back. It is less than the size when files share their contents (APFS clones): a copy
 made by the Finder or by cp -c takes no room, so neither the copy nor the original frees anything until both are gone. It can be too
 high when a copy was changed in part, or when a snapshot of the disk still holds the contents.
-Exit status: 0 there is room, 1 less than 20 GB are free or a folder is larger than 10 GB, 2 could not measure. A GB is 1024 MB,
-as in df -h. In the size, shared contents count in full for every file. The limit of 10 GB is compared with it.
+Exit status: 0 within the chosen limits, 1 below --min-free (default 20 GB) or above --max-folder (default 10 GB),
+2 could not measure. Choose positive limits for the planned writes and backups. A GB is 1024 MB as in df -h.
+Shared contents count in full for each file in the folder size.
 """
-import argparse, collections, ctypes, os, pathlib, shutil, struct
+import argparse, collections, ctypes, math, os, pathlib, shutil, struct
 from midi_notes import stop
 
-GB, FREE, LARGE, SHOWN, SMALL = 1024 ** 3, 20, 10, 8, 10 * 1024 ** 2      # one export of all parts of a song is about 1 GB, so 10 GB are many old versions
+GB, SHOWN, SMALL = 1024 ** 3, 8, 10 * 1024 ** 2
+
+def limit(text):
+    value = float(text)
+    if not math.isfinite(value) or value <= 0: raise argparse.ArgumentTypeError("expected a positive finite size in GB")
+    return value
+
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+parser.add_argument("--min-free", type=limit, default=20)
+parser.add_argument("--max-folder", type=limit, default=10)
 parser.add_argument("folders", nargs="+", type=pathlib.Path); args = parser.parse_args()
 trouble, unread, seen = 0, [], set()
 PRIVATE, CLONE_ID, CLONES, NO_FOLLOW, EXTENDED = 0x8, 0x100, 0x1000, 0x1, 0x20                 # see man getattrlist
@@ -60,17 +69,17 @@ for folder in args.folders:
     if not folder.is_dir(): stop(f"{folder}: no such folder")
 disks = {folder.stat().st_dev: folder for folder in args.folders}
 for folder in disks.values():
-    free = shutil.disk_usage(folder).free / GB; trouble |= free < FREE
-    print(f"{free:7.1f} GB free on the disk of {folder}" + (f"  LESS THAN {FREE} GB" if free < FREE else ""))
+    free = shutil.disk_usage(folder).free / GB; trouble |= free < args.min_free
+    print(f"{free:7.1f} GB free on the disk of {folder}" + (f"  LESS THAN {args.min_free} GB" if free < args.min_free else ""))
 for folder in args.folders:
     seen.clear(); kinds = collections.Counter()
     try: inside = {one: size_of(one, kinds) for one in folder.iterdir()}
     except OSError as error: stop(str(error))
-    total = sum(size for size, _ in inside.values()) / GB; trouble |= total > LARGE; every = {}
+    total = sum(size for size, _ in inside.values()) / GB; trouble |= total > args.max_folder; every = {}
     for _, files in inside.values():
         for key, file in files.items(): every[key] = [*file[:-1], file[-1] + (every[key][-1] if key in every else 0)]
     back = frees(every.values()) / GB
-    print(f"{total:7.1f} GB in {folder}" + (f", deleting all of it frees {back:.1f} GB" if total - back >= .1 else "") + (f"  MORE THAN {LARGE} GB" if total > LARGE else ""))
+    print(f"{total:7.1f} GB in {folder}" + (f", deleting all of it frees {back:.1f} GB" if total - back >= .1 else "") + (f"  MORE THAN {args.max_folder} GB" if total > args.max_folder else ""))
     for one, (size, files) in sorted(inside.items(), key=lambda pair: -pair[1][0])[:SHOWN]:
         if size >= SMALL or one.is_symlink(): print(f"    {words(size)}  frees {words(frees(files.values()))}  {one.name}{'/' if one.is_dir() and not one.is_symlink() else ''}{'  link' if one.is_symlink() else ''}")
     print("    by kind: " + ", ".join(f"{kind} {words(size).strip()}" for kind, size in kinds.most_common(4)))
