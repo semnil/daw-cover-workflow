@@ -19,10 +19,10 @@ Use the [stages](#stages-of-a-song) as the usual order. The user can change the 
 
 Background on terms, sound design, mixing and listening is in the [documents of this repository](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md). "Not verified" marks steps not tested on screen for this project.
 
-**The pages name what the DAW has to do, not where it is in the menus.** Every such name is explained in [What the DAW has to do](references/daw.md). Before the first step, find the [skill for the user's DAW](references/daw.md#skills-for-single-daws).
+**The pages name what the DAW has to do, not where it is in the menus.** Every such name is explained in [What the DAW has to do](references/daw.md). Before the first operation in each DAW, find [its skill](references/daw.md#skills-for-single-daws). Keep analysis separate from the [production choice](references/start.md#choose-the-production-daw).
 
 1. Form its name from `daw-cover-workflow-for-` and the DAW name in lower case with hyphens. Match the whole name in the available skills. For a listing like `plugin:skill`, which an installed plugin has, compare the part after the colon and check that the plugin has the same name. Use the full listed name to load it.
-2. Read the matching skill once per DAW and look up each operation there. Use each skill's own listed folder for its references and scripts. If you started in the other skill, continue there without loading this one again.
+2. Read the matching skill once per DAW and look up each operation there. Use each skill's own listed folder for its references and scripts. If a DAW skill sent you here, return to it only for operations in that DAW. Do not load this skill twice.
 3. If there is no match, use [the list of operations](references/daw.md) to look up each needed step in the manual before using it.
 
 As a whole, the steps were tried in one DAW only. For another, its skill says what was tried there. Everything else is not verified.
@@ -41,7 +41,7 @@ Keep decisions with the part or file version they cover. Distinguish a working a
 | Who sings which line, the names of the guide tracks, who sings the harmony | guides |
 | Where available, the rule for counting the sounds of the lyrics, and the number per line (numbers only) | [melody](references/melody.md#compare-with-the-number-of-sounds-in-the-lyrics) |
 | Names of the tracks in the DAW and in the MIDI file | track selection and comparison |
-| The DAW, its version and the language of its screen; audio input and output device | [the DAW](references/daw.md), [screen](references/screen.md) |
+| The chosen production DAW and version, the screen language and the audio devices. Record tools used only for analysis separately. | [the DAW](references/daw.md), [screen](references/screen.md) |
 | For a DAW without a skill of its own: where each operation is, and what it does with fader, pan and output | [the DAW](references/daw.md) |
 | If there is a choice, the display on which the user wants the windows, and whether small windows may stay elsewhere | [screen](references/screen.md) |
 | Software and sounds that the user owns and allows, with the terms of use that were read | [available tools](references/start.md#available-tools) |
@@ -66,7 +66,8 @@ Read this when starting or resuming a song and when a stage ends. Mark progress 
 | No. | Stage | It ends when | Ask the user | Go back when |
 |---|---|---|---|---|
 | 1 | Rights and material | the user has confirmed the manager for every author and the material that may be used | whether to go on | the use changes or an arrangement, translation or new words are wanted |
-| 2 | Tempo and sections | timing holds to the end, the sections are listed and the limits of the checks are known | to listen to the [section borders](references/start.md#tempo-and-sections) and a short trial | timing drifts or the source changes |
+| 2 | Tempo and sections | timing holds to the end, the sections are listed and the limits of the checks are known | to listen to the [section borders](references/start.md#tempo-and-sections) | timing drifts or the source changes |
+| 2a | [Choose the production DAW](references/start.md#choose-the-production-daw) | the user's choice and usable version are recorded for this project | which DAW to use if still open | the choice becomes unavailable or a required operation cannot be done |
 | 3 | Guide melody | each assigned line has been checked for pitch, timing, length, missing and extra notes, and the user accepts the guide | who sings what, whether it passes, then any open questions about players and key | an unexplained difference or gap remains, including a [count difference](references/melody.md#compare-with-the-number-of-sounds-in-the-lyrics) where counts apply |
 | 4 | Finish the backing with the sounds of the DAW | it works without the original, required corrections are done and the user has heard the whole and either agreed to record over it or named improvements | which parts pass, agreed omissions and [whether to compare other sounds](#decide-on-stage-5) | a check or listening reveals a missing, extra or wrong sound |
 | 5 | Compare only the selected parts | the user has chosen what to keep for each part due now and heard the result in the whole backing | whether each change is better and whether this version is ready for recording | a change fails to improve the sound, so restore the previous one |
@@ -76,7 +77,7 @@ Read this when starting or resuming a song and when a stage ends. Mark progress 
 | 9 | Mix, then master | not verified | not verified | not verified |
 | 10 | Publish | not verified | whether it may be published | not verified |
 
-- **Test the costly uncertainties early.** Before doing a whole song, try stages 2 to 4 on a representative passage. Eight bars with the important parts together often suffice. Use separate passages when they never play together, or the whole of a short piece. Include difficult transitions. A trial covers only what was heard and checked. A rough pass through the whole can help with structure but is optional.
+- **Test the costly uncertainties early.** After analysis and the DAW choice, try the requested parts on a representative passage and let the user hear it before producing the whole song. Eight bars with the important parts together often suffice. Use separate passages when they never play together, or the whole of a short piece. Include difficult transitions. A trial covers only what was heard and checked. A rough pass through the whole can help with structure but is optional.
 - **Stage 4 uses only the sounds that come with the DAW, and finishes everything that needs no other instrument:** rhythm, melody, [note length](references/tone.md#match-the-length), stereo width ([chords](references/chords.md)), and the reverb and echo that a part has in the original. Whatever is left for stage 5 stays undone in a song that skips it. Sounds that the maker of the DAW offers free of charge count as part of the DAW. When nothing in it suits a part, use the nearest sound and name the part at the end. [Voices that are not sung](references/voice.md) are outside this rule.
 - Ask together about any unknown singers, players and key. Allow "decide after the guide". Check availability and range early when someone else is involved. After the guide passes, show each singer's range and long notes and revisit only open decisions. Work in the original key provisionally if needed. Measure metre and tempo.
 - Agree how often to listen to the whole. Keep decisions by part even when reviewing several together. [Offer to tidy](#keep-the-work-folder-small) when there is something new to clear.
@@ -124,6 +125,7 @@ Find the row, then read the linked section before you act. The steps of each par
 |---|---|
 | Any operation of the DAW | [What the DAW has to do](references/daw.md), then the same name in the [skill of the DAW](references/daw.md#skills-for-single-daws) |
 | Begin a song | [Set up](references/start.md#set-up) |
+| Start production, including a short trial or a backing without a guide | [Choose the production DAW](references/start.md#choose-the-production-daw) |
 | Tempo, bar 1, sections | [Tempo and sections](references/start.md#tempo-and-sections) |
 | Split the original | [Split a song](references/start.md#split-a-song), for a separated voice [measure gaps](references/melody.md#measure-gaps-in-the-separated-voice) |
 | Turn sound into notes | [Start with the converter of the DAW](#start-with-the-converter-of-the-daw) |
@@ -142,7 +144,7 @@ Find the row, then read the linked section before you act. The steps of each par
 | Level, pan and width | [Level and width](references/mix.md) |
 | Change the key | [Change the key](references/key.md) |
 | Let the user listen | [Prepare a listening comparison](#prepare-a-listening-comparison) |
-| Start another DAW | [Change the DAW](#change-the-daw) |
+| Change DAWs during production | [Change the DAW](#change-the-daw) |
 | Operate the screen, or ask the user to | [Screen](references/screen.md) in full, then what the [skill of the DAW](references/daw.md#skills-for-single-daws) says about its screen |
 | Remove unused sound or old tracks; tidy the project | [Remove unused sound](references/daw.md#remove-unused-sound), [tidy the project](references/daw.md#tidy-the-project) |
 | Fade at the end of the song | [Fade the whole song](references/daw.md#fade-the-whole-song) |
@@ -321,7 +323,7 @@ When you find something better after a part has passed, do not change it silentl
 
 ## Change the DAW
 
-Identify the failed step and what a different method could improve. If another permitted DAW is available and a comparison would help, try the same passage and compare both results. Distinguish using one better operation from moving the whole project. Show what could transfer, what would have to be rebuilt and how to protect accepted work. The user decides. If switching is unnecessary or unavailable, stay in the current project and report remaining limits.
+For the initial choice, see [Choose the production DAW](references/start.md#choose-the-production-daw). If production has started, identify the failed step and what a different method could improve. If another permitted DAW is available and a comparison would help, try the same passage and compare both results. Distinguish using one better operation from moving the whole project. Show what could transfer, what would have to be rebuilt and how to protect accepted work. If the user chooses to move production, update the recorded DAW and version and recheck the affected work. If switching is unnecessary or unavailable, stay in the current project and report remaining limits.
 
 When switching requires closing the current DAW, use these steps.
 

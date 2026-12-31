@@ -17,7 +17,7 @@ AI は準備と測定を補助し、画面操作の機能が使える環境で�
 flowchart TD
     subgraph first["オケを作る前"]
         direction LR
-        rights["1. 権利"] --> tempo["2. テンポと<br>曲の構成"] --> guide["3. ガイド<br>メロディー"]
+        rights["1. 権利"] --> tempo["2. テンポと<br>曲の構成"] --> chooseDaw["2a. 制作に使う<br>DAW を選ぶ"] --> guide["3. ガイド<br>メロディー"]
     end
     first --> backing["4. DAW に付属の<br>音源だけで<br>オケを作る"]
     backing --> try{{"今、ほかの音と<br>比べるパートがある?"}}
@@ -41,6 +41,8 @@ flowchart TD
     classDef optional stroke-dasharray: 5 5
     class sounds,change,waiting,again optional
 ```
+
+分析が終わったら、短く試作する前に [制作に使う DAW を選ぶ](skills/daw-cover-workflow/references/start.md#choose-the-production-daw)（英語）。AI が、使える道具のうち、どれが曲の条件に合うかを調べ、利用者が選ぶ。すでに選んだ DAW が記録にあり、今も使える場合は聞き直さない。分析だけなら制作に使う DAW は決めなくてよい。
 
 段階 4 の終わりに、利用者が段階 5 で比べるパートを選ぶ。何も選ばなくても、一部を段階 7 まで待たせてもよい。点線の枠はそれぞれ必要なときだけ行う。キーが決まったら、変更が必要な場合だけキーを変える。キーが同じでも、選んで待たせたパートは比べる。渡し直すのは、渡した音が変わり、利用者が渡し直すと決めたときだけ。
 

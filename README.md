@@ -17,7 +17,7 @@ Start with the intended use and what must stay unchanged. The chart shows the us
 flowchart TD
     subgraph first["Before the backing"]
         direction LR
-        rights["1. Rights"] --> tempo["2. Tempo<br>and sections"] --> guide["3. Guide<br>melody"]
+        rights["1. Rights"] --> tempo["2. Tempo<br>and sections"] --> chooseDaw["2a. Choose the<br>production DAW"] --> guide["3. Guide<br>melody"]
     end
     first --> backing["4. Backing with<br>the sounds of<br>the DAW only"]
     backing --> try{{"Compare any<br>parts now?"}}
@@ -41,6 +41,8 @@ flowchart TD
     classDef optional stroke-dasharray: 5 5
     class sounds,change,waiting,again optional
 ```
+
+After analysis, [choose the DAW for production](skills/daw-cover-workflow/references/start.md#choose-the-production-daw) before making even a short trial. The assistant checks which available tools meet the project's needs. The user chooses unless the choice is already recorded and still works. Analysis alone leaves the choice open.
 
 At the end of stage 4 the user chooses which parts, if any, to compare in stage 5. Some can wait for stage 7. Dashed boxes apply independently. Once the key is settled, change it only if needed, compare all selected parts that waited even if the key stayed the same, and replace delivered audio only if it changed and the user agrees.
 

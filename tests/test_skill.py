@@ -22,6 +22,17 @@ class Texts(unittest.TestCase):
         head = (SKILL / "SKILL.md").read_text().split("---")[1]; name = re.search(r"(?m)^name: *(.+)$", head)[1]; description = " ".join(head.partition("description: >-")[2].split())
         self.assertEqual(name, SKILL.name); self.assertGreater(len(description), 200); self.assertLessEqual(len(description), 1024)
 
+    def test_choose_the_production_daw_between_analysis_and_the_guide(self):
+        steps = (SKILL / "SKILL.md").read_text()
+        stages = re.findall(r"^\| (\d+[a-z]?) \| (.*?) \|", steps, re.M)
+        start = next(i for i, (number, _) in enumerate(stages) if number == "2")
+        self.assertEqual([number for number, _ in stages[start:start + 3]], ["2", "2a", "3"])
+        self.assertIn("references/start.md#choose-the-production-daw", stages[start + 1][1])
+        for path in ROOT.glob("README*.md"):
+            chart = path.read_text().split("```mermaid", 1)[1].split("```", 1)[0]
+            with self.subTest(readme=path.name):
+                self.assertRegex(chart, r'\["2\.[^"]+"\] --> \w+\["2a\.[^"]+"\] --> \w+\["3\.')
+
     def test_every_link_leads_somewhere(self):
         for path in TEXTS:
             for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
