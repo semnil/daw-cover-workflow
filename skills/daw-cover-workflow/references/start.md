@@ -82,7 +82,7 @@ If the stems are ready and production is in scope, [continue to a playable draft
 Confirm the [project sample rate](#choose-the-project-sample-rate) and [verify the working file](#verify-the-working-file) first.
 
 1. Identify all the parts needed for the planned checks. Reuse matching stems with verified coverage. For missing material, group compatible requests in one pass where possible. Use [local separation](daw.md#split-a-song) only after confirming that the audio stays on this computer. If this cannot be established, leave that tool unused. Compare with the unsplit original where possible and record any remaining gaps. Mute reference tracks outside comparisons.
-2. For new stems, record each start and check alignment as in [Tempo and sections](#tempo-and-sections).
+2. For new stems, record each start and check alignment as in [Tempo and sections](#tempo-and-sections). If a sound crosses stems or an attack is missing, [compare the stems and their sum](chords.md#trace-a-chord-across-stems) with the same passage of the original before choosing another separation.
 3. Split drums further only if separate kit pieces help and the tool supports it. Check alignment again.
 4. If using a separated voice, [check for gaps](melody.md#measure-gaps-in-the-separated-voice) before trusting it.
 

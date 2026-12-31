@@ -12,8 +12,9 @@ Only pitches are measured that no other note of the MIDI covers at that moment, 
 pitch in SOURCE; distances where fewer than a quarter of the notes can be measured are left out and named as "not measured":
 an echo can be there all the same. For each other distance: how much quieter than the source note the left and the right are,
 middle of all notes.
-A repeat counts as an echo on a side when the pitch starts there again (it rises by more than 8 dB) and is 4-26 dB quieter.
+A repeat is an echo candidate on a side when the pitch starts there again (it rises by more than 8 dB) and is 4-26 dB quieter.
 An echo that goes left and right in turn looks like fewer repeats in the middle when both sides are measured together.
+Check for a fresh attack of the same instrument before attributing a candidate to a delay.
 Exit status: without trial.wav 0 when echoes are found, 1 when none are; with it 0 when every echo of the original starts again in the
 trial too, on the same side and within --limit (default 4 dB), and the trial has no other; 1 when not, or when the original has
 no echo to compare; 2 the input could not be used, or too few notes can be measured.
@@ -65,7 +66,7 @@ def repeats(text):
 def echoes(found): return {(gap, side): level[side] for gap, (_, level, rise) in found.items() for side in (0, 1) if rise[side] > RISE and ECHO[0] <= -level[side] <= ECHO[1]}
 results, bad = [(text, repeats(text)) for text in (args.original, args.trial) if text], 0
 for text, found in results:
-    print(f"{text}\n  sixteenths later  notes    left  right   (dB against the source; * starts again here)")
+    print(f"{text}\n  sixteenths later  notes    left  right   (dB against the source; * echo candidate)")
     marks = echoes(found)
     for gap, (count, level, _) in found.items():
         if min(-value for value in level) <= ECHO[1] and any((gap, side) in marks for side in (0, 1)): print(f"  {gap:16d}  {count:5d}  " + " ".join(f"{level[side]:+6.0f}{'*' if (gap, side) in marks else ' '}" for side in (0, 1)))

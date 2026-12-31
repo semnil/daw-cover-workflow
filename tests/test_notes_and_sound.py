@@ -74,6 +74,21 @@ class Melody(made.Case):
     def test_whole_chords_no_such_file(self): self.chords(2, "none.wav")
 
     def test_pitch_table(self): self.expect(0, "pitch_table.py", self.d / "lead.wav", "--bpm", 120, "--repeat", "1-16/4", says=("C4", "G4"))
+
+    def test_pitch_table_a_replayed_chord_can_look_like_a_delay(self):
+        notes = [(bar * 4 + beat, .28, pitch) for bar in range(8) for beat in (0, 2) for pitch in (65, 69, 72)]
+        first = play(notes, .08, overtones=1)
+        delay = [(t + .75 * made.BEAT, wave, left / 2, right / 2) for t, wave, left, right in first]
+        replay = play([(beat + .75, length, pitch) for beat, length, pitch in notes], .04, overtones=1)
+        reports = []
+        for name, events in (("delay.wav", delay), ("replay.wav", replay)):
+            write(self.d / name, first + events, seconds=16)
+            reports.append(self.expect(0, "pitch_table.py", self.d / name, "--bpm", 120,
+                                       "--repeat", "1-8/1", "--range", "F4-C5",
+                                       says=("3 sixteenths later", "candidates", "fresh strike")))
+        self.assertEqual((self.d / "delay.wav").read_bytes(), (self.d / "replay.wav").read_bytes())
+        self.assertEqual(reports[0], reports[1])
+
     def test_pitch_table_file_too_short(self): self.expect(2, "pitch_table.py", self.d / "short.wav", "--bpm", 120, "--repeat", "1-16/4")
 
 
@@ -107,8 +122,22 @@ class Voices(made.Case):
         write(d / "slide.wav", play(slide()), seconds=9); write(d / "loose.wav", play(slide(.3)), seconds=9)
 
     def stems(self, status, one, two, **more): return self.expect(status, "compare_stems.py", "--bpm", 120, "--at", "1,3,5,7", f"one={self.d / one}", f"two={self.d / two}", **more)
-    def test_compare_stems_whole(self): self.stems(0, "whole.wav", "other.wav", says="best")
-    def test_compare_stems_a_dropped_word(self): self.stems(1, "whole.wav", "dropped.wav", says="best")
+    def test_compare_stems_whole(self):
+        self.stems(0, "whole.wav", "other.wav", says=("one: 0 possible gaps", "two: 0 possible gaps"), never="best:")
+
+    def test_compare_stems_a_dropped_word(self):
+        self.stems(1, "whole.wav", "dropped.wav", says=("one: 0 possible gaps", "two: 2 possible gaps"), never="best:")
+
+    def test_compare_stems_a_consistently_missing_phrase_cannot_win(self):
+        write(self.d / "partial.wav", play(again([(0, .9, 60)], 8, 8)))
+        self.expect(1, "compare_stems.py", "--bpm", 120, "--repeat", "1-2=5",
+                    f"one={self.d / 'dropped.wav'}", f"two={self.d / 'partial.wav'}",
+                    says=("one 2 of 15", "two 0 of 4", "unsplit original"), never="best:")
+
+    def test_compare_stems_shared_gaps_need_the_original(self):
+        self.stems(0, "dropped.wav", "dropped.wav", says=("quiet in every voice at bar 5", "shared quiet positions: 2",
+                                                         "one: 0 possible gaps", "unsplit original"), never="best:")
+
     def test_compare_stems_no_such_file(self): self.stems(2, "whole.wav", "none.wav")
 
     def glide(self, status, sound, **more): return self.expect(status, "glide_end.py", self.d / sound, "--bpm", 120, "--to", "A3", "--at", "1:2-1,2:2-1,3:2-1,4:2-1", **more)

@@ -21,7 +21,7 @@ Check coverage before trusting a separated voice. A gap may be a rest or a separ
    python3 scripts/compare_stems.py --bpm 120 --bar1 0.05 --at 20,24,28 --repeat 33-48=81 appA=voice-a.wav appB=voice-b.wav
    ```
 
-   The script calls places quiet in both separations rests. Verify this against the unsplit recording. Both can miss the same sound.
+   The counts show possible gaps and differences in the passages measured. Compare how much singing each file covers before choosing a separation. Check even the quiet places shared by all files against the unsplit recording. All can lose the same phrase.
 
 2. At a suspected gap, check the same place before separation and, if available, in another verified local separation. If evidence conflicts, leave the gap open.
 3. Check local operation before any use. Confirm that the feature works offline with permitted test material. Network activity alone cannot establish what was sent.

@@ -176,6 +176,17 @@ class Operations(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertIn(item, draft)
 
+    def test_chord_sources_are_traced_before_duplicate(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        link = WEB + "skills/daw-cover-workflow/references/chords.md#trace-a-chord-across-stems"
+        draft = text.partition("## Turn sound into notes\n")[2].split("\n## ", 1)[0]
+        self.assertLess(draft.index(link), draft.index("#split-a-mixed-part"))
+        check = text.partition("### Split a mixed part\n")[2].split("`Duplicate (Complete)`", 1)[0]
+        for item in ("#export-the-notes", "related tracks", "instrument", "patch", "`Channels`",
+                     "`Main Out`", "their sum", "decay", "next attack", "same patch", "delay"):
+            with self.subTest(item=item):
+                self.assertIn(item, check)
+
     def test_split_mixed_part_is_checked_in_midi_channels_and_main_output(self):
         text = (SKILL / "references" / "operations.md").read_text()
         draft = text.split("## Turn sound into notes\n", 1)[1].split("\n## ", 1)[0]

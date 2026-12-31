@@ -1,17 +1,17 @@
 """What rings on between the notes: how loud every sixteenth of the bar is, left and right apart. Needs Python 3 and ffmpeg.
 
 usage: step_levels.py original.wav[@BAR1] mine.wav[@BAR1] [mine2.wav[@BAR1] ...] --bpm 120 --bars 9-16 [--period 1] [--louder DB] [--limit DB]
-Finds an echo or a ringing that is missing, or too much of it, when echo_sides.py cannot: it needs no notes, so chords that hide each
-other can be measured too. Give the separated original, and all of your own parts that lie in it; they are added up.
+Flags level differences that may indicate missing or excessive tails when echo_sides.py cannot measure overlapping
+chords. Give the separated original and all your parts that lie in it. They are added up.
 --bars    bars where the same rhythm repeats, without voice; at least 3 repeats
 --period  after how many bars the rhythm repeats
 --louder  how much quieter yours was made on purpose; it is raised by this before comparing
 --limit   largest difference that passes, default 10 dB
 For each of four ranges of pitch, the middle of all repeats. "original": dB against its loudest sixteenth. "mine": mine minus the original;
 "." where both are more than 30 dB below the loudest. The columns are the sixteenths of the bar, 1-1 to 4-4.
-Last come the sixteenths where mine is further away than --limit in two ranges or more. "weaker" on one side only, 3, 4 or 6 sixteenths after
-a note, is an echo that is missing; on both sides it can also be a note. Look there for pitches before adding anything: the same
-chord as before is an echo, other pitches are notes that were not written down.
+The last rows show differences beyond --limit in two ranges or more. Treat "weaker" as a candidate for review.
+Even when pitches recur on one side, compare another strike with a delayed copy and the tail of the first chord.
+Check for a fresh attack in the unsplit recording before adding notes.
 Exit status: 0 none, 1 some, 2 could not measure. A quiet place that another instrument covers in the song does not have to be mended.
 Assumes 4/4 and one tempo.
 """

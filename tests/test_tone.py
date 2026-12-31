@@ -38,7 +38,7 @@ class Tone(made.Case):
     def test_harmony_level_no_such_file(self): self.harmony(2, "none.wav")
 
     def echo(self, status, *files, **says): return self.expect(status, "echo_sides.py", self.d / "song.mid", *(self.d / f for f in files), "--track", "ping", "--with", "none", "--bpm", 120, "--gaps", 8, **says)
-    def test_echo_sides_found(self): self.echo(0, "echo.wav", says="3 later left")
+    def test_echo_sides_found(self): self.echo(0, "echo.wav", says=("echo candidate", "3 later left"))
     def test_echo_sides_none(self): self.echo(1, "dry.wav", says="none found")
     def test_echo_sides_the_same_in_the_trial(self): self.echo(0, "echo.wav", "echo.wav")
     def test_echo_sides_on_the_other_side(self): self.echo(1, "echo.wav", "echo-other-side.wav")

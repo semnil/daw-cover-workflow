@@ -3,12 +3,14 @@
 usage: pitch_table.py stem.wav --bpm 120 --repeat 25-40/4 [--against 41-56/4] [--bar1 SECONDS] [--range C3-C7]
 --repeat   bars that repeat the same pattern, and the length of the pattern in bars
 --against  another part of the song with a pattern of the same length; the pitches that start clearly in only one of
-           the two are listed at the end: sounds of one scene belong on a track of their own
+           the two are listed at the end. Check for a change in playing before assigning another instrument
 --range    lowest and highest pitch, default C2-C7
 All repeats are laid on top of each other. For each sixteenth the pitches are listed that start in at least half of the
 repeats, with the level (middle of the repeats that have it, the louder side), L or R if one side is 6 dB louder, and "3/4" when only
 3 of 4 repeats have it. "over" marks a pitch that may be only an overtone of a louder one; "echo" one that is the same
-pitch as one gap before, only quieter (the gap is named at the end). Exit status: 0, or 2 when the input could not be used. Below C3 neighbours run together.
+pitch as one gap before, only quieter (the gap is named at the end). Treat "only in" and "echo" as candidates.
+Compare another strike of the same sound with a delay before adding a track or note.
+Exit status: 0, or 2 when the input could not be used. Below C3 neighbours run together.
 """
 import argparse, collections, re, statistics
 from midi_notes import pitch_name, stop
@@ -69,6 +71,7 @@ for position in range(size):
                                    "echo" if echo and ECHO[0] <= fall(((at - echo) % size, pitch), echo) <= ECHO[1] else "")))
             for (at, pitch), (level, side, some) in sorted(here.items()) if at == position]
     if line: print(f"{position // 16 + 1}:{position % 16 // 4 + 1}-{position % 4 + 1}  " + ", ".join(line))
+print('Treat "only in" and "echo" as candidates. Check for a fresh strike of the same sound before adding a track or note.')
 print(f"echo: {len(quieter)} of {len(clear(here))} clear starts come back {gap} sixteenths later, {statistics.median(quieter):.0f} dB quieter" if echo else "echo: none found")
 if args.against:
     for text, one, two in ((args.repeat, here, other), (args.against, other, here)):

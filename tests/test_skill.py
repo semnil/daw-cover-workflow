@@ -227,6 +227,32 @@ class Texts(unittest.TestCase):
             with self.subTest(rule=rule):
                 self.assertIn(rule, check)
 
+    def test_chord_sources_are_checked_before_tracks_are_split(self):
+        link = "chords.md#trace-a-chord-across-stems"
+        main = (SKILL / "SKILL.md").read_text().split("## From stems to a playable draft\n")[1]
+        self.assertIn(link, main.split("[Assign an instrument]", 1)[0])
+        for page in ("effects", "start", "daw"):
+            self.assertIn(link, (SKILL / "references" / (page + ".md")).read_text())
+        chords = (SKILL / "references" / "chords.md").read_text()
+        self.assertNotIn("give it a track or an effect of its own", chords)
+        check = chords.partition("## Trace a chord across stems\n")[2].split("\n## ", 1)[0]
+        for item in ("each related stem", "their sum", "original", "assigned instruments",
+                     "same pitch", "simultaneous", "decay of the whole chord", "Duration alone",
+                     "`only in`", "`echo`", "candidates", "waveform", "delay", "level",
+                     "left and right", "window lengths", "next attack", "same sound", "delay effect",
+                     "transcription and routing", "same passage", "candidate count"):
+            with self.subTest(item=item):
+                self.assertIn(item, check)
+
+    def test_measurement_help_does_not_assign_instruments_or_choose_a_separation(self):
+        for script, phrase in (("pitch_table", "track of their own"), ("step_levels", "is an echo"),
+                               ("echo_sides", "counts as an echo"), ("compare_stems", "use that separation")):
+            with self.subTest(script=script):
+                result = subprocess.run([sys.executable, "-B", SCRIPTS / (script + ".py"), "--help"],
+                                        capture_output=True, text=True, check=True)
+                self.assertNotIn(phrase, result.stdout)
+                self.assertIn("candidate", result.stdout)
+
     def test_mixed_stem_checks_go_beyond_whether_the_midi_plays(self):
         skill = (SKILL / "SKILL.md").read_text()
         draft = skill.split("### Check note timing and overlaps\n", 1)[1].split("\n### ", 1)[0]

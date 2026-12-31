@@ -197,7 +197,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **For:** an [echo](effects.md#measure-echoes-left-and-right) that answers left and right in turns.
 - **Find out:** can each side have its own input, and can the answer of one side go to the other? Does the knob for the amount make the source softer?
-- **Without it:** one track for each side, with the answers as notes.
+- **Without it:** for a [confirmed delayed copy](chords.md#trace-a-chord-across-stems), use separate returns or offset copies of the rendered source. Keep the original attack once and verify timing, side and level. Do not trigger new notes for the reflections.
 
 ### List the sounds there are
 
