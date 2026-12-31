@@ -86,6 +86,57 @@ class Lists(made.Case):
     def test_run_checks_one_cannot_measure(self): self.checks(2, 'must a: sh -c "exit 2"', says="1 could not measure")
     def test_run_checks_a_line_without_a_command(self): self.checks(2, "must a:", says="line 1")
 
+    def test_known_compares_each_finding_exactly(self):
+        report = self.d / "finding"
+        listing = self.d / "checks.txt"
+        listing.write_text('# v1, reviewed difference\nknown hint level: sh -c "cat finding; exit 1"\n')
+        original = "bar 4: -3.0 dB, 0.50 s, 120 ms, 440 Hz, +2, 1.2"
+        report.write_text(original)
+        self.expect(0, "run_checks.py", listing, "--accept", "level", says="known")
+        for before, after in [("-3.0", "-2.9"), ("0.50", "0.51"), ("120", "121"), ("440", "441"),
+                              ("+2", "+3"), ("1.2", "1.3"), ("bar 4", "bar 5"), (" ms", " s")]:
+            with self.subTest(change=after):
+                report.write_text(original.replace(before, after))
+                self.expect(1, "run_checks.py", listing, says=["NOT AS ACCEPTED", "1 to listen to"])
+        report.write_text(original)
+        self.expect(0, "run_checks.py", listing, says="known")
+
+    def test_known_belongs_to_the_reviewed_check(self):
+        listing = self.d / "checks.txt"
+        line = '# v1, reviewed level\nknown hint level: sh -c "echo loud; exit 1"\n'
+        listing.write_text(line)
+        old = self.d / "checks-known"; old.mkdir(exist_ok=True)
+        (old / "level.txt").write_text("loud\n")
+        self.expect(1, "run_checks.py", listing, says="not accepted yet")
+        self.expect(0, "run_checks.py", listing, "--accept", "level")
+        for change in [line.replace("v1", "v2"), line.replace("hint", "must"), line.replace("echo", ":; echo")]:
+            listing.write_text(change)
+            self.expect(1, "run_checks.py", listing, says="NOT AS ACCEPTED")
+        listing.write_text(line.replace("exit 1", "exit 2"))
+        self.expect(2, "run_checks.py", listing, "--accept", "level", says="could not measure")
+        listing.write_text(line.replace("exit 1", "exit 0"))
+        self.expect(0, "run_checks.py", listing, says="no longer needs known")
+        listing.write_text(line)
+        self.expect(0, "run_checks.py", listing)
+        self.assertEqual((old / "level.txt").read_text(), "loud\n")
+
+    def test_known_keeps_reviews_for_different_lists_separate(self):
+        first, second = self.d / "practice.txt", self.d / "recording.txt"
+        for listing in first, second:
+            listing.write_text('# v1, reviewed level\nknown level: sh -c "echo loud; exit 1"\n')
+            self.expect(1, "run_checks.py", listing)
+            self.expect(0, "run_checks.py", listing, "--accept", "level")
+        self.expect(0, "run_checks.py", first)
+        self.expect(0, "run_checks.py", second)
+
+    def test_known_requires_a_note_and_a_finding(self):
+        listing = self.d / "review.txt"
+        listing.write_text('known empty: sh -c "exit 1"\n')
+        self.expect(2, "run_checks.py", listing, "--accept", "empty", says="reason")
+        listing.write_text('# v2, no output\nknown empty: sh -c "exit 1"\n')
+        self.expect(1, "run_checks.py", listing, "--accept", "empty")
+        self.expect(1, "run_checks.py", listing)
+
     def test_wait_exports(self):
         waiting = subprocess.Popen([sys.executable, "-B", str(made.SCRIPTS / "wait_exports.py"), str(self.d), "done", "--minutes", ".5"], stdout=subprocess.PIPE, text=True)
         self.assertIn("waiting for 1 files", waiting.stdout.readline()); write(self.d / "done.wav", play(LEAD[:4]), 3); text = waiting.communicate(timeout=60)[0]; self.assertEqual(waiting.returncode, 0, text)
