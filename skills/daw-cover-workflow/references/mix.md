@@ -15,6 +15,23 @@ While you make the backing, set the level roughly. A mix with the voice and a ma
 - For a level that is heard, move the fader once and let the user listen again. Do not begin to calculate each band, or to build the sound again, because of a level.
 - Agree on an audible goal, for example that no part unintentionally sticks out or disappears.
 
+## Match playback loudness
+
+Before comparing the original full mix with the performance, use the [draft switch](daw.md#switch-between-rows). Keep monitoring silent throughout setup. This check is for playback only.
+
+1. **Measure each side alone.** Pick a representative passage with sound on both sides. Use the same start and end, lead-in, channels and output path. Keep the guide as it will play in the saved draft. Measure the final signal after processing and output gain, before silencing the monitors. Reset the meter for each pass. Record integrated loudness (LUFS over the passage) and true peak (dBTP, including peaks between samples). Check for clipping throughout the range the user can play.
+2. **Match the two readings.** For the original track, the gain change in dB is `performance LUFS − original LUFS`. Record the current gain and adjust it once for comparison only. Preserve any existing automation. Keep the source file, performance balance, guide level and master settings intact. Check peak headroom before raising anything. If a boost is unsafe or the track gain changes the processing, lower the louder side with an independent comparison gain after processing. If neither is safe, leave levels intact and report the match as incomplete. Keep comparison gains out of production exports.
+3. **Verify after switching.** Measure the same passage again on the adjusted side and on return. Reuse unchanged readings from the switch test. Record the residual difference in LU and both true peaks. Recheck peak headroom over the full playback range after a gain change. Check the transitions for jumps, clipping and leakage. Aim for equal readings within the meter's resolution or the user's tolerance. Investigate a remaining gap or overload before listening. Check the switch with the guide muted too. If comparing in that state, match it separately, then restore the saved guide state and its match.
+4. **Restore and report.** Stop and check solos, track mutes, the guide and the output level. Leave the original track muted with its verified comparison setting. Keep the range, readings and settings with the draft. Silence, an unreliable measurement, an unresolved mismatch or clipping leaves the check incomplete. Do not use peaks or band averages as a loudness match.
+
+If direct metering is unavailable, use separate local [output renders](daw.md#export-the-whole-song) that reproduce those playback states. Verify the range, frame counts and processing. Disable normalization. Run this once per file, replacing `comparison.wav` with its path.
+
+```bash
+ffmpeg -hide_banner -nostats -i comparison.wav -af ebur128=peak=true:framelog=verbose -f null -
+```
+
+Read `I` and `True peak` in the final summary. A silent file can produce a finite loudness reading and a peak of `-inf`. Reject it even if the command succeeds. Separate renders cannot verify the live transition.
+
 ## How much does it change the song?
 
 Do this before you begin to correct parts, and before you add an echo or reverb. A part that is small in the whole changes little when you hear the song (an expectation; not verified by ear). It takes seconds and gives an order before you build trials.

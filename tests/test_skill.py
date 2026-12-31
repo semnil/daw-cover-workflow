@@ -1,6 +1,6 @@
 """The text of the skill, what holds for every script, and that no text is made for one DAW"""
-import ast, concurrent.futures, pathlib, re, subprocess, sys, unittest
-from made import ROOT, SCRIPTS, SKILL
+import ast, concurrent.futures, pathlib, re, subprocess, sys, tempfile, unittest
+from made import ROOT, SCRIPTS, SKILL, noise, write
 
 SHARED = "midi_notes.py", "sound.py"         # used by the others, no commands of their own
 TEXTS, ALL = [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md"))], sorted(SCRIPTS.glob("*.py")); COMMANDS = [path for path in ALL if path.name not in SHARED]
@@ -121,6 +121,42 @@ class Texts(unittest.TestCase):
             self.assertIn(state, switch)
             switch = switch.split(state, 1)[1]
         self.assertIn("incomplete", switch)
+
+    def test_match_playback_loudness_before_listening(self):
+        skill = (SKILL / "SKILL.md").read_text()
+        draft = skill.split("### Set up the draft for listening\n", 1)[1].split("\n## ", 1)[0]
+        link = "references/mix.md#match-playback-loudness"
+        self.assertLess(draft.index(link), draft.index("after saving"))
+        self.assertIn(link, skill.split("## Prepare a listening comparison\n", 1)[1].split("\n### ", 1)[0])
+        mix = (SKILL / "references" / "mix.md").read_text()
+        match = mix.split("## Match playback loudness\n", 1)[1].split("\n## ", 1)[0]
+        for rule in ("same start and end", "Reset", "integrated loudness", "true peak",
+                     "performance LUFS − original LUFS", "source file", "balance", "headroom",
+                     "after switching", "residual", "guide muted", "incomplete"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, match)
+
+    def test_loudness_example_detects_an_output_gain_error_and_silence(self):
+        example = "ffmpeg -hide_banner -nostats -i comparison.wav -af ebur128=peak=true:framelog=verbose -f null -"
+        self.assertIn(example, (SKILL / "references" / "mix.md").read_text())
+        with tempfile.TemporaryDirectory() as directory:
+            signal = noise(2, 0, rate=48000)
+
+            def measure(level):
+                write(pathlib.Path(directory) / "comparison.wav", [(0, signal, level, level)], seconds=2, rate=48000)
+                result = subprocess.run(example.split(), cwd=directory, capture_output=True, text=True, check=True)
+                summary = result.stderr.split("Summary:")[-1]
+                self.assertIn("True peak:", summary)
+                return tuple(float(re.search(label + r":\s*(\S+)", summary)[1]) for label in ("I", "Peak"))
+
+            original = measure(.5)
+            performance = measure(.25)
+            for before, after in zip(original, performance):
+                self.assertAlmostEqual(before - after, 6.02, delta=.15)
+            adjusted = measure(.5 * 10 ** ((performance[0] - original[0]) / 20))
+            for actual, expected in zip(adjusted, performance):
+                self.assertAlmostEqual(actual, expected, delta=.15)
+            self.assertEqual(measure(0)[1], float("-inf"))
 
     def test_check_each_midi_event_before_balancing_the_draft(self):
         skill = (SKILL / "SKILL.md").read_text()

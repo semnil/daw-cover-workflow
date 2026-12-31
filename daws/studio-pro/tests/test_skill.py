@@ -128,6 +128,15 @@ class Operations(unittest.TestCase):
         self.assertLess(draft.index("track mute"), draft.index("event mute"))
         self.assertIn("track mute returns", draft.split("full mix alone", 1)[1])
 
+    def test_measure_the_draft_at_playback_level_and_restore_the_switch(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        draft = text.split("## Switch between rows\n", 1)[1].split("**For later comparisons:**", 1)[0]
+        self.assertIn(WEB + "skills/daw-cover-workflow/references/mix.md#match-playback-loudness", draft)
+        for step in ("restore the output fader", "integrated LUFS", "true peak", "`Between Loop`",
+                     "`Adjust Loudness` off", "original track fader", "residual", "all `S` buttons are off"):
+            self.assertIn(step, draft)
+            draft = draft.split(step, 1)[1]
+
     def test_listening_markers_use_a_separate_track_and_check_jumps(self):
         text = (SKILL / "references" / "operations.md").read_text()
         section = text.split("## Mark passages for listening\n", 1)[1].split("\n## ", 1)[0]
