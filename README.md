@@ -23,19 +23,21 @@ flowchart TD
     try -- no --> package["6. Package for<br>the singer"]
     sounds --> package
     package --> singer["7. Singer,<br>conditions, key"]
-    singer --> key{{"New key, or<br>parts waiting<br>for the key?"}}
-    key -- yes --> change["Change the key,<br>compare the<br>waiting parts,<br>hand over again"]
-    key -- no --> later
-    change --> later
+    singer --> settled
+    subgraph settled["Each only when it is needed"]
+        direction LR
+        change["Change<br>the key"] --> waiting["5. Compare the<br>parts that<br>waited for it"] --> again["Hand over<br>again"]
+    end
+    settled --> later
     subgraph later["Not tried with this skill yet"]
         direction LR
         record["8. Record, clean<br>and tune<br>the voice"] --> mix["9. Mix,<br>then master"] --> publish["10. Publish"]
     end
     classDef optional stroke-dasharray: 5 5
-    class sounds,change optional
+    class sounds,change,waiting,again optional
 ```
 
-A dashed box is done only when it is needed. Whether to try other sounds is decided by the user at the end of stage 4: it depends on the parts that still need work, on the instruments that the user owns, and on the key. Parts can wait until the key is settled in stage 7. The numbers are those of the [table in the skill](skills/daw-cover-workflow/SKILL.md#stages-of-a-song), which says when each stage ends and when to go back.
+A dashed box is done only when it is needed: the key is changed only for a singer who needs another one, and files are handed over again only when their sound changed and the user agrees. Whether to try other sounds is decided by the user at the end of stage 4: it depends on the parts that still need work, on the instruments that the user owns, and on the key. Parts can wait until the key is settled in stage 7, and are then compared in that key. The numbers are those of the [table in the skill](skills/daw-cover-workflow/SKILL.md#stages-of-a-song), which says when each stage ends and when to go back.
 
 ## What you need
 

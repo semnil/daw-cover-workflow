@@ -23,19 +23,21 @@ flowchart TD
     try -- いいえ --> package["6. 渡す物を<br>まとめる"]
     sounds --> package
     package --> singer["7. 歌い手と<br>条件、キーを<br>決める"]
-    singer --> key{{"新しいキーか、<br>待たせた<br>パートがある?"}}
-    key -- はい --> change["キーを変え、<br>残りのパートを<br>比べて、<br>渡し直す"]
-    key -- いいえ --> later
-    change --> later
+    singer --> settled
+    subgraph settled["それぞれ、要るときだけ行う"]
+        direction LR
+        change["キーを<br>変える"] --> waiting["5. 待たせた<br>パートを<br>比べる"] --> again["渡し直す"]
+    end
+    settled --> later
     subgraph later["このスキルでは、まだ試していない"]
         direction LR
         record["8. 歌を録り、<br>雑音と音程を<br>直す"] --> mix["9. ミックスと<br>マスタリング"] --> publish["10. 公開"]
     end
     classDef optional stroke-dasharray: 5 5
-    class sounds,change optional
+    class sounds,change,waiting,again optional
 ```
 
-点線の枠は、要るときだけ行う。ほかの音を試すかは、段階 4 の終わりに利用者が決める。直したいパートが残っているか、持っている音源があるか、キーが決まっているかで変わる。段階 7 でキーが決まるまで、待たせることもできる。番号は[スキルの表](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) (英語) と同じで、それぞれの段階の終わりの条件と、前に戻る条件もそこにある。
+点線の枠は、要るときだけ行う。キーを変えるのは、歌い手に別のキーが要るときだけ。渡し直すのは、渡した物の音が変わり、利用者が渡し直すと決めたときだけ。ほかの音を試すかは、段階 4 の終わりに利用者が決める。直したいパートが残っているか、持っている音源があるか、キーが決まっているかで変わる。段階 7 でキーが決まるまで待たせ、そのキーで比べることもできる。番号は[スキルの表](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) (英語) と同じで、それぞれの段階の終わりの条件と、前に戻る条件もそこにある。
 
 ## 必要な物
 
