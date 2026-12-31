@@ -9,6 +9,34 @@
 
 AI は準備と測定を補助し、画面操作の機能が使える環境では操作も代行する。音を聴いて採用を決めるのは利用者である。
 
+## 曲ができるまで
+
+```mermaid
+flowchart TD
+    subgraph first["オケを作る前"]
+        direction LR
+        rights["1. 権利"] --> tempo["2. テンポと<br>曲の構成"] --> guide["3. ガイド<br>メロディー"]
+    end
+    first --> backing["4. DAW に付属の音源で<br>オケを作る"]
+    backing --> try{{"ほかの音を<br>試すパートがある?"}}
+    try -- はい --> sounds["5. そのパートだけ<br>ほかの音と比べる"]
+    try -- いいえ --> package["6. 歌い手に渡す物を<br>まとめる"]
+    sounds --> package
+    package --> singer["7. 歌い手、条件、<br>キーを決める"]
+    singer --> key{{"キーを変える?"}}
+    key -- はい --> change["キーを変えて書き出し<br>渡し直す"]
+    key -- いいえ --> later
+    change --> later
+    subgraph later["このスキルでは、まだ試していない"]
+        direction LR
+        record["8. 歌を録り、<br>雑音と音程を直す"] --> mix["9. ミックスと<br>マスタリング"] --> publish["10. 公開"]
+    end
+    classDef optional stroke-dasharray: 5 5
+    class sounds,change optional
+```
+
+点線の枠は、要るときだけ行う。ほかの音を試すかは、段階 4 の終わりに利用者が決める。直したいパートが残っているか、持っている音源があるか、キーが決まっているかで変わる。番号は[スキルの表](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) (英語) と同じで、それぞれの段階の終わりの条件と、前に戻る条件もそこにある。
+
 ## 必要な物
 
 | 使う所 | ソフト |
