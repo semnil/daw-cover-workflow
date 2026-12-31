@@ -17,25 +17,25 @@ flowchart TD
         direction LR
         rights["1. 権利"] --> tempo["2. テンポと<br>曲の構成"] --> guide["3. ガイド<br>メロディー"]
     end
-    first --> backing["4. DAW に付属の音源で<br>オケを作る"]
-    backing --> try{{"ほかの音を<br>試すパートがある?"}}
-    try -- はい --> sounds["5. そのパートだけ<br>ほかの音と比べる"]
-    try -- いいえ --> package["6. 歌い手に渡す物を<br>まとめる"]
+    first --> backing["4. DAW に付属の<br>音源だけで<br>オケを作る"]
+    backing --> try{{"ほかの音を<br>試すパートが<br>ある?"}}
+    try -- はい --> sounds["5. そのパートを<br>ほかの音と<br>比べる"]
+    try -- いいえ --> package["6. 渡す物を<br>まとめる"]
     sounds --> package
-    package --> singer["7. 歌い手、条件、<br>キーを決める"]
-    singer --> key{{"キーを変える?"}}
-    key -- はい --> change["キーを変えて書き出し<br>渡し直す"]
+    package --> singer["7. 歌い手と<br>条件、キーを<br>決める"]
+    singer --> key{{"新しいキーか、<br>待たせた<br>パートがある?"}}
+    key -- はい --> change["キーを変え、<br>残りのパートを<br>比べて、<br>渡し直す"]
     key -- いいえ --> later
     change --> later
     subgraph later["このスキルでは、まだ試していない"]
         direction LR
-        record["8. 歌を録り、<br>雑音と音程を直す"] --> mix["9. ミックスと<br>マスタリング"] --> publish["10. 公開"]
+        record["8. 歌を録り、<br>雑音と音程を<br>直す"] --> mix["9. ミックスと<br>マスタリング"] --> publish["10. 公開"]
     end
     classDef optional stroke-dasharray: 5 5
     class sounds,change optional
 ```
 
-点線の枠は、要るときだけ行う。ほかの音を試すかは、段階 4 の終わりに利用者が決める。直したいパートが残っているか、持っている音源があるか、キーが決まっているかで変わる。番号は[スキルの表](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) (英語) と同じで、それぞれの段階の終わりの条件と、前に戻る条件もそこにある。
+点線の枠は、要るときだけ行う。ほかの音を試すかは、段階 4 の終わりに利用者が決める。直したいパートが残っているか、持っている音源があるか、キーが決まっているかで変わる。段階 7 でキーが決まるまで、待たせることもできる。番号は[スキルの表](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) (英語) と同じで、それぞれの段階の終わりの条件と、前に戻る条件もそこにある。
 
 ## 必要な物
 
