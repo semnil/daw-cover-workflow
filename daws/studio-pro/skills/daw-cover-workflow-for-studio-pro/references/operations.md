@@ -52,7 +52,7 @@ After cutting, bar 1 is at 0 in the session. The file on the disk still has its 
 Check the [agreed rate and working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate) before splitting.
 
 1. Select the event for the verified working file and choose `Separate Stems`. It needs an extension that is installed separately. Take vocals, drums, bass, guitar, piano and other. The computing is done on this computer.
-2. The stems arrive in a folder track under the original, and the event of the original is muted. Check that all six files cover the source. Their sum is not exactly the original, so keep the original. To hear the original again, select the event and take its mute off (shift and M).
+2. The stems arrive in a folder track under the original, and the event of the original is muted. Check that all six files cover the source. Their sum is not exactly the original, so keep the original. For the draft, [check the track and event mutes separately](#switch-between-rows).
 3. **Do not use the items named after Moises.** They send the sound to a server. The licence agreement says so in section 9.3 ([sources](https://github.com/semnil/daw-cover-workflow/blob/main/daws/studio-pro/docs/en/sources.md#s001)).
 4. Single drums out of the drum stem: no such function was found. Separate them with another app on this computer.
 5. Words at the end of a line, sung softly, can be missing in the stem of the voice. [Measure the gaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/melody.md#measure-gaps-in-the-separated-voice) before you trust it.
@@ -116,7 +116,7 @@ For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/
 
 ## Group tracks
 
-For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening), [rename the guide and check its channel](#copy-a-track). Keep the original and the folder from `Separate Stems` apart from the generated tracks. Use `Pack Folder` where needed, leaving the routing unchanged. Check that the guide is outside the muted references before you [hide the reference tracks](#hide-rows).
+For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening), [rename the guide and check its channel](#copy-a-track). Keep the original full mix visible on its own track outside the folder from `Separate Stems` and any performance folder. Use `Pack Folder` for the stems if needed, leaving the routing unchanged. Check the folder and child mutes before you [hide the stems](#hide-rows) or close their folder.
 
 - Select the tracks and choose `Pack Folder`. The folder has no output of its own at first, so the sound does not change its way. Leave it like that: only choosing a bus on the folder changes it.
 - `S` and `M` of the folder act on all tracks inside.
@@ -125,7 +125,11 @@ For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/da
 
 ## Switch between rows
 
-**For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) before listening:** clear all `S` buttons and verify the actual mutes, including hidden rows. Keep the generated backing and guide unmuted. Tell the user to click `M` on the named guide track once to mute it and again to restore it. The folder's `M` affects its other tracks too. For a silent check, record the level of `Main Out`, lower its fader as described below, check both states, restore the guide, stop and restore the level before saving. The full sequence is not verified on screen.
+**For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) before listening:** start with no `S` active and use the original track's `M` for the track mute. Keep the generated backing and guide enabled. The full sequence is not verified on screen.
+
+1. Stop, record the `Main Out` level and lower its fader fully for the silent check. Muting this output clears solos. Check for an event mute after [separation](#split-a-song). With the track still muted, select just the muted original event and use Shift+M only if its mute needs clearing. Verify the result. Check parent folders, hidden rows, `Dim Solo`, other solo settings and effect returns.
+2. Play a passage with the performance active and monitoring silent. Click `S` on the original track only. Verify the full mix alone reaches the output. Click that same `S` again. Check that the original track mute returns, the performance resumes and the guide keeps its previous state. Avoid selecting another row during solo if `Solo Follows Selection` is enabled.
+3. Follow the [switch checks](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#switch-between-rows) for both guide states and any leakage. Click `M` on the guide track once to mute it and again to restore it. The folder's `M` affects other tracks. Stop, verify all `S` buttons are off and restore the output fader. Give the user only the controls verified on this session.
 
 **For later comparisons:** what becomes a row, what to check and what to write for the user is in [Prepare a listening comparison](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#prepare-a-listening-comparison).
 
@@ -151,7 +155,7 @@ For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/da
 
 Use a separate `Marker Track` for the [remaining candidates](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#identify-passages-to-revisit). [Marker controls](https://github.com/semnil/daw-cover-workflow/blob/main/daws/studio-pro/docs/en/names-and-limits.md#listening-markers) are described in the manual. This procedure is not verified on screen.
 
-1. Stop playback. Record the existing markers and their timebases, including the session Start and End positions. Note the playhead, loop state and range, and export range. Keep the review track visible outside the reference folder.
+1. Stop playback. Record the existing markers and their timebases, including the session Start and End positions. Note the playhead, loop state and range, and export range. Keep the review track visible outside the stem folder.
 2. Select the matching review track or use `Track` → `Add Marker Track` if a new one is needed. Check the track and its timebase before adding anything. Use the musical note for bars and beats or the clock for absolute time on a new track. Leave existing timebases alone.
 3. Open the Inspector with F4. Check that its list belongs to the review track. Move the cursor to each unmarked position and use the plus button in the Inspector to enter the label. If the position is occupied, the button may add nothing. Reuse a matching entry or use a separate review track for the updated list. Never shift the position to force insertion. Leave stopping at markers off for new entries.
 4. [Save](#save-and-go-back). After saving, check the review list and click to the left of the name of each marker to verify the cursor position. Recheck the original markers, Start and End, loop and export settings. Restore the cursor and tell the user which track to select and where to click.

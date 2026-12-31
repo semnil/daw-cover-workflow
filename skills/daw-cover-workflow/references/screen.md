@@ -47,7 +47,7 @@ Start with the **background tools** (`app_click`, `app_drag`, `app_menu`, `app_t
 
 ### Read solo and mute of all tracks
 
-Scroll to the top, take a screenshot, enlarge it, then scroll on until the end, without leaving a row out. Count the rows that play and compare with the number of your tracks. Folders, and rows inside a muted folder, do not count.
+Scroll to the top, take a screenshot, enlarge it, then scroll on until the end, without leaving a row out. Inspect parent folders and hidden tracks before counting. A muted parent can silence a track that looks enabled. Check region and track mutes separately. Count the tracks that actually play, excluding folder rows and silenced children. Restore the intended visibility afterwards.
 
 ## Before you type or press
 

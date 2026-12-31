@@ -127,7 +127,7 @@ Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
 
 ## Group tracks
 
-For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening), [rename the guide](#copy-a-track) after loading the patch. Recheck the track name and channel. Keep the original and the folder from `Stem Splitter…` separate from the generated parts. Use `Folder Stack` for visual grouping where needed. Keep the guide accessible outside the muted references. Check mute and solo before you [hide the reference rows](#hide-rows).
+For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening), [rename the guide](#copy-a-track) after loading the patch. Recheck the track name and channel. Keep the original full mix visible on a separate track outside the `Stem Splitter…` folder and any performance stack. Use `Folder Stack` for visual grouping where needed. Check the stack and child mutes before you [hide the stems](#hide-rows) or close their stack.
 
 A `Track Stack` is a folder that holds several tracks in one row.
 
@@ -139,7 +139,11 @@ A `Track Stack` is a folder that holds several tracks in one row.
 
 ## Switch between rows
 
-**For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) before listening:** clear all `S` buttons, including those in folders. Keep the generated backing and guide unmuted. Tell the user to click `M` on the named guide track once to mute it and again to restore it. Check both states with `Stereo Out` muted, restore the guide, stop and restore the output before saving. The full sequence is not verified on screen.
+**For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) before listening:** start with no `S` active and use the original track's `M` for the track mute. Keep the generated backing and guide enabled. The full sequence is not verified on screen.
+
+1. Stop, note the output state and silence monitoring at `Stereo Out`. Select only one track. Check the original's region mute in the region inspector after [separation](#split-a-song). With the track still muted, clear `Mute` only on regions needed for the full mix. Check parent stacks, hidden rows and channels exempt from solo.
+2. Play a passage with the performance active and monitoring silent. Click `S` on the original track only. Verify the full mix alone reaches the output. Click that same `S` again. Check that the original track mute returns, the performance resumes and the guide keeps its previous state. Check the channels inside each stack and allow time for meters to fall.
+3. Follow the [switch checks](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#switch-between-rows) for both guide states and any leakage. Click `M` on the guide track once to mute it and again to restore it. Stop, verify all `S` buttons are off and restore the output state. Give the user only the controls verified on this project.
 
 **For later comparisons:** what becomes a row, what to check and what to write for the user is in [Prepare a listening comparison](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#prepare-a-listening-comparison).
 

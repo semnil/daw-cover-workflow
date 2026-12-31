@@ -119,6 +119,17 @@ class Operations(unittest.TestCase):
         self.assertIn("`M`", draft)
         self.assertIn("`S`", draft)
 
+    def test_full_mix_switch_uses_only_the_reference_track_solo(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        group = text.split("## Group tracks\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("full mix visible", group)
+        draft = text.split("## Switch between rows\n", 1)[1].split("**For later comparisons:**", 1)[0]
+        for rule in ("region mute", "region inspector", "Stereo Out", "one track", "parent", "guide", "full mix alone"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, draft)
+        self.assertLess(draft.index("track mute"), draft.index("region mute"))
+        self.assertIn("track mute returns", draft.split("full mix alone", 1)[1])
+
     def test_listening_markers_use_a_separate_set_and_check_jumps(self):
         text = (SKILL / "references" / "operations.md").read_text()
         section = text.split("## Mark passages for listening\n", 1)[1].split("\n## ", 1)[0]

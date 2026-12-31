@@ -107,6 +107,21 @@ class Texts(unittest.TestCase):
         for path in ROOT.glob("README*.md"):
             self.assertIn("skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening", path.read_text())
 
+    def test_full_mix_switch_preserves_the_draft_and_isolates_stems(self):
+        text = (SKILL / "SKILL.md").read_text()
+        draft = text.split("### Set up the draft for listening\n", 1)[1].split("\n## ", 1)[0]
+        self.assertNotIn("original and all separated audio together", draft)
+        for rule in ("one visible track", "full mix", "stem group", "track mute", "region mute",
+                     "same position", "Mute only the guide", "restore the guide", "after saving"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, draft)
+        operations = (SKILL / "references" / "daw.md").read_text()
+        switch = operations.split("### Switch between rows\n", 1)[1].split("\n### ", 1)[0]
+        for state in ("backing and guide", "full mix alone", "backing and guide again"):
+            self.assertIn(state, switch)
+            switch = switch.split(state, 1)[1]
+        self.assertIn("incomplete", switch)
+
     def test_check_each_midi_event_before_balancing_the_draft(self):
         skill = (SKILL / "SKILL.md").read_text()
         draft = skill.split("## From stems to a playable draft\n", 1)[1].split("\n## ", 1)[0]

@@ -64,16 +64,18 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Group tracks
 
-- **For:** separating reference audio from generated tracks in the [draft](../SKILL.md#set-up-the-draft-for-listening), or switching several tracks together in a comparison.
+- **For:** keeping the separated stems together in the [draft](../SKILL.md#set-up-the-draft-for-listening), apart from the visible full mix and generated performance, or switching several tracks together in a comparison.
 - **Find out:** does a folder change where its tracks send their sound? Take the kind that does not: a fader or an effect of the folder would change the sound without anything to see on the track. If there is only the other kind, leave its fader at 0 without effects, and measure once that the sound stays the same. Can a folder be taken apart without losing the tracks?
 - **Without it:** keep references and generated tracks in separate, clearly labelled blocks. Keep each guide editable and independently switchable. A bounce can stand in for a group during a comparison only.
 
 ### Switch between rows
 
-- **For the [draft](../SKILL.md#set-up-the-draft-for-listening):** find how to mute and restore just the guide while the generated backing keeps playing with no solos. Verify both states and leave the guide enabled.
+- **For the [draft](../SKILL.md#set-up-the-draft-for-listening):** test the switch before listening with monitoring silenced safely. Record the playback position, loop, levels and guide state. Confirm that the same passage lines up in both versions. Inspect [mute and solo](screen.md#read-solo-and-mute-of-all-tracks) on the individual tracks and their parents, including hidden rows. Check region mutes, linked controls, sends and returns that can bypass solo.
+- **Verify three states at the same position:** generated backing and guide with the reference silent, original full mix alone with the entire performance silent, then backing and guide again with the original track muted and no solos. When the guide starts muted, it must stay silent and return muted. Play the same passage in each state. Check the signal reaching the output before the monitoring mute, including effects. Let tails clear and check for leakage in both directions. The stems must stay silent throughout.
+- **If solo leaks or changes the wrong tracks:** stop, clear solos and mute the outgoing version before enabling the other. Check both directions at the same position with the actual controls. Use only a verified switch. If either version leaks, stays silent or fails to restore, keep the reference muted, fix the cause and retest. If unresolved, mark the draft incomplete.
 - **For:** every [listening comparison](../SKILL.md#prepare-a-listening-comparison): the user changes between the original, the present sound and the new sound while the song plays.
 - **Find out:** which key or click sets solo on one row and takes it off all others, and which one leaves the others as they are? Both are needed: the first to change between rows, the second for a guide over the song. How does the user see which row plays? Does a muted row play when it gets solo, and is it muted again afterwards? Do hidden rows play?
-- **Try it yourself** with the output muted before you hand over: play, switch in turns, stop.
+- **Try it yourself** with monitoring silenced in a way that preserves solo states. Play, switch in turns and stop before you hand over.
 - **Without it:** one row at a time with mute.
 
 ### Mark passages for listening
@@ -90,9 +92,9 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Hide rows
 
-- **For:** keeping muted references out of the way in the [draft](../SKILL.md#set-up-the-draft-for-listening) or showing just the rows of a comparison.
+- **For:** keeping muted stems out of the way in the [draft](../SKILL.md#set-up-the-draft-for-listening) while the original full mix stays visible, or showing just the rows of a comparison.
 - **Find out:** how to bring all of them back. Does hiding mute?
-- **Without it:** collapse the muted reference group or move it below the working tracks. Keep the controls the user needs in view.
+- **Without it:** collapse the muted stem group or move it below the working tracks. Keep the full mix and guide controls in view.
 
 ## Sound out
 
