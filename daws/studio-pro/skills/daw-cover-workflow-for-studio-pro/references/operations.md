@@ -134,7 +134,7 @@ What becomes a row, what to check and what to write for the user is in [Prepare 
 
 **The arrow keys** are the easiest way for the user: set `S` on the first row, start, and press up and down. The switch is in the preferences, `Advanced`, then the console: `Solo Follows Selection`. It is off at first, moves a solo only when one is on, and belongs to the program, not to the session. Ask before you change it, and offer to put it back.
 
-**Afterwards,** take all solos off, see that `Main Out` has its number back, and delete the rows that you added.
+**Afterwards,** clear all solos and check that `Main Out` has its level back. Mute the reference and unused rows with `M`. Restore the loop and track visibility. Check that the chosen sound plays and the other versions stay muted. Keep the unused rows until the user approves their removal under the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small).
 
 ## Loop a range
 
@@ -164,7 +164,7 @@ Select the part and choose `Bounce Selection` (command and B). What is in the so
 - The file is in `Bounces` and has 32 bits (float). A bounced part has the name of the track. A bounced event has the name of the event, even when the track is called something else, and gets `(2)` when that name is there already.
 - To keep the end of an echo, make the part longer before you bounce, or [export the track](#export-the-parts) with `Auto Tail`.
 - `Bounce to New Track` puts the effects into a bounced event as well. See whether the first event is muted before you play both tracks.
-- To go back, delete the new track, take the mute of the part off (shift and M), and [remove the file](#remove-unused-sound).
+- When the bounce made a new track, mute it with `M` to go back. If the original part was muted by the bounce, unmute it (shift and M). Check that only the intended part plays. Follow the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small) before removing the track or [its file](#remove-unused-sound).
 
 ## Export the parts
 
@@ -277,7 +277,7 @@ A deleted track leaves its sound in the `Pool` and on the disk.
 When to offer it is in [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#tidy-the-project). The single steps were tried, but not one after the other on a whole song.
 
 1. Save, make a [full copy](#save-and-go-back), and take screenshots of the console with all channels that stay.
-2. Write the list of tracks to keep. Delete the others, and [remove their sound](#remove-unused-sound).
+2. Write the list of tracks to keep. Delete only the approved tracks and [remove their unused sound](#remove-unused-sound).
 3. Put the same kind of instrument together and [pack it into a folder](#group-tracks).
 4. Give each track its name, colour and icon, then [give the names to the channels](#copy-a-track). Icons have to be switched on in the options of the arrange window first (colours and icons are not verified).
 5. Mute the tracks to hide, then [hide them](#hide-rows).

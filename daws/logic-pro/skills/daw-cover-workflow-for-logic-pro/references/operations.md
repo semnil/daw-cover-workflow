@@ -136,7 +136,7 @@ What becomes a row, what to check and what to write for the user is in [Prepare 
    - **When only the pitch of notes differs**, add no sound. Select the present row, [copy it](#copy-a-track) without notes, name the new row, and put a MIDI file with the other pitches at bar 1. Bounce it and measure pitch and level before you hand over.
 3. Put tracks that belong to one row into a [folder](#group-tracks).
 4. Make start and level equal. For empty time at the beginning of the original, lower [`Delay`](#shift-the-start). Then measure and move only the faders of the rows that you added. For a folder, move the faders of the tracks inside by the same amount.
-   - Do this before you set `S`: undoing a bounce can take `S` away. Delete the `_bip.wav` afterwards.
+   - Do this before you set `S`: undoing a bounce can take `S` away. For the `_bip.wav` file, follow [Bounce one track](#bounce-one-track).
    - To play a row on one side, drag its pan knob. The further it is turned, the softer it sounds at the same fader: measure again.
 5. [Hide](#hide-rows) what is not needed, and make the rows high and wide enough to see the waves.
 6. Make a [cycle](#loop-a-range).
@@ -165,15 +165,16 @@ A muted row plays as soon as it gets `S`. Its `M` returns when `S` goes off. **P
 
 ### Afterwards
 
-**Put everything back after the answer.** Without `S`, old and new sound play together, and an original left in its row gets into the next export.
+**Put everything back after the answer.** Without `S`, old and new sound play together, and an unmuted original gets into the next export.
 
-- Take off all `S` and the cycle.
-- Delete the row of the original **that you added**. The older, muted row of the original stays.
-- New sound not chosen: delete the rows that you added, see that the present sound is not muted, and [remove the audio from the project](#remove-unused-sound). In a folder, delete the added tracks one by one; the folder goes with the last one. Whether deleting the row of the folder deletes the tracks inside is not verified. When an older track lies in it, take the folder apart with `Flatten Stack` first.
-- New sound chosen: unmute it, **mute the old track and keep it**. When the new sound covers only the bars that were heard, replace it by one for the whole song first. When both folders hold a copy of another drum, do not mute the whole old folder, or that drum is gone: mute only the replaced track in it, and delete the copy in the new folder.
+- Clear all solos and restore the previous cycle range and state.
+- Mute the row you added for the original. Keep its older row muted too.
+- New sound not chosen: mute the candidate and check that the present sound plays.
+- New sound chosen: unmute it, **mute the old track and keep it**. If you compared only a few bars, first check the new sound in every passage it affects. When both folders hold a copy of another drum, do not mute the whole old folder, or that drum is gone: mute only the replaced track in it, and mute the copy in the new folder.
 - Give the rows names that tell the part. Then search all scripts and check lists for the old name.
 - Leave the fader of an accepted row as it was heard.
-- `Track` → `Unhide All Tracks`, and set height and width back.
+- Use `Track` → `Unhide All Tracks`, restore the previous visibility, height and width, and check which tracks play.
+- Keep the unused rows muted until the user approves their removal under the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small). For approved tracks in a folder, [remove them one by one](#remove-unused-sound). The folder goes with the last one. Whether deleting the folder row deletes its tracks is not verified. If an older track is inside, take the folder apart with `Flatten Stack` first.
 
 ## Loop a range
 
@@ -190,7 +191,7 @@ With about 36 bars on the screen, drag over the upper half of the ruler from the
 `File` → `Bounce` → `Track in Place…` makes one track into sound and needs no save window. While you try sounds, use it for one track at a time.
 
 1. Save first. Muted tracks give no sound: take `M` off while you measure.
-2. Click the name of the track, `Track in Place…`, `OK`.
+2. Click the track name and choose `Track in Place…`. Check the name in the small window before `OK` on every bounce.
 3. **The sound already holds the fader and the pan of its track, but not the level of `Stereo Out`.** Note the fader before you measure, and add the result to it. To compare a bounced track with a file from the whole project, add the dB of `Stereo Out` to the bounced one. If you forget it, no error appears.
 4. **Do not choose the file by its name.** The first is `NAME_bip.wav`. While that one is there, the next becomes `NAME_bip_1.wav`, and you measure the old sound again. The script waits for the new one and copies it. Run `start` once before the first bounce, and `take` after each `OK`.
 
@@ -199,9 +200,9 @@ With about 36 bars on the screen, drag over the upper half of the ruler from the
    python3 scripts/take_bounce.py take song.logicx chord=trial/chord-2.wav
    ```
 
-5. Undo, so that the notes come back. Do not save before that. Then look at the knobs of the instrument, not only at the name of its setting: undoing can bring back the setting that was loaded before, while the screen shows the new name. Load the right one again if needed ([how](instruments.md#save-a-setting)), and save.
-6. `_bip.wav` stays after the undo. Delete what you have copied, every time.
-7. For several tracks, do the first one step by step. Read the name in the small window before `OK`, and read the rows again after the undo: the list can move by one row. Then send the rest in one go. Choose the undo by its full name, so that nothing else is undone when a bounce did not happen.
+5. Check that the bounce succeeded and choose the undo by its full name. Check that the notes came back. Do not save before that. Then look at the knobs of the instrument, not only at the name of its setting: undoing can bring back the setting that was loaded before, while the screen shows the new name. Load the right one again if needed ([how](instruments.md#save-a-setting)), and save.
+6. The `_bip.wav` file stays after the undo. Identify the file that was just copied and follow the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small) before [removing unused sound](#remove-unused-sound).
+7. For several tracks, verify the first one step by step. Read the rows again after every undo. The list can move by one row. Stop if the selection or focus changes unexpectedly.
 
 **All tracks at once:** save, then `File` → `Bounce` → `And Replace All Tracks…` → `OK`. Copy the new files, then undo. **Do not save before the undo**, or the project keeps sound in place of all notes. Save again afterwards, compare the settings in their windows, and delete the new files from the project.
 
@@ -281,7 +282,7 @@ python3 scripts/project_audio.py project.logicx --delete old-part.wav
 
 ## Tidy the project
 
-Delete old and trial tracks, and set order, colours, names, icons and hidden rows. Background tools are enough, except for the pictures of the icons. When to offer it is in [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#tidy-the-project).
+Remove only the tracks approved for deletion, and set order, colours, names, icons and hidden rows. Background tools are enough, except for the pictures of the icons. When to offer it is in [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#tidy-the-project).
 
 1. Save, make one copy of the project, and take screenshots of the mixer with all tracks that stay: name, `M`, `S`, fader, pan, instrument, effects.
 2. **Write the list of tracks to keep first:** those in the export, the guides, the original for comparisons. `M` alone does not decide: kept rows can be muted.
@@ -292,7 +293,7 @@ Delete old and trial tracks, and set order, colours, names, icons and hidden row
 7. **Icons.** Decide on the pictures before you take the screen. Then right-click the icon of a track and press the kind on the left and the picture on the right. With several tracks selected, all get it. In Claude Code, send `app_release` first if you used background tools on the app. One-colour pictures take the colour of the track.
 8. **Hide.** See that the tracks are muted, then [hide them](#hide-rows).
 9. Save, and compare the tracks that stayed with the screenshots of step 1. Undo what changed. Then bounce the tracks that you moved or renamed and compare them with their accepted sound (`same_as_trial.py` of the general skill). No script compares two projects. Read the list of tracks that are gone as well.
-10. After renaming, search scripts, check lists and notes for the old names and run the checks once. Delete the screenshots and the bounced files.
+10. After renaming, search scripts, check lists and notes for the old names and run the checks once. Check the screenshots and bounced files against the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small) before removing any of them.
 
 ## Make a template
 

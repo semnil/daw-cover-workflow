@@ -34,5 +34,5 @@ class Projects(Case):
     def test_take_bounce(self):
         song = project(self.d / "bounce.logicx", {"bass_bip.wav": b"old"}); folder = song / "Media/Audio Files"; temporary = {**os.environ, "TMPDIR": str(self.d)}
         self.expect(2, "take_bounce.py", "take", song, f"bass={self.d / 'early.wav'}", "--minutes", .02, says="start was not run", env=temporary); self.expect(0, "take_bounce.py", "start", song, env=temporary)
-        self.expect(2, "take_bounce.py", "take", song, f"bass={self.d / 'old.wav'}", "--minutes", .02, says="no new sound of bass", env=temporary); self.assertFalse((self.d / "old.wav").exists())
-        tone(folder / "bass_bip_1.wav"); self.expect(0, "take_bounce.py", "take", song, f"bass={self.d / 'new.wav'}", "--minutes", .2, env=temporary); self.assertEqual((self.d / "new.wav").read_bytes(), (folder / "bass_bip_1.wav").read_bytes())
+        self.expect(2, "take_bounce.py", "take", song, f"bass={self.d / 'old.wav'}", "--minutes", .02, says=("no new sound of bass", "cleanup rules"), env=temporary); self.assertFalse((self.d / "old.wav").exists())
+        tone(folder / "bass_bip_1.wav"); self.expect(0, "take_bounce.py", "take", song, f"bass={self.d / 'new.wav'}", "--minutes", .2, env=temporary, says="cleanup rules"); self.assertEqual((self.d / "new.wav").read_bytes(), (folder / "bass_bip_1.wav").read_bytes())

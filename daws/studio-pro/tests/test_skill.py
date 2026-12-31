@@ -75,6 +75,13 @@ class Operations(unittest.TestCase):
     def test_the_same_names_in_the_same_order(self):
         wanted = re.findall(r"(?m)^### (.+)$", (THERE / "references" / "daw.md").read_text()); self.assertGreater(len(wanted), 20); self.assertEqual(self.headings(), wanted)
 
+    def test_comparison_and_bounce_refer_to_the_cleanup_rules(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        for heading in ("Switch between rows", "Bounce one track"):
+            with self.subTest(operation=heading):
+                section = text.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0]
+                self.assertIn(WEB + "skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small", section)
+
     def test_every_operation_is_in_the_contents(self):
         """of its page, in the same order"""
         for page in ("operations.md", "instruments.md"):
