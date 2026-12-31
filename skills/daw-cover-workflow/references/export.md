@@ -12,7 +12,7 @@ Use the [reuse rules](../SKILL.md#avoid-repeating-work) to plan checks before ex
 
 ## Check every MIDI note against audio
 
-For a full draft, cover the **whole song and every instrument**, including guides, layers and individual drums. Respect a narrower request and state its limits. A moving meter or a bar with sound can hide dropped notes.
+For a full draft, cover the **whole song and every instrument**, including guides, layers and individual drums. Respect a narrower request and state its limits. A moving meter or a bar with sound can hide dropped notes. Even if every event plays, [check a mixed stem for extra notes](chords.md#check-extra-notes-in-a-mixed-stem) against the source. A note removed from both the MIDI and the output can escape this check.
 
 1. **List expected events.** Use the current project timeline and MIDI, including repeats and edits. For each part, identify events by track, channel, position and note number. Keep simultaneous notes distinct. Record duration, velocity, intended sounding pitch or drum and destination. Distinguish deliberate mutes and control notes such as articulation switches. Account for these separately with a reason.
 2. **Check actual sound.** Reuse aligned audio from the same assignment, settings and routing or [export the parts](daw.md#export-the-parts) with references muted. Confirm track identity, start offset and coverage through the last note. Use [checks 2 and 3](#what-goes-into-the-list) where supported. `check_export.py` screens whole bars. Compare individual attacks and pitches with `check_notes.py` and drum hits with `check_hits.py`. In these comparisons an extra MIDI event may be a note the instrument failed to play. Do not delete it to clear a finding.

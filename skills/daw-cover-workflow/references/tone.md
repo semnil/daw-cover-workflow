@@ -39,7 +39,7 @@ Then:
 
 ## Match the length
 
-Do this for every part after its notes are written and before the user listens. The checks for pitch and place do not notice wrong lengths, and wrong lengths change the feel of the song.
+Do this for every part after its notes are written and before the user listens. The checks for pitch and place do not notice wrong lengths, and wrong lengths change the feel of the song. If one sound carries several parts, [separate extra attacks from lingering tails](chords.md#check-extra-notes-in-a-mixed-stem) before shortening notes or changing the release for the whole track.
 
 Before changing a part, check the relevant findings together, including missing notes, length, decay, echoes and stereo position where applicable. Group related corrections. After approval, apply only changes the user requested or agreed to. Recheck what they affect.
 

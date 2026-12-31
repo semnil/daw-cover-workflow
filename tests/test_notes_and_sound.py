@@ -18,6 +18,14 @@ class Melody(made.Case):
     def notes(self, status, sound, **more): return self.expect(status, "check_notes.py", self.d / "song.mid", self.d / sound, "--bpm", 120, "--repeat", "1-16/4", "--tracks", "lead", **more)
     def test_check_notes_all_there(self): self.notes(0, "lead.wav")
     def test_check_notes_a_missing_note(self): self.notes(1, "lead-hole.wav", says=("bar 1 4-1", "silent"))
+
+    def test_thinning_both_notes_and_audio_can_hide_lost_attacks(self):
+        kept = [note for i, note in enumerate(LEAD) if i % 16 != 3]
+        score = midi(self.d / "thinned.mid", {"lead": kept})
+        self.expect(0, "check_notes.py", score, self.d / "lead-hole.wav", "--bpm", 120,
+                    "--repeat", "1-16/4", "--tracks", "lead", says="60 of 60 notes checked, 0 in trouble")
+        self.notes(1, "lead-hole.wav", says=("64 of 64 notes checked", "4 silent"))
+
     def test_missing_key_and_local_accent_are_independent(self):
         silent_key = [i for i, (_, _, pitch) in enumerate(LEAD) if pitch == 72]
         self.assertEqual(len(silent_key), 4)

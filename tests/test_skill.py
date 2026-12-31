@@ -177,6 +177,33 @@ class Texts(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertIn(item, notes)
 
+    def test_mixed_stem_checks_go_beyond_whether_the_midi_plays(self):
+        skill = (SKILL / "SKILL.md").read_text()
+        draft = skill.split("### Check note timing and overlaps\n", 1)[1].split("\n### ", 1)[0]
+        link = "chords.md#check-extra-notes-in-a-mixed-stem"
+        self.assertIn("references/" + link, draft)
+        for page in ("export", "tone"):
+            with self.subTest(page=page):
+                self.assertIn(link, (SKILL / "references" / (page + ".md")).read_text())
+        chords = (SKILL / "references" / "chords.md").read_text()
+        check = chords.split("## Check extra notes in a mixed stem\n", 1)[1].split("\n## ", 1)[0]
+        for item in ("one sustained sound", "mix.md#match-playback-loudness", "full original",
+                     "separated stem", "instrument alone", "whole performance", "independent attack",
+                     "Overtone", "another part", "release", "gap", "project time", "action",
+                     "A large difference alone never justifies deleting a note", "back to the original"):
+            with self.subTest(item=item):
+                self.assertIn(item, check)
+
+    def test_mixed_stem_trials_protect_notes_independently_of_the_edited_midi(self):
+        chords = (SKILL / "references" / "chords.md").read_text()
+        check = chords.split("## Check extra notes in a mixed stem\n", 1)[1].split("\n## ", 1)[0]
+        for step in ("required notes", "same unchanged version", "Thinning", "mute",
+                     "Separate tracks", "short and sustained", "keep every note",
+                     "Recheck", "required notes", "export.md#check-every-midi-note-against-audio",
+                     "restore", "#identify-passages-to-revisit"):
+            self.assertIn(step, check)
+            check = check.split(step, 1)[1]
+
     def test_listening_markers_follow_corrections_and_survive_the_save(self):
         text = (SKILL / "SKILL.md").read_text()
         draft = text.split("## From stems to a playable draft\n", 1)[1].split("\n## ", 1)[0]
