@@ -78,6 +78,62 @@ class HandingOver(made.Case):
     def test_finish_exports_no_such_file(self): out = self.d / "out2"; out.mkdir(); self.expect(2, "finish_exports.py", "v01", "--backing", self.d / "none.wav", "--guide", f"A={self.d / 'guide.wav'}", "--out", out)
 
 
+class ProjectFolder(made.Case):
+    """Only inspect paths. No project or test data is written outside the test folder."""
+    def test_planned_and_existing_folders(self):
+        # Give the fixture its own temporary root. The checkout itself may be under /tmp.
+        import importlib.util
+        from unittest.mock import patch
+        spec = importlib.util.spec_from_file_location("folders", made.SCRIPTS / "check_project_folder.py")
+        folders = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(folders)
+        stable, scratch = self.d / "chosen", self.d / "scratch"
+        stable.mkdir()
+        scratch.mkdir()
+        planned = stable / "new project"
+        alias = stable / "link"
+        alias.symlink_to(scratch, target_is_directory=True)
+        with patch.object(folders, "temporary_roots", return_value=[scratch]):
+            self.assertEqual(folders.project_folder(planned), planned)
+            self.assertFalse(planned.exists())
+            self.assertEqual(folders.project_folder(stable, stable), stable)
+            with self.assertRaisesRegex(SystemExit, "different"): folders.project_folder(stable, self.d)
+            with self.assertRaisesRegex(SystemExit, "temporary"): folders.project_folder(stable, scratch)
+            with self.assertRaisesRegex(SystemExit, "temporary"): folders.project_folder(alias / "song")
+            with self.assertRaises(FileNotFoundError): folders.project_folder(stable, planned)
+            with patch.object(os, "access", return_value=False):
+                with self.assertRaisesRegex(ValueError, "access"): folders.project_folder(stable)
+
+    def test_temporary_project_folder(self):
+        for path in ("/tmp", "/tmp/a new song", "/var/tmp", self.d, self.d / "session"):
+            with self.subTest(path=path):
+                self.expect(1, "check_project_folder.py", path, says="temporary")
+
+    @MAC
+    def test_case_alias_of_tmp(self):
+        if not os.path.exists("/private/TMP") or not os.path.samefile("/tmp", "/private/TMP"):
+            self.skipTest("case-sensitive volume")
+        self.expect(1, "check_project_folder.py", "/private/TMP/new song", says="temporary")
+
+    def test_temporary_alias_and_environment(self):
+        link = self.d / "alias"
+        link.symlink_to("/tmp", target_is_directory=True)
+        self.expect(1, "check_project_folder.py", link / "song", says="temporary")
+        keys = ("TMPDIR", "TEMP", "TMP")
+        env = {k: v for k, v in os.environ.items() if k not in keys}
+        for key in keys:
+            with self.subTest(variable=key):
+                self.expect(1, "check_project_folder.py", made.ROOT / "tests",
+                            env={**env, key: str(made.ROOT)}, says=f"temporary location ({made.ROOT})")
+
+    def test_unusable_project_folder(self):
+        link = self.d / "missing"
+        link.symlink_to(self.d / "not there")
+        for path in ("relative", made.ROOT / "README.md", link, made.ROOT / self.d.name / "child"):
+            with self.subTest(path=path):
+                self.expect(2, "check_project_folder.py", path, says="cannot check")
+
+
 class Lists(made.Case):
     """run_checks, wait_exports, check_space, rebuild_blind"""
     def checks(self, status, *lines, **says): f = self.d / "checks.txt"; f.write_text("\n".join(lines) + "\n"); return self.expect(status, "run_checks.py", f, **says)
