@@ -133,9 +133,9 @@ Even when only a sound of the backing changed, look at everything that was hande
 When the backing has passed, show the remaining steps before the user asks. **Ask three things at three times:** "do notes and timing fit?", "may a voice be recorded over this sound?", "may it be published?". Asked too early, the last one fails for differences that mixing and mastering would remove.
 
 1. State how the sound is made now: instrument and effects of each part, level against the original, `crest` (`band_levels.py` without `--at`). Say that the original went through a mix and a master.
-2. Ask whether a voice may be recorded over it. If not, begin with 3.1. If yes, name the known differences, ask whether to correct them, and go to 3.2.
+2. Ask whether a voice may be recorded over it. When the user names parts to improve, [decide on stage 5](../SKILL.md#decide-on-stage-5), and begin with 3.1 if it is done; if it is skipped, keep the differences in the notes of the project and go to 3.2. If yes, name the known differences, ask whether to correct them, and go to 3.2.
 3. Give for each step what is done, who does it, and what has to be heard to pass.
-   1. Choose sounds again ([instruments](tone.md#choose-another-instrument)), and settle rhythm, melody, length and pan. This comes before the mix, because a new sound needs new levels. At the end the user hears the whole song.
+   1. Only if it was decided: choose other sounds for the named parts ([instruments](tone.md#choose-another-instrument)). Rhythm, melody, length and pan are settled by now; correct what is left. This comes before the mix, because a new sound needs new levels. At the end the user hears the whole song.
    2. Record the voice. When the song is a cover and the singer has the original, no scratch vocal is needed. Ask whether an instrument is to be recorded.
    3. Mix: level and space. Pan is only fine-tuned.
    4. Master. At the end the user hears the song with the voice and says whether it may be published.

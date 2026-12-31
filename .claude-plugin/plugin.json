@@ -1,6 +1,6 @@
 {
   "name": "daw-cover-workflow",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Plan a cover project, check audio and MIDI files locally, and compare versions by ear in a DAW.",
   "author": {
     "name": "semnil"
