@@ -17,25 +17,25 @@ flowchart TD
         direction LR
         rights["1. Rights"] --> tempo["2. Tempo<br>and sections"] --> guide["3. Guide<br>melody"]
     end
-    first --> backing["4. Backing with the sounds<br>that come with the DAW"]
+    first --> backing["4. Backing with<br>the sounds of<br>the DAW only"]
     backing --> try{{"Try other sounds<br>for some parts?"}}
-    try -- yes --> sounds["5. Compare those parts<br>with other sounds"]
-    try -- no --> package["6. Package for the singer"]
+    try -- yes --> sounds["5. Compare<br>those parts with<br>other sounds"]
+    try -- no --> package["6. Package for<br>the singer"]
     sounds --> package
-    package --> singer["7. Singer, conditions, key"]
-    singer --> key{{"Another key?"}}
-    key -- yes --> change["Change the key, export<br>and hand over again"]
+    package --> singer["7. Singer,<br>conditions, key"]
+    singer --> key{{"New key, or<br>parts waiting<br>for the key?"}}
+    key -- yes --> change["Change the key,<br>compare the<br>waiting parts,<br>hand over again"]
     key -- no --> later
     change --> later
     subgraph later["Not tried with this skill yet"]
         direction LR
-        record["8. Record, clean<br>and tune the voice"] --> mix["9. Mix,<br>then master"] --> publish["10. Publish"]
+        record["8. Record, clean<br>and tune<br>the voice"] --> mix["9. Mix,<br>then master"] --> publish["10. Publish"]
     end
     classDef optional stroke-dasharray: 5 5
     class sounds,change optional
 ```
 
-A dashed box is done only when it is needed. Whether to try other sounds is decided by the user at the end of stage 4: it depends on the parts that still need work, on the instruments that the user owns, and on the key. The numbers are those of the [table in the skill](skills/daw-cover-workflow/SKILL.md#stages-of-a-song), which says when each stage ends and when to go back.
+A dashed box is done only when it is needed. Whether to try other sounds is decided by the user at the end of stage 4: it depends on the parts that still need work, on the instruments that the user owns, and on the key. Parts can wait until the key is settled in stage 7. The numbers are those of the [table in the skill](skills/daw-cover-workflow/SKILL.md#stages-of-a-song), which says when each stage ends and when to go back.
 
 ## What you need
 
