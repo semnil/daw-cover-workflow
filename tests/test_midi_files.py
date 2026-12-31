@@ -14,6 +14,13 @@ class Clashes(made.Case):
     def test_two_voices_a_whole_tone_apart(self): self.expect(1, "clashes.py", self.d / "voices.mid", "--check", "line", "--key", "C", "--voices", "voice", says="a whole tone")
     def test_no_such_track(self): self.expect(2, "clashes.py", self.d / "good.mid", "--check", "guide", "--key", "C")
 
+    def test_utf8_track_name_length_in_bytes(self):
+        for name, size in (("\u00e9" * 63 + "a", b"\x7f"), ("\u00e9" * 64, b"\x81\x00")):
+            with self.subTest(bytes=len(name.encode())):
+                path = made.midi(self.d / "named.mid", {name: [(0, 1, 71)], "backing": [(0, 1, 60)]})
+                self.assertIn(b"\xff\x03" + size + name.encode(), path.read_bytes())
+                self.expect(1, "clashes.py", path, "--check", name, "--key", "C", says="1 rub")
+
 
 class CountNotes(made.Case):
     @classmethod

@@ -26,6 +26,12 @@ class Melody(made.Case):
     def test_note_times_too_late(self): self.times(1, "lead-late.wav")
     def test_note_times_no_such_file(self): self.times(2, "none.wav")
 
+    def test_utf8_guide_name_selects_the_intended_track(self):
+        guide = "\u30ac\u30a4\u30c9\u30e1\u30ed\u30c7\u30a3\u30fc"
+        path = midi(self.d / "named.mid", {guide: LEAD, "backing": BASS})
+        self.expect(1, "note_times.py", self.d / "lead.wav", self.d / "lead-late.wav",
+                    "--midi", path, "--track", guide, "--bpm", 120, says="later")
+
     def ends(self, status, sound, **more): return self.expect(status, "note_ends.py", self.d / "song.mid", self.d / sound, "--track", "lead", "--bpm", 120, "--original", self.d / "lead.wav", "none", "--original", self.d / "lead-again.wav", "none", **more)
     def test_note_ends_equal(self): self.ends(0, "lead.wav", says="0 off")
     def test_note_ends_too_short(self): self.ends(1, "lead-short.wav", says="short")

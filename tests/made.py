@@ -21,7 +21,8 @@ def midi(path, tracks, bends={}):
     for name, notes in tracks.items():
         events = [(round((s + l) * 480), 0, bytes((0x80, p, 0))) for s, l, p, *_ in notes] + [(round(s * 480), 2, bytes((0x90, p, *(v or [100])))) for s, _, p, *v in notes]
         for beat, turn in bends.get(name, []): value = min(16383, round((turn + 1) * 8192)); events.append((round(beat * 480), 1, bytes((0xe0, value & 127, value >> 7))))
-        body, now = b"\0\xff\x03" + number(len(name)) + name.encode(), 0
+        title = name.encode("utf-8")
+        body, now = b"\0\xff\x03" + number(len(title)) + title, 0
         for at, _, data in sorted(events): body += number(at - now) + data; now = at
         body += b"\0\xff\x2f\0"; out += b"MTrk" + struct.pack(">I", len(body)) + body
     pathlib.Path(path).write_bytes(out); return path
