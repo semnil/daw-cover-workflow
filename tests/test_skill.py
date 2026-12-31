@@ -30,6 +30,19 @@ class Texts(unittest.TestCase):
         calls = [line for line in folder.splitlines() if "python3 scripts/check_project_folder.py" in line]
         self.assertEqual(["--actual" in line for line in calls], [False, True])
 
+    def test_project_rate_before_analysis_and_separation(self):
+        steps = (SKILL / "SKILL.md").read_text().split("## Stages of a song", 1)[1]
+        self.assertIn("references/start.md#choose-the-project-sample-rate", steps.split("| 2 |", 1)[0])
+        start = (SKILL / "references" / "start.md").read_text()
+        for heading in ("Set up", "Split a song"):
+            section = start.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0]
+            self.assertIn("#choose-the-project-sample-rate", section)
+        rate = start.split("## Choose the project sample rate", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("48 kHz", rate)
+        self.assertIn("ffprobe", rate)
+        self.assertLess(rate.index("### Use the DAW for conversion"), rate.index("### Verify the working file"))
+        self.assertIn("ffprobe", rate.split("### Verify the working file", 1)[1])
+
     def test_choose_the_production_daw_between_analysis_and_the_guide(self):
         steps = (SKILL / "SKILL.md").read_text()
         stages = re.findall(r"^\| (\d+[a-z]?) \| (.*?) \|", steps, re.M)

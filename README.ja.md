@@ -15,12 +15,14 @@ AI は準備と測定を補助し、画面操作の機能が使える環境で�
 
 まず、何に使うか、何を変えずに残すかを確認する。図は標準の順序を示す。曲の記録には、決めたことと仮に置いたことを分けて書き、回答を待つ間に何ができるかも残す。再開するときは作業をやり直す前に、現在のファイルと版を確認する。[確認済みの作業](skills/daw-cover-workflow/SKILL.md#avoid-repeating-work)（英語）は、条件が変わっていなければ活用する。修正中は変更した箇所とその影響が及ぶ範囲を調べ、完成版では必要な検査をすべて行う。
 
+プロジェクトを作る前、音源を分離する前に [原曲のサンプリングレート](skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate)（音を毎秒何回記録するか）を調べる。既定は 48 kHz。原曲と異なる場合は、48 kHz に変換したコピーを使うか、原曲と同じレートで制作するかを利用者が選ぶ。原曲のファイルはそのまま残す。DAW の標準機能で変換できるときはそれを使う。分析や分離の前に、作業用ファイルの実際のレートを確認する。
+
 ```mermaid
 flowchart TD
     location["プロジェクトの保存先を選ぶ"] --> first
     subgraph first["オケを作る前"]
         direction LR
-        rights["1. 権利"] --> tempo["2. テンポと<br>曲の構成"] --> chooseDaw["2a. 制作に使う<br>DAW を選ぶ"] --> guide["3. ガイド<br>メロディー"]
+        rights["1. 権利"] --> rate["サンプリング<br>レートを確認"] --> tempo["2. テンポと<br>曲の構成"] --> chooseDaw["2a. 制作に使う<br>DAW を選ぶ"] --> guide["3. ガイド<br>メロディー"]
     end
     first --> backing["4. DAW に付属の<br>音源だけで<br>オケを作る"]
     backing --> try{{"今、ほかの音と<br>比べるパートがある?"}}

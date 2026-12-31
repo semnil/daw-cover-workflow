@@ -15,12 +15,14 @@ Before starting a song, [choose a permanent project folder](skills/daw-cover-wor
 
 Start with the intended use and what must stay unchanged. The chart shows the usual order. In the project notes, distinguish decisions from working assumptions and record what can proceed while an answer is missing. On resuming, check the current files and version before repeating work. Reuse [verified work](skills/daw-cover-workflow/SKILL.md#avoid-repeating-work) that still applies. During corrections check what changed and what depends on it. Check the full set of required results on the finished version.
 
+Check the [source sample rate](skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate) before creating a project or separating audio. The default is 48 kHz. If the source differs, choose between a separate 48 kHz copy and a project at the source rate. Keep the original unchanged. Use the DAW's built-in conversion when available and verify the working file's actual rate before analysis or separation.
+
 ```mermaid
 flowchart TD
     location["Choose the project folder"] --> first
     subgraph first["Before the backing"]
         direction LR
-        rights["1. Rights"] --> tempo["2. Tempo<br>and sections"] --> chooseDaw["2a. Choose the<br>production DAW"] --> guide["3. Guide<br>melody"]
+        rights["1. Rights"] --> rate["Check the<br>sample rate"] --> tempo["2. Tempo<br>and sections"] --> chooseDaw["2a. Choose the<br>production DAW"] --> guide["3. Guide<br>melody"]
     end
     first --> backing["4. Backing with<br>the sounds of<br>the DAW only"]
     backing --> try{{"Compare any<br>parts now?"}}

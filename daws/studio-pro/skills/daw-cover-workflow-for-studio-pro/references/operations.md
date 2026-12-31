@@ -29,13 +29,14 @@ A project is called a Session, a region is an Event (sound) or a Part (notes), a
 
 ## Set up a project
 
-First [check the user's chosen project folder](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-folder). For the source and sharing limits, see [Begin a song](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#set-up).
+First [check the user's chosen project folder](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-folder). Before creating a project, follow the [common sample rate decision](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate). For the source and sharing limits, see [Begin a song](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#set-up).
 
-1. In `New Session`, [check the folder](screen.md#codex-on-a-mac) against the agreed path, including the session name. **Read every field, also those further down:** folder, tempo and others can hold the values of the last session. Set name, folder, `Sample Rate`, `Resolution` (24 bits), tempo, time signature and key signature.
+1. In `New Session`, [check the folder](screen.md#codex-on-a-mac) against the agreed path, including the session name. **Read every field, also those further down:** folder, tempo and others can hold the values of the last session. Set name, folder, the agreed `Sample Rate`, `Resolution` (24 bits), tempo, time signature and key signature.
 2. **Switch off `Stretch Audio Files to Session Tempo`.** Otherwise an imported file that names its tempo is stretched. If the lower fields are out of sight, use an empty session at the agreed location. Check the rate, resolution and stretch switch in `Session Setup` and the tempo and time signature in the transport bar. Read the tempo again after leaving the field.
-3. Verify the folder containing the saved `.song` file. If the original is needed, [put it in](#a-sound) and in the inspector of its track set `Tempo` to `Don't Follow`.
+3. Verify the folder containing the saved `.song` file and the rate in `Session Setup`. If a reference is needed, [import the verified working file](#a-sound), or a separate copy of the source if conversion is still due. Stop on any unexpected conversion prompt. Set `Tempo` to `Don't Follow` in the inspector of the reference track.
 4. The audio device is in the preferences, under `Audio Setup`. The inputs and outputs of the session are in `Session Setup`, `Audio I/O Setup` (stated in the manual).
-5. A file with another sample rate: convert the file, not the session. `Convert Files` in the menu of the `Pool` does it (not verified), or FFmpeg before the import.
+5. If conversion was approved and is still needed, [use the DAW for conversion](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#use-the-daw-for-conversion). Check the file created on import first. If it already matches the target, skip a second conversion. Otherwise check whether `Convert Files` in the `Pool` can safely convert the copy to the session rate (not verified). Use it when supported.
+6. Identify the file the session uses and [verify the working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#verify-the-working-file) before analysis or separation.
 
 A session is a folder. It holds the `.song` file, `Media` (imported sound), `Samples` (sound inside samplers), `Bounces`, `Stems`, `Mixdown` and `History` (earlier versions).
 
@@ -47,6 +48,8 @@ A session is a folder. It holds the `.song` file, `Media` (imported sound), `Sam
 After cutting, bar 1 is at 0 in the session. The file on the disk still has its empty time: keep its number for `@` and `--bar1`.
 
 ## Split a song
+
+Check the [agreed rate and working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate) before splitting.
 
 1. Select the original and choose `Separate Stems`. It needs an extension that is installed separately. Take vocals, drums, bass, guitar, piano and other. The computing is done on this computer.
 2. The stems arrive in a folder track under the original, and the event of the original is muted. Check that all six files cover the source. Their sum is not exactly the original, so keep the original. To hear the original again, select the event and take its mute off (shift and M).

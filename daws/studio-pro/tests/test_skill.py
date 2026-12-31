@@ -75,6 +75,17 @@ class Operations(unittest.TestCase):
     def test_the_same_names_in_the_same_order(self):
         wanted = re.findall(r"(?m)^### (.+)$", (THERE / "references" / "daw.md").read_text()); self.assertGreater(len(wanted), 20); self.assertEqual(self.headings(), wanted)
 
+    def test_setup_and_split_use_the_common_rate_decision(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        for heading in ("Set up a project", "Split a song"):
+            section = text.split("## " + heading, 1)[1].split("\n## ", 1)[0]
+            self.assertIn(WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate", section)
+
+        setup = text.split("## Set up a project", 1)[1].split("\n## ", 1)[0]
+        self.assertIn(WEB + "skills/daw-cover-workflow/references/start.md#use-the-daw-for-conversion", setup)
+        self.assertIn("`Convert Files`", setup)
+        self.assertIn(WEB + "skills/daw-cover-workflow/references/start.md#verify-the-working-file", setup)
+
     def test_entry_and_setup_refer_to_the_project_folder_check(self):
         link = WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-folder"
         self.assertIn(link, links(SKILL / "SKILL.md"))

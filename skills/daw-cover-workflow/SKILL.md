@@ -38,6 +38,7 @@ Keep decisions with the part or file version they cover. Distinguish a working a
 | What | Where it is used |
 |---|---|
 | Name and place of the original recording, of any version without the voice and of the stems in use, each with the second at which bar 1 begins | almost every script (`file@BAR1`, `--bar1`) |
+| Source file and measured sample rate, agreed project rate and working file | [Project sample rate](references/start.md#choose-the-project-sample-rate), setup, separation and export |
 | Tempo, metre, key, and whether one of them changes inside the song | checks that use beats or the key |
 | List of the sections with their first and last bar, and the groups of bars that repeat | `--repeat`, `--bars`, listening places |
 | Who sings which line, the names of the guide tracks, who sings the harmony | guides |
@@ -78,6 +79,7 @@ Read this when starting or resuming a song and when a stage ends. Mark progress 
 |---|---|---|---|---|
 | Before work | [Choose the project folder](references/start.md#choose-the-project-folder) | the user has selected a persistent location and `check_project_folder.py` passes | where to keep the project if no valid choice is recorded | a path is temporary, uncertain, inaccessible or different from the agreed location |
 | 1 | Rights and material | the user has confirmed the manager for every author and the material that may be used | whether to go on | the use changes or an arrangement, translation or new words are wanted |
+| After 1 | [Choose the project sample rate](references/start.md#choose-the-project-sample-rate) | the source is unchanged and the measured working file rate matches the agreed project rate | for a source other than 48 kHz, whether to use a converted copy at 48 kHz or keep the source rate | the source changes, its rate is unknown or the agreed rate is unavailable |
 | 2 | Tempo and sections | timing holds to the end, the sections are listed and the limits of the checks are known | to listen to the [section borders](references/start.md#tempo-and-sections) | timing drifts or the source changes |
 | 2a | [Choose the production DAW](references/start.md#choose-the-production-daw) | the user's choice and usable version are recorded for this project | which DAW to use if still open | the choice becomes unavailable or a required operation cannot be done |
 | 3 | Guide melody | each assigned line has been checked for pitch, timing, length, missing and extra notes, and the user accepts the guide | who sings what, whether it passes, then any open questions about players and key | an unexplained difference or gap remains, including a [count difference](references/melody.md#compare-with-the-number-of-sounds-in-the-lyrics) where counts apply |
@@ -138,6 +140,7 @@ Find the row, then read the linked section before you act. The steps of each par
 | Any operation of the DAW | [What the DAW has to do](references/daw.md), then the same name in the [skill of the DAW](references/daw.md#skills-for-single-daws) |
 | Begin or resume a song | [Choose the project folder](references/start.md#choose-the-project-folder), then [set up](references/start.md#set-up) |
 | Start production, including a short trial or a backing without a guide | [Choose the production DAW](references/start.md#choose-the-production-daw) |
+| Create a project, convert or separate a source | [Choose the project sample rate](references/start.md#choose-the-project-sample-rate), [use the DAW for conversion](references/start.md#use-the-daw-for-conversion) if needed and [verify the working file](references/start.md#verify-the-working-file) before analysis |
 | Tempo, bar 1, sections | [Tempo and sections](references/start.md#tempo-and-sections) |
 | Split the original | [Split a song](references/start.md#split-a-song), for a separated voice [measure gaps](references/melody.md#measure-gaps-in-the-separated-voice) |
 | Turn sound into notes | [Start with the converter of the DAW](#start-with-the-converter-of-the-daw) |

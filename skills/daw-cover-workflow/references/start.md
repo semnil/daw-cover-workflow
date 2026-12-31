@@ -27,8 +27,35 @@ Read this for the project, the tempo, the sections and the first separation. How
 Check the [project folder](#choose-the-project-folder) first.
 
 1. Use a local file confirmed for this purpose, for example a purchased recording. Check [stage 1](../SKILL.md#stages-of-a-song) first. If the material or the user's confirmation is missing, pause dependent work. Do not record a streaming service.
-2. Start with [timing and sections](#tempo-and-sections). Use the local files directly where possible. If analysis needs a DAW, use a compatible session already prepared for this project when available. Create a working session in the chosen folder only when needed. Protect existing work. Leave the [production choice](#choose-the-production-daw) open.
-3. Distinguish the source key from the singer's target key. Mark any temporary choice in the notes. Do not share a project containing the original or separated audio.
+2. [Choose the project sample rate](#choose-the-project-sample-rate) before any project creation, conversion, import or separation. This includes a DAW session used only for analysis.
+3. Start with [timing and sections](#tempo-and-sections). Use the local files directly where possible. If analysis needs a DAW, use a compatible session already prepared for this project when available. Create a working session in the chosen folder only when needed. Protect existing work. Leave the [production choice](#choose-the-production-daw) open.
+4. Distinguish the source key from the singer's target key. Mark any temporary choice in the notes. Do not share a project containing the original or separated audio.
+
+## Choose the project sample rate
+
+Use 48 kHz (48,000 samples per second) by default for a new project. First measure the selected local source, keeping the original unchanged.
+
+```bash
+ffprobe -v error -select_streams a -show_entries stream=sample_rate -of csv=p=0 "/path/to/source"
+```
+
+- If the rate is missing or ambiguous, identify the correct audio stream and verify its rate before proceeding. Do not infer it from a project, an audio device or a file name.
+- At 48 kHz, use the source without resampling and set the project to 48 kHz.
+- At any other rate, report the measured value and ask the user to choose **before creating a project, converting, importing or separating any audio**. Wait for the answer unless the user already chose for this source.
+  - **Use 48 kHz.** Keep the original and [convert a separate copy](#use-the-daw-for-conversion) in the chosen folder.
+  - **Keep the source rate.** Set the project to the measured rate and use the original without resampling.
+
+Record the source rate and the decision. Before creating a session, check that the DAW and audio device support the chosen rate. Verify the actual project rate before import, including when using a template. Never change the rate of existing work without approval.
+
+### Use the DAW for conversion
+
+Only convert after the user chooses a converted copy. First look for a verified copy made from this exact source with the agreed settings. Reuse it if it still matches. **Use the DAW's built-in conversion when it can do the job.** Check the [DAW skill or manual](daw.md#set-up-a-project) first. If conversion requires a session, use an existing compatible session for this project when possible. Use the agreed rate and [verify the saved location](#choose-the-project-folder) before import. Keep the session available for analysis and possible production. A DAW used for this step does not decide the [production choice](#choose-the-production-daw).
+
+When importing creates a distinct converted file and leaves the original intact, use that file directly. Otherwise protect the original by converting a separate copy. If support is uncertain, check it before proceeding. Use an external converter only when the built-in function cannot meet these conditions. Explain the limitation first.
+
+### Verify the working file
+
+Before analysis or separation, identify the actual file in use. One verification covers both steps while that same file and its settings remain unchanged. For a converted copy, run the same `ffprobe` check on that file and confirm the original is intact. A project setting or a conversion prompt alone cannot establish the file's rate. For unchanged audio, use the measurement of the same source. Record the working path, measured rate and conversion method if used. For later analysis and separation, references to the original mean this verified working file. Keep the untouched source separately. Stop if the rate cannot be verified or differs from the decision. Recheck the working file when it changes or when resuming.
 
 ## Tempo and sections
 
@@ -49,6 +76,8 @@ After analysis, summarize what the project needs. If the request ends with analy
 6. [Import the reference](daw.md#put-notes-or-sound-in) only if needed and missing. Use the recorded timing and check alignment through the end after any transfer or change. Before the trial, resolve gaps that affect it.
 
 ## Split a song
+
+Confirm the [project sample rate](#choose-the-project-sample-rate) and [verify the working file](#verify-the-working-file) first.
 
 1. Identify all the parts needed for the planned checks. Reuse matching stems with verified coverage. For missing material, group compatible requests in one pass where possible. Use [local separation](daw.md#split-a-song) only after confirming that the audio stays on this computer. If this cannot be established, leave that tool unused. Compare with the unsplit original where possible and record any remaining gaps. Mute reference tracks outside comparisons.
 2. For new stems, record each start and check alignment as in [Tempo and sections](#tempo-and-sections).

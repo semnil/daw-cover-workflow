@@ -23,7 +23,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **Before creating or opening a project:** [confirm the project folder](start.md#choose-the-project-folder). Find out whether the DAW adds a folder of its own and where to read the saved location.
 - **For:** the grid of bars on which everything is compared.
-- **Find out:** where tempo, metre, key, sample rate, audio input and output are set. What happens to a file with another sample rate: the file has to be converted, the project stays as it is.
+- **Find out:** where tempo, metre, key, sample rate, audio input and output are set. Where can you verify the [agreed sample rate](start.md#choose-the-project-sample-rate) before import? If conversion was selected, find the [built-in operation](start.md#use-the-daw-for-conversion) and where the DAW writes the [file to verify](start.md#verify-the-working-file). Stop if a conversion prompt conflicts with the choice.
 
 ### Shift the start
 

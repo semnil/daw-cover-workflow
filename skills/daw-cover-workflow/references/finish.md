@@ -33,7 +33,7 @@ A guide alone has the same length, start and form as the backing, and the same l
    ```
 
 4. Compare the calculated fade and levels with the intended result. Have the user approve the resulting whole, then keep that file for this version.
-5. Use `finish_exports.py` only for aligned stereo files at the same sample rate and guides without effects or moving volume. Supply `--gain` only for output level missing from the guides. The default is 48 kHz. Use `--rate` for another rate.
+5. Use `finish_exports.py` only for aligned stereo files at the same sample rate and guides without effects or moving volume. Supply `--gain` only for output level missing from the guides. The script defaults to 48 kHz. For a different [agreed rate](start.md#choose-the-project-sample-rate), pass that rate in Hz with `--rate`.
 
    ```bash
    python3 scripts/finish_exports.py v01 --backing out/backing-v01.wav --guide GUIDE-A=a.wav --guide GUIDE-B=b.wav --alone HARMONY=h.wav --gain -6 --out out

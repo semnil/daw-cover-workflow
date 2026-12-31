@@ -27,12 +27,13 @@ Contents: [Where things are](#where-things-are) · Begin: [Set up](#set-up-a-pro
 
 ## Set up a project
 
-First [check the user's chosen project folder](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-folder). For the source and sharing limits, see [Begin a song](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#set-up).
+First [check the user's chosen project folder](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-folder). Before creating a project, follow the [common sample rate decision](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate). For the source and sharing limits, see [Begin a song](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#set-up).
 
-1. Choose `Empty Project`, or a [template](#make-a-template). Set tempo, sample rate, and the audio input and output that the project names under `Details`.
+1. Choose `Empty Project`, or a [template](#make-a-template). Set tempo, the agreed sample rate, and the audio input and output that the project names under `Details`.
 2. Save under the agreed name and location. Verify the saved project path before importing anything.
-3. If needed, import the original. When its sample rate differs from that of the project, Logic Pro asks: choose `Convert File` and keep the project as it is.
-4. Set the key in the display.
+3. Check the project rate before importing. If conversion was approved and is still needed, [use the DAW for conversion](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#use-the-daw-for-conversion). Import a separate copy and choose `Convert File` when offered for the agreed rate. If no conversion is due, use the verified file and stop on an unexpected conversion prompt.
+4. Locate the file actually in use and [verify the working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#verify-the-working-file) before analysis or separation.
+5. Set the key in the display.
 
 **Save even a short song trial in the chosen folder.** Verify its path before importing or editing. Only a [disposable test of a control](#save-and-go-back) with no work on the song may stay unsaved.
 
@@ -43,6 +44,8 @@ Select the original and its stems, and set `Delay` in the region inspector to mi
 In the background, drag the number up or down, then read it: large steps first, short ones to finish.
 
 ## Split a song
+
+Check the [agreed rate and working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate) before splitting.
 
 1. Select the original and choose `Functions` → `Stem Splitter…`. Take `Vocals`, `Drums`, `Bass`, `Guitar`, `Piano`, `Other`, then `Apply`. It takes about a minute and works on this Mac.
 2. The stems arrive in one folder, and the original is muted.
@@ -331,4 +334,4 @@ Names, order, folders, colours and icons of a finished song make a template for 
     cmp song.logicx/Alternatives/000/ProjectData /path/to/project/copies/before && echo same
     ```
 
-**Begin a song with it:** choose it under `My Templates`, set tempo, key, metre and sample rate below (they show the values of the old song; changing them there is not verified), press `Choose`, then [save under a new name and verify the folder](#set-up-a-project) before editing. Delete rows one by one with `Delete Track`. `Delete Unused Tracks` would remove all empty rows.
+**Begin a song with it:** check the [agreed sample rate](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate), then choose it under `My Templates`, set tempo, key, metre and sample rate below (they show the values of the old song; changing them there is not verified), press `Choose`, then [save under a new name and verify the folder](#set-up-a-project) before editing. Delete rows one by one with `Delete Track`. `Delete Unused Tracks` would remove all empty rows.
