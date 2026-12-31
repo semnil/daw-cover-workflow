@@ -69,6 +69,14 @@ For production, follow the [playable draft steps](https://github.com/semnil/daw-
 
 For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the instrument below each track name. Reuse a suitable instrument from `Extract Note` or `Extract Drum`. For an unassigned track, choose an existing instrument or [add one](instruments.md#change-an-instrument). Verify the assignment on the intended track. [Check every note in the instrument output](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/export.md#check-every-midi-note-against-audio). Correct [timing and overlaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#check-note-timing-and-overlaps), [set up the draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) and [mark passages for listening](#mark-passages-for-listening) before you [save and verify the session](#save-and-go-back).
 
+### Verify guide edits
+
+Follow the [whole guide check](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/melody.md#check-the-guide-across-the-whole-song), including sections without repeats. The full procedure is not verified on screen.
+
+1. Before replacing a guide event, [preserve the session](#save-and-go-back), cursor and current full MIDI export. Verify the target track and song origin. After [import](#a-midi-file), check the event origin, instrument, mute, record enable and monitoring. Check that the old event cannot double the new one.
+2. [Export the full session as MIDI](#export-the-notes) with `Convert To`. Compare all untouched tracks with the previous export, including hidden and muted tracks. Check changed notes against the intended edits and verify that other guide notes stayed in place.
+3. In [`Export Stems`](#export-the-parts) select the isolated guide in `Channels`. Verify every guide note in the current render, including added low notes. Check the [stereo performance](#export-the-whole-song) through `Main Out` with references muted. Verify the [listening setup](#switch-between-rows), restore the cursor and [check the saved session](#save-and-go-back).
+
 ## Put notes or sound in
 
 ### A MIDI file
@@ -280,6 +288,14 @@ python3 "$general/scripts/wait_exports.py" song/Stems "v01 - bass" "v01 - chord"
   With the fader at −3 dB and R50, that is `=-9/-3`.
 - That is `Balance`, the kind that a channel has at first. A right click on the panner offers `Dual` and `Binaural`, which work in another way (not verified). A mono sound in the middle is about 3 dB softer on each side than in its file.
 - The level of the whole is the fader of `Main Out`.
+
+### Trace left-right movement
+
+Follow the [movement and width checks](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/mix.md#check-left-right-movement). The full procedure is not verified on screen.
+
+1. Compare the stereo instrument channel from [`Channels`](#export-the-parts) and the mix from [`Main Out`](#export-the-whole-song) with the original and stem at the same transport positions. Record the level on each side at reversals.
+2. Check track and channel pan, automation, MIDI pan events, instrument modulation, `Inserts` and returns separately. Neither `<C>` nor the absence of MIDI pan rules out movement.
+3. On a copy, change one control, export the affected outputs under fresh names, restore the control and render again. Compare the direction and cycle in both outputs with the baseline. Leave the cause open if the change cannot be reproduced. Restore the listening setup.
 
 ## Fade the whole song
 

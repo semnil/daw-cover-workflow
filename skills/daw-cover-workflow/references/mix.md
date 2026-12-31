@@ -72,6 +72,13 @@ Use the agreed priorities and listening interval. If either is unclear, propose 
    `no width`: left and right are equal. Without `--low`, everything below 120 Hz is cut off first and a narrow bass range stays hidden.
 3. Put both rows into the check list and measure whenever a part is added.
 
+## Check left-right movement
+
+1. **Align the evidence.** Compare the full original, separated stem, isolated instrument and main output at the same positions. Reuse aligned stereo renders with the current processing. Pick passages where the part stands out. Mark masking, bleed and silence rather than treating them as a centered sound.
+2. **Measure movement.** In short windows measure the root mean square level on each side in dB. Calculate **right minus left**. Positive means louder on the right. Flag a silent side instead of taking the logarithm of zero. Keep the signed values and summarize the absolute differences. At clear reversals record the time, direction and levels in all four sources. Measure a full cycle between crossings in the same direction, in seconds and beats. Check several cycles, a second window length and another passage where available before calling it periodic.
+3. **Measure width separately.** Compare the [side level](#measure) and, where the sum is measurable, the ratio of the energies of the difference and sum of the two channels. A similar average width or a centered [pan control](daw.md#set-fader-and-pan) can hide strong movement. Check the sound itself for modulation.
+4. **Test the cause.** On a copy, change one control at a time, render the same passage, restore the setting and render again. Confirm a cause only if the movement follows that control beyond normal variation between renders. Otherwise report a candidate. Try reducing excess movement before narrowing the sound. Recheck movement, width, [loudness](#match-playback-loudness) and mono playback in the mix.
+
 ## Add missing width
 
 1. Decide which part to widen: compare stem and part, once without and once with `--side`. Widen a part whose level fits and whose width is missing.

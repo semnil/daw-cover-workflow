@@ -1,6 +1,15 @@
 # Melody
 
-Read this before you use a separated voice as a draft, and before you call the melody finished. Commands start in the folder of the skill. Exit codes, `--bar1` and candidates are explained in [Use the scripts](../SKILL.md#use-the-scripts).
+Read this before you use a separated voice as a draft, and before you call the melody finished. Commands start in the folder of the skill. Exit codes, `--bar1` and candidates are explained in [Use the scripts](../SKILL.md#use-the-scripts). Start with the [whole guide](#check-the-guide-across-the-whole-song) even when the first concern is one repeat.
+
+## Check the guide across the whole song
+
+1. **Account for every passage.** Follow the full original from the intro through transitions, instrumental breaks, late variations, the ending and the last vocal tail. Check for singing where the guide rests and guide attacks where the singer rests. Include the pickup into each section and follow held notes across its end. Inspect both sides of each boundary but count each start once. Record gaps in the evidence.
+2. **Use the right comparison.** For [repeated sections](#compare-repeated-sections-of-the-guide) of unequal lengths, align corresponding phrases and compare equal spans separately. Check any unmatched remainder against its own source. For a phrase heard only once, use the original, separated voice and actual guide without requiring a repeat. At octave jumps compare the lower voice and its upper harmonics. Preserve supported differences in the lead.
+3. **Test possible echoes.** Compare the waveform of the suspected copy with the earlier sound after aligning them by the measured delay. Check the level change, both channels and consistency across other occurrences where available. Check for a fresh vocal attack or another singer. [Echo measurements](effects.md#measure-echoes-left-and-right) are clues. Omit a delayed copy from the sung line only with supporting evidence. Preserve the reference and mark doubtful cases for listening.
+4. **Keep the comparison fixed.** Before editing, mark the reliable vocal intervals on the original. Measure both versions on the same vocal intervals with the same alignment and rules. Measure silence where the guide drops out. While it sounds, compare its pitch with the lead and record pitch errors separately. Count unclear pitch separately from both. Report time covered, total reference time and any change in coverage. A smaller pitch error count can hide new gaps. Check extra guide sound outside the intervals too.
+5. **Report the result including echoes first.** If useful, add a second comparison excluding echoes supported by step 3. List the exclusions and apply them equally to both versions. Give the counts or durations and denominators for each result. Inspect local regressions in the full mix, especially where a different voice becomes prominent.
+6. **Verify the saved change.** Compare the new MIDI export with the intended guide edits and the previous export of all untouched tracks. Check unchanged guide passages too. [Verify every guide note in the actual output](export.md#check-every-midi-note-against-audio), including added notes and range extremes. Restore the listening setup. Record unresolved lead choices at their project times. Missing required checks leave the draft incomplete.
 
 ## Measure gaps in the separated voice
 

@@ -137,6 +137,25 @@ class Operations(unittest.TestCase):
             self.assertIn(step, draft)
             draft = draft.split(step, 1)[1]
 
+    def test_stereo_movement_requires_a_controlled_render(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        check = text.partition("## Set fader and pan\n")[2].split("\n## ", 1)[0]
+        self.assertIn(WEB + "skills/daw-cover-workflow/references/mix.md#check-left-right-movement", check)
+        for item in ("`Channels`", "`Main Out`", "automation", "MIDI pan", "instrument modulation",
+                     "`Inserts`", "one control", "restore", "render again"):
+            with self.subTest(item=item):
+                self.assertIn(item, check)
+
+    def test_guide_edit_verifies_untouched_midi_and_every_rendered_note(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        draft = text.split("## Turn sound into notes\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn(WEB + "skills/daw-cover-workflow/references/melody.md#check-the-guide-across-the-whole-song", draft)
+        for step in ("#save-and-go-back", "cursor", "event origin", "record enable", "monitoring",
+                     "`Convert To`", "untouched tracks", "`Channels`", "every guide note",
+                     "`Main Out`", "restore the cursor"):
+            self.assertIn(step, draft)
+            draft = draft.split(step, 1)[1]
+
     def test_guide_repeats_use_the_session_timeline_and_actual_output(self):
         text = (SKILL / "references" / "operations.md").read_text()
         draft = text.split("## Turn sound into notes\n", 1)[1].split("\n## ", 1)[0]

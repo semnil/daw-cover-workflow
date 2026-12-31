@@ -177,6 +177,32 @@ class Texts(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertIn(item, notes)
 
+    def test_stereo_movement_is_measured_separately_from_width(self):
+        self.assertIn("mix.md#check-left-right-movement", (SKILL / "SKILL.md").read_text())
+        text = (SKILL / "references" / "mix.md").read_text()
+        check = text.partition("## Check left-right movement\n")[2].split("\n## ", 1)[0]
+        for item in ("full original", "separated stem", "isolated instrument", "main output",
+                     "same positions", "right minus left", "absolute", "direction", "full cycle",
+                     "second window length", "difference and sum", "one control at a time",
+                     "restore", "mono"):
+            with self.subTest(item=item):
+                self.assertIn(item, check)
+
+    def test_guide_review_covers_boundaries_and_preserves_the_comparison_set(self):
+        skill = (SKILL / "SKILL.md").read_text()
+        draft = skill.split("### Check note timing and overlaps\n", 1)[1].split("\n### ", 1)[0]
+        self.assertIn("melody.md#check-the-guide-across-the-whole-song", draft)
+        page = (SKILL / "references" / "melody.md").read_text()
+        check = page.partition("## Check the guide across the whole song\n")[2].split("\n## ", 1)[0]
+        for rule in ("instrumental breaks", "vocal tail", "pickup", "count each start once",
+                     "unequal lengths", "unmatched remainder", "heard only once",
+                     "#compare-repeated-sections-of-the-guide", "waveform", "delay", "level",
+                     "same vocal intervals", "silence", "pitch errors", "coverage",
+                     "export.md#check-every-midi-note-against-audio", "untouched tracks"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, check)
+        self.assertLess(check.index("including echoes"), check.index("excluding echoes"))
+
     def test_repeated_guide_sections_use_audio_before_accepting_differences(self):
         skill = (SKILL / "SKILL.md").read_text()
         draft = skill.split("### Check note timing and overlaps\n", 1)[1].split("\n### ", 1)[0]
