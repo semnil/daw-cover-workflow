@@ -38,14 +38,19 @@ class Texts(unittest.TestCase):
     def test_every_command_in_an_example_exists(self):
         """the script at the place that is written, and each of its options"""
         for path in TEXTS:
-            for block in re.findall(r"```(?:bash|text)\n(.*?)```", path.read_text(), re.S):
+            for indent, kind, block in re.findall(r"^( *)```(bash|text)\n(.*?)^ *```", path.read_text(), re.M | re.S):
+                prefix = r"python3 scripts/" if kind == "bash" else r"(?:(?:known|must|hint)\s+)*[\w.-]+:\s+"
                 for line in block.splitlines():
-                    call = re.search(r"(?<!\S)(?:python3 (\S+/))?(\w+\.py) (.*)", line.strip())
-                    if not call: continue
-                    script = SKILL / (call[1] or "scripts/") / call[2]
+                    if not line.strip(): continue
                     with self.subTest(text=path.name, line=line.strip()):
+                        self.assertTrue(line.startswith(indent), "example breaks out of its list item")
+                    if not re.search(r"\w+\.py\b", line): continue
+                    with self.subTest(text=path.name, command=line.strip()):
+                        call = re.fullmatch(prefix + r"(\w+\.py)\b(.*)", line.strip())
+                        self.assertIsNotNone(call, "use a direct command in bash or a named check in a list")
+                        script = SCRIPTS / call[1]
                         self.assertTrue(script.exists())
-                        for option in re.findall(r"(?<!\S)--[a-z][a-z0-9-]*", call[3]): self.assertIn(f'"{option}"', script.read_text())
+                        for option in re.findall(r"(?<!\S)--[a-z][a-z0-9-]*", call[2]): self.assertIn(f'"{option}"', script.read_text())
 
     def test_words_that_a_shell_would_change_are_quoted(self):
         """a->b would write into a file b, and kick*,hat* fails in zsh when no file has such a name"""

@@ -394,8 +394,8 @@ A folder for work grows by gigabytes when every export leaves copies. Nobody not
 1. Measure WAV and FLAC directly. Avoid redundant copies. Protect a way back before changes. Keep files needed for listening, evidence or delivery until their purpose is served.
 2. Check space for the planned exports and backups on each destination. On macOS, `check_space.py` warns below 20 GB free or above 10 GB per folder by default. Set `--min-free` and `--max-folder` in GB for this job. Elsewhere check available space locally. Resolve storage warnings before more writes. Keep storage separate from the audio checks.
 
-   ```text
-check_space.py /path/to/work ../parts /path/to/temporary
+   ```bash
+   python3 scripts/check_space.py /path/to/work /path/to/parts /path/to/temporary --min-free 20 --max-folder 10
    ```
 
 3. **Use FLAC for accepted parts when its precision is sufficient.** The script compares the decoded WAV and FLAC samples at 24-bit precision. A match at that precision does not guarantee that all the detail of a higher-precision WAV survives. Keep the WAV if you need that precision.
