@@ -44,7 +44,7 @@ An echo can answer on the left at one time and on the right at the next. Measure
    **Do not carry the shape of one echo to another part, or to another section of the same part.** Measure each.
 2. Before you make it, [calculate how loud it is in the whole song](mix.md#how-much-does-it-change-the-song): level of the source plus the distance of the echo. When it is very small and other things are open, do those first. Leaving it out is for the user to decide.
 3. For a confirmed echo, match the measured delays and levels. Use a delay effect for regular repeats, including [one that crosses the sides](daw.md#delay-left-and-right) for alternating replies. For irregular replies, try separate taps or automate a return fed by the source. Keep the original attack audible exactly once. Check the final tail and the gap before the next attack.
-4. After the export, give your own sound of the same parts as well. 0 means the same side within 4 dB.
+4. After export, give the same parts of your trial too. A result of 0 means the reference candidates match on the same sides and levels agree within the limit (default 4 dB). A sound can fall outside the search range or be too loud to qualify. Check the actual attack before interpreting a missing candidate.
 
    ```bash
    python3 scripts/echo_sides.py song.mid stem.wav@0.05 mix.wav --track chord --with chord-low,seq,pad --bpm 120
