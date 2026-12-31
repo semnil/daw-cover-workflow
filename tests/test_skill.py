@@ -177,6 +177,19 @@ class Texts(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertIn(item, notes)
 
+    def test_repeated_guide_sections_use_audio_before_accepting_differences(self):
+        skill = (SKILL / "SKILL.md").read_text()
+        draft = skill.split("### Check note timing and overlaps\n", 1)[1].split("\n### ", 1)[0]
+        self.assertIn("melody.md#compare-repeated-sections-of-the-guide", draft)
+        page = (SKILL / "references" / "melody.md").read_text()
+        check = page.partition("## Compare repeated sections of the guide\n")[2].split("\n## ", 1)[0]
+        for rule in ("pickup", "one to one", "without using pitch", "narrower", "guide_repeats.py",
+                     "full original", "separated voice", "rendered guide", "third repeat",
+                     "overlapping voices", "Never copy", "extra attacks", "guide gaps",
+                     "#identify-passages-to-revisit"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, check)
+
     def test_mixed_stem_checks_go_beyond_whether_the_midi_plays(self):
         skill = (SKILL / "SKILL.md").read_text()
         draft = skill.split("### Check note timing and overlaps\n", 1)[1].split("\n### ", 1)[0]

@@ -144,7 +144,7 @@ Find the row, then read the linked section before you act. The steps of each par
 | Tempo, bar 1, sections | [Tempo and sections](references/start.md#tempo-and-sections) |
 | Split the original | [Split a song](references/start.md#split-a-song), for a separated voice [measure gaps](references/melody.md#measure-gaps-in-the-separated-voice) |
 | Work from new or existing stems, turn sound into notes or assign instruments | [From stems to a playable draft](#from-stems-to-a-playable-draft), [start with the converter of the DAW](#start-with-the-converter-of-the-daw) |
-| Check a guide | [Gaps and counts where available](references/melody.md), [quiet places](references/melody.md#decide-quiet-places-by-chord-and-repeat) |
+| Check a guide | [Gaps and counts where available](references/melody.md), [repeated sections](references/melody.md#compare-repeated-sections-of-the-guide), [quiet places](references/melody.md#decide-quiet-places-by-chord-and-repeat) |
 | Notes were made or corrected; something sounds dissonant | [Look for clashes before anybody listens](#look-for-clashes-before-anybody-listens) |
 | Drums, chords, bass | [Drums](references/drums.md), [chords](references/chords.md), [bass](references/bass.md) |
 | A mixed stem sounds too busy or fills the rests | [Check extra notes in a mixed stem](references/chords.md#check-extra-notes-in-a-mixed-stem) |
@@ -217,6 +217,7 @@ Keep the [setup checks](references/start.md#set-up), [production DAW choice](ref
 
 - Compare actual note starts and releases with the aligned original throughout the requested range. Use the stems to isolate parts and check uncertain attacks against the full recording. Compare MIDI positions with the sound the assigned instrument produces. Check a shared offset, tempo drift and instrument attack before moving individual notes. Preserve timing heard in the original, including deliberate departures from the grid.
 - For a single line, [compare the two sounds](references/bass.md) with `note_times.py` where applicable. It measures starts after gaps and reports medians. Inspect individual outliers, connected notes, [chords](references/chords.md) and [drums](references/drums.md) separately. A matching average cannot clear a passage.
+- For each sung guide, [compare repeated sections](references/melody.md#compare-repeated-sections-of-the-guide) before saving the draft, even when note counts agree or no word counts are available. Check the actual guide against the voice in each occurrence. Keep supported variations.
 - When several instruments in a stem share one sustained sound, [check for extra notes and filled gaps](references/chords.md#check-extra-notes-in-a-mixed-stem) even if every MIDI note plays. Compare thinning with separate short and sustained tracks before changing the draft. [Compare revisions at the same positions](references/chords.md#compare-revisions-at-the-same-positions), including omitted notes and passages left untouched. Report any worse attacks, levels or tails separately.
 - [Check overlaps](#look-for-clashes-before-anybody-listens) in the current guide, harmony and backing together. Inspect wrong pitches, extra notes and releases that run into the next chord. Check overlaps within one track and audible tails separately. Correct confirmed transcription or playback errors. Preserve dissonance present in the original. Record ambiguous bars for comparison after the user resumes. Protect accepted parts.
 - [Recheck affected passages and interacting parts](references/export.md#scope-of-a-check-run) on the corrected version, including the sound after any instrument change. Keep unresolved timing and pitch differences visible in the report.
@@ -242,7 +243,7 @@ First find out whether [the DAW can make a draft](references/daw.md#turn-sound-i
 
 | Sound | Check in the draft |
 |---|---|
-| Sung line | pitch, starts, lengths and, where available, [sounds per line](references/melody.md#compare-with-the-number-of-sounds-in-the-lyrics) |
+| Sung line | pitch, starts, lengths, [repeated sections](references/melody.md#compare-repeated-sections-of-the-guide) and, where available, [sounds per line](references/melody.md#compare-with-the-number-of-sounds-in-the-lyrics) |
 | Single instrument line | starts, lengths and pitches, including octave errors |
 | Several notes at once | which notes sound together and whether any drop out |
 | Drums or other unpitched sounds | positions, missing and extra hits |

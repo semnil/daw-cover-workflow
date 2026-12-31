@@ -43,7 +43,20 @@ Check every line for timing, length, pitch and omissions. Use independent counts
 
 A difference is a question, not proof of a missing note. Show unexplained lines by location, alongside a comparable line if there is one.
 
-Right numbers do not prove right pitch and place. The next section and the ear of the user do that.
+Matching counts can hide different starts, pitches or lengths. Compare repeated sections even without a lyric count. The `--same` check above uses pitch as well as rounded start time and groups the pickup with the line.
+
+## Compare repeated sections of the guide
+
+1. **Align the section heads.** Identify corresponding phrases from the full original. Use each section's start on the project grid and the tempo map, not its first guide note. Record absolute project times and compare starts relative to each section. Count the pickup (notes starting just before the section) separately from the body. Count a note held across the boundary once, at its start. Check any earlier held sound as context. If there is no comparable repeat, check each line against its own voice.
+2. **Pair starts one to one by relative time, without using pitch.** Compare one vocal line at a time. Choose a timing tolerance from reliable attacks and nearby note spacing. Repeat with a narrower tolerance. Prefer the most ordered pairs within tolerance, then the smallest total time difference. Flag ties and pairings that change. Report the two locations, onset difference, pitch difference, duration difference and notes found on only one side. Look for a shared offset across several attacks before moving individual notes.
+
+   ```bash
+   python3 scripts/guide_repeats.py guide.mid --track GUIDE-A --starts 4 20 36 --length 15 --pickup 1 --tolerance 0.2 0.05
+   ```
+
+   Use the current [exported MIDI](daw.md#export-the-notes). Replace the example values with positions in quarter notes from file time zero. Give at least two section starts and equal body lengths. Use exact MIDI tick boundaries for starts and lengths. A fraction such as `1/3` is allowed. Each range includes the pickup and excludes the end. Avoid overlapping ranges. The two tolerances round down to whole ticks. The script compares all pairs of sections. Differences are later section minus earlier. A timing tolerance permits a pairing, not a pass. A result of 0 covers the written notes only. Separate simultaneous voices or compare them manually.
+3. **Check the sound in both directions.** Compare the full original, separated voice and rendered guide at each occurrence. Include a third repeat when available. Check extra attacks against a fresh vocal onset and scan guide gaps for sustained singing, even where all repeats agree. Compare more than one time window. Check consonants, slides, syllable changes and octave errors. Separate overlapping voices from changes in the lead. A faint stem or the majority of repeats cannot decide what was sung.
+4. **Correct only supported errors.** Preserve timing, pitch and phrasing differences heard in the original. Never copy one repeat over another just to make them agree. After editing, check the updated MIDI and actual output at both changed and unchanged passages, including pickups. Record which differences belong to the singer, which were guide errors and which remain uncertain. [Mark unresolved passages](../SKILL.md#identify-passages-to-revisit) with both locations for listening after the user resumes.
 
 ## Decide quiet places by chord and repeat
 

@@ -137,6 +137,15 @@ class Operations(unittest.TestCase):
             self.assertIn(step, draft)
             draft = draft.split(step, 1)[1]
 
+    def test_guide_repeats_use_the_session_timeline_and_actual_output(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        draft = text.split("## Turn sound into notes\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn(WEB + "skills/daw-cover-workflow/references/melody.md#compare-repeated-sections-of-the-guide", draft)
+        for item in ("#export-the-notes", "#export-the-parts", "#transpose-the-notes", "pickup",
+                     "transport time", "guide channel", "vocal attack", "unchanged"):
+            with self.subTest(item=item):
+                self.assertIn(item, draft)
+
     def test_split_mixed_part_is_checked_in_midi_channels_and_main_output(self):
         text = (SKILL / "references" / "operations.md").read_text()
         draft = text.split("## Turn sound into notes\n", 1)[1].split("\n## ", 1)[0]
