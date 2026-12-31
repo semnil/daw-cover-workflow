@@ -34,7 +34,7 @@ First [check the user's chosen project folder](https://github.com/semnil/daw-cov
 3. If needed, import the original. When its sample rate differs from that of the project, Logic Pro asks: choose `Convert File` and keep the project as it is.
 4. Set the key in the display.
 
-**Before you make a new project for a trial, tell the user that they will have to press `Delete` once at the end.** Closing a project that was never saved asks whether to keep it.
+**Save even a short song trial in the chosen folder.** Verify its path before importing or editing. Only a [disposable test of a control](#save-and-go-back) with no work on the song may stay unsaved.
 
 ## Shift the start
 
@@ -106,7 +106,8 @@ Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
 
 - **Undo:** choose the item in `Edit` by its full name, such as `Undo Bounce Track in Place`. When the name does not show, click a track name or wait some seconds. Do not press an undo whose name you cannot read. A fader does not appear in the undo list.
 - **A copy** takes almost no room: `cp -cR project.logicx /path/to/project/copies/copy.logicx`. When you open a copy, or an older state, and Logic Pro asks whether to open an auto-saved version, read the two times in the window. Take your own save when it is newer.
-- Close a copy that was only for a trial with `Don’t Save`.
+- Before a disposable test of a control, tell the user that closing a project that was never saved asks whether to keep it. They can press `Delete` to discard the empty test.
+- On a saved trial copy, use `Don’t Save` only for changes the user has agreed to discard. Keep the saved copy.
 - Quit from the menu. See that it has ended: `pgrep -lf "Logic Pro.app/Contents/MacOS"`.
 
 ## Copy a track
@@ -330,4 +331,4 @@ Names, order, folders, colours and icons of a finished song make a template for 
     cmp song.logicx/Alternatives/000/ProjectData /path/to/project/copies/before && echo same
     ```
 
-**Begin a song with it:** choose it under `My Templates`, set tempo, key, metre and sample rate below (they show the values of the old song; changing them there is not verified), press `Choose`, and save under a new name at once. Delete rows one by one with `Delete Track`. `Delete Unused Tracks` would remove all empty rows.
+**Begin a song with it:** choose it under `My Templates`, set tempo, key, metre and sample rate below (they show the values of the old song; changing them there is not verified), press `Choose`, then [save under a new name and verify the folder](#set-up-a-project) before editing. Delete rows one by one with `Delete Track`. `Delete Unused Tracks` would remove all empty rows.

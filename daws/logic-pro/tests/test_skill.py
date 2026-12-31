@@ -84,6 +84,7 @@ class Operations(unittest.TestCase):
         self.assertIn(link, links(SKILL / "SKILL.md"))
         setup = (SKILL / "references" / "operations.md").read_text().split("## Set up a project", 1)[1].split("\n## ", 1)[0]
         self.assertIn(link, setup)
+        self.assertNotIn("`Delete`", setup, "starting a song trial must not instruct the user to discard it")
 
     def test_comparison_and_bounce_refer_to_the_cleanup_rules(self):
         text = (SKILL / "references" / "operations.md").read_text()
