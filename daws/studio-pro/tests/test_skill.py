@@ -176,6 +176,19 @@ class Operations(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertIn(item, draft)
 
+    def test_chord_rewrite_checks_the_render_and_the_import(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        draft = text.partition("## Turn sound into notes\n")[2].split("\n## ", 1)[0]
+        self.assertLess(draft.index("#verify-a-chord-rewrite"), draft.index("#split-a-mixed-part"))
+        check = text.partition("### Verify a chord rewrite\n")[2].split("\n### ", 1)[0]
+        self.assertIn(WEB + "skills/daw-cover-workflow/references/chords.md#test-a-rewrite-before-extending-it", check)
+        for step in ("backup", "#export-the-notes", "instrument instance", "program", "release",
+                     "reverb", "Channels", "Main Out", "song origin", "tails", "silence",
+                     "both passages", "once", "#export-the-notes", "opening", "unchanged",
+                     "#switch-between-rows", "monitor"):
+            self.assertIn(step, check)
+            check = check.split(step, 1)[1]
+
     def test_chord_sources_are_traced_before_duplicate(self):
         text = (SKILL / "references" / "operations.md").read_text()
         link = WEB + "skills/daw-cover-workflow/references/chords.md#trace-a-chord-across-stems"

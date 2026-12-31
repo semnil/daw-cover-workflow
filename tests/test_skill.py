@@ -236,6 +236,21 @@ class Texts(unittest.TestCase):
         effects = (SKILL / "references" / "effects.md").read_text()
         self.assertIn("Avoid doubling a shared delay", effects)
 
+    def test_chord_rewrite_requires_a_separate_passage_before_expansion(self):
+        chords = (SKILL / "references" / "chords.md").read_text()
+        anchor = "#test-a-rewrite-before-extending-it"
+        draft = (SKILL / "SKILL.md").read_text().partition("## From stems to a playable draft\n")[2]
+        self.assertIn("chords.md" + anchor, draft.split("\n## ", 1)[0])
+        self.assertIn(anchor, chords.split("only_one_sounds.py", 1)[0])
+        check = chords.partition("## Test a rewrite before extending it\n")[2].split("\n## ", 1)[0]
+        for step in ("original", "related stems", "criteria", "Reserve", "without tuning",
+                     "simple delay", "same sound", "independent lengths", "attack levels",
+                     "own attack", "fixed reference gain", "full mix", "both passages",
+                     "Do not extend", "Preserve the checked opening", "each section",
+                     "whole song", "quiet", "tails", "regressions"):
+            self.assertIn(step, check)
+            check = check.split(step, 1)[1]
+
     def test_chord_sources_are_checked_before_tracks_are_split(self):
         link = "chords.md#trace-a-chord-across-stems"
         main = (SKILL / "SKILL.md").read_text().split("## From stems to a playable draft\n")[1]
