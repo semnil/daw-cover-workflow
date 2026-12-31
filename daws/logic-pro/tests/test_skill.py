@@ -94,6 +94,17 @@ class Operations(unittest.TestCase):
         self.assertIn("`Convert File`", setup)
         self.assertIn(WEB + "skills/daw-cover-workflow/references/start.md#verify-the-working-file", setup)
 
+    def test_stems_lead_to_instruments_and_a_saved_draft(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        draft = WEB + "skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft"
+        for heading in ("Split a song", "Turn sound into notes"):
+            section = text.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0]
+            with self.subTest(operation=heading):
+                self.assertIn(draft, section)
+        notes = text.split("## Turn sound into notes\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("instruments.md#change-an-instrument", notes)
+        self.assertIn("](#save-and-go-back)", notes)
+
     def test_entry_and_setup_refer_to_the_project_folder_check(self):
         link = WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-folder"
         self.assertIn(link, links(SKILL / "SKILL.md"))

@@ -49,6 +49,8 @@ flowchart TD
 
 After analysis, [choose the DAW for production](skills/daw-cover-workflow/references/start.md#choose-the-production-daw) before making even a short trial. The assistant checks which available tools meet the project's needs. The user chooses unless the choice is already recorded and still works. Analysis alone leaves the choice open.
 
+When production is requested, the assistant [turns the separated tracks into a playable draft](skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft). It prepares MIDI for each requested part, assigns instruments, saves the project and checks the result without waiting for a new instruction at each step. It respects your stopping points and the permissions you grant. You decide which parts pass after listening.
+
 At the end of stage 4 the user chooses which parts, if any, to compare in stage 5. Some can wait for stage 7. Dashed boxes apply independently. Once the key is settled, change it only if needed, compare all selected parts that waited even if the key stayed the same, and replace delivered audio only if it changed and the user agrees.
 
 A practice copy or a skipped comparison does not authorize recording. Follow the [stage table](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) and [checks before recording](skills/daw-cover-workflow/SKILL.md#before-recording). Permission to publish is separate.

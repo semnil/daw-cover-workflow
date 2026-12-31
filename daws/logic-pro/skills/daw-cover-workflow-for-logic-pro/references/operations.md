@@ -52,6 +52,8 @@ Check the [agreed rate and working file](https://github.com/semnil/daw-cover-wor
 3. Set `Delay` of the stems ([above](#shift-the-start)).
 4. For single drums, select the drum stem and split it again with the preset `Drums (Individual Kit Pieces)`. `Delay` is back at 0: set it again.
 
+For production, follow the [playable draft steps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft) and continue with [Turn sound into notes](#turn-sound-into-notes) for the requested stems.
+
 ## Turn sound into notes
 
 **Voice and bass, one note at a time: `Flex Pitch`.**
@@ -71,6 +73,8 @@ The draft has more notes than the lyrics have sounds, because the voice slides. 
 3. Export the notes, and correct them with [Drums](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/drums.md). MIDI made this way is late by the same time as the sound it came from.
 
 **Chords: names only.** Right-click the region of the original and choose `Analyze Chords`. The chord track then shows a name for each bar. In sections where the harmony changes its pattern, some names are wrong. Which notes sound, where, and in how many instruments has to be measured ([Chords](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md)).
+
+For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the timing against the aligned stem after accounting for `Delay`. Keep a suitable `Software Instrument` track or [put the notes on one](#a-midi-file). A silent `GM Device` track still needs an instrument. [Check the patch and channel](instruments.md#change-an-instrument), then [save and verify the project](#save-and-go-back).
 
 ## Put notes or sound in
 

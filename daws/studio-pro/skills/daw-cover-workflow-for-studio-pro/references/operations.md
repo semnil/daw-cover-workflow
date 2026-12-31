@@ -57,11 +57,15 @@ Check the [agreed rate and working file](https://github.com/semnil/daw-cover-wor
 4. Single drums out of the drum stem: no such function was found. Separate them with another app on this computer.
 5. Words at the end of a line, sung softly, can be missing in the stem of the voice. [Measure the gaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/melody.md#measure-gaps-in-the-separated-voice) before you trust it.
 
+For production, follow the [playable draft steps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft) and continue with [Turn sound into notes](#turn-sound-into-notes) for the requested stems.
+
 ## Turn sound into notes
 
 - **Voice and bass:** select the stem and choose `Extract Note`. A new track with a simple sound holds the notes. Check the starts apart from the pitch: a note with the right pitch can begin more than a tenth of a second late. In a voice, notes are missing and some have the wrong name; in a bass, some are an octave off. Count first ([when to use it](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#start-with-the-converter-of-the-daw)).
 - **Drums:** select the drum stem and choose `Extract Drum`. All kit pieces are in one track, which plays a drum kit that came with Studio Pro. There are too many notes, and the low part of a snare is written as a kick. Picking by strength does not remove those: correct them with [Drums](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/drums.md). One hit can also give two notes, such as a hi-hat and a snare. `Explode Pitches to Tracks` makes one track for each pitch and keeps these extra notes: take them out first.
 - **Chords:** `Detect Chords`, then `Extract to Chord Track`. It writes names, one after the other. Which notes sound has to be measured ([Chords](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md)).
+
+For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the instrument below each track name. Reuse a suitable instrument from `Extract Note` or `Extract Drum`. For an unassigned track, choose an existing instrument or [add one](instruments.md#change-an-instrument). Verify the assignment on the intended track, then [save and verify the session](#save-and-go-back).
 
 ## Put notes or sound in
 

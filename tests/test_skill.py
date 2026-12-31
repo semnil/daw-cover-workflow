@@ -62,6 +62,31 @@ class Texts(unittest.TestCase):
             with self.subTest(readme=path.name):
                 self.assertRegex(chart, r'\["2\.[^"]+"\] --> \w+\["2a\.[^"]+"\] --> \w+\["3\.')
 
+    def test_stem_draft_connects_production_and_separation_to_saved_work(self):
+        skill = (SKILL / "SKILL.md").read_text()
+        start = (SKILL / "references" / "start.md").read_text()
+        anchor = "#from-stems-to-a-playable-draft"
+        for heading in ("Choose the production DAW", "Split a song"):
+            section = start.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0]
+            with self.subTest(entry=heading):
+                self.assertIn("../SKILL.md" + anchor, section)
+        stages = skill.split("## Stages of a song", 1)[1].split("\n## ", 1)[0]
+        self.assertIn(anchor, stages)
+        operations = (SKILL / "references" / "daw.md").read_text()
+        conversion = operations.split("### Turn sound into notes\n", 1)[1].split("\n### ", 1)[0]
+        self.assertIn("../SKILL.md" + anchor, conversion)
+        draft = skill.split("## From stems to a playable draft\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("without asking to proceed between steps or stems", draft)
+        self.assertIn("explicit stop", draft)
+        self.assertIn("Only the user can accept", draft)
+        for link in ("#choose-the-production-daw", "screen.md#take-over-the-screen", "#avoid-repeating-work",
+                     "#start-with-the-converter-of-the-daw", "daw.md#change-an-instrument", "daw.md#save-and-go-back",
+                     "#prepare-a-listening-comparison"):
+            self.assertIn(link, draft)
+            draft = draft.split(link, 1)[1]
+        for path in ROOT.glob("README*.md"):
+            self.assertIn("skills/daw-cover-workflow/SKILL.md" + anchor, path.read_text())
+
     def test_every_link_leads_somewhere(self):
         for path in TEXTS:
             for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):

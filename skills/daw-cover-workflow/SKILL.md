@@ -91,7 +91,7 @@ Read this when starting or resuming a song and when a stage ends. Mark progress 
 | 9 | Mix, then master | not verified | not verified | not verified |
 | 10 | Publish | not verified | whether it may be published | not verified |
 
-- **Test the costly uncertainties early.** After analysis and the DAW choice, try the requested parts on a representative passage and let the user hear it before producing the whole song. Eight bars with the important parts together often suffice. Use separate passages when they never play together, or the whole of a short piece. Include difficult transitions. Extend a successful trial in place when possible. A trial covers only what was heard and checked. Try a rough pass through the whole only if it can answer a remaining question about structure.
+- **Prepare the [playable draft](#from-stems-to-a-playable-draft) across the requested stems without waiting between steps.** Test costly uncertainties on a representative passage as you work. Let the user hear the draft before investing in detailed work across the whole song. Eight bars with the important parts together often suffice. Use separate passages when they never play together, or the whole of a short piece. Include difficult transitions. Extend a successful trial in place when possible. A trial covers only what was heard and checked.
 - **Stage 4 uses only the sounds that come with the DAW, and finishes everything that needs no other instrument:** rhythm, melody, [note length](references/tone.md#match-the-length), stereo width ([chords](references/chords.md)), and the reverb and echo that a part has in the original. Whatever is left for stage 5 stays undone in a song that skips it. Sounds that the maker of the DAW offers free of charge count as part of the DAW. When nothing in it suits a part, use the nearest sound and name the part at the end. [Voices that are not sung](references/voice.md) are outside this rule.
 - Ask together about any unknown singers, players and key. Allow "decide after the guide". Check availability and range early when someone else is involved. After the guide passes, show each singer's range and long notes and revisit only open decisions. Work in the original key provisionally if needed. Use the timing verified in stage 2 when available.
 - Agree how often to listen to the whole. Keep decisions by part even when reviewing several together. [Offer to tidy](#keep-the-work-folder-small) when there is something new to clear.
@@ -143,7 +143,7 @@ Find the row, then read the linked section before you act. The steps of each par
 | Create a project, convert or separate a source | [Choose the project sample rate](references/start.md#choose-the-project-sample-rate), [use the DAW for conversion](references/start.md#use-the-daw-for-conversion) if needed and [verify the working file](references/start.md#verify-the-working-file) before analysis |
 | Tempo, bar 1, sections | [Tempo and sections](references/start.md#tempo-and-sections) |
 | Split the original | [Split a song](references/start.md#split-a-song), for a separated voice [measure gaps](references/melody.md#measure-gaps-in-the-separated-voice) |
-| Turn sound into notes | [Start with the converter of the DAW](#start-with-the-converter-of-the-daw) |
+| Work from new or existing stems, turn sound into notes or assign instruments | [From stems to a playable draft](#from-stems-to-a-playable-draft), [start with the converter of the DAW](#start-with-the-converter-of-the-daw) |
 | Check a guide | [Gaps and counts where available](references/melody.md), [quiet places](references/melody.md#decide-quiet-places-by-chord-and-repeat) |
 | Notes were made or corrected; something sounds dissonant | [Look for clashes before anybody listens](#look-for-clashes-before-anybody-listens) |
 | Drums, chords, bass | [Drums](references/drums.md), [chords](references/chords.md), [bass](references/bass.md) |
@@ -197,6 +197,19 @@ When developing a new measurement outside the song workflow, check the following
 - Join left and right with `one_channel` of `sound.py`, not with `aformat=channel_layouts=mono`: FFmpeg makes a WAV with decimal numbers 3 dB louder there than one with whole numbers. To make two channels from one, use `pan=stereo|c0=c0|c1=c0`; `-ac 2` and `aformat` lose 3 dB.
 - Two `highpass` and two `lowpass` filters do not separate neighbouring bands well enough: a strong neighbour can hide 6 dB of difference. Cut out the time first, then calculate the pitch, as `hit_decay.py` does.
 - Do not put a filter that needs the time after `amix`. With FFmpeg 9.1, sound after the end of a shorter input sometimes has no time stamp: a fade is then skipped, or the command never ends. Fade every input first and make all equally long with `apad=whole_dur=SECONDS`.
+
+## From stems to a playable draft
+
+**For production, continue from separation through MIDI, instrument assignment, saving and verification without asking to proceed between steps or stems.** Start here too if the stems already exist. A progress update or a short technical test does not require a reply. Respect an explicit stop, a requested checkpoint or a narrower task such as analysis or separation alone.
+
+Keep the [setup checks](references/start.md#set-up), [production DAW choice](references/start.md#choose-the-production-daw) and [screen permissions](references/screen.md#take-over-the-screen). When asking for input access, describe the operations through saving and checking, and their expected duration. Stay within the permission granted. Stop screen input if permission ends, the target is uncertain or the user is listening. Never infer permission from silence.
+
+1. **Account for each requested stem.** Check alignment, identify its parts and [reuse verified work](#avoid-repeating-work). Resume at the first missing step for each part. Keep the original and stems muted outside comparisons.
+2. **Make editable MIDI.** [Check the converter](#start-with-the-converter-of-the-daw) on a representative passage, then continue across the requested range. Use the part references to resolve gaps. Check note or hit timing, pitch or drum mapping, and missing or extra events. Chord names alone do not supply notes. Mark uncertain passages. For silence or material without a MIDI part, record why and continue.
+3. **[Assign an instrument](references/daw.md#change-an-instrument)** to each MIDI part. Keep a suitable existing assignment or use a provisional sound included with the DAW. Use a guide sound for sung lines. Check the destination, note placement and signal from the intended instrument with reference audio muted. Correct silent or misrouted tracks before counting them as playable.
+4. **[Save and verify](references/daw.md#save-and-go-back)** in the chosen project folder. Preserve accepted versions. Confirm the save, the intended tracks, MIDI and assignments. Record the saved version, coverage and checks by part. If one part is blocked, keep it pending with the reason and finish the independent work that is still permitted. Do not continue past a stop that applies to the whole task.
+
+Report the verified parts and remaining gaps together. Mark a verified draft **ready for listening**. Only the user can accept it. Keep the guide and backing decisions separate and follow the [listening checks](#prepare-a-listening-comparison) before asking for a verdict.
 
 ## Start with the converter of the DAW
 

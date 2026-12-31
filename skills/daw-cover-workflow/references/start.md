@@ -75,6 +75,8 @@ After analysis, summarize what the project needs. If the request ends with analy
 5. When the chosen DAW and session match, continue in the verified session. Keep existing imports, timing and section markers. Otherwise [set up a project](daw.md#set-up-a-project) with the agreed sample rate and devices or use a [template](daw.md#make-a-template). Save and [verify the actual folder](#choose-the-project-folder). Carry over compatible files and analysis results. A change of DAW alone does not require fresh analysis.
 6. [Import the reference](daw.md#put-notes-or-sound-in) only if needed and missing. Use the recorded timing and check alignment through the end after any transfer or change. Before the trial, resolve gaps that affect it.
 
+If the stems are ready and production is in scope, [continue to a playable draft](../SKILL.md#from-stems-to-a-playable-draft) in this session. Reuse the existing separation.
+
 ## Split a song
 
 Confirm the [project sample rate](#choose-the-project-sample-rate) and [verify the working file](#verify-the-working-file) first.
@@ -83,6 +85,8 @@ Confirm the [project sample rate](#choose-the-project-sample-rate) and [verify t
 2. For new stems, record each start and check alignment as in [Tempo and sections](#tempo-and-sections).
 3. Split drums further only if separate kit pieces help and the tool supports it. Check alignment again.
 4. If using a separated voice, [check for gaps](melody.md#measure-gaps-in-the-separated-voice) before trusting it.
+
+For production, [continue from stems to a playable draft](../SKILL.md#from-stems-to-a-playable-draft) without waiting for another instruction. If separation was part of analysis, finish the analysis and [settle the production DAW](#choose-the-production-daw) first. Stop at the requested output for separation-only or analysis-only work.
 
 ## Available tools
 

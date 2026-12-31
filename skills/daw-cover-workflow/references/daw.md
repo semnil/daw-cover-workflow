@@ -39,7 +39,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Turn sound into notes
 
-- **For:** a first draft of the notes ([when to use it](../SKILL.md#start-with-the-converter-of-the-daw)).
+- **For:** a first draft of the notes ([when to use it](../SKILL.md#start-with-the-converter-of-the-daw)). For production, [continue through instrument assignment and saving](../SKILL.md#from-stems-to-a-playable-draft).
 - **Find out:** is there one for a single line (voice, bass), one for drums, and one for chords (names only, or notes)? Where do the notes go?
 - **Without it:** check [available alternatives](start.md#available-tools) or work by ear. Use `pitch_table.py` or `check_hits.py` only where their repeat and timing requirements hold.
 
