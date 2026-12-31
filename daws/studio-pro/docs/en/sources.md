@@ -116,3 +116,11 @@ Stem Separation (Fender Studio Pro manual) — Fender Musical Instruments Corpor
 <https://fenderstudiopromanual.fender.com/en/Content/Editing_Topics/Stem%20Separation.htm>
 
 - [Separation and assistants](names-and-limits.md#separation-and-assistants) (vendor documentation): the whole page. The extension, the choice of stems, and where they arrive.
+
+### S015
+
+Using the Marker Track (Fender Studio Pro manual) — Fender Musical Instruments Corporation. 2026
+
+<https://fenderstudiopromanual.fender.com/en/Content/Mixing_Topics/Using_the_Marker_Track.htm>
+
+- [Listening markers](names-and-limits.md#listening-markers) (vendor documentation). Additional tracks, timing units, named entries, occupied positions, navigation and the role of session boundaries in exports.

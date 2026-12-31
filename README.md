@@ -51,6 +51,8 @@ After analysis, [choose the DAW for production](skills/daw-cover-workflow/refere
 
 When production is requested, the assistant [turns the separated tracks into a playable draft](skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft). It prepares MIDI for each requested part, assigns instruments, compares note timing and overlapping pitches with the original, then corrects errors and checks again. It continues without waiting for a new instruction at each step, within your permissions and stopping points.
 
+For remaining clashes, missing or extra drum hits and unusually loud notes, the assistant [marks places to revisit](skills/daw-cover-workflow/references/daw.md#mark-passages-for-listening). It separates confirmed observations from suspected causes, preserves existing markers and ranges, and checks each jump after saving.
+
 The assistant [saves a provisional version and stops before listening](skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening). The generated backing and guide play together. The original and separated tracks are grouped separately, muted and hidden or collapsed. The report names the guide and explains how to mute and restore it while the backing plays. You decide which parts pass after listening.
 
 At the end of stage 4 the user chooses which parts, if any, to compare in stage 5. Some can wait for stage 7. Dashed boxes apply independently. Once the key is settled, change it only if needed, compare all selected parts that waited even if the key stayed the same, and replace delivered audio only if it changed and the user agrees.

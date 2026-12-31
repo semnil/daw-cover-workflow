@@ -118,6 +118,18 @@ What to expect from separated sound is in [B17](https://github.com/semnil/daw-co
 - The agreement allows the audio and music files that are supplied with Studio Pro only for purposes that are not commercial. A video or a sound on a social platform counts as allowed, also when it earns money. A release on a streaming service is not allowed (section 5.9, [S001](sources.md#s001))
 - The section does not say whether the sounds of a supplied instrument, played from your own notes, count as such files. Ask the maker before you release a song with them outside of social platforms (inference)
 
+## Listening markers
+
+The following labels come from the [English manual](sources.md#s015) and the [Japanese manual](https://fenderstudiopromanual.fender.com/ja/Content/Mixing_Topics/Using_the_Marker_Track.htm). They are not verified on screen.
+
+| English manual | Japanese manual |
+|---|---|
+| `Marker Track` | `マーカートラック` |
+| `Add Marker Track` | `マーカートラックを追加` |
+
+- Extra marker tracks can use beats or absolute time. The plus button in the Inspector skips an occupied position. The session boundaries can define the export range ([S015](sources.md#s015)).
+- Keep the review markers on their own track and share a jump for simultaneous issues (inference). [Saving and checking the jumps](../../skills/daw-cover-workflow-for-studio-pro/references/operations.md#mark-passages-for-listening) is not verified on screen.
+
 ## What could not be confirmed
 
 - No page on the web with the text of this licence agreement was found. It was read in the file that comes with the app.

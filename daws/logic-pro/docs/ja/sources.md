@@ -251,3 +251,27 @@ Bounce a project to an audio file in Logic Pro for Mac — Apple
 <https://support.apple.com/guide/logicpro/bounce-a-project-to-an-audio-file-lgcp785a41c3/mac>
 
 - [取り込み、メーター、書き出し](names-and-limits.md#取り込みメーター書き出し) (作った会社の説明): Normalize の説明。Off は何もしない。On は一番大きい瞬間が上限になるまで上げる。中間の設定は、上限を超えたときだけ下げる
+
+### S032
+
+Use marker sets in Logic Pro for Mac — Apple。2026
+
+<https://support.apple.com/guide/logicpro/use-marker-sets-lgcp481bd380/mac>
+
+- [試聴用のマーカー](names-and-limits.md#試聴用のマーカー)（作った会社の説明）。選択したセットによって、表示するマーカーと新しいマーカーの追加先が決まる。セットには名前を付けて切り替えられる。
+
+### S033
+
+Logic Pro for Mac Marker List interface — Apple。2026
+
+<https://support.apple.com/guide/logicpro/lgcp31f1cf25/mac>
+
+- [試聴用のマーカー](names-and-limits.md#試聴用のマーカー)（作った会社の説明）。一覧で位置と長さを確認できる。再生位置にマーカーを追加でき、名前をクリックするとその位置に戻れる。
+
+### S034
+
+Rename markers in Logic Pro for Mac — Apple。2026
+
+<https://support.apple.com/guide/logicpro/rename-markers-lgcp4d438ec1/mac>
+
+- [試聴用のマーカー](names-and-limits.md#試聴用のマーカー)（作った会社の説明）。一覧から名前を編集できる。表示する場所が狭いと名前の一部しか見えないことがある。

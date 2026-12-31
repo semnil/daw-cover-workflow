@@ -107,6 +107,28 @@ class Texts(unittest.TestCase):
         for path in ROOT.glob("README*.md"):
             self.assertIn("skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening", path.read_text())
 
+    def test_listening_markers_follow_corrections_and_survive_the_save(self):
+        text = (SKILL / "SKILL.md").read_text()
+        draft = text.split("## From stems to a playable draft\n", 1)[1].split("\n## ", 1)[0]
+        steps, details = draft.split("\n### ", 1)
+        for action in ("#check-note-timing-and-overlaps", "#identify-passages-to-revisit",
+                       "daw.md#mark-passages-for-listening", "#save-and-go-back", "verify each jump", "Stop before listening"):
+            self.assertIn(action, steps)
+            steps = steps.split(action, 1)[1]
+        checks = details.split("### Identify passages to revisit\n", 1)[1].split("\n### ", 1)[0]
+        for item in ("references/drums.md", "missing or extra hits", "clashes", "assigned instrument",
+                     "original", "stem", "attack", "level", "suspected", "confirmed", "same position",
+                     "mix.md#strength-of-one-drum-hit", "skip marker creation"):
+            with self.subTest(item=item):
+                self.assertIn(item, checks)
+        mix = (SKILL / "references" / "mix.md").read_text()
+        hits = mix.split("## Strength of one drum hit\n", 1)[1].split("\n## ", 1)[0]
+        for item in ("hit_balance.py", "median across hits", "note_levels.py", "#identify-passages-to-revisit"):
+            self.assertIn(item, hits)
+        operation = (SKILL / "references" / "daw.md").read_text().split("### Mark passages for listening\n", 1)[1].split("\n### ", 1)[0]
+        for item in ("existing markers", "ranges", "After saving", "incomplete"):
+            self.assertIn(item, operation)
+
     def test_every_link_leads_somewhere(self):
         for path in TEXTS:
             for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):

@@ -30,6 +30,7 @@ The links to the general skill lead to GitHub. When it is installed, open the sa
 | Any click, key, drag or window | [Screen](references/screen.md), in full |
 | Set up a project, shift the start, split a song, turn sound into notes, put notes or sound in, save and go back | [Operations](references/operations.md), the heading of the same name |
 | Copy or group tracks, switch between rows, loop a range, hide rows | [Operations](references/operations.md) |
+| Mark passages for listening before saving a draft | [Mark passages for listening](references/operations.md#mark-passages-for-listening) |
 | Bounce one track, export the parts, the song or the notes | [Operations](references/operations.md) |
 | Set fader and pan, fade the whole song, transpose the notes | [Operations](references/operations.md) |
 | Remove unused sound, tidy the project, make a template | [Operations](references/operations.md) |

@@ -4,7 +4,7 @@ The headings have the names and the order of [What the DAW has to do](https://gi
 
 The English labels come from the Logic Pro 13 user guide. Neither the labels nor the steps have been verified in the English interface. Labels may vary by language and version. Look up the operation in Apple’s [Logic Pro User Guide](https://support.apple.com/guide/logicpro/welcome/mac) in the user’s language. For Japanese, insert `ja-jp/` after `support.apple.com/`.
 
-Contents: [Where things are](#where-things-are) · Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-start) · [Split](#split-a-song) · [Turn sound into notes](#turn-sound-into-notes) · [Put notes or sound in](#put-notes-or-sound-in) · [Save and go back](#save-and-go-back) · Listen: [Copy a track](#copy-a-track) · [Group tracks](#group-tracks) · [Switch between rows](#switch-between-rows) · [Loop a range](#loop-a-range) · [Hide rows](#hide-rows) · Sound out: [Bounce one track](#bounce-one-track) · [Export the parts](#export-the-parts) · [Export the whole song](#export-the-whole-song) · [Export the notes](#export-the-notes) · Level: [Fader and pan](#set-fader-and-pan) · [Fade](#fade-the-whole-song) · [Transpose](#transpose-the-notes) · Clean up: [Remove unused sound](#remove-unused-sound) · [Tidy](#tidy-the-project) · [Template](#make-a-template)
+Contents: [Where things are](#where-things-are) · Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-start) · [Split](#split-a-song) · [Turn sound into notes](#turn-sound-into-notes) · [Put notes or sound in](#put-notes-or-sound-in) · [Save and go back](#save-and-go-back) · Listen: [Copy a track](#copy-a-track) · [Group tracks](#group-tracks) · [Switch between rows](#switch-between-rows) · [Mark passages for listening](#mark-passages-for-listening) · [Loop a range](#loop-a-range) · [Hide rows](#hide-rows) · Sound out: [Bounce one track](#bounce-one-track) · [Export the parts](#export-the-parts) · [Export the whole song](#export-the-whole-song) · [Export the notes](#export-the-notes) · Level: [Fader and pan](#set-fader-and-pan) · [Fade](#fade-the-whole-song) · [Transpose](#transpose-the-notes) · Clean up: [Remove unused sound](#remove-unused-sound) · [Tidy](#tidy-the-project) · [Template](#make-a-template)
 
 ## Where things are
 
@@ -74,7 +74,7 @@ The draft has more notes than the lyrics have sounds, because the voice slides. 
 
 **Chords: names only.** Right-click the region of the original and choose `Analyze Chords`. The chord track then shows a name for each bar. In sections where the harmony changes its pattern, some names are wrong. Which notes sound, where, and in how many instruments has to be measured ([Chords](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md)).
 
-For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the timing against the aligned stem after accounting for `Delay`. Keep a suitable `Software Instrument` track or [put the notes on one](#a-midi-file). A silent `GM Device` track still needs an instrument. [Check the patch and channel](instruments.md#change-an-instrument). Correct [timing and overlaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#check-note-timing-and-overlaps) and [set up the draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) before you [save and verify the project](#save-and-go-back).
+For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the timing against the aligned stem after accounting for `Delay`. Keep a suitable `Software Instrument` track or [put the notes on one](#a-midi-file). A silent `GM Device` track still needs an instrument. [Check the patch and channel](instruments.md#change-an-instrument). Correct [timing and overlaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#check-note-timing-and-overlaps), [set up the draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) and [mark passages for listening](#mark-passages-for-listening) before you [save and verify the project](#save-and-go-back).
 
 ## Put notes or sound in
 
@@ -187,6 +187,15 @@ A muted row plays as soon as it gets `S`. Its `M` returns when `S` goes off. **P
 - Leave the fader of an accepted row as it was heard.
 - Use `Track` → `Unhide All Tracks`, restore the previous visibility, height and width, and check which tracks play.
 - Keep the unused rows muted until the user approves their removal under the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small). For approved tracks in a folder, [remove them one by one](#remove-unused-sound). The folder goes with the last one. Whether deleting the folder row deletes its tracks is not verified. If an older track is inside, take the folder apart with `Flatten Stack` first.
+
+## Mark passages for listening
+
+Use a separate set for the [remaining candidates](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#identify-passages-to-revisit). [Marker controls](https://github.com/semnil/daw-cover-workflow/blob/main/daws/logic-pro/docs/en/names-and-limits.md#listening-markers) are described in the manual. This procedure is not verified on screen.
+
+1. Stop playback. Choose `View` → `Show List Editors` and open `Marker`. In the `Marker List`, note the original set, its entries and lengths, the playhead, cycle state, locators and export range.
+2. In `Marker Set`, select the matching review set. If a new one is needed, choose `New Set` and use `Rename Set` to identify the draft. Only the selected set is visible. Check which set is selected before adding anything.
+3. Move the playhead to each unmarked position and use `Create` in the list. Double-click the new name and enter the label in the marker text area. Check the position and length in the list. Leave the cycle and all other sets alone.
+4. [Save](#save-and-go-back) with the review set selected. After saving, check the selected set and click the name of each review marker to verify the playhead position. Switch to the original set to check its entries, then return to the review set. Verify the cycle, locators and export range, and restore the playhead. Tell the user both set names and how to switch back.
 
 ## Loop a range
 

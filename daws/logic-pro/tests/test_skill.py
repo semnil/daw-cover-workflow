@@ -119,6 +119,17 @@ class Operations(unittest.TestCase):
         self.assertIn("`M`", draft)
         self.assertIn("`S`", draft)
 
+    def test_listening_markers_use_a_separate_set_and_check_jumps(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        section = text.split("## Mark passages for listening\n", 1)[1].split("\n## ", 1)[0]
+        draft = text.split("## Turn sound into notes\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("](#mark-passages-for-listening)", draft.split("](#save-and-go-back)", 1)[0])
+        self.assertIn("references/operations.md#mark-passages-for-listening", links(SKILL / "SKILL.md"))
+        self.assertIn(WEB + "skills/daw-cover-workflow/SKILL.md#identify-passages-to-revisit", section)
+        for item in ("New Set", "Marker List", "original set", "cycle", "click the name", "After saving", "not verified"):
+            with self.subTest(item=item):
+                self.assertIn(item, section)
+
     def test_entry_and_setup_refer_to_the_project_folder_check(self):
         link = WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-folder"
         self.assertIn(link, links(SKILL / "SKILL.md"))

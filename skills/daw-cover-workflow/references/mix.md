@@ -85,15 +85,19 @@ What is left after that can come from a treatment of the whole original. Do not 
 
 ## Strength of one drum hit
 
-Averages over seconds can hide a strong hit. Where kick or snare is present, check individual hits in context before deciding on a correction.
+For [one note or hit that stands out](../SKILL.md#identify-passages-to-revisit), compare the attack and body separately with similar events. Measure the peak and average power over matching windows in each aligned sound. Keep the level differences relative to neighbouring events. Do not normalize each event or turn down the whole track to fix one note.
+
+For an isolated part in 4/4 at a steady tempo, `note_levels.py` can flag level changes among at least five comparable repetitions with matching pitch, length and velocity. It groups simultaneous notes and skips some overlaps. Locate the actual event within the reported bar before marking it. Check unique or skipped events directly in the audio.
+
+For the overall balance of kick or snare, use the following check.
 
 ```bash
 python3 scripts/hit_balance.py no-voice.wav mix.wav --part kick.wav@-16=-2 --midi drums.mid --track kick --bpm 120
 ```
 
-`--part` is the drum alone, with the dB of its fader in `mix.wav`. The first 0.08 s after each hit are compared with the original in bands, where the drum makes up more than half of the sound. A middle value above 2.5 dB gives 1. A single place above 9 dB is a missing or another sound, which no fader corrects.
+`--part` is the drum alone, with the dB of its fader in `mix.wav`. The script compares the first 0.08 s in bands and reports the median across hits for each band and time window. **A pass can miss one loud hit.** It counts cells where the drum contributes about half the power or more. An absolute difference above 9 dB in a counted cell or above 2.5 dB in the median of counted cells gives 1. Check the instrument and missing hits before adjusting the level.
 
-1. If the level alone is wrong, try the suggested adjustment. Use `mix_parts.py` when simple addition fits, otherwise check the actual mix. Measure and listen.
+1. If the level alone is wrong across hits, try the suggested adjustment. Use `mix_parts.py` when simple addition fits, otherwise check the actual mix. Measure now and leave listening for the user's comparison.
 2. `*` marks a band that differs by more than 3 dB. That is the sound, not the level. With `*` alone 0 comes back, which does not mean that the sound fits. Note it for the [sound](tone.md). To leave it, tell the user the band and the dB.
 3. Do not go on to bring it close to 0.
 
