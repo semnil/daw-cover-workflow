@@ -124,3 +124,11 @@ Using the Marker Track (Fender Studio Pro manual) — Fender Musical Instruments
 <https://fenderstudiopromanual.fender.com/en/Content/Mixing_Topics/Using_the_Marker_Track.htm>
 
 - [Listening markers](names-and-limits.md#listening-markers) (vendor documentation). Additional tracks, timing units, named entries, occupied positions, navigation and the role of session boundaries in exports.
+
+### S016
+
+Presence (Fender Studio Pro manual) — Fender Musical Instruments Corporation. 2026
+
+<https://fenderstudiopromanual.fender.com/en/Content/Built-In_Instruments_Topics/Presence.htm>
+
+- [Movement and stereo width](names-and-limits.md#movement-and-stereo-width) (vendor documentation). The effects banks, the rate and range of automatic panning and the separate modulation control in the chorus.

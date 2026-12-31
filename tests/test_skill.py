@@ -177,6 +177,17 @@ class Texts(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertIn(item, notes)
 
+    def test_pan_trials_keep_the_same_windows_and_check_the_saved_render(self):
+        text = (SKILL / "references" / "mix.md").read_text()
+        check = text.partition("## Check left-right movement\n")[2].split("\n## ", 1)[0]
+        for item in ("first isolated render", "final tail", "same windows", "dropouts",
+                     "beat positions", "sine and cosine", "offset", "median absolute error",
+                     "early and late", "depth alone", "width only", "center fixed", "retune",
+                     "after saving", "isolated instrument and main output", "mono level",
+                     "every note", "loudness", "true peak"):
+            self.assertIn(item, check)
+            check = check.split(item, 1)[1]
+
     def test_stereo_movement_is_measured_separately_from_width(self):
         self.assertIn("mix.md#check-left-right-movement", (SKILL / "SKILL.md").read_text())
         text = (SKILL / "references" / "mix.md").read_text()

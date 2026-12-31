@@ -137,6 +137,17 @@ class Operations(unittest.TestCase):
             self.assertIn(step, draft)
             draft = draft.split(step, 1)[1]
 
+    def test_pan_trials_distinguish_instrument_depth_from_channel_width(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        check = text.partition("### Trace left-right movement\n")[2].split("\n## ", 1)[0]
+        for item in ("`Presence`", "`FX B`", "`Pan`", "`Sync`", "`Speed`", "`Depth`",
+                     "Chorus Lfo Width", "instance", "depth alone", "export",
+                     "only if", "affected stereo channel", "`Binaural`", "new channels",
+                     "center", "export", "retune", "after saving", "`Channels`", "`Main Out`",
+                     "same windows", "restore"):
+            self.assertIn(item, check)
+            check = check.split(item, 1)[1]
+
     def test_stereo_movement_requires_a_controlled_render(self):
         text = (SKILL / "references" / "operations.md").read_text()
         check = text.partition("## Set fader and pan\n")[2].split("\n## ", 1)[0]

@@ -286,7 +286,7 @@ python3 "$general/scripts/wait_exports.py" song/Stems "v01 - bass" "v01 - chord"
   | R56 | −7.1 dB on the left |
 
   With the fader at −3 dB and R50, that is `=-9/-3`.
-- That is `Balance`, the kind that a channel has at first. A right click on the panner offers `Dual` and `Binaural`, which work in another way (not verified). A mono sound in the middle is about 3 dB softer on each side than in its file.
+- That is `Balance`, the kind that a channel has at first. A right click on the panner offers `Dual` (not verified) and `Binaural`. The formula above applies only to `Balance`. A mono sound in the middle is about 3 dB softer on each side than in its file.
 - The level of the whole is the fader of `Main Out`.
 
 ### Trace left-right movement
@@ -295,7 +295,11 @@ Follow the [movement and width checks](https://github.com/semnil/daw-cover-workf
 
 1. Compare the stereo instrument channel from [`Channels`](#export-the-parts) and the mix from [`Main Out`](#export-the-whole-song) with the original and stem at the same transport positions. Record the level on each side at reversals.
 2. Check track and channel pan, automation, MIDI pan events, instrument modulation, `Inserts` and returns separately. Neither `<C>` nor the absence of MIDI pan rules out movement.
-3. On a copy, change one control, export the affected outputs under fresh names, restore the control and render again. Compare the direction and cycle in both outputs with the baseline. Leave the cause open if the change cannot be reproduced. Restore the listening setup.
+3. For each suspected cause on a copy, change one control, export the affected outputs under fresh names, restore the control and render again. Compare the direction and cycle in both outputs with the baseline. Leave the cause open if the change cannot be reproduced. Use steps 4 and 5 as this test for built-in pan.
+4. For `Presence`, inspect `FX B` → `Pan` even with the channel centered and no modulation assignments. Record whether it is enabled, `Sync`, the cycle set by `Speed` and the current `Depth`. If pan is disabled, skip its adjustment and check the other causes. Leave the chorus alone. If the upper left display reads Chorus Lfo Width, reselect the depth knob in the pan section.
+5. If the instrument serves other parts, [make a complete copy](#copy-a-track) in the test session, mute the original part and verify the independent instance and unchanged baseline. Select the pan depth knob once and close the instrument editor. Check the instance and pan depth parameter in the upper left display before double-clicking the value. Reduce the depth alone, confirm the percentage, read it back and export the channel and mix. Keep sync and speed unchanged. After the restoration check in step 3, reapply the reduced depth only if the trial confirms the cause and improves the movement.
+6. Compensate only if the reduced depth makes the sound too narrow. Note the previous mode, pan and width on the affected stereo channel. Right-click its panner and select `Binaural` for that channel only. Leave the default for new channels alone. Double-click the pan bar, then the width value. Increase the width with the center fixed, confirm both values in the inspector and export both outputs. If the swing grows, retune depth separately and measure again.
+7. For a successful trial, [save a version](#save-and-go-back) and repeat the [same comparisons](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/mix.md#check-left-right-movement) after saving. Export fresh `Channels` and `Main Out` files through the tail. Use the same windows selected before adjustment. If the change fails, restore the previous settings and verify the saved version. Restore the listening setup.
 
 ## Fade the whole song
 
