@@ -266,7 +266,7 @@ Logic Pro for Mac Marker List interface — Apple。2026
 
 <https://support.apple.com/guide/logicpro/lgcp31f1cf25/mac>
 
-- [試聴用のマーカー](names-and-limits.md#試聴用のマーカー)（作った会社の説明）。一覧で位置と長さを確認できる。再生位置にマーカーを追加でき、名前をクリックするとその位置に戻れる。
+- [試聴用のマーカー](names-and-limits.md#試聴用のマーカー)（作った会社の説明）。一覧で位置と長さを確認できる。位置を直接入力でき、名前をクリックするとその位置に移動できる。
 
 ### S034
 
@@ -275,3 +275,11 @@ Rename markers in Logic Pro for Mac — Apple。2026
 <https://support.apple.com/guide/logicpro/rename-markers-lgcp4d438ec1/mac>
 
 - [試聴用のマーカー](names-and-limits.md#試聴用のマーカー)（作った会社の説明）。一覧から名前を編集できる。表示する場所が狭いと名前の一部しか見えないことがある。
+
+### S035
+
+Add markers in Logic Pro for Mac — Apple。2026
+
+<https://support.apple.com/guide/logicpro/add-markers-lgcp564d6a94/mac>
+
+- [試聴用のマーカー](names-and-limits.md#試聴用のマーカー)（作った会社の説明）。作成方法によっては位置が拍や小節にそろう。マーカーリストでは再生ヘッドの位置をそのまま使う操作を選べる。

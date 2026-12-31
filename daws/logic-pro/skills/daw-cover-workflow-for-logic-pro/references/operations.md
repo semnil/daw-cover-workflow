@@ -194,7 +194,7 @@ Use a separate set for the [remaining candidates](https://github.com/semnil/daw-
 
 1. Stop playback. Choose `View` → `Show List Editors` and open `Marker`. In the `Marker List`, note the original set, its entries and lengths, the playhead, cycle state, locators and export range.
 2. In `Marker Set`, select the matching review set. If a new one is needed, choose `New Set` and use `Rename Set` to identify the draft. Only the selected set is visible. Check which set is selected before adding anything.
-3. Move the playhead to each unmarked position and use `Create` in the list. Double-click the new name and enter the label in the marker text area. Check the position and length in the list. Leave the cycle and all other sets alone.
+3. Move the playhead to each unmarked position. In the list choose `Options` → `Create Without Rounding` to keep the exact beat or subdivision. Confirm a new entry appeared in the review set before editing it. Double-click its name and enter the label in the marker text area. If the position differs, double-click that new entry's `Position` value and type the exact location. Recheck all positions and lengths before saving. Leave the cycle and all other sets alone.
 4. [Save](#save-and-go-back) with the review set selected. After saving, check the selected set and click the name of each review marker to verify the playhead position. Switch to the original set to check its entries, then return to the review set. Verify the cycle, locators and export range, and restore the playhead. Tell the user both set names and how to switch back.
 
 ## Loop a range

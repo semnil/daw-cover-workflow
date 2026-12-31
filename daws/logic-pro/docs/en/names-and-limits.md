@@ -59,6 +59,7 @@ What to expect from separated sound is in [B17](https://github.com/semnil/daw-co
 ## Listening markers
 
 - The selected set determines which markers appear and where new markers go ([S032](sources.md#s032)). The list shows their positions and lengths and lets you jump by name ([S033](sources.md#s033)). Long names may be cut short on screen ([S034](sources.md#s034)).
+- In the Marker List, `Options` → `Create` can move a marker to the next bar. Use `Create Without Rounding` for positions inside a bar ([S035](sources.md#s035)).
 - For a draft, keep a separate review set and record the original set name so the user can switch back (inference). [Saving and checking the jumps](../../skills/daw-cover-workflow-for-logic-pro/references/operations.md#mark-passages-for-listening) is not verified on screen.
 
 ## What could not be confirmed

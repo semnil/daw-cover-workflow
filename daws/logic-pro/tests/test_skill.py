@@ -130,6 +130,15 @@ class Operations(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertIn(item, section)
 
+    def test_listening_markers_keep_positions_inside_a_bar(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        section = text.split("## Mark passages for listening\n", 1)[1].split("\n## ", 1)[0]
+        before, after = section.split("[Save]", 1)
+        self.assertIn("`Options` → `Create Without Rounding`", before)
+        self.assertNotIn("`Create`", before)
+        self.assertIn("`Position`", before)
+        self.assertIn("playhead position", after)
+
     def test_entry_and_setup_refer_to_the_project_folder_check(self):
         link = WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-folder"
         self.assertIn(link, links(SKILL / "SKILL.md"))

@@ -266,7 +266,7 @@ Logic Pro for Mac Marker List interface — Apple. 2026
 
 <https://support.apple.com/guide/logicpro/lgcp31f1cf25/mac>
 
-- [Listening markers](names-and-limits.md#listening-markers) (vendor documentation). The list shows positions and lengths. It supports adding markers at the playhead and returning to them by name.
+- [Listening markers](names-and-limits.md#listening-markers) (vendor documentation). The list shows positions and lengths. You can enter a position directly and jump to a marker by name.
 
 ### S034
 
@@ -275,3 +275,11 @@ Rename markers in Logic Pro for Mac — Apple. 2026
 <https://support.apple.com/guide/logicpro/rename-markers-lgcp4d438ec1/mac>
 
 - [Listening markers](names-and-limits.md#listening-markers) (vendor documentation). The name can be edited from the list. Limited space may shorten the displayed label.
+
+### S035
+
+Add markers in Logic Pro for Mac — Apple. 2026
+
+<https://support.apple.com/guide/logicpro/add-markers-lgcp564d6a94/mac>
+
+- [Listening markers](names-and-limits.md#listening-markers) (vendor documentation). The creation method determines whether a location snaps to a beat or bar. The list offers a command that keeps the exact playhead position.
