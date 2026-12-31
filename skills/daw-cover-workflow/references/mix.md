@@ -2,7 +2,7 @@
 
 Read this when you add the parts together and compare them with the original, and when you decide which part to correct first. Use it from the end of the chords on. Commands start in the folder of the skill. Exit codes and `@BAR1` are explained in [Use the scripts](../SKILL.md#use-the-scripts). Some steps touch the screen: read [Screen](screen.md) before the first click.
 
-**A right level does not mean a right width.** The width is the level of what differs between left and right (left minus right). If you measure only the level, a backing can be far too narrow without anybody noticing before the last step, and then many parts have to be made again.
+Check level and stereo width separately. Here width means the level of the difference between left and right. Use the width checks for stereo material where width matters. When the intended output is mono, evaluate the mono result directly.
 
 ## How far to go
 
@@ -11,9 +11,9 @@ Read this when you add the parts together and compare them with the original, an
 While you make the backing, set the level roughly. A mix with the voice and a master come later and change it again.
 
 - Correct what is clearly heard. Missing and wrong sounds are no difference of level: correct them.
-- The limits of the checks are there to find missing and wrong sounds. When a value is over the limit, find out which sound it is. If only the level differs, write the reason, mark it [`known`](export.md#write-a-check-list) and go on. Do not move levels only to get inside the limit. If something else differs (sound, length, echo, space), it stays open until it is corrected.
+- Investigate the sound behind each warning. Do not move levels just to pass. Only use [known](export.md#write-a-check-list) within the limits of that rule. Missing material or an unexplained difference remains open.
 - For a level that is heard, move the fader once and let the user listen again. Do not begin to calculate each band, or to build the sound again, because of a level.
-- Write the condition like this: "No instrument clearly sticks out or disappears. A small difference of level passes."
+- Agree on an audible goal, for example that no part unintentionally sticks out or disappears.
 
 ## How much does it change the song?
 
@@ -29,23 +29,23 @@ Do this before you begin to correct parts, and before you add an echo or reverb.
 2. The column `all` is the level of the part in the song. **Add both tracks of a part that is split into left and right first.** One of them alone looks several dB smaller.
 3. Look at the bands too. A hi-hat is small in the whole and large at the top.
 4. For an echo or reverb that you would add, add its distance to the level of the source.
-5. Begin with the part that changes the song most. What the user has named, or has decided to correct, comes before that. Before you touch the DAW, [measure everything about the part](tone.md#match-the-length).
-6. **Do not start on the small remaining differences one by one.** Calculate all of them, make one table (difference, place, change of the whole song, time to correct) and ask the user once which to correct. Only the length of notes and what the user has decided already are corrected without asking. **Draw no line below which nothing is corrected**: many corrections together can change the whole by less than a tenth of a dB, while a user may still prefer a new sound that is just as small.
+5. Begin with the part that changes the song most. What the user has named, or has decided to correct, comes before that. Before you touch the DAW, [check the relevant differences](tone.md#match-the-length).
+6. Group small remaining differences for one decision. Include location, effect on the whole and effort where known. Do not reopen agreed work. A small measured difference alone is no reason to omit a sound.
 
-Ask the user two things before you begin: whether this order is right, and after how many parts to hear the whole song. More hearings cost the user time, so do not decide it yourself.
+Use the agreed priorities and listening interval. If either is unclear, propose an order and ask how often to review the whole song before beginning.
 
 **Whether something is left out is for the user to decide.** That it is small is neither a reason to drop it nor a reason not to mention it.
 
 ## Measure
 
-1. Add the exported parts. The number of the pan knob stands behind the comma.
+1. Combine the exports for measurement only if the result can represent the actual mix. Check [how the pan works](daw.md#set-fader-and-pan) before using a knob number like the example below.
 
    ```bash
    python3 scripts/mix_parts.py chord.wav=0,-32 r-chord.wav=0,32 bass.wav kick.wav@-16 hat.wav@-16=-5 --out mix.wav --replace
    ```
 
    `--replace` writes over the `mix.wav` of the last trial. The script calculates a pan knob that makes only the other side softer. When that of your DAW works in another way, [give the dB of both sides](daw.md#set-fader-and-pan) instead.
-2. Compare level and width at all places of the song with the original without the voice. The limit is 2 dB for the level and 5 dB for the width. Change it with `--limit`, and write the reason into the check list.
+2. Compare representative intervals across the whole song with a suitable reference. The usual starting limits are 2 dB for level and 5 dB for width. Check them against comparable accepted material. Use `--limit` when justified and record why. A vocal or other part present on only one side of the comparison limits what you can conclude.
 
    ```bash
    python3 scripts/band_levels.py no-voice.wav mix.wav --seconds 8 --at 16,24,32,40
@@ -85,7 +85,7 @@ What is left after that can come from a treatment of the whole original. Do not 
 
 ## Strength of one drum hit
 
-**Averages over seconds can fit while one hit is too strong.** Measure kick and snare before the user hears drums together with other parts for the first time, and before you correct anything when the user says "too strong" or "too weak".
+Averages over seconds can hide a strong hit. Where kick or snare is present, check individual hits in context before deciding on a correction.
 
 ```bash
 python3 scripts/hit_balance.py no-voice.wav mix.wav --part kick.wav@-16=-2 --midi drums.mid --track kick --bpm 120
@@ -93,7 +93,7 @@ python3 scripts/hit_balance.py no-voice.wav mix.wav --part kick.wav@-16=-2 --mid
 
 `--part` is the drum alone, with the dB of its fader in `mix.wav`. The first 0.08 s after each hit are compared with the original in bands, where the drum makes up more than half of the sound. A middle value above 2.5 dB gives 1. A single place above 9 dB is a missing or another sound, which no fader corrects.
 
-1. On 1, move the fader of this drum once by about the printed number. Do not export again: add with `mix_parts.py`, measure, and let the user listen.
+1. If the level alone is wrong, try the suggested adjustment. Use `mix_parts.py` when simple addition fits, otherwise check the actual mix. Measure and listen.
 2. `*` marks a band that differs by more than 3 dB. That is the sound, not the level. With `*` alone 0 comes back, which does not mean that the sound fits. Note it for the [sound](tone.md). To leave it, tell the user the band and the dB.
 3. Do not go on to bring it close to 0.
 
@@ -103,8 +103,8 @@ A drum that passes alone can be too strong with the other parts: measure again a
 
 Read the last line of `mix_parts.py` before you export the whole. The number behind `its loudest moment is` is the peak of the sum. What goes over 0 dB is cut off in an export with 16 or 24 bits and distorts.
 
-1. Lower by: the peak + the room that you want to keep (about 6 dB when a voice is added later) + 1 dB for the difference between calculation and DAW. Set it at the output.
-2. Export the whole and compare it with the calculated sum. Give the amount to `--louder`. With `--side` use `--limit 2`; when only `--side` gives 1, two-track synths have changed their width, and nothing has to be corrected if the single parts fit.
+1. Leave room for the planned additions. One estimate for a voice to be added later is the peak plus 6 dB of room and 1 dB for differences between calculation and export. Choose the margin for this use and check the actual output.
+2. Where the summed parts represent the backing, compare the whole export with the calculated sum. Give the reduction to `--louder`. A width difference alone can come from changing synth waveforms. Verify the cause before accepting it.
 
    ```bash
    python3 scripts/band_levels.py mix.wav bounce.wav --seconds 8 --at 16,24,32,40 --louder 6 --limit 1
@@ -117,4 +117,4 @@ Read the last line of `mix_parts.py` before you export the whole. The number beh
    python3 scripts/mix_parts.py bounce.wav --out check.wav
    ```
 
-While you decide levels and pan, export the parts once and try the rest by calculation.
+Try levels and pan by calculation when the [export and output conditions](finish.md#use-the-accepted-sound-itself) allow. Otherwise measure a test render through the actual processing.

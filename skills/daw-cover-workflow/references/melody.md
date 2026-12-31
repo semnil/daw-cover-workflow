@@ -4,28 +4,28 @@ Read this before you use a separated voice as a draft, and before you call the m
 
 ## Measure gaps in the separated voice
 
-A separated voice has places where the voice is gone completely. If you do not notice, the same words get notes in one line and none in another. Measure **before** you make notes.
+Check coverage before trusting a separated voice. A gap may be a rest or a separation error. Without a voice stem, compare the guide against the unsplit recording and identify any lines you cannot judge.
 
-1. Choose bars that repeat the same words, and bars in which the same recording comes twice. Where the recording is the same, a difference is an error of the separation.
+1. Where comparable passages exist, distinguish the same recording from another performance of the same words. Only the former should match exactly after alignment. Without repeats, check each line individually.
 
    ```bash
    python3 scripts/compare_stems.py --bpm 120 --bar1 0.05 --at 20,24,28 --repeat 33-48=81 appA=voice-a.wav appB=voice-b.wav
    ```
 
-   `dropped out` names the places where the voice is gone, `best` the better file. What is quiet in both separations counts as a rest. One separation alone cannot tell a rest from a gap.
+   The script calls places quiet in both separations rests. Verify this against the unsplit recording. Both can miss the same sound.
 
-2. Measure the same bars in the separation of another app on this computer and use the better one. Do this as soon as the first gap appears, before you correct notes by hand.
-3. Before you use a new separation function, find out whether it works on this computer only. Do not trust the description alone: compare the traffic before and after with `nettop -P -L 1 -x -J bytes_in,bytes_out -p PID`.
-4. Where the voice is gone, measure the other stems of that separation too. When `other` rises where the voice falls, the voice is in there. Accompaniment is in there as well, so also see whether the pitch fits a place with the same words.
+2. At a suspected gap, check the same place before separation and, if available, in another verified local separation. If evidence conflicts, leave the gap open.
+3. Check local operation before any use. Confirm that the feature works offline with permitted test material. Network activity alone cannot establish what was sent.
+4. Inspect other available stems for the missing voice. A rise in another part is a clue. Check it against the original in context.
 
 Tell the user which one you use, with numbers, for example how many sixteenths differ by more than 6 dB between two places of the same recording.
 
 ## Compare with the number of sounds in the lyrics
 
-The number of sounds in the lyrics comes from another source than the recording. Compared line by line, it shows missing and extra notes without listening.
+Check every line for timing, length, pitch and omissions. Use independent counts only for sung lines where a counting rule and counts are available. Mark wordless passages as outside this check. For missing data, say where counts were unavailable and how the line was checked instead. Resolve unexplained gaps before accepting the guide.
 
-1. Take **only the number per line** from a page with the lyrics. Do not copy the text, not even into a file. If you let another agent do it, ask for numbers only.
-2. Decide first how to count, and write it into the notes of the project. In Japanese count one kana as one sound, a pair such as *kya* as one, and leave out the small *tsu* and long vowels. For another language choose the unit yourself, for example the syllable (not verified). Without the rule you cannot tell a gap from another way of counting.
+1. Obtain only the number per line. Do not copy or store the words.
+2. Record the unit before counting. For example, one Japanese convention counts a kana pair such as *kya* as one and omits the small *tsu* and long vowels. Choose a rule that fits the language and delivery. Do not assume one note per unit.
 3. Write a table `bar,bars,sounds` (first bar, number of bars, number of sounds) and compare.
 
    ```bash
@@ -41,7 +41,7 @@ The number of sounds in the lyrics comes from another source than the recording.
    Suspect a short note marked `same pitch as the note before` first: one held note was cut in two. Other words can bring other notes, so not every row is a mistake. Measure whether the voice starts anew there before you delete.
 5. Go through every line that differs until you can explain it. One sound sung on two pitches gives one note more, and that is right.
 
-**Do not say "notes are missing" as soon as a number differs.** Tell the user the lines that you cannot explain, next to a line with the same melody.
+A difference is a question, not proof of a missing note. Show unexplained lines by location, alongside a comparable line if there is one.
 
 Right numbers do not prove right pitch and place. The next section and the ear of the user do that.
 
@@ -49,9 +49,9 @@ Right numbers do not prove right pitch and place. The next section and the ear o
 
 Where the voice fades out, or slides up from below, the measured pitch turned into notes jumps up and down. In quiet places these three count more than the measured pitch:
 
-1. **Rhythm.** Put the start of each new sound on the grid of sixteenths. Where only the pitch changes inside one sound, see [below](#a-sound-that-moves-to-another-pitch).
-2. **Chord.** Take a pitch that fits the chord and the key. Decide about one that does not fit after comparing the repeats. When you are done, [look for clashes](../SKILL.md#look-for-clashes-before-anybody-listens).
-3. **Repeat.** Put places with the same words or the same recording side by side and fill a gap from the other. Examine every note that only one of them has.
+1. **Rhythm.** Check the actual onset. Use sixteenths only where the performance fits that grid. Preserve timing elsewhere. For pitch changes within a sound see [below](#a-sound-that-moves-to-another-pitch).
+2. **Chord.** Compare against the local harmony and [look for clashes](../SKILL.md#look-for-clashes-before-anybody-listens). An unusual note can be intentional.
+3. **Repeat.** Use a matching performance to investigate a gap. Check one-off differences individually before changing anything.
 
 Do not use the share of notes that agree with the measured pitch as a goal. It can fall when you correct well, because slides and fading ends are not written as notes. Tell the user the time of every note that you concluded instead of measured.
 
@@ -67,5 +67,5 @@ When one sound is held, moves to another pitch and stays there, write two notes.
    python3 scripts/glide_end.py voice.wav --bpm 120 --bar1 0.05 --from B3 --to A3 --at 20:3-4.5,36:3-4.5,68:3-4.5 --ruler 25
    ```
 
-3. When 0 comes back, put the second note on the thirty-second named in `nearest`, and end the first note there. 1 means that the places disagree or that there is only one: add repeats, or measure another separation.
+3. Treat `nearest` as an estimate when the measurements agree. If they disagree or only one is available, check by ear and report the uncertainty. Do not force a change onto the suggested grid.
 4. Tell the user the times, and ask whether the second note seems early, late or right.

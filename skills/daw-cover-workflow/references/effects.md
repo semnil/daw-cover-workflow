@@ -2,7 +2,7 @@
 
 Read this before you make the effects at the beginning of a song, short beeps, guitar or echoes. Commands start in the folder of the skill. Exit codes, `--bar1` and candidates are explained in [Use the scripts](../SKILL.md#use-the-scripts). Some steps touch the screen: read [Screen](screen.md) before the first click.
 
-Sounds inside a repeating pattern are written like [chords](chords.md), then get their [length](tone.md#match-the-length), then their [sound](tone.md). This page holds only what is special.
+Use only the sections for sounds present. A recurring pitched pattern can use [chord checks](chords.md). Check isolated events in context. An echo measurement needs a distinguishable source and repeat.
 
 **The user decides which sounds are left out.** Show a list of what you will make and of the small sounds that you would drop, each with a reason, before you begin.
 
@@ -58,10 +58,10 @@ An echo can answer on the left at one time and on the right at the next. Measure
 
 ## Make a guitar
 
-Choose among the sounds of the DAW in stage 4, and from everything that the user allows in stage 5 ([instruments](tone.md#choose-another-instrument)). Ask the user whether the guitar is made with software or played and recorded.
+For guitar, check whether it will be played or made with software. For software use the [same instrument choices](tone.md#choose-another-instrument) as for other parts in stages 4 and 5.
 
 After you wrote the notes, compare them with the guitar stem in both directions, as in [Chords](chords.md), item 5. A guitar that skips this keeps its gaps up to the finished backing.
 
-1. Use one track for each way of playing and for left, middle and right. Whether one setting is enough is decided after measuring.
+1. Separate playing styles or stereo positions when they need independent control. Check the result before adding more tracks.
 2. Do not take the pitches on the way up of a slide for notes ([quiet places](melody.md#decide-quiet-places-by-chord-and-repeat)).
 3. Measure overtones and bands from the first export on. When only the low overtones fit, the sound is too dull ([sound](tone.md)).

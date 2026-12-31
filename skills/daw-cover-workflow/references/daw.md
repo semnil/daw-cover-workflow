@@ -3,7 +3,7 @@
 Read this before the first step of a song, and look up a name here whenever a page sends you to one. The other pages name an operation and do not say where it is in the menus, because every DAW puts it elsewhere.
 
 - **The DAW has a skill of its own** ([its name](#skills-for-single-daws)): read it before the first step, and look the same name up there.
-- **It has none:** before the first step, go through this list with the manual of the DAW, in the language of the user, so that the names match the screen. For every name write into the notes of the project: where it is, the answer to each "Find out", and what you do where it is missing. What the manual does not answer, try with one short note and measure. Then tell the user what is missing.
+- **It has none:** before using an operation, look it up in the DAW manual in the user's language. Record where to find it, the answers to "Find out" and any fallback. If necessary, try the operation on disposable material and measure. Flag unknown behavior before relying on it.
 
 Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-start) · [Split](#split-a-song) · [Turn sound into notes](#turn-sound-into-notes) · [Put notes or sound in](#put-notes-or-sound-in) · [Save and go back](#save-and-go-back) · Listen: [Copy a track](#copy-a-track) · [Group tracks](#group-tracks) · [Switch between rows](#switch-between-rows) · [Loop a range](#loop-a-range) · [Hide rows](#hide-rows) · Sound out: [Bounce one track](#bounce-one-track) · [Export the parts](#export-the-parts) · [Export the whole song](#export-the-whole-song) · [Export the notes](#export-the-notes) · Level: [Fader and pan](#set-fader-and-pan) · [Fade](#fade-the-whole-song) · [Transpose](#transpose-the-notes) · Clean up: [Remove unused sound](#remove-unused-sound) · [Tidy](#tidy-the-project) · [Template](#make-a-template) · Sounds: [Change an instrument](#change-an-instrument) · [Save a setting](#save-a-setting) · [Library](#load-a-sound-library) · [Short sounds](#play-short-sounds-from-keys) · [Effects](#add-an-effect) · [Delay](#delay-left-and-right) · [What is there](#list-the-sounds-there-are)
 
@@ -34,19 +34,19 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **For:** a draft of each part, and something to compare with.
 - **Find out:** which parts can be had? Can the drums be split once more into kit pieces? **Does it work on this computer only?** The original must not be sent away.
-- **Without it:** a separation function of another app on this computer.
+- **Without it:** consider another permitted local tool. If none is available, work from the unsplit recording and flag checks that need separate tracks.
 
 ### Turn sound into notes
 
 - **For:** a first draft of the notes ([when to use it](../SKILL.md#start-with-the-converter-of-the-daw)).
 - **Find out:** is there one for a single line (voice, bass), one for drums, and one for chords (names only, or notes)? Where do the notes go?
-- **Without it:** for voice and bass, another DAW or app on this computer. For chords and patterns that repeat at least three times, list the pitches with `pitch_table.py` and write the notes from that list. For drums, write one bar and correct it with `check_hits.py`.
+- **Without it:** check [available alternatives](start.md#available-tools) or work by ear. Use `pitch_table.py` or `check_hits.py` only where their repeat and timing requirements hold.
 
 ### Put notes or sound in
 
 - **For:** notes that were corrected in a MIDI file, candidates for a sound, the original.
 - **Find out:** where does a dropped file land? Does the DAW ask about the tempo of the file (keep that of the project)? On which instrument do the notes end up? Is a sound copied into the project, or only linked?
-- **Always:** put a silent event at the beginning of bar 1 of each track (controller 3, value 0). Without it, a DAW can leave out the empty time before the first note. Read the bar in which the regions begin, then export the notes and compare them with your file (`same_midi.py`).
+- **Check:** preserve the silence before the first note. Read where regions begin and compare the exported notes with the input (`same_midi.py`). If the DAW drops leading silence, a silent event at bar 1 on each track (controller 3, value 0) is one workaround. Use it only after checking that the instrument ignores it and the round trip preserves timing.
 
 ### Save and go back
 
@@ -115,7 +115,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 ### Set fader and pan
 
 - **For:** the level and the side of each part.
-- **Find out:** where does the fader end? **What does the pan do:** which numbers has it, does it lower one side, or raise the other too? `mix_parts.py` calculates one kind, a knob from −64 to 63 that only makes the other side softer.
+- **Find out:** where does the fader end? How does pan affect each side? The numeric knob input of `mix_parts.py` assumes −64 to 63 and a specific curve that lowers only the opposite side. Use it only when the behavior matches.
 - **With another kind of pan** (not verified in any DAW): take a recorded sound, no synth, in a file that holds the pan, once in the middle and once turned. `mix_parts.py middle.wav --like turned.wav --out try.wav` prints the dB of both sides; write them as `=LEFT/RIGHT`. Exit status 1 with a rest at many places: the knob moves sound from one side to the other, and no such pair of numbers fits. Then use only sound that already holds its pan.
 
 ### Fade the whole song
@@ -142,8 +142,8 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 ### Tidy the project
 
 - **For:** a project in which others, and you in a month, find their way.
-- **When:** offer it at two moments: when the backing is complete, and when the sound is settled. At other times old tracks stay, muted. Show the list of what would go and wait for the answer.
-- **How:** save and copy the project. Write the list of tracks to keep first: those in the export, the guides, the original for comparisons. Mute alone does not decide. Delete the rest, put the same kind of instrument together, then set colours, folders, icons and hidden rows. Afterwards bounce the tracks that you moved or renamed and compare them with their accepted sound (`same_as_trial.py`). Search scripts, check lists and notes for old names.
+- **When:** follow [the cleanup decision](../SKILL.md#keep-the-work-folder-small). Keep unused tracks muted until the user agrees to the list of changes.
+- **How:** save and copy the project. Write the list of tracks to keep first: those in the export, the guides, the original for comparisons. Mute alone does not decide. Delete only the approved items, put the same kind of instrument together, then set colours, folders, icons and hidden rows. Afterwards compare separate test exports of the moved or renamed tracks with their accepted sound (`same_as_trial.py`). Search scripts, check lists and notes for old names.
 
 ### Make a template
 

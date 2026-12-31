@@ -11,6 +11,8 @@ The assistant helps with preparation and measurement. It can also operate the in
 
 ## How a song goes
 
+Start with the intended use and what must stay unchanged. The chart shows the usual order. In the project notes, distinguish decisions from working assumptions and record what can proceed while an answer is missing. On resuming, check the current files and version before repeating work.
+
 ```mermaid
 flowchart TD
     subgraph first["Before the backing"]
@@ -18,7 +20,7 @@ flowchart TD
         rights["1. Rights"] --> tempo["2. Tempo<br>and sections"] --> guide["3. Guide<br>melody"]
     end
     first --> backing["4. Backing with<br>the sounds of<br>the DAW only"]
-    backing --> try{{"Try other sounds<br>for some parts?"}}
+    backing --> try{{"Compare any<br>parts now?"}}
     try -- yes --> sounds["5. Compare<br>those parts with<br>other sounds"]
     try -- no --> package["6. Package for<br>the singer"]
     sounds --> package
@@ -28,7 +30,10 @@ flowchart TD
         direction LR
         change["Change<br>the key"] --> waiting["5. Compare the<br>parts that<br>waited for it"] --> again["Hand over<br>again"]
     end
-    settled --> later
+    settled --> ready{"Approved for recording<br>in this version?"}
+    ready -->|Yes| later
+    ready -->|No| review["Resolve the remaining<br>checks or decisions"]
+    review --> ready
     subgraph later["Not tried with this skill yet"]
         direction LR
         record["8. Record, clean<br>and tune<br>the voice"] --> mix["9. Mix,<br>then master"] --> publish["10. Publish"]
@@ -37,7 +42,9 @@ flowchart TD
     class sounds,change,waiting,again optional
 ```
 
-A dashed box is done only when it is needed: the key is changed only for a singer who needs another one, and files are handed over again only when their sound changed and the user agrees. Whether to try other sounds is decided by the user at the end of stage 4: it depends on the parts that still need work, on the instruments that the user owns, and on the key. Parts can wait until the key is settled in stage 7, and are then compared in that key. The numbers are those of the [table in the skill](skills/daw-cover-workflow/SKILL.md#stages-of-a-song), which says when each stage ends and when to go back.
+At the end of stage 4 the user chooses which parts, if any, to compare in stage 5. Some can wait for stage 7. Dashed boxes apply independently. Once the key is settled, change it only if needed, compare all selected parts that waited even if the key stayed the same, and replace delivered audio only if it changed and the user agrees.
+
+A practice copy or a skipped comparison does not authorize recording. Follow the [stage table](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) and [checks before recording](skills/daw-cover-workflow/SKILL.md#before-recording). Permission to publish is separate.
 
 ## What you need
 
@@ -48,7 +55,7 @@ A dashed box is done only when it is needed: the key is changed only for a singe
 | All scripts | Python 3 (standard library only) and [FFmpeg](https://ffmpeg.org/) |
 | `check_original.py`, `rebuild_blind.py`, `check_space.py` | macOS |
 | Letting the assistant operate the screen | Claude Code or desktop Codex with Computer Use. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac) |
-| Finding out what a voice says | `whisper-cli` from [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and one of its models |
+| Finding out what a voice says | macOS, `whisper-cli` from [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and one of its models |
 
 The tests of the scripts run on macOS and Linux. Windows was not tried, and `run_checks.py` cannot run there.
 
@@ -80,7 +87,7 @@ The documents and the scripts need no AI assistant: clone the repository, and ru
 
 ## Use it with your DAW
 
-The skill names the operations that a DAW has to offer, such as turning one track into sound, and does not say which menu they are in. [`references/daw.md`](skills/daw-cover-workflow/references/daw.md) lists them. Before the first song, find each of them in the manual of your DAW and write its name into the notes of your project.
+[`references/daw.md`](skills/daw-cover-workflow/references/daw.md) lists the operations by purpose. If your DAW has no dedicated skill, look up each operation you need in its manual and keep the result in your project notes.
 
 If a dedicated skill is available for your DAW, it lists the menus and limitations for each operation. Run only the command for your assistant.
 
@@ -116,9 +123,10 @@ Every other DAW can get a folder of its own under `daws/`. [Skills for single DA
 
 ## Limits
 
-- A whole song was made with one DAW only. For another, its own page says which steps were tried. Everything else is not verified.
-- The steps are written for songs in 4/4 with a constant tempo. The skill names the scripts that depend on it.
-- Most thresholds come from parts approved by ear for a single song. Each script identifies any thresholds chosen without checking audio. For a different song, first run the script on a part you have approved by ear and verify that it passes.
+- A song was completed in only 1 DAW. Each other DAW's page lists the steps tried there. Other steps are not verified.
+- Beat-based checks assume 4/4 and a constant tempo. A passage without enough matching repeats needs separate review. A missing measurement never counts as a pass.
+- Most thresholds come from parts approved by ear for 1 song. Check them on comparable approved material and a known error when available. Distinguish a warning from a technical requirement.
+- For an existing list with `known` checks, [review the saved findings](skills/daw-cover-workflow/references/export.md#write-a-check-list) before accepting them again. Old text files lack the conditions of the check. The new record requires the same check and exact output.
 - No script reads or writes the notes, instruments or settings inside the project of a DAW; those are compared on the screen.
 - A song has rights of its own. Before you publish a cover, find out who manages the rights of the composition where you live. Never put the original recording, or a sound separated from it, into the finished work.
 

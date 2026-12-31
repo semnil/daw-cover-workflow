@@ -4,6 +4,8 @@ Read this in full directly before you operate a DAW, and before you decide to gi
 
 ## Take over the screen
 
+Use the mode available in this session for every screen step, including screenshots and checks before export. If you cannot see a state, ask the user to verify it. Apply display placement instructions only when the user has chosen a display and it is available. Follow platform examples only where the named controls exist.
+
 - **No screen tools or no permission.** Give one step at a time. Name the control and the result to check. Wait for that result before relying on it. You can still measure files the user exports locally.
 - **Read access.** Identify the project and window. Check the current selection and the state of playback and recording. Report only what you can see. Leave changes to the user.
 - **Input available.** Say what you will touch and for how long. Wait for permission before sending input. If the target or focus is unclear, stop. Judging by ear stays with the user.

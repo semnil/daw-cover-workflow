@@ -11,6 +11,8 @@ AI は準備と測定を補助し、画面操作の機能が使える環境で�
 
 ## 曲ができるまで
 
+まず、何に使うか、何を変えずに残すかを確認する。図は標準の順序を示す。曲の記録には、決めたことと仮に置いたことを分けて書き、回答を待つ間に何ができるかも残す。再開するときは作業をやり直す前に、現在のファイルと版を確認する。
+
 ```mermaid
 flowchart TD
     subgraph first["オケを作る前"]
@@ -18,7 +20,7 @@ flowchart TD
         rights["1. 権利"] --> tempo["2. テンポと<br>曲の構成"] --> guide["3. ガイド<br>メロディー"]
     end
     first --> backing["4. DAW に付属の<br>音源だけで<br>オケを作る"]
-    backing --> try{{"ほかの音を<br>試すパートが<br>ある?"}}
+    backing --> try{{"今、ほかの音と<br>比べるパートがある?"}}
     try -- はい --> sounds["5. そのパートを<br>ほかの音と<br>比べる"]
     try -- いいえ --> package["6. 渡す物を<br>まとめる"]
     sounds --> package
@@ -28,7 +30,10 @@ flowchart TD
         direction LR
         change["キーを<br>変える"] --> waiting["5. 待たせた<br>パートを<br>比べる"] --> again["渡し直す"]
     end
-    settled --> later
+    settled --> ready{"この版で本番録音を<br>してよい?"}
+    ready -->|はい| later
+    ready -->|いいえ| review["残る確認や判断を<br>済ませる"]
+    review --> ready
     subgraph later["このスキルでは、まだ試していない"]
         direction LR
         record["8. 歌を録り、<br>雑音と音程を<br>直す"] --> mix["9. ミックスと<br>マスタリング"] --> publish["10. 公開"]
@@ -37,7 +42,9 @@ flowchart TD
     class sounds,change,waiting,again optional
 ```
 
-点線の枠は、要るときだけ行う。キーを変えるのは、歌い手に別のキーが要るときだけ。渡し直すのは、渡した物の音が変わり、利用者が渡し直すと決めたときだけ。ほかの音を試すかは、段階 4 の終わりに利用者が決める。直したいパートが残っているか、持っている音源があるか、キーが決まっているかで変わる。段階 7 でキーが決まるまで待たせ、そのキーで比べることもできる。番号は[スキルの表](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) (英語) と同じで、それぞれの段階の終わりの条件と、前に戻る条件もそこにある。
+段階 4 の終わりに、利用者が段階 5 で比べるパートを選ぶ。何も選ばなくても、一部を段階 7 まで待たせてもよい。点線の枠はそれぞれ必要なときだけ行う。キーが決まったら、変更が必要な場合だけキーを変える。キーが同じでも、選んで待たせたパートは比べる。渡し直すのは、渡した音が変わり、利用者が渡し直すと決めたときだけ。
+
+練習用の音を渡したことや比較を見送ったことだけでは、本番録音に進めない。[段階の表](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) と [録音前の確認](skills/daw-cover-workflow/SKILL.md#before-recording)（英語）に沿って進める。公開してよいかは別に確認する。
 
 ## 必要な物
 
@@ -48,7 +55,7 @@ flowchart TD
 | 全部のスクリプト | Python 3 (標準の機能だけ) と [FFmpeg](https://ffmpeg.org/) |
 | `check_original.py`、`rebuild_blind.py`、`check_space.py` | macOS |
 | 画面の操作を AI に任せる | Claude Code またはデスクトップアプリ版の Codex で画面操作の道具 (Computer Use) が使えること。使えないときは自分で操作する。[確認した範囲](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac) (英語) |
-| 声が何を話しているかを調べる | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) の `whisper-cli` と、そのモデル |
+| 声が何を話しているかを調べる | macOS、[whisper.cpp](https://github.com/ggml-org/whisper.cpp) の `whisper-cli` と、そのモデル |
 
 スクリプトの試験は macOS と Linux で走らせている。Windows では試していない。`run_checks.py` は Windows では動かない。
 
@@ -80,7 +87,7 @@ codex plugin list --marketplace daw-cover-workflow
 
 ## 自分の DAW で使う
 
-スキルは、DAW に求める操作 (1 本のトラックを音にする、など) の名前だけを書き、どのメニューにあるかは書かない。その一覧が [`references/daw.md`](skills/daw-cover-workflow/references/daw.md) にある。初めの曲の前に、自分の DAW の説明書で 1 つずつ探し、その名前をプロジェクトのメモに書く。
+[`references/daw.md`](skills/daw-cover-workflow/references/daw.md)（英語）に、目的別の操作の一覧がある。自分の DAW の専用スキルがなければ、必要な操作を使う前に説明書で調べ、結果を曲の記録に残す。
 
 専用スキルがある場合は、そこに各操作のメニューと注意点が載っている。使う AI のコマンドだけを実行する。
 
@@ -116,9 +123,10 @@ codex plugin list --marketplace daw-cover-workflow
 
 ## 限界
 
-- 1 曲を最後まで作ったのは、1 つの DAW だけ。ほかの DAW でどの手順を試したかは、その DAW のページに書いてある。それ以外は確かめていない
-- 手順は、4 分の 4 拍子で、テンポが変わらない曲に向けて書いてある。どのスクリプトがこれに頼るかは、スキルに書いてある
-- スクリプトの判定基準の大半は、ある 1 曲で聴き手が採用した音をもとに設定した。音で確かめずに決めた値は、各スクリプトの説明に示した。別の曲では、まず耳で確認して採用したパートにスクリプトを実行し、合格と判定されるかを確かめる
+- 曲を最後まで作ったのは、1 つの DAW だけ。ほかの DAW でどの手順を試したかは、その DAW のページに書いてある。それ以外は確かめていない
+- 拍を使う検査は、4 分の 4 拍子でテンポが一定の曲を前提とする。同じ演奏の繰り返しが足りない所は個別に確認する。測れなかった所を合格にしない
+- 判定値の大半は、ある 1 曲で聴き手が採用した音をもとに設定した。条件が近い採用済みの音と、用意できれば誤りが分かっている例で確かめる。注意を促す目安と、必ず満たす技術上の条件を分ける
+- 既存の検査一覧に `known`（確認済みの差）がある場合は、[以前の結果を見直してから再登録する](skills/daw-cover-workflow/references/export.md#write-a-check-list)（英語）。以前のテキストファイルには検査条件が残っていない。新しい記録では検査の条件と出力の両方が一致した場合だけ、以前の判断を使う
 - DAW のプロジェクトの中の音符、音源、設定を、読んだり書いたりするスクリプトは無い。それらは画面で見比べる
 - 曲には権利がある。カバーを公開する前に、住んでいる国で曲の権利を管理している所を調べる。原曲の録音と、そこから分けた音は、完成品に入れない
 
