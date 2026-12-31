@@ -9,6 +9,34 @@ Use this workflow to recreate a backing track and a guide melody for vocal pract
 
 The assistant helps with preparation and measurement. It can also operate the interface when screen controls are available. The user listens and decides which version to use.
 
+## How a song goes
+
+```mermaid
+flowchart TD
+    subgraph first["Before the backing"]
+        direction LR
+        rights["1. Rights"] --> tempo["2. Tempo<br>and sections"] --> guide["3. Guide<br>melody"]
+    end
+    first --> backing["4. Backing with the sounds<br>that come with the DAW"]
+    backing --> try{{"Try other sounds<br>for some parts?"}}
+    try -- yes --> sounds["5. Compare those parts<br>with other sounds"]
+    try -- no --> package["6. Package for the singer"]
+    sounds --> package
+    package --> singer["7. Singer, conditions, key"]
+    singer --> key{{"Another key?"}}
+    key -- yes --> change["Change the key, export<br>and hand over again"]
+    key -- no --> later
+    change --> later
+    subgraph later["Not tried with this skill yet"]
+        direction LR
+        record["8. Record, clean<br>and tune the voice"] --> mix["9. Mix,<br>then master"] --> publish["10. Publish"]
+    end
+    classDef optional stroke-dasharray: 5 5
+    class sounds,change optional
+```
+
+A dashed box is done only when it is needed. Whether to try other sounds is decided by the user at the end of stage 4: it depends on the parts that still need work, on the instruments that the user owns, and on the key. The numbers are those of the [table in the skill](skills/daw-cover-workflow/SKILL.md#stages-of-a-song), which says when each stage ends and when to go back.
+
 ## What you need
 
 | Needed for | Software |
