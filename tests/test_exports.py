@@ -115,6 +115,15 @@ class HandingOver(made.Case):
         self.expect(1, "same_midi.py", actual, source)
         self.deliver(2, "long", "A", "--midi", actual, "--notes", source, says="bends")
 
+    def test_delivery_bend_limit_is_independent_of_start_position(self):
+        notes = {"A": [(1, 1, 60)]}
+        for length, status in [(144, 0), (145, 1)]:
+            end = 1 + length / 480
+            source = midi(self.d / "limit.mid", notes, {"A": [(1, 0), (end, .75)]})
+            actual = midi(self.d / "filled.mid", notes, {"A": [(1, 0), (1.15, .375), (end, .75)]})
+            self.expect(status, "same_midi.py", actual, source)
+            self.deliver(2 if status else 0, f"span{length}", "A", "--midi", actual, "--notes", source)
+
     def test_join_and_finish(self):
         self.expect(0, "join_parts.py", self.d / "backing.wav", self.parts / "chord.wav", f"{self.parts / 'bass.wav'}=-2", "--gain", -1, "--length", 32, "--fade", "29+3")
         out = self.d / "out"; out.mkdir(); self.expect(0, "finish_exports.py", "v01", "--backing", self.d / "backing.wav", "--guide", f"A={self.d / 'guide.wav'}", "--out", out)

@@ -57,7 +57,9 @@ def bend_step(at, left, right, units_per_beat=1):
     """The value on a short linear bend, strictly between two source points."""
     start, low = left
     end, high = right
-    if start < at < end and end - start <= .3 * units_per_beat:
+    # Subtracting two beat positions can round a span of exactly 0.3 beats up.
+    rounding = sys.float_info.epsilon * (abs(start) + abs(end) + 1)
+    if start < at < end and end - start <= .3 * units_per_beat + rounding:
         return low + (high - low) * (at - start) / (end - start)
     return None
 
