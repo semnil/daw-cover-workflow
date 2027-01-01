@@ -29,7 +29,7 @@ class Version(unittest.TestCase):
     def test_a_changed_skill_with_a_higher_number(self): self.save({"skills/one/SKILL.md": "b"}, "1.10.0"); self.expect(0, "version 1.10.0: raised")
 
     def test_every_kind_of_change_under_the_old_number(self):
-        for files in {"skills/one/SKILL.md": "b"}, {"daws/x/skills/two/SKILL.md": "b"}, {"skills/one/SKILL.md": None}, {"skills/one/ü.py": "b"}, {"daws/x/.claude-plugin/plugin.json": "{}"}:
+        for files in {"skills/one/SKILL.md": "b"}, {"daws/x/skills/two/SKILL.md": "b"}, {"skills/one/SKILL.md": None}, {"skills/one/ü.py": "b"}, {"daws/x/.claude-plugin/plugin.json": "{}"}, {"daws/x/.grok-plugin/plugin.json": "{}"}, {".cursor-plugin/plugin.json": "{}"}:
             with self.subTest(files=files): self.git("switch", "-qC", "work", "main"); self.save(files); self.expect(1, f"NOT RAISED (it was 1.9.0), but these files changed:\n  {next(iter(files))}")
 
     def test_a_skill_moved_away(self): self.git("mv", "skills/one", "docs/one"); self.git("commit", "-qm", "x"); self.expect(1, "skills/one/SKILL.md")

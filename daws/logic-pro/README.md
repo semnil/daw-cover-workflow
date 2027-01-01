@@ -4,7 +4,7 @@
 
 This guide adapts the [DAW cover workflow](https://github.com/semnil/daw-cover-workflow) to Logic Pro. The common skill uses generic names for the steps to recreate a backing track and guide melody in a digital audio workstation (DAW). This guide maps those steps to Logic Pro menus and explains the limitations of each operation.
 
-- **A skill for Claude Code and Codex.** [`skills/daw-cover-workflow-for-logic-pro/`](skills/daw-cover-workflow-for-logic-pro/SKILL.md) covers [operations](skills/daw-cover-workflow-for-logic-pro/references/operations.md), [instruments and effects](skills/daw-cover-workflow-for-logic-pro/references/instruments.md) and [screen controls](skills/daw-cover-workflow-for-logic-pro/references/screen.md). The operations and instruments pages follow the headings and order of the [common operations list](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md). The skill includes 2 scripts for working with project files.
+- **A skill for Claude Code, Codex and Grok.** [`skills/daw-cover-workflow-for-logic-pro/`](skills/daw-cover-workflow-for-logic-pro/SKILL.md) covers [operations](skills/daw-cover-workflow-for-logic-pro/references/operations.md), [instruments and effects](skills/daw-cover-workflow-for-logic-pro/references/instruments.md) and [screen controls](skills/daw-cover-workflow-for-logic-pro/references/screen.md). The operations and instruments pages follow the headings and order of the [common operations list](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md). The skill includes 2 scripts for working with project files.
 - **Names and limits.** [`docs/en/`](docs/en/names-and-limits.md) explains the features of Logic Pro that the [background documents](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/README.md) speak of in general, with [sources](docs/en/sources.md).
 
 ## What you need
@@ -12,9 +12,9 @@ This guide adapts the [DAW cover workflow](https://github.com/semnil/daw-cover-w
 | Needed for | Software |
 |---|---|
 | Everything | A Mac with Logic Pro, and the common `daw-cover-workflow` plugin |
-| The skills | Claude Code 2.1.275 or later, or Codex CLI (installation and skill discovery tested with 0.177.3) |
+| The skills | Claude Code 2.1.275 or later, Codex CLI (installation and skill discovery tested with 0.177.3), or Grok (plugin install and skill discovery tested with 2.0.31) |
 | The scripts | Python 3 (standard library only). `take_bounce.py` also needs [FFmpeg](https://ffmpeg.org/) |
-| Letting the assistant operate the screen | Claude Code or desktop Codex with Computer Use. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow-for-logic-pro/references/screen.md#codex-on-a-mac) |
+| Letting the assistant operate the screen | Claude Code or desktop Codex with Computer Use. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow-for-logic-pro/references/screen.md#codex-on-a-mac). Screen control with Grok is not verified |
 
 None of this software is part of this folder. Each has its own licence.
 
@@ -40,6 +40,19 @@ codex plugin list --marketplace daw-cover-workflow
 ```
 
 Check that the last command shows `installed, enabled` for both plugins. Start Codex CLI in the folder for your song and use `/skills` to select `daw-cover-workflow-for-logic-pro:daw-cover-workflow-for-logic-pro`. Ask Codex to read both skills and report their paths without touching the screen. To update both later, run `codex plugin marketplace upgrade daw-cover-workflow`. For screen control, check that desktop Codex offers both skills and Computer Use.
+
+## Install both skills in Grok
+
+Run this in a terminal. In Grok, installing the Logic Pro plugin alone leaves out the common skill. Install both in order.
+
+```bash
+grok plugin marketplace add semnil/daw-cover-workflow
+grok plugin install daw-cover-workflow --trust
+grok plugin install daw-cover-workflow-for-logic-pro --trust
+grok plugin list
+```
+
+Check that the last command lists both plugins. Start a new Grok session in the folder for your song and use `/daw-cover-workflow-for-logic-pro`. Ask Grok to read both skills and report their paths without touching the screen. To update both later, run `grok plugin marketplace update daw-cover-workflow`, then `grok plugin update`. Screen control with Grok is not verified.
 
 ## Limits
 

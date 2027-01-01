@@ -6,7 +6,7 @@ author. Counted are the changes since HEAD left BASE, in a skill folder or a plu
 Exit status: 0 raised, or nothing to raise it for; 1 not raised; 2 the commits or the version could not be read."""
 import argparse, json, re, subprocess, sys
 
-SENT = re.compile(r"(daws/[^/]+/)?(skills/|\.claude-plugin/plugin\.json$)")   # what an installed plugin works with
+SENT = re.compile(r"(daws/[^/]+/)?(skills/|\.(?:claude|grok|cursor)-plugin/plugin\.json$)")   # what an installed plugin works with
 HOLDS = ".claude-plugin/plugin.json"
 
 

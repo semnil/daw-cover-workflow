@@ -4,6 +4,8 @@ from made import ROOT, SKILL
 
 COMMON, MARKET = SKILL.name, json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
 FOLDERS = {entry["name"]: ROOT / entry["source"] for entry in MARKET["plugins"]}; PLUGINS = {name: json.loads((folder / ".claude-plugin" / "plugin.json").read_text()) for name, folder in FOLDERS.items()}
+GROK, CURSOR = json.loads((ROOT / ".grok-plugin" / "marketplace.json").read_text()), json.loads((ROOT / ".cursor-plugin" / "marketplace.json").read_text())
+HOSTS = ".claude-plugin", ".grok-plugin", ".cursor-plugin"
 
 
 class Plugin(unittest.TestCase):
@@ -28,6 +30,15 @@ class Plugin(unittest.TestCase):
     def test_each_plugin_carries_the_licence(self):
         for name, folder in FOLDERS.items(): self.assertEqual((folder / "LICENSE").read_text(), (ROOT / "LICENSE").read_text()); self.assertEqual(PLUGINS[name]["license"], "MIT")
 
+    def test_grok_and_the_agents_window_list_the_same_plugins(self):
+        self.assertEqual(GROK, MARKET); self.assertEqual(CURSOR["name"], MARKET["name"]); self.assertEqual(CURSOR["owner"], MARKET["owner"])
+        self.assertEqual(CURSOR["metadata"]["description"], MARKET["description"]); self.assertEqual(CURSOR["plugins"], MARKET["plugins"])
+        for part in GROK, *GROK["plugins"], CURSOR, *CURSOR["plugins"]: self.assertNotIn("version", part)
+        for name, folder in FOLDERS.items():
+            for host in HOSTS:
+                with self.subTest(plugin=name, host=host):
+                    self.assertEqual(json.loads((folder / host / "plugin.json").read_text()), PLUGINS[name])
+
     def test_codex_installation_in_both_languages(self):
         register = "codex plugin marketplace add semnil/daw-cover-workflow"
         check = f"codex plugin list --marketplace {MARKET['name']}"
@@ -42,6 +53,21 @@ class Plugin(unittest.TestCase):
                     text = (folder / readme).read_text()
                     self.assertEqual(re.findall(r"(?m)^ *(codex plugin .*)$", text), expected)
                     self.assertIn(f"`{name}:{name}`", text)
+
+    def test_grok_installation_in_both_languages(self):
+        register = "grok plugin marketplace add semnil/daw-cover-workflow"
+        check = "grok plugin list"
+        install = {name: f"grok plugin install {name} --trust" for name in FOLDERS}
+        for name, folder in FOLDERS.items():
+            if name == COMMON:
+                expected = [register, install[COMMON], check, *(install[part] for part in FOLDERS if part != COMMON)]
+            else:
+                expected = [register, install[COMMON], install[name], check]
+            for readme in "README.md", "README.ja.md":
+                with self.subTest(plugin=name, readme=readme):
+                    text = (folder / readme).read_text()
+                    self.assertEqual(re.findall(r"(?m)^ *(grok plugin .*)$", text), expected)
+                    self.assertIn(f"`/{name}`" if name != COMMON else "`/daw-cover-workflow`", text)
 
     def test_the_readme_files_install_them(self):
         def lines(path): return re.findall(r"(?m)^ *(claude plugin .*)$", path.read_text())
