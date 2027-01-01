@@ -212,6 +212,6 @@ To write such a skill:
 
 - **Headings.** Take the names of this list as `##` headings, all of them, in the same order. They may be spread over several pages. A page may begin with a section of its own, such as a table of the menus. Where the DAW lacks an operation, keep the heading and say what to do instead.
 - **Contents.** Write only what this skill cannot know: where the operation is, what the DAW calls it, the answers to "Find out", and what goes wrong without a message. Link here for the purpose and the measuring. Give its screen a page of its own.
-- **Plugin.** Make it a plugin that names `daw-cover-workflow` as a dependency. Claude Code installs the two together. For Codex, give separate install commands for both and check for the common skill at startup.
+- **Plugin.** Make it a plugin that names `daw-cover-workflow` as a dependency. Claude Code installs the two together. For Codex and Grok, give separate install commands for both and check for the common skill at startup.
 - **Tried or not.** Name the version, the system and the language of the screen on which it was done, and mark every other step "not verified".
 - **Scripts.** Bring one only for what the scripts here cannot do, such as looking into the folder of a project. Read no format that the maker of the DAW does not document. A command that calls a script from here takes the folder of this skill from a variable that it sets itself, not from `..`: the two are installed apart from each other.

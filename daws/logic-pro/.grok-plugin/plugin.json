@@ -1,0 +1,21 @@
+{
+  "name": "daw-cover-workflow-for-logic-pro",
+  "version": "2.0.0",
+  "description": "Find the Logic Pro commands for each workflow step and check known limitations. Use with daw-cover-workflow. In Codex and Grok, install both plugins separately.",
+  "author": {
+    "name": "semnil"
+  },
+  "homepage": "https://github.com/semnil/daw-cover-workflow/tree/main/daws/logic-pro",
+  "repository": "https://github.com/semnil/daw-cover-workflow",
+  "license": "MIT",
+  "keywords": [
+    "logic-pro",
+    "daw",
+    "cover-song",
+    "backing-track",
+    "midi"
+  ],
+  "dependencies": [
+    "daw-cover-workflow"
+  ]
+}

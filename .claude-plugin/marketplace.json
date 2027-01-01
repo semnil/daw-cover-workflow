@@ -13,12 +13,12 @@
     {
       "name": "daw-cover-workflow-for-logic-pro",
       "source": "./daws/logic-pro",
-      "description": "Find the Logic Pro commands for each workflow step and check known limitations. Use with daw-cover-workflow. In Codex, install both plugins separately."
+      "description": "Find the Logic Pro commands for each workflow step and check known limitations. Use with daw-cover-workflow. In Codex and Grok, install both plugins separately."
     },
     {
       "name": "daw-cover-workflow-for-studio-pro",
       "source": "./daws/studio-pro",
-      "description": "Find the Studio Pro commands for each workflow step and check known limitations. Use with daw-cover-workflow. In Codex, install both plugins separately."
+      "description": "Find the Studio Pro commands for each workflow step and check known limitations. Use with daw-cover-workflow. In Codex and Grok, install both plugins separately."
     }
   ]
 }

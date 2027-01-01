@@ -4,7 +4,7 @@
 
 この手順では、音楽制作ソフト (DAW) で既存曲のオケ (歌の入っていない伴奏) と、歌の練習に使うガイドメロディー (お手本の旋律) を作る。
 
-- **Claude Code と Codex 用のスキル。** [`skills/daw-cover-workflow/`](skills/daw-cover-workflow/SKILL.md) (英語) は、音源分離から完成ファイルの受け渡しまで、AI が行う作業と利用者に確認することを示す。付属のスクリプトは手元のパソコンで音声と MIDI を調べ、音符の過不足、音の高さ、音量、左右の広がり、音の始まりと終わり、キーに合わない音を確認する。
+- **Claude Code と Codex と Grok 用のスキル。** [`skills/daw-cover-workflow/`](skills/daw-cover-workflow/SKILL.md) (英語) は、音源分離から完成ファイルの受け渡しまで、AI が行う作業と利用者に確認することを示す。付属のスクリプトは手元のパソコンで音声と MIDI を調べ、音符の過不足、音の高さ、音量、左右の広がり、音の始まりと終わり、キーに合わない音を確認する。
 - **基礎知識。** [`docs/ja/`](docs/ja/README.md) では、初心者向けに用語、制作の流れ、音作り、歌の録音、ミックス、聞き比べを解説する。各項目に出典を示し、資料の見解がどの程度一致するかと、何を根拠にしたかを区別している。
 
 AI は準備と測定を補助し、画面操作の機能が使える環境では操作も代行する。音を聴いて採用を決めるのは利用者である。
@@ -66,10 +66,10 @@ AI は [試聴前の暫定版を保存して作業を止める](skills/daw-cover
 | 使う所 | ソフト |
 |---|---|
 | 曲を作る | 好きな DAW |
-| スキル | Claude Code 2.1.275 以降、または Codex CLI (ターミナル版。インストールとスキルの認識を 0.177.3 で確認) |
+| スキル | Claude Code 2.1.275 以降、Codex CLI (ターミナル版。インストールとスキルの認識を 0.177.3 で確認)、または Grok (プラグインの導入とスキルの認識を 2.0.31 で確認) |
 | 全部のスクリプト | Python 3 (標準の機能だけ) と [FFmpeg](https://ffmpeg.org/) |
 | `check_original.py`、`rebuild_blind.py`、`check_space.py` | macOS |
-| 画面の操作を AI に任せる | Claude Code またはデスクトップアプリ版の Codex で画面操作の道具 (Computer Use) が使えること。使えないときは自分で操作する。[確認した範囲](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac) (英語) |
+| 画面の操作を AI に任せる | Claude Code またはデスクトップアプリ版の Codex で画面操作の道具 (Computer Use) が使えること。使えないときは自分で操作する。[確認した範囲](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac) (英語)。Grok での画面操作は確かめていない |
 | 声が何を話しているかを調べる | macOS、[whisper.cpp](https://github.com/ggml-org/whisper.cpp) の `whisper-cli` と、そのモデル |
 
 スクリプトの試験は macOS と Linux で走らせている。Windows では試していない。`run_checks.py` は Windows では動かない。
@@ -78,7 +78,7 @@ AI は [試聴前の暫定版を保存して作業を止める](skills/daw-cover
 
 ## Claude Code にスキルを入れる
 
-このリポジトリは、Claude Code と Codex のプラグイン (機能を足す物) の配布元 (マーケットプレイス) になっている。ターミナルで次を実行する。[自分の DAW](#自分の-daw-で使う) の Claude Code のコマンドがあれば、代わりにそちらを実行する。
+このリポジトリは、Claude Code と Codex と Grok のプラグイン (機能を足す物) の配布元 (マーケットプレイス) になっている。ターミナルで次を実行する。[自分の DAW](#自分の-daw-で使う) の Claude Code のコマンドがあれば、代わりにそちらを実行する。
 
 ```bash
 claude plugin install daw-cover-workflow --marketplace semnil/daw-cover-workflow
@@ -97,6 +97,18 @@ codex plugin list --marketplace daw-cover-workflow
 ```
 
 最後のコマンドで共通版に `installed, enabled` と出ることを確かめる。曲の作業フォルダーで Codex CLI を開き、`/skills` で `daw-cover-workflow:daw-cover-workflow` を選ぶ。後で新しくするときは、`codex plugin marketplace upgrade daw-cover-workflow` を実行する。画面を操作するときは、デスクトップアプリ版の Codex でプロジェクトを開き、スキルと画面操作の道具が使えることを確認する。
+
+## Grok にスキルを入れる
+
+ターミナルで次を実行する。[自分の DAW](#自分の-daw-で使う) の専用版があれば、続けてその Grok の行も実行する。
+
+```bash
+grok plugin marketplace add semnil/daw-cover-workflow
+grok plugin install daw-cover-workflow --trust
+grok plugin list
+```
+
+最後のコマンドで共通版が出ることを確かめる。曲の作業フォルダーで Grok を開き直し、`/daw-cover-workflow` を使う。後で新しくするときは、`grok plugin marketplace update daw-cover-workflow`、`grok plugin update daw-cover-workflow` の順に実行する。Grok での画面操作は確かめていない。画面は自分で操作するか、そのセッションに画面操作の道具があればそれを使う。Agents Window でこのリポジトリを取り込む操作は試していない。
 
 文書とスクリプトは、AI が無くても使える。リポジトリを clone し、スクリプトに `--help` を付けると使い方が出る。
 
@@ -120,6 +132,12 @@ codex plugin list --marketplace daw-cover-workflow
   codex plugin add daw-cover-workflow-for-logic-pro@daw-cover-workflow
   ```
 
+  Grok (先に共通版を入れる)
+
+  ```bash
+  grok plugin install daw-cover-workflow-for-logic-pro --trust
+  ```
+
 - **Studio Pro:** [`daws/studio-pro/`](daws/studio-pro/README.ja.md)
 
   Claude Code (両方が入る)
@@ -132,6 +150,12 @@ codex plugin list --marketplace daw-cover-workflow
 
   ```bash
   codex plugin add daw-cover-workflow-for-studio-pro@daw-cover-workflow
+  ```
+
+  Grok (先に共通版を入れる)
+
+  ```bash
+  grok plugin install daw-cover-workflow-for-studio-pro --trust
   ```
 
 ほかの DAW の分も、`daws/` の下にフォルダーを作って足せる。書き方は [Skills for single DAWs](skills/daw-cover-workflow/references/daw.md#skills-for-single-daws) (英語) にある。
