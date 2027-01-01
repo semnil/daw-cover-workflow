@@ -27,13 +27,13 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Shift the start
 
-- **For:** bringing bar 1 of the original and its stems to the bar line, while your own notes stay on it.
+- **For:** lining up the original, stems, guides and generated parts at the shared origin. Preserve the pickup and verify the downbeat separately.
 - **Find out:** is there a delay for each track or region, and in which unit? Does an export hold it?
-- **Without it:** cut off the empty time before bar 1 in a copy of the file (`ffmpeg -ss SECONDS -i FILE -c:a pcm_s24le COPY.wav`), or move the region with snapping switched off. Bar 1 of the copy is at 0, so it needs no `@` and no `--bar1`; the uncut file keeps its number.
+- **Without it:** move the region with snapping off or trim verified silence on a copy. If the origin is before the file, place its first sample later on the timeline. Keep the original file and the signed offset for each version.
 
 ### Split a song
 
-- **For:** a draft of each part, and something to compare with.
+- **For:** a draft of each part, and something to compare with. Follow the [separation plan](start.md) once and reuse verified results.
 - **Find out:** which parts can be had? Can the drums be split once more into kit pieces? **Does it work on this computer only?** The original must not be sent away.
 - **Without it:** consider another permitted local tool. If none is available, work from the unsplit recording and flag checks that need separate tracks.
 
@@ -70,7 +70,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Switch between rows
 
-- **For the [draft](../SKILL.md#set-up-the-draft-for-listening):** test the switch before listening with monitoring silenced safely. Include the [loudness and peak checks](mix.md#match-playback-loudness) at normal output level. Silence only the monitoring path downstream of the measurement or measure equivalent local renders. Record the playback position, loop, levels and guide state. Confirm that the same passage lines up in both versions. Inspect [mute and solo](screen.md#read-solo-and-mute-of-all-tracks) on the individual tracks and their parents, including hidden rows. Check region mutes, linked controls, sends and returns that can bypass solo.
+- **For the [draft](../SKILL.md#set-up-the-draft-for-listening):** as for candidate rows and a guide alone, test the switch before listening with monitoring silenced safely. Include the [loudness and peak checks](mix.md#match-playback-loudness) at normal output level. Silence only the monitoring path downstream of the measurement or measure equivalent local renders. Record the playback position, loop, levels and guide state. Confirm that the same passage lines up in both versions. Inspect [mute and solo](screen.md#read-solo-and-mute-of-all-tracks) on the individual tracks and their parents, including hidden rows. Check region mutes, linked controls, sends and returns that can bypass solo. Preserve solo behavior. Restore monitoring, solos and levels with playback stopped.
 - **Verify three states at the same position:** generated backing and guide with the reference silent, original full mix alone with the entire performance silent, then backing and guide again with the original track muted and no solos. When the guide starts muted, it must stay silent and return muted. Play the same passage in each state. Check the signal reaching the output before the monitoring mute, including effects. Let tails clear and check for leakage in both directions. The stems must stay silent throughout.
 - **If solo leaks or changes the wrong tracks:** stop, clear solos and mute the outgoing version before enabling the other. Check both directions at the same position with the actual controls. Use only a verified switch. If either version leaks, stays silent or fails to restore, keep the reference muted, fix the cause and retest. If unresolved, mark the draft incomplete.
 - **For:** every [listening comparison](../SKILL.md#prepare-a-listening-comparison): the user changes between the original, the present sound and the new sound while the song plays.
@@ -82,7 +82,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **For:** jumping directly to every [remaining candidate](../SKILL.md#identify-passages-to-revisit) in the provisional draft. Keep the review markers separate from existing markers. First record the current marker names, positions and lengths, playback position, loop state and ranges for playback and export.
 - **Find out:** how to create, name and revisit markers without moving existing material or changing those ranges. Identify the review group by draft. Reuse a matching group and fill only gaps. If any entries conflict or are obsolete, leave that group intact and use a new one for the current list. Place markers with playback stopped and check the actual positions for snapping or rounding.
-- **After saving:** match the saved review group to the current list in both directions. Check names, positions and every jump, then verify the original markers and ranges and restore the playback position. Use the DAW's saved version and, when safe and permitted, reopen it to check persistence. Report which checks ran. Explain how to find both groups.
+- **After saving:** use the same presentation save as the draft. With playback stopped, match the saved review group to the current list in both directions. Check names, positions and every jump, then verify the original markers and ranges and restore the playback position. Use the DAW's saved version and, when safe and permitted, reopen it to check persistence. Report which checks ran. Explain how to find both groups.
 - **Without it:** use another verified way to jump directly to each location. If navigation, preservation or saved state cannot be verified, keep the exact positions in the report and mark the draft incomplete. Never replace a user's marker to make room.
 
 ### Loop a range
@@ -100,8 +100,8 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Bounce one track
 
-- **For:** measuring your own sound, and keeping the sound of a part that passed.
-- **Find out:** **are fader, pan and effects in it? Is the level of the output in it?** Try each one alone: bounce, change only the fader of the track by −6 dB, bounce again, and compare the levels (`max_volume` of `volumedetect` in FFmpeg). Then the same with the pan, an effect, and the fader of the output. Does the file begin at bar 1, or where the notes begin (then it needs `@`)? Is the end of an echo cut off? Where does the file go, and what is it called when one of that name is there already? Does the sound take the place of the notes, so that you have to undo?
+- **For:** measuring your own sound, and keeping the sound of a part that passed. [Plan the capture](finish.md#use-the-accepted-sound-itself) before listening and reuse the approved file.
+- **Find out:** **are fader, pan and effects in it? Is the level of the output in it?** Reuse verified settings for the same route. For unknown controls only, test separately on a copy: bounce, change only the fader of the track by −6 dB, bounce again, and compare the levels (`max_volume` of `volumedetect` in FFmpeg). Then the same with the pan, an effect, and the fader of the output. Does the file begin at bar 1, or where the notes begin (then it needs `@`)? Is the end of an echo cut off? Where does the file go, and what is it called when one of that name is there already? Does the sound take the place of the notes, so that you have to undo?
 - **Without it:** put solo on the track and [export the whole song](#export-the-whole-song). Then level, effects and fade of the output are in it: leave out `--gain` and `--fade` when you add such parts.
 
 ### Export the parts
@@ -114,7 +114,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **For:** comparing the DAW with the calculated sum.
 - **Find out:** file type, bits, sample rate, start and end, normalize. Which of them come back to another value by themselves?
-- **Choose:** WAV, 24 bits, the rate of the project, normalize off, from bar 1 to a bar after the last sound has died away, the same for all files.
+- **Choose:** a lossless format at the required precision (for example 24-bit WAV), the rate of the project, normalize off, from the shared origin at project bar 1 to a bar after the last sound has died away, the same for all files.
 
 ### Export the notes
 
@@ -148,13 +148,13 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **For:** space. In many DAWs, a deleted track leaves its sound in the project.
 - **Find out:** where does the DAW list the sounds of the project, and does it show which are used?
-- **Order:** first the region, then the track, then the entry in that list, save, and only then the file. Before that, make one copy of the project and look whether another track plays the same file.
+- **Order:** verify one complete backup and check for shared files before the first removal. Remove approved regions and tracks once. Save and inspect unused entries before removing any. Confirm the saved project no longer needs the files. Delete from disk only with explicit permission and verified paths.
 
 ### Tidy the project
 
 - **For:** a project in which others, and you in a month, find their way.
 - **When:** follow [the cleanup decision](../SKILL.md#keep-the-work-folder-small). Keep unused tracks muted until the user agrees to the list of changes.
-- **How:** save and copy the project. Write the list of tracks to keep first: those in the export, the guides, the original for comparisons. Mute alone does not decide. Delete only the approved items, put the same kind of instrument together, then set colours, folders, icons and hidden rows. Afterwards compare separate test exports of the moved or renamed tracks with their accepted sound (`same_as_trial.py`). Search scripts, check lists and notes for old names.
+- **How:** save and verify one backup before removal. Reuse it for the same cleanup. Write the list of tracks to keep first: those in the export, the guides, the original for comparisons. Mute alone does not decide. Delete only the approved items, put the same kind of instrument together, then set colours, folders, icons and hidden rows. Check routing and playback state. For verified name-only changes reuse the matching audio. Compare new exports of tracks with changed or uncertain sound paths against the accepted sound (`same_as_trial.py`). Search scripts, check lists and notes for old names.
 
 ### Make a template
 
@@ -168,7 +168,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **For:** a [sound that fits](tone.md).
 - **Find out for each instrument:** how single waves are switched off; where the level of a held note (sustain), the end after the key is up (release), the speed of the start (attack), the filter with its own envelope, the effect of velocity, the range of the pitch bend, the start point of the waves, and detuning are.
-- **After loading a patch,** look at the channel for sends and a pan that you did not set, and at the name of the track. [Verify all affected notes in the actual output](export.md#check-every-midi-note-against-audio), including the extremes of the range.
+- **After loading a patch,** look at the channel for sends and a pan that you did not set, and at the name of the track. Before any export by name, map each role to its actual track, channel and exported name. Check for ambiguous or changed names. [Verify all affected notes in the actual output](export.md#check-every-midi-note-against-audio), including the extremes of the range.
 
 ### Save a setting
 
@@ -185,7 +185,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 ### Play short sounds from keys
 
 - **For:** drums and other single sounds ([steps](tone.md#short-sounds-in-a-sampler)).
-- **Find out:** can a sound play to its end although the note is short? How far does the instrument lower soft notes? Does it keep a volume that came from outside (controller 7)?
+- **Find out:** can a sound play to its end although the note is short? How far does the instrument lower soft notes? How can external volume changes be traced and their scope verified?
 - **Without it:** put the sounds on an audio track.
 
 ### Add an effect

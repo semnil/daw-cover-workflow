@@ -16,6 +16,15 @@ def options(words): return re.findall(r"(?<!\S)--[a-z][a-z0-9-]*", words)
 
 
 class Texts(unittest.TestCase):
+    def test_pickup_split_and_sampler_scope(self):
+        ops = (SKILL / "references/operations.md").read_text()
+        sounds = (SKILL / "references/instruments.md").read_text()
+        for term in ("shared origin", "pickup", "missing stems", "one presentation save", "normal output level"):
+            self.assertIn(term, ops)
+        self.assertNotIn("controller 7 with 127", sounds)
+        self.assertIn("last verified value", sounds)
+        self.assertNotIn("minus the empty time before the first strong beat", ops)
+
     def test_echo_corrections_check_the_combined_return(self):
         page = (SKILL / "references" / "instruments.md").read_text()
         section = page.partition("## Delay left and right\n")[2].split("\n## ", 1)[0]

@@ -15,6 +15,15 @@ def options(words): return re.findall(r"(?<!\S)--[a-z][a-z0-9-]*", words)
 
 
 class Texts(unittest.TestCase):
+    def test_shared_exports_and_cleanup(self):
+        ops = (SKILL / "references/operations.md").read_text()
+        for term in ("shared origin", "pickup", "missing stems", "one presentation save", "same full MIDI export"):
+            self.assertIn(term, ops)
+        self.assertNotIn("cut its start at the playhead", ops)
+        tidy = ops.split("## Tidy the project", 1)[1].split("\n## ", 1)[0]
+        self.assertLess(tidy.index("verify the copy"), tidy.index("step 3"))
+        self.assertIn("only the affected", tidy)
+
     def leads(self, there, anchor):
         self.assertTrue(there.exists(), there)
         if anchor: self.assertIn(anchor, anchors(there))

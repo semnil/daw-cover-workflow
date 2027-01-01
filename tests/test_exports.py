@@ -1,5 +1,5 @@
 """Scripts that join, convert, compare or guard finished files"""
-import os, platform, subprocess, sys, unittest
+import os, platform, re, subprocess, sys, unittest
 import made
 from made import BASS, CHORD, LEAD, SONG, again, louder, midi, noise, play, tone, write
 
@@ -69,6 +69,33 @@ class HandingOver(made.Case):
     def make(cls):
         d = cls.d; cls.parts = d / "parts"; cls.parts.mkdir(); write(cls.parts / "chord.wav", play(CHORD, .08), rate=48000); write(cls.parts / "bass.wav", play(BASS, .12), rate=48000)
         write(d / "guide.wav", play(LEAD, .1), rate=48000); write(d / "short-guide.wav", play(LEAD[:4], .1), 2, rate=48000)
+
+    def deliver(self, status, version, names, *more, **says):
+        guide = self.d / "short-guide.wav"
+        options = [part for name in names for part in ("--guide", f"{name}={guide}")]
+        self.expect(status, "finish_exports.py", version, "--backing", guide, *options, "--out", self.d, *more, **says)
+        return self.d / f"backing-guides-{version}.wav"
+
+    def test_delivery_layout_is_explicit(self):
+        self.assertFalse(self.deliver(0, "pair", "AB").exists())
+        self.assertTrue(self.deliver(0, "three", "ABC", "--together", -6, 0, 0, -6, -3, -3).exists())
+        for names, levels in [("A", [0, 0]), ("AB", [1, 2]), ("AB", [0, 0, 0, "nan"])]:
+            self.deliver(2, "bad", names, "--together", *levels, says="--together")
+        self.deliver(2, "collision", ["guides", "b"], "--together", 0, 0, 0, 0, says="same file")
+
+    def test_delivery_adds_only_absent_guides(self):
+        parts = {"band": [(0, 1, 50)], "A": [(1, .5, 60)], "B": [(1, .5, 64)]}
+        guides = midi(self.d / "guides.mid", {k: parts[k] for k in "AB"})
+        target = midi(self.d / "expected.mid", parts)
+        for count in range(3):
+            current = midi(self.d / "band.mid", {k+"-v1": parts[k] for k in list(parts)[:1+count]})
+            version = f"part{count}"
+            self.deliver(0, version, "AB", "--midi", current, "--notes", guides, says="3 tracks")
+            self.expect(0, "same_midi.py", self.d / f"song-{version}.mid", target)
+        for wrong in [{"A": [(1, .5, 63)]}, {"A": [], "A-v2": parts["A"]}, {"A": []}]:
+            current = midi(self.d / "band.mid", wrong)
+            self.deliver(2, "wrong", "AB", "--midi", current, "--notes", guides, says="A")
+            self.assertFalse((self.d / "a-wrong.wav").exists())
 
     def test_join_and_finish(self):
         self.expect(0, "join_parts.py", self.d / "backing.wav", self.parts / "chord.wav", f"{self.parts / 'bass.wav'}=-2", "--gain", -1, "--length", 32, "--fade", "29+3")
@@ -178,13 +205,69 @@ class Lists(made.Case):
     def test_run_checks_one_cannot_measure(self): self.checks(2, 'must a: sh -c "exit 2"', says="1 could not measure")
     def test_run_checks_a_line_without_a_command(self): self.checks(2, "must a:", says="line 1")
 
+    def review_id(self, listing, status=1, *options, **says):
+        text = self.expect(status, "run_checks.py", listing, *options, **says)
+        return re.findall(r"^review ([a-f0-9]{64})$", text, re.M)[0]
+
+    def test_known_records_only_the_reviewed_run_without_running_any_commands(self):
+        listing, source = self.d / "jobs.txt", self.d / "source"
+        listing.write_text('# reason\nknown a: sh -c "cat source; exit 1"\nb: sh -c "echo once >> calls"\n')
+        source.write_bytes(b"before\r\n")
+        token = self.review_id(listing)
+        source.write_text("after")
+        self.expect(2, "run_checks.py", listing, "--accept", "a")
+        self.expect(2, "run_checks.py", listing, "--review", token)
+        self.expect(0, "run_checks.py", listing, "--accept", "a", "--review", token, says="no checks run")
+        self.assertEqual((self.d / "calls").read_text(), "once\n")
+        self.expect(1, "run_checks.py", listing, says="NOT AS ACCEPTED")
+        source.write_bytes(b"before\r\n")
+        self.expect(0, "run_checks.py", listing, "--out", self.d / "next", says="known")
+
+    def test_known_refuses_stale_incomplete_or_tampered_reviews(self):
+        listing = self.d / "batch.txt"
+        spec = '# reason\nknown a: sh -c "echo test; exit 1"\n# reason\nknown b: sh -c "echo bad; exit 2"\n# reason\nknown c: echo good\n'
+        listing.write_text(spec)
+        out = self.d / "isolated"
+        def check(token, names="a"):
+            self.expect(2, "run_checks.py", listing, "--out", out, "--accept", names, "--review", token)
+            self.assertFalse((self.d / "checks-known/batch.txt.reviews/a.json").exists())
+        old = self.review_id(listing, 2, "--out", out)
+        token = self.review_id(listing, 2, "--out", out)
+        check(old)
+        check(token, "a,b")
+        check(token, "a,c")
+        listing.write_text(spec + "# changed\n")
+        check(token)
+        listing.write_text(spec)
+        for path in [out / "a.txt", out / "review.json"]:
+            original = path.read_bytes()
+            path.write_bytes(original + b" ")
+            check(token)
+            path.unlink()
+            check(token)
+            path.write_bytes(original)
+        self.expect(0, "run_checks.py", listing, "--out", out, "--accept", "a", "--review", token)
+
+    def test_known_groups_reviewed_findings_and_protects_other_files(self):
+        listing = self.d / "together.txt"
+        listing.write_text('# reason A\nknown a: sh -c "echo A; exit 1"\n# reason B\nknown b: sh -c "echo B; exit 1"\n')
+        folder = self.d / "batch-out"
+        folder.mkdir()
+        unrelated = folder / "review.json"
+        unrelated.write_text("{}")
+        self.expect(2, "run_checks.py", listing, "--out", folder, says="separate output folder")
+        self.assertEqual(unrelated.read_text(), "{}")
+        token = self.review_id(listing)
+        self.expect(0, "run_checks.py", listing, "--accept", "a,b", "--review", token)
+        self.expect(0, "run_checks.py", listing, says="2 checks, 0 found something")
+
     def test_known_compares_each_finding_exactly(self):
         report = self.d / "finding"
         listing = self.d / "checks.txt"
         listing.write_text('# v1, reviewed difference\nknown hint level: sh -c "cat finding; exit 1"\n')
         original = "bar 4: -3.0 dB, 0.50 s, 120 ms, 440 Hz, +2, 1.2"
         report.write_text(original)
-        self.expect(0, "run_checks.py", listing, "--accept", "level", says="known")
+        self.expect(0, "run_checks.py", listing, "--accept", "level", "--review", self.review_id(listing), says="recorded")
         for before, after in [("-3.0", "-2.9"), ("0.50", "0.51"), ("120", "121"), ("440", "441"),
                               ("+2", "+3"), ("1.2", "1.3"), ("bar 4", "bar 5"), (" ms", " s")]:
             with self.subTest(change=after):
@@ -199,13 +282,14 @@ class Lists(made.Case):
         listing.write_text(line)
         old = self.d / "checks-known"; old.mkdir(exist_ok=True)
         (old / "level.txt").write_text("loud\n")
-        self.expect(1, "run_checks.py", listing, says="not accepted yet")
-        self.expect(0, "run_checks.py", listing, "--accept", "level")
+        token = self.review_id(listing, says="not accepted yet")
+        self.expect(0, "run_checks.py", listing, "--accept", "level", "--review", token)
         for change in [line.replace("v1", "v2"), line.replace("hint", "must"), line.replace("echo", ":; echo")]:
             listing.write_text(change)
             self.expect(1, "run_checks.py", listing, says="NOT AS ACCEPTED")
         listing.write_text(line.replace("exit 1", "exit 2"))
-        self.expect(2, "run_checks.py", listing, "--accept", "level", says="could not measure")
+        self.expect(2, "run_checks.py", listing, says="could not measure")
+        self.expect(2, "run_checks.py", listing, "--accept", "level", "--review", token)
         listing.write_text(line.replace("exit 1", "exit 0"))
         self.expect(0, "run_checks.py", listing, says="no longer needs known")
         listing.write_text(line)
@@ -216,18 +300,17 @@ class Lists(made.Case):
         first, second = self.d / "practice.txt", self.d / "recording.txt"
         for listing in first, second:
             listing.write_text('# v1, reviewed level\nknown level: sh -c "echo loud; exit 1"\n')
-            self.expect(1, "run_checks.py", listing)
-            self.expect(0, "run_checks.py", listing, "--accept", "level")
+            self.expect(0, "run_checks.py", listing, "--accept", "level", "--review", self.review_id(listing))
         self.expect(0, "run_checks.py", first)
         self.expect(0, "run_checks.py", second)
 
     def test_known_requires_a_note_and_a_finding(self):
         listing = self.d / "review.txt"
         listing.write_text('known empty: sh -c "exit 1"\n')
-        self.expect(2, "run_checks.py", listing, "--accept", "empty", says="reason")
+        self.expect(2, "run_checks.py", listing, "--accept", "empty", "--review", "none", says="reason")
         listing.write_text('# v2, no output\nknown empty: sh -c "exit 1"\n')
-        self.expect(1, "run_checks.py", listing, "--accept", "empty")
-        self.expect(1, "run_checks.py", listing)
+        self.expect(1, "run_checks.py", listing, never="review ")
+        self.expect(2, "run_checks.py", listing, "--accept", "empty", "--review", "none")
 
     def test_wait_exports(self):
         waiting = subprocess.Popen([sys.executable, "-B", str(made.SCRIPTS / "wait_exports.py"), str(self.d), "done", "--minutes", ".5"], stdout=subprocess.PIPE, text=True)

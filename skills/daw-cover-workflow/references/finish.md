@@ -19,15 +19,15 @@ A guide alone has the same length, start and form as the backing, and the same l
 
 ## Use the accepted sound itself
 
-**Keep the exact sound the user accepts.** A new render can differ even with the same notes and settings. Choose the path below before listening. Retain the settings and audio for the approved version. For a real change keep the old version, prepare a new candidate and recheck the affected decisions.
+**Keep the exact sound the user accepts.** A new render can differ even with the same notes and settings. Choose the path below before listening. Retain the settings and audio for the approved version. For a real change keep the old version, prepare a new candidate and recheck the affected decisions. Confirm the shared origin, full tail, sample rate, precision, faders, pan, effects and output processing before the trial. Reuse an existing verified capture of the same version.
 
 - **Processing on the combined output, shared effects or moving levels that separate files cannot capture:** render the whole through that processing before approval. Have the user hear that file and deliver the approved render. Check any separately rendered guide mixes in their own right. Do not claim that adding the separate tracks reproduces the mix. This path is not verified on screen.
-- **Independent parts that add up to the mix:** use the steps below. Check that the sum reflects the signal path heard at approval. If it does not, use the whole render instead.
+- **Independent parts that add up to the mix:** use the steps below. Check that the sum reflects the signal path heard at approval. If it does not, use the whole render instead. `join_parts.py` needs 16-bit or 24-bit little-endian PCM or FLAC. Check any conversion on a copy before approval and retain the source. If floating-point precision is required, keep a suitable whole render and avoid a lower-precision sum.
 
 For both `join_parts.py` and `finish_exports.py`, use stereo files at the [agreed rate](start.md#choose-the-project-sample-rate). The examples use the default of 48 kHz. For another rate, replace `48000` in each command with the agreed rate in Hz, for example `--rate 44100`. This checks the input files without converting them.
 
-1. Before the user hears the whole song, settle the form of the finished file: type, start (bar 1), end (after the last sound has died away), [level](mix.md#level-of-the-whole). A [fade at the end](daw.md#fade-the-whole-song) is in the DAW by then.
-2. When a part passes in the DAW, [bounce it](daw.md#bounce-one-track) once and keep it. The checks run on this sound.
+1. Before the user hears the whole song, settle the form of the finished file: type, start (shared origin at project bar 1, including pickups), end (after the last sound has died away), [level](mix.md#level-of-the-whole). A [fade at the end](daw.md#fade-the-whole-song) is in the DAW by then.
+2. Keep the verified audio the user heard. If only live playback exists, [capture it](daw.md#bounce-one-track) once at the same settings and verify the file before relying on it. A changed render needs its own comparison.
 3. For the final listening candidate, add the kept sounds and lower the sum by the dB of the output. This holds for bounced tracks that hold their fader and pan and not the level of the output; [find out](daw.md#bounce-one-track) what yours hold. When they lack fader or pan, keep the sound from an [export that holds them](daw.md#export-the-parts) instead. When they passed the output, leave out `--gain` and `--fade`. It works while the output has no effect. The parts can stay FLAC. The folder `out` has to exist.
 
    ```bash
@@ -49,7 +49,7 @@ For both `join_parts.py` and `finish_exports.py`, use stereo files at the [agree
 
 Use addition only when the new part does not change processing elsewhere. Otherwise use the [whole render](#use-the-accepted-sound-itself) path and check the affected mix.
 
-1. For listening, put the last backing and the new part on two rows of the DAW and set solo on **both**, otherwise the backing plays twice. Tell the user to leave the solo of the backing on and to switch only that of the new part, with the [click that leaves the other solos on](daw.md#switch-between-rows). Keep the fader of the backing at 0.0 and set the level with the new part alone. When it passes, make one trial with this level for step 4, and keep the new part alone.
+1. For listening, put the last backing and the new part on two rows of the DAW and set solo on **both**, otherwise the backing plays twice. Tell the user to leave the solo of the backing on and to switch only that of the new part, with the [click that leaves the other solos on](daw.md#switch-between-rows). Keep the fader of the backing at 0.0 and set the level with the new part alone. Keep the isolated part and the approved trial at this level for step 4. Capture once if only live playback exists.
 2. Make a version with a new number. Leave the old one as it is. Use the [agreed rate](#use-the-accepted-sound-itself) of the backing in place of `48000`.
 
    ```bash
@@ -69,7 +69,7 @@ Use addition only when the new part does not change processing elsewhere. Otherw
 
 ## Two guides at once
 
-When exactly two guides are mixed together, `finish_exports.py` pans them apart. This can help when equal pitches cancel in the middle. Check both sides and ask the user whether this layout suits the singers before delivery. Use separate practice files if needed. Do not assume the same layout for other combinations.
+Make a combined practice mix only when requested. Choose the layout with the singers. For two or more guides, give `finish_exports.py` one left/right pair of gains in dB per `--guide`, in the same order. Exclude `--alone` from the pairs. For example, `--together 2.5 -7.5 -7.5 2.5` leans two guides apart. Without `--together` there is no combined file. Check each guide on both sides, in mono and in the mix. Keep individual practice files available.
 
 ```bash
 python3 scripts/lost_notes.py backing-guides.wav guide-a.wav --midi song.mid --track GUIDE-A --bpm 120
@@ -100,7 +100,7 @@ With `--side`, single places can differ, because synths change their width with 
 
 ## Export the MIDI
 
-[Export all notes](daw.md#export-the-notes). A DAW can leave muted tracks out without a word: add the guides afterwards when they were muted. Compare with the files that went into the DAW:
+[Export all notes](daw.md#export-the-notes) or reuse the current verified export. Compare the track inventory, notes and pitch bends with the approved sources first. Muting alone does not tell you what was exported. Resolve duplicates, old versions, extra tracks and mismatched notes before delivery. Preserve correct tracks and add only missing guides. With `--midi` and `--notes`, give `finish_exports.py` the export and all approved guides. Omit trailing `-vNUMBER` from the requested names. It checks guide notes and bends at the export's tick resolution. Check the assembled file against all sources, including untouched parts:
 
 ```bash
 python3 scripts/same_midi.py song.mid guide.mid bass.mid drums.mid chords.mid --without HARMONY

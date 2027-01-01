@@ -56,7 +56,7 @@ Matching counts can hide different starts, pitches or lengths. Compare repeated 
 
 ## Compare repeated sections of the guide
 
-1. **Align the section heads.** Identify corresponding phrases from the full original. Use each section's start on the project grid and the tempo map, not its first guide note. Record absolute project times and compare starts relative to each section. Count the pickup (notes starting just before the section) separately from the body. Count a note held across the boundary once, at its start. Check any earlier held sound as context. If there is no comparable repeat, check each line against its own voice.
+1. **Align the section heads.** Identify corresponding phrases from the full original. Use each section's start on the project grid and the tempo map, not its first guide note. Record absolute project times and compare starts relative to each section. Keep the shared origin early enough to include the first pickup. Count the pickup (notes starting just before the section) separately from the body. Count a note held across the boundary once, at its start. Check any earlier held sound as context. If there is no comparable repeat, check each line against its own voice.
 2. **Pair starts one to one by relative time, without using pitch.** Compare one vocal line at a time. Choose a timing tolerance from reliable attacks and nearby note spacing. Repeat with a narrower tolerance. Prefer the most ordered pairs within tolerance, then the smallest total time difference. Flag ties and pairings that change. Report the two locations, onset difference, pitch difference, duration difference and notes found on only one side. Look for a shared offset across several attacks before moving individual notes.
 
    ```bash

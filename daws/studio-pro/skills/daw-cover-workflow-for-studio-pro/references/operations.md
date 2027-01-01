@@ -42,19 +42,19 @@ A session is a folder. It holds the `.song` file, `Media` (imported sound), `Sam
 
 ## Shift the start
 
-- **By cutting:** go to the time of the first strong beat with the item of `Transport` that asks for a time, select one event, and cut its start at the playhead. With more than one selected the item is grey, so do it for the original and for each stem. Then set the playhead to bar 1, select only the trimmed events, and move them to the playhead (command and L). Check the new start and end. Moving and trimming have separate undo steps.
+- **By positioning:** locate the shared origin and the downbeat separately in `Transport`. Preserve the earliest pickup. Only for confirmed empty lead-in, select one event at a time and trim silence at the origin. With several events the trim item is grey. Set the playhead to project bar 1, select only events starting at the same origin and move them to the playhead (command and L). Preserve offsets for later events. If the origin precedes the file, place it later by the difference (not verified). Check the pickup, beat and end. Moving and trimming have separate undo steps.
 - **By `Delay`:** the inspector of a track has `Delay` in milliseconds, and a negative number plays it earlier (not verified, and so is whether an export holds it).
 
-After cutting, bar 1 is at 0 in the session. The file on the disk still has its empty time: keep its number for `@` and `--bar1`.
+Record the offset for each file on disk separately for `@` and `--bar1`. An event trim does not change the file.
 
 ## Split a song
 
 Check the [agreed rate and working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate) before splitting.
 
-1. Select the event for the verified working file and choose `Separate Stems`. It needs an extension that is installed separately. Take vocals, drums, bass, guitar, piano and other. The computing is done on this computer.
-2. The stems arrive in a folder track under the original, and the event of the original is muted. Check that all six files cover the source. Their sum is not exactly the original, so keep the original. For the draft, [check the track and event mutes separately](#switch-between-rows).
+1. Select the event for the verified working file and choose `Separate Stems`. It needs an extension that is installed separately. The available types include vocals, drums, bass, guitar, piano and other. Request only missing stems where selectable (selection combinations not verified). If the set is fixed, split once and reuse the outputs. The computing is done on this computer.
+2. The stems arrive in a folder track under the original, and the event of the original is muted. Check that the resulting files cover the needed parts and time range. Their sum is not exactly the original, so keep the original. For the draft, [check the track and event mutes separately](#switch-between-rows).
 3. **Do not use the items named after Moises.** They send the sound to a server. The licence agreement says so in section 9.3 ([sources](https://github.com/semnil/daw-cover-workflow/blob/main/daws/studio-pro/docs/en/sources.md#s001)).
-4. Single drums out of the drum stem: no such function was found. Separate them with another app on this computer.
+4. Single drums out of the drum stem: no such function was found. Use another local tool only for required detail still missing.
 5. Words at the end of a line, sung softly, can be missing in the stem of the voice. [Measure the gaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/melody.md#measure-gaps-in-the-separated-voice) before you trust it.
 
 For production, follow the [playable draft steps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft) and continue with [Turn sound into notes](#turn-sound-into-notes) for the requested stems.
@@ -74,8 +74,8 @@ For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/
 Follow the [whole guide check](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/melody.md#check-the-guide-across-the-whole-song), including sections without repeats. The full procedure is not verified on screen.
 
 1. Before replacing a guide event, [preserve the session](#save-and-go-back), cursor and current full MIDI export. Verify the target track and song origin. After [import](#a-midi-file), check the event origin, instrument, mute, record enable and monitoring. Check that the old event cannot double the new one.
-2. [Export the full session as MIDI](#export-the-notes) with `Convert To`. Compare all untouched tracks with the previous export, including hidden and muted tracks. Check changed notes against the intended edits and verify that other guide notes stayed in place.
-3. In [`Export Stems`](#export-the-parts) select the isolated guide in `Channels`. Verify every guide note in the current render, including added low notes. Check the [stereo performance](#export-the-whole-song) through `Main Out` with references muted. Verify the [listening setup](#switch-between-rows), restore the cursor and [check the saved session](#save-and-go-back).
+2. [Export the full session as MIDI](#export-the-notes) with `Convert To` once per changed set of MIDI tracks. Use the same full MIDI export for all edits in this state. Compare all untouched tracks with the previous export, including hidden and muted tracks. Check changed notes against the intended edits and verify that other guide notes stayed in place.
+3. In [`Export Stems`](#export-the-parts) include the isolated guide and other required `Channels` in the same batch. Verify every guide note in the current render, including added low notes. Check the [stereo performance](#export-the-whole-song) through `Main Out` with references muted. Use the shared [listening setup](#switch-between-rows) and [saved session check](#save-and-go-back) for this revision, then restore the cursor.
 
 ## Put notes or sound in
 
@@ -88,9 +88,9 @@ Follow the [whole guide check](https://github.com/semnil/daw-cover-workflow/blob
 1. Open the tab for files in the browser and find the file.
 2. Drag it to the empty space below the last track, to the line of bar 1. Let go when the small display shows `1.01.01.00`. Each track of the file becomes a track with its name.
 3. Dropped on a track that is there already, the notes go into that track.
-4. The new tracks have no instrument. Choose one that is in the session below the name of the track, or [add a new one](instruments.md#change-an-instrument).
+4. The new tracks have no instrument. Choose one that is in the session below the name of the track, or [add a new one](instruments.md#change-an-instrument). Immediately [map each role to its track and channel](#copy-a-track) before exporting by name. Check the reference vocal and guide have distinct names.
 5. **Tracks made in this way do not follow the transposition of the song.** See [Transpose the notes](#transpose-the-notes).
-6. Read the bar in which the parts begin, and the tempo of the session (whether a MIDI file changes it is not verified). Then [export the notes](#export-the-notes) and compare them with your file. `general` is the [folder of the general skill](../SKILL.md#scripts):
+6. Read the bar in which the parts begin, and the tempo of the session (whether a MIDI file changes it is not verified). After the import batch, [export the notes](#export-the-notes) once. Compare changed notes with their sources and untouched tracks with the previous export. Reuse this export for the guide, chord and mixed-part checks. `general` is the [folder of the general skill](../SKILL.md#scripts):
 
    ```bash
    general="FOLDER OF THE GENERAL SKILL"
@@ -128,9 +128,9 @@ Follow the [whole guide check](https://github.com/semnil/daw-cover-workflow/blob
 
 Use the [common test for extending a rewrite](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md#test-a-rewrite-before-extending-it). The full procedure is not verified on screen.
 
-1. [Save a backup](#save-and-go-back) and keep a verified [MIDI export of all tracks](#export-the-notes) before editing. Trace each channel to its actual instrument instance and program. Check how the instrument's release setting shapes the end of each note. Check its reverb mix and any shared returns. Test separate note lengths in one program against a delay from the first attack alone. Keep only one trial active at a time.
-2. For each trial, export the affected [`Channels`](#export-the-parts) individually and the [`Main Out` mix](#export-the-whole-song) separately with `Adjust Loudness` off. Use a fresh prefix. Mute old versions and references and clear solos before exporting. Align every track and export to the same song origin, preserving offsets and leading rests. Verify the range, frame counts and complete tails. Re-export a cut or missing part. On comparison copies only, pad shorter complete files at the end with silence through the longest file including the reference. Apply the common criteria to the attacks and gaps in both passages before extending the edit.
-3. [Import each replacement](#a-midi-file) once at the same origin. Check for duplicate events and old parts still playing. [Export all MIDI again](#export-the-notes). Compare the edited notes with the intended replacements, the opening with the checked trial and unchanged tracks and passages with the earlier export. Repeat the channel and mix checks through the end. Test the [original solo switch](#switch-between-rows) and restore playback, record enable and monitoring. [Save and check the session](#save-and-go-back).
+1. [Save a backup](#save-and-go-back) and keep a verified [MIDI export of all tracks](#export-the-notes) before editing. Trace each channel to its actual instrument instance and program. Check how the instrument's release setting shapes the end of each note. Check its reverb mix and any shared returns. Only for a suspected repeat, test separate note lengths in one program against a delay from the first attack alone. Keep only one trial active at a time.
+2. For each trial, export the affected [`Channels`](#export-the-parts) individually and the [`Main Out` mix](#export-the-whole-song) separately with `Adjust Loudness` off. Use a fresh prefix. Mute old versions and references and clear solos before exporting. Align every track and export to the same song origin, preserving offsets and leading rests. Verify the range, frame counts and complete tails. Re-export a cut or missing part. On comparison copies only, pad shorter complete files at the end with silence through the longest file including the reference. Apply the common criteria to the attacks and gaps in both passages before extending the edit. Preserve correct passages and keep the edit local without an independent test.
+3. [Import each replacement](#a-midi-file) once at the same origin. Check for duplicate events and old parts still playing. Use the [full MIDI export](#export-the-notes) from this import batch. Compare the edited notes with the intended replacements, the opening trial passage with the checked trial and unchanged tracks and passages with the earlier export. Check the channels and mix through the end, reusing verified files for this revision and range. Test the [original solo switch](#switch-between-rows) and restore playback, record enable and monitoring. Use the shared [save and verification](#save-and-go-back) for this revision.
 
 ### Split a mixed part
 
@@ -140,13 +140,13 @@ Before duplicating anything, [export the MIDI](#export-the-notes) across all rel
 
 1. Use `Duplicate (Complete)` for a suitable instrument track. Verify an independent instrument and output channel for each part before changing either sound. Check track and channel names, record enable and monitoring. Before importing replacements, clear copied events only on the new track if permitted. Otherwise start with an empty track and [assign a separate instrument](instruments.md#change-an-instrument). Keep the original version intact.
 2. Put both parts at the same [song origin](#put-notes-or-sound-in). Inspect overlapping events and verify no previous event still plays underneath. Check each transferred note sounds once on its intended instrument. Check both tracks together before adjusting the sound.
-3. [Export the notes](#export-the-notes) for each revision. Check the track, count, pitch, start, end and velocity against the intended transfers and omissions. Use `same_midi.py` with the revised source MIDI where available. Account for muted tracks in the export and inspect edits finer than the script's tolerance separately.
-4. Use a fresh prefix for each revision. Mute references and old versions. In [`Export Stems`](#export-the-parts), select both new `Channels` explicitly. Check the files against the intended outputs. Exclude `Main Out` from the sum of parts. With both parts in the full performance and solos cleared, [export the actual stereo mix](#export-the-whole-song) from `Main Out` separately with `Adjust Loudness` off. Use the same range including the tails.
-5. [Compare the revisions](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md#compare-revisions-at-the-same-positions) using the separate channels, the pair and the actual mix. Check the [listening level and switch](#switch-between-rows), remeasure at the saved settings and [verify the saved session](#save-and-go-back).
+3. Use the [full MIDI export](#export-the-notes) for this revision. Repeat it only for changed MIDI or track mapping. Check the track, count, pitch, start, end and velocity against the intended transfers and omissions. Use `same_midi.py` with the revised source MIDI where available. Account for muted tracks in the export and inspect edits finer than the script's tolerance separately.
+4. Reuse matching channel and mix renders. For missing or changed outputs, use a fresh prefix per revision. Mute references and old versions. In [`Export Stems`](#export-the-parts), select both new `Channels` explicitly. Check the files against the intended outputs. Exclude `Main Out` from the sum of parts. With both parts in the full performance and solos cleared, [export the actual stereo mix](#export-the-whole-song) from `Main Out` separately with `Adjust Loudness` off. Use the same range including the tails.
+5. [Compare the revisions](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md#compare-revisions-at-the-same-positions) using the separate channels, the pair and the actual mix. Share the final checks for this revision. Check the [listening level and switch](#switch-between-rows), remeasure at the saved settings and [verify the saved session](#save-and-go-back).
 
 ## Group tracks
 
-For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening), [rename the guide and check its channel](#copy-a-track). Keep the original full mix visible on its own track outside the folder from `Separate Stems` and any performance folder. Use `Pack Folder` for the stems if needed, leaving the routing unchanged. Check the folder and child mutes before you [hide the stems](#hide-rows) or close their folder.
+For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening), [check the guide name and its channel](#copy-a-track) against the mapping made on assignment. Keep the original full mix visible on its own track outside the folder from `Separate Stems` and any performance folder. Use `Pack Folder` for the stems if needed, leaving the routing unchanged. Check the folder and child mutes before you [hide the stems](#hide-rows) or close their folder.
 
 - Select the tracks and choose `Pack Folder`. The folder has no output of its own at first, so the sound does not change its way. Leave it like that: only choosing a bus on the folder changes it.
 - `S` and `M` of the folder act on all tracks inside.
@@ -176,7 +176,7 @@ For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/da
 - **How to see it.** The row that plays has a filled `S`. While a solo is on, `M` of all other rows is red. It goes off with the solo, so do not press it.
 - A muted row plays as soon as it gets `S`, and is muted again afterwards.
 - `S` of a [folder](#group-tracks) plays all rows in it.
-- **Try it without sound:** pull the fader of `Main Out` to the bottom and write its number down first. **Do not mute `Main Out`: that takes every solo off.**
+- **Test candidate rows and the guide alone** with monitoring silenced downstream as [above](#switch-between-rows). **Do not mute `Main Out`: that takes every solo off.** If necessary record and lower the fader for switching only. Stop and restore it before measuring normal output. Check the intended channels and restore monitoring and solos.
 - `Dim Solo` in the options of the console only lowers the other rows. See that it is off.
 - Sounds that come through an effect channel go on playing during solo (stated in the manual; not verified).
 
@@ -191,7 +191,7 @@ Use a separate `Marker Track` for the [remaining candidates](https://github.com/
 1. Stop playback. Record the existing markers and their timebases, including the session Start and End positions. Note the playhead, loop state and range, and export range. Keep the review track visible outside the stem folder.
 2. Select the matching review track or use `Track` → `Add Marker Track` if a new one is needed. Check the track and its timebase before adding anything. Use the musical note for bars and beats or the clock for absolute time on a new track. Leave existing timebases alone.
 3. Open the Inspector with F4. Check that its list belongs to the review track. Move the cursor to each unmarked position and use the plus button in the Inspector to enter the label. If the position is occupied, the button may add nothing. Reuse a matching entry or use a separate review track for the updated list. Never shift the position to force insertion. Leave stopping at markers off for new entries.
-4. [Save](#save-and-go-back). After saving, check the review list and click to the left of the name of each marker to verify the cursor position. Recheck the original markers, Start and End, loop and export settings. Restore the cursor and tell the user which track to select and where to click.
+4. [Save](#save-and-go-back) the draft with markers, visibility, switch and levels together in one presentation save. After saving, check the review list and click to the left of the name of each marker to verify the cursor position. Recheck the original markers, Start and End, loop and export settings. Restore the cursor and tell the user which track to select and where to click.
 
 ## Loop a range
 
@@ -219,7 +219,7 @@ Select the part and choose `Bounce Selection` (command and B). What is in the so
 | Ends | where the part ends: **the end of an echo is cut off** | at the end of a bar |
 
 - The file is in `Bounces` and has 32 bits (float). A bounced part has the name of the track. A bounced event has the name of the event, even when the track is called something else, and gets `(2)` when that name is there already.
-- To keep the end of an echo, make the part longer before you bounce, or [export the track](#export-the-parts) with `Auto Tail`.
+- To keep the end of an echo, make the part longer before you bounce, or [export the track](#export-the-parts) with `Auto Tail`. Before the trial, check the captured effects, gain, pan, format and entire tail. For a compatible sum use verified 24-bit `Channels` exports if sufficient. If float precision or shared processing matters, retain an appropriate whole render. Keep the accepted file.
 - `Bounce to New Track` puts the effects into a bounced event as well. See whether the first event is muted before you play both tracks.
 - When the bounce made a new track, mute it with `M` to go back. If the original part was muted by the bounce, unmute it (shift and M). Check that only the intended part plays. Follow the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small) before removing the track or [its file](#remove-unused-sound).
 
@@ -235,7 +235,7 @@ Select the part and choose `Bounce Selection` (command and B). What is in the so
 | Fade on `Main Out` | in it | not in it (inference) |
 
 - **For the checks and the calculated sum, take `Channels`.** With no output effects, give the steady level of `Main Out` to `join_parts.py` with `--gain`. Check the [fade](#fade-the-whole-song) separately. With `Tracks`, leave out both `--gain` and `--fade`.
-- [Give the names of the tracks to their channels](#copy-a-track) first, or the files are called after the instruments.
+- Verify the [track and channel names](#copy-a-track) set at assignment before selecting rows.
 - All files of one export begin at the same moment, which is bar 1 when the first event is there. Check the level against the chosen list and the [length against the range](#export-the-whole-song).
 - The button for the active ones leaves out muted tracks. A track of which only the part is muted stays ticked, and gives silence.
 
@@ -335,11 +335,11 @@ For one track, there is `Transpose` in the inspector (not verified).
 
 A deleted track leaves its sound in the `Pool` and on the disk.
 
-1. Decide what may go ([rule](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small)). Make a [full copy](#save-and-go-back): older versions in `History` use the same files (inference).
+1. Decide what may go ([rule](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small)). Make a [full copy](#save-and-go-back): older versions in `History` use the same files (inference). Verify the copy and its location before removal.
 2. Delete the event, then the track, and save.
 3. Choose `Remove Unused Files` in `Session` or in the menu of the `Pool`. Its window lists only the files that nothing uses, with their folders, and can cut off the names at the right.
-4. **The files stay on the disk unless you tick the box that deletes them for good.** It is off at first. Treat the deletion as final. Leave the box off when you cannot read every name, or when a file lies outside the folder of the session.
-5. See that the file is gone from the folder, and that the session opens without a message about missing files.
+4. **The files stay on the disk unless you tick the box that deletes them for good.** It is off at first. Treat the deletion as final. Leave the box off when you cannot read every name, or when a file lies outside the folder of the session. Delete from disk only with separate explicit permission for the verified unused files. Stop if any name, path or use is uncertain.
+5. Verify the intended result on disk, including all files meant to stay. Check that the session opens without missing files.
 
 **A delete with a file selected in the browser means the file, not the notes.** A window asks whether to delete it from the disk. Answer no, press the part on the track, and try again.
 
@@ -347,12 +347,12 @@ A deleted track leaves its sound in the `Pool` and on the disk.
 
 When to offer it is in [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#tidy-the-project). The single steps were tried, but not one after the other on a whole song.
 
-1. Save, make a [full copy](#save-and-go-back), and take screenshots of the console with all channels that stay.
-2. Write the list of tracks to keep. Delete only the approved tracks and [remove their unused sound](#remove-unused-sound).
+1. Save, make a [full copy](#save-and-go-back), verify the copy and its location, and take screenshots of the console with all channels that stay.
+2. List the tracks to keep. Check the exact targets. Remove only the approved events and tracks once and save. Continue at step 3 of [Remove unused sound](#remove-unused-sound). Keep files on disk unless their deletion is separately approved.
 3. Put the same kind of instrument together and [pack it into a folder](#group-tracks).
-4. Give each track its name, colour and icon, then [give the names to the channels](#copy-a-track). Icons have to be switched on in the options of the arrange window first (colours and icons are not verified).
+4. Keep the verified [track and channel names](#copy-a-track). Apply requested colours and icons. Icons have to be switched on in the options of the arrange window first (colours and icons are not verified).
 5. Mute the tracks to hide, then [hide them](#hide-rows).
-6. Save, compare with the screenshots, export the parts, and compare them with their accepted sound (`same_as_trial.py` of the general skill).
+6. Save the arrangement, compare it with the screenshots and check routing and state. Re-export only the affected audio and compare with the accepted sound (`same_as_trial.py` of the general skill).
 
 ## Make a template
 

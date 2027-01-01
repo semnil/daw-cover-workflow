@@ -50,7 +50,7 @@ An echo can answer on the left at one time and on the right at the next. Measure
    python3 scripts/echo_sides.py song.mid stem.wav@0.05 mix.wav --track chord --with chord-low,seq,pad --bpm 120
    ```
 
-5. Let the user compare with and without. When it passes, [bounce](daw.md#bounce-one-track) the part once and keep it. An echo that you calculated outside the DAW is kept alone as a trial, and compared with `same_as_trial.py` after you rebuilt it ([how](../SKILL.md#the-request-and-the-answer)).
+5. Let the user compare with and without. Plan the [capture](finish.md#use-the-accepted-sound-itself) before the trial and keep the accepted file. Capture once if only live playback exists. An echo that you calculated outside the DAW is kept alone as a trial, and compared with `same_as_trial.py` after you rebuilt it ([how](../SKILL.md#the-request-and-the-answer)).
 
 - A knob that mixes source and echo makes the source softer: at m percent by `20 × log10(1 − m ÷ 100)` dB (−3.7 dB at 35), if it lowers the one as it raises the other. Calculate it beforehand and give it back behind the delay, which saves one bounce.
 - If the sound already spans two tracks, check their combined return against the original. Avoid doubling a shared delay.

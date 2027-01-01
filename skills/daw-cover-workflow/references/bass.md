@@ -24,4 +24,4 @@ Use the single-note [converter](daw.md#turn-sound-into-notes) only for a single 
 5. Check note length from the first export. Listen in context for the difference between a held and a clipped note. A time threshold alone cannot decide the feel.
 6. Make the sound with [Match the sound](tone.md).
 
-Before you hand over, make rows in the DAW with kick and bass only, to switch with the original ([how](../SKILL.md#prepare-a-listening-comparison)). When the kick cannot be taken out of the original alone, cut the treble of both drums in the same way, and say that the dull sound is on purpose.
+Only for a requested, unresolved comparison with both instruments present, reuse or prepare rows with kick and bass only, to switch with the original ([how](../SKILL.md#prepare-a-listening-comparison)). When the kick cannot be taken out of the original alone, cut the treble of both drums in the same way, and say that the dull sound is on purpose.

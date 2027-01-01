@@ -52,11 +52,11 @@ The order of the work and the measuring are in [Short sounds in a sampler](https
 
 1. Drag `Impact` onto a track, open it, and drag the sound file from the browser onto a pad. The pad at the lower left is note 36, called C 1.
 2. **A sound that you drag in plays to its end, however short the note is.** `Trigger` in the settings of the pad decides that: `One Shot` for the end of the sound, `Normal` for the end of the note.
-3. **Soft notes are lowered by `20 × log10(velocity ÷ 127)` dB,** and 127 plays the file at its own level: 100 is −2.1 dB, 64 is −6.0 dB. When your own curve is another one, change the velocities in the MIDI.
+3. **Soft notes are lowered by `20 × log10(velocity ÷ 127)` dB,** and 127 plays the file at its own level: 100 is −2.1 dB, 64 is −6.0 dB. Check the response of the actual instrument and protect deliberate velocity changes. Test any adjustment on a copy first.
 4. The file is copied into the folder `Samples` of the session when you save, if the [preferences](operations.md#a-sound) say so.
 
 - **The kit of `Extract Drum` has keys without a sound.** Notes on them are silent and no message appears. After you change notes to another key, export the part and see that it sounds (`check_export.py` of the general skill).
-- Whether an instrument keeps a volume that came from outside (controller 7) is not verified.
+- Whether an instrument keeps a volume that came from outside (controller 7) is not verified. Verify routing, automation and input before attributing a change to it. If the target, cause or previous level is uncertain, send no reset.
 
 ## Add an effect
 

@@ -4,8 +4,8 @@ Read this before you write drum notes. Commands start in the folder of the skill
 
 Use these checks for the drums present. Confirm which kit pieces can be distinguished. Steps based on a grid and repeats apply only to matching patterns. Check fills, variations and unique passages individually in the unsplit sound.
 
-1. If available, [split](daw.md#split-a-song) and [convert](daw.md#turn-sound-into-notes) individual kit pieces. Otherwise check against the combined sound and mark hits you cannot isolate.
-2. Compare the notes with the drum stem before any further split, if available. For each sixteenth, the script names extra and missing hits. It learns the bands of each drum from the sound, and counts a hit only where all of them rise.
+1. Follow the [separation plan](start.md). Reuse matching kit pieces and MIDI. Only [split](daw.md#split-a-song) or [convert](daw.md#turn-sound-into-notes) missing detail when it helps resolve a hit. Otherwise check the combined sound and mark hits you cannot isolate.
+2. Compare the notes with the drum stem from before any further split, if available. For each sixteenth, the script names extra and missing hits. It learns the bands of each drum from the sound, and counts a hit only where all of them rise.
 
    ```bash
    python3 scripts/check_hits.py drums.mid drums.wav --bpm 120 --bar1 0.05 --repeat 9-40/2 --repeat 49-80/2
@@ -31,10 +31,10 @@ Use these checks for the drums present. Confirm which kit pieces can be distingu
 9. For repeating hits with a stable waveform, compare the wave as well as the level. Separation can introduce misleading accents.
    - For drums that play the same wave each time, lay all hits on top of each other ([how](tone.md#compare-the-first-moment-of-a-drum)). Fit this mean to every sixteenth of the song and note the share with which it appears.
    - Check several clear hits across bands before trusting an estimate. With no clean examples, report the uncertainty.
-   - Write the middle of the repeats, not the number of each hit. `dB = 20 × log10(share)`: 50 % is −6 dB. Measure how many dB the instrument changes with velocity before you turn dB into velocity.
-   - For drums that change with every hit, take the level in the stem, and use the middle of the same place in all repeats (not verified).
+   - Use the median of comparable repeats to flag candidates. Verify each hit against the original and keep its intended dynamics. `dB = 20 × log10(share)`: 50 % is −6 dB. Measure how many dB the instrument changes with velocity before you turn dB into velocity.
+   - When hits vary, check each one in the stem and the full original. Do not replace an accent with the median.
 10. Match left and right with the first line of `check_hits.py` (`left minus right`), original against export. Do not take it from old notes or from a sound that was joined into one channel.
 11. After you chose sounds, compare how they end. A shorter note does not always shorten a sample ([length](tone.md#match-the-length), item 7). For samples of your own see [Short sounds in a sampler](tone.md#short-sounds-in-a-sampler).
 12. Export each drum and run the [checks](export.md).
 
-Before you hand over, compare with the drums of the original as in [Prepare a listening comparison](../SKILL.md#prepare-a-listening-comparison).
+For a requested drum comparison with drums present, [prepare the listening rows](../SKILL.md#prepare-a-listening-comparison) only if the current version still needs a decision. Reuse verified rows.

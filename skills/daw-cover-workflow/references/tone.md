@@ -26,9 +26,9 @@ Then:
    python3 scripts/band_levels.py original.wav@0.05 trial.wav --seconds 8 --at 48,64,80 --louder 8
    ```
 
-6. Correct only values with `*`. The scripts print differences because a table of plain levels is misread easily: a treble that is far too weak or too strong passes unseen. Put both commands into one [check list](export.md#write-a-check-list), so that none is left out.
+6. Treat `*` as a reason to inspect the sound. Check unmarked outliers too. Compare against the original at the same position before editing. Keep applicable commands in one [check list](export.md#write-a-check-list).
 7. When a band differs at some places only, measure the song before the split there. Stems lose treble in places. If the song has it, leave the sound.
-8. See that equal notes have equal level. One place alone does not show a sound that sways.
+8. Compare repeated notes at several positions. Preserve intentional accents and changes in level.
 
    ```bash
    python3 scripts/note_levels.py song.mid bass.wav --track bass --bpm 120
@@ -161,7 +161,7 @@ An effect or a cymbal that grows and fades like the original can wait. Ask befor
 
 **Before you touch a fader, measure whether the new sound plays the notes as the old one did.** A bass two octaves too low, or one that is gone after half a second, does not show in a table of bands.
 
-1. Bounce the new sound alone ([how](../SKILL.md#turn-one-track-into-sound)).
+1. Reuse the verified [solo render](../SKILL.md#turn-one-track-into-sound) for this revision and range, or capture it once if missing.
 2. Compare it with the old sound, or with the stem if there is none. Many parts fit into one run. Not for drums.
 
    ```bash
@@ -182,8 +182,8 @@ An effect or a cymbal that grows and fades like the original can wait. Ask befor
    ```
 
    It names bars in which the two are more than 10 dB apart for 0.4 s or longer. Listen to those with the whole song. Space and echo more than 30 dB below the sound are not noticed.
-4. See with `note_levels.py` that equal notes have equal level. If they sway, let every wave start at the same point when the instrument has a control for it (start phase). Then measure the width again: left and right can weaken each other now.
-5. Begin again at 1 after each correction. When all of it fits, match [bands, fader and width](mix.md).
+4. Use `note_levels.py` to compare repeats against the original dynamics. For unintended variation, test a fixed start phase on a copy only if the instrument supports it. Check width and mono level for cancellation.
+5. Group independent corrections for the same revision. Reuse matching solo, sum and full-mix renders across checks. Repeat only affected measurements, keeping tests that isolate causes separate. Then check [bands, fader and width](mix.md).
 
 Other checks can point here: rows of `missing always` exactly 12 or 24 semitones from the written notes mean another octave.
 
@@ -210,15 +210,15 @@ Before you choose a drum sound, and when drums sound rough, sharp or loose, **co
    - `almost silent until`: your file begins with silence. Add it to `@`.
    - End and width are printed as numbers and not judged.
 
-   **When the user asked for this comparison, stop here once.** Measure [how long it stays](#does-a-drum-stay-too-long) and item 6 too, and report everything you found before you correct.
+   **For a requested diagnosis, report before correcting.** Combine the [tail](#does-a-drum-stay-too-long), attack and item 6 in the same report. Identify any unresolved cause.
 3. Search your own sounds for the same recording, at several pitches. The likeness of the waves is far higher for the same recording than for others. Compare more than 0.02 s: shorter pieces look alike by chance. Smooth low kicks always look alike, so this does not decide for them. Read the terms before you use what you found.
 4. If there is none, calculate a sound from the measured numbers. Use the numbers only, never sound of the original.
-   - Noise is random: make about ten versions and take the one that fits best in the song.
+   - For random noise, compare trials until the attack, tone and tail meet the agreed criteria in context or further changes stop helping. Report remaining differences.
    - Measure the tail only where the next hit is far away.
 5. Measure strength and small hits ([Drums](drums.md), item 9).
 6. **Measure the treble of other parts that play at the same moment.** It is heard as part of the drum. Compare hits with and without such a part.
 7. Put the new sound into the song and measure the [tail](#does-a-drum-stay-too-long), `hit_balance.py`, `hit_width.py`, and the original in it. The same recording and calculated sounds can give `FOUND` without holding the original ([how to find out](export.md#what-goes-into-the-list)). A comparison on this computer may still use it: say so when you hand over.
-8. Before the user listens, have the first moment, the level in the song and the script checked again by somebody who did not make them, such as another agent. One average can hide a tone that is several dB too strong.
+8. Before listening, reuse the independent check of the attack, in-song level and measuring method for this version and question. For missing evidence, changed results or unresolved causes, verify those points by a second method. Inspect individual hits too.
 
 ## Does a drum stay too long?
 
@@ -249,8 +249,8 @@ Read these by eye, because 0 does not cover them:
 - anything later than 0.2 s is not measured
 
 1. **Measure two places or more: a long section, and one with few other sounds.** The last line names bars with few other notes. Where other sounds overlap, a long tail hides. **When one place gives 1, do not pass it until you know why.**
-2. **To find out which part it is, take that part out of `mix.wav` and measure again.** `--part` stays. Look at how far the number falls, not at the exit code. Two parts can add up.
-3. When the user asked for the measurement, **report the cause before you correct it**, after somebody else has measured it with a tool of their own, the first moment included.
+2. **To isolate a part, remove it from a copy of `mix.wav` and remeasure.** Keep `--part` fixed. Two parts can add up. Use the change in the measured value for diagnosis even on exit 1. On exit 2 resolve the gap before comparing.
+3. For a requested measurement, independently verify the suspected cause including the attack. Reuse a matching independent result or check the unresolved points by another method. **Report once before correcting** and separate observations from suspected causes.
 4. Shorten the sound in that band. When the band is also `too loud from the start`, lower it with an EQ first. A fader would lower the hit too. When the instrument has no knob for it, take another sound, or change the level of each band over time: measure one hit of the original in time and pitch, and cut or raise yours to that table, using only the numbers. Widen the sound before you do this, take the table where no other hit follows soon, set a limit for raising, and measure everything again.
 
 ## Choose the sound of a guide
@@ -348,9 +348,9 @@ A sampler plays single hits by MIDI notes. Drums that came into the project as a
    | `one file has 44100 samples a second` (exit 2) | export with the same rate |
 
    Do not pick single hits: strong ones can all fit while soft ones are several dB off.
-6. **A sampler has its own idea of how much softer a soft note is.** When the difference grows towards soft notes, put the same sound on several ranges of velocity, each lower range with a lower volume. When the volumes go in steps of 1 dB, about half a dB stays.
+6. Compare the instrument's response at several input strengths with the intended dynamics. If the response differs, test a reversible adjustment using the [instrument controls](daw.md#play-short-sounds-from-keys) available. Preserve intentional accents.
 7. When every part gives 0, mute the old audio track and save. Ask before you delete the audio and [remove it from the project](daw.md#remove-unused-sound). The tracks of the old sound are another matter: they stay. After renaming tracks, correct scripts that look for names.
-8. **Read the level again before the user listens and before each export**, also after it has passed. An instrument can keep a volume that came from outside (MIDI controller 7), and then a row is softer although neither its fader nor its window shows it.
-   - **How:** play a few bars and stop, and read the peak in the meter of the row. Compare with `max_volume` of the same seconds of the FLAC (`ffmpeg -t SECONDS -i FILE.flac -af volumedetect -f null -`). Stop before the next hit begins. More than 0.5 dB: measure all hits with item 5.
-   - **Sign:** the same wave, the same dB off at every strength, and an unchanged fader.
-   - **Correct:** send controller 7 with 127 to the instrument, or put the notes on a new track with the same setting. Measure again.
+8. **Check the level before listening and each export.** Verify the current routing, instrument and volume state. Reuse a matching measurement only while that state and the input remain verified.
+   - Compare the same hits at the same signal point with the accepted sound. If a difference exceeds the repeat variation of the approved material, check all affected strengths with item 5.
+   - Separate a constant offset from a change in dynamics. Trace input messages, automation, instrument settings, routing and gain. An unchanged fader alone cannot identify the cause.
+   - Preserve deliberate changes. Restore only a verified prior value after confirming the cause and affected channels. If either is unclear, send no volume change. Recheck the affected audio and neighboring channels after a correction.

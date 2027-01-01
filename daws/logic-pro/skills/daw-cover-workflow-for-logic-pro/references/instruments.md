@@ -43,14 +43,14 @@ Single hits go into `Sampler` and are played by MIDI notes. The order of the wor
 1. **Make an instrument** by dragging the sounds into the `Sampler` window (not verified): one sound per key, played to its end whatever the length of the note. Put it under `~/Music/Audio Music Apps/Sampler Instruments/`. Do not move the sounds afterwards.
 2. **Save a changed instrument under a new name.** Logic Pro remembers what it loaded, and the old contents can come back. Whether the new version plays is measured.
 3. **Make an empty track for the notes** from a `Sampler` track without effects: [copy it](operations.md#copy-a-track) without notes.
-4. **`Sampler` does not lower soft notes as far as their number says.** Put the same sound on several ranges of velocity, each lower range with a lower volume. Volumes go in steps of 1 dB, so about half a dB stays. A range can only lower: when your own curve falls less steeply than that of `Sampler`, soft notes stay too soft (calculated; not verified in Logic Pro).
+4. Check the `Sampler` response to soft notes against the intended dynamics. If the response needs adjusting, try velocity ranges on a copy. The predicted 1 dB volume steps limit precision (calculated, not verified in Logic Pro). Check every affected strength before adopting the result.
 
 **A row can become much softer by itself**, also after it has passed.
 
-- **See it:** play a few bars and stop, select the row, and read the number on the right above its fader (the peak). Compare with `max_volume` of the same seconds of the accepted sound (`ffmpeg -t SECONDS -i FILE.flac -af volumedetect -f null -`). Stop before the next hit begins. More than 0.5 dB: measure all hits with `same_hits.py` of the general skill.
-- **Cause:** `Sampler` remembers a MIDI volume (controller 7) that came from outside. Neither the fader nor the window shows it. Whether other instruments do the same is not verified.
+- **See it:** play a few bars and stop, select the row, and read the number on the right above its fader (the peak). Compare with `max_volume` of the same seconds of the accepted sound (`ffmpeg -t SECONDS -i FILE.flac -af volumedetect -f null -`). Stop before the next hit begins. For unexplained drift beyond normal variation at the same signal point, measure all hits with `same_hits.py` of the general skill.
+- **Possible cause:** `Sampler` remembers a MIDI volume (controller 7) that came from outside. Neither the fader nor the window shows it. Whether other instruments do the same is not verified.
 - **Sign:** the same wave, the same dB off at every strength, and an unchanged fader.
-- **Correct:** select the row and send controller 7 with 127 to the MIDI input of Logic Pro. Whether it reaches other rows too is not verified: measure them afterwards. Or make a new track from a row with the same setting that plays correctly, put the notes in, copy name, fader and pan, and mute the old one. Loading the setting again does not help.
+- **Correct:** check controller 7 input, automation, MIDI channel and the receiving tracks. Protect intended changes. Only for a confirmed cause and isolated destination, preserve the current state and restore the last verified value for that passage. Never assume maximum volume. If the value or scope is unknown, send nothing. Verify the target and neighboring rows, and roll back unexpected changes. This restoration procedure is not verified.
 
 ## Add an effect
 

@@ -165,7 +165,8 @@ Every other DAW can get a folder of its own under `daws/`. [Skills for single DA
 - A song was completed in only 1 DAW. Each other DAW's page lists the steps tried there. Other steps are not verified.
 - Beat-based checks assume 4/4 and a constant tempo. A passage without enough matching repeats needs separate review. A missing measurement never counts as a pass.
 - Most thresholds come from parts approved by ear for 1 song. Check them on comparable approved material and a known error when available. Distinguish a warning from a technical requirement.
-- For an existing list with `known` checks, [review the saved findings](skills/daw-cover-workflow/references/export.md#write-a-check-list) before accepting them again. Old text files lack the conditions of the check. The new record requires the same check and exact output.
+- For `known` findings, [review the current report](skills/daw-cover-workflow/references/export.md#write-a-check-list) and use `--accept NAME --review ID` with the printed ID. This records the reviewed result without running checks. Review older approvals again.
+- `finish_exports.py` keeps matching MIDI guides and adds only missing ones. A combined practice mix now requires [an explicit layout](skills/daw-cover-workflow/references/finish.md#two-guides-at-once) with `--together`.
 - No script reads or writes the notes, instruments or settings inside the project of a DAW; those are compared on the screen.
 - A song has rights of its own. Before you publish a cover, find out who manages the rights of the composition where you live. Never put the original recording, or a sound separated from it, into the finished work.
 

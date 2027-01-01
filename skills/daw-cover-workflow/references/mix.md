@@ -42,7 +42,7 @@ Do this before you begin to correct parts, and before you add an echo or reverb.
    python3 scripts/band_levels.py mix.wav part.wav --seconds 8 --at 48,80,112
    ```
 
-   Ignore the exit code. `mix.wav` comes from `mix_parts.py`; a finished backing is lowered as a whole and does not fit here.
+   For this comparison a difference is expected. Use measured levels on exit 0 or 1 for ranking, retaining the finding on 1. On exit 2 do not rank the incomplete set. Fix the input or interval and remeasure the affected rows on matching windows. Use `mix.wav` from `mix_parts.py` before any final gain change.
 2. The column `all` is the level of the part in the song. **Add both tracks of a part that is split into left and right first.** One of them alone looks several dB smaller.
 3. Look at the bands too. A hi-hat is small in the whole and large at the top.
 4. For an echo or reverb that you would add, add its distance to the level of the source.
@@ -70,7 +70,7 @@ Use the agreed priorities and listening interval. If either is unclear, propose 
    ```
 
    `no width`: left and right are equal. Without `--low`, everything below 120 Hz is cut off first and a narrow bass range stays hidden.
-3. Put both rows into the check list and measure whenever a part is added.
+3. Group applicable rows in the check list. After a batch of edits, reuse current renders and rerun only affected level or width checks, including changed sums and the mix.
 
 ## Check left-right movement
 
@@ -85,16 +85,16 @@ Use the agreed priorities and listening interval. If either is unclear, propose 
 ## Add missing width
 
 1. Decide which part to widen: compare stem and part, once without and once with `--side`. Widen a part whose level fits and whose width is missing.
-2. For chords and ornaments of a synth, put the same notes on two tracks and pan them left and right. This sounds wide when the waves of the two begin at different points. **When both begin together, the sound stays in the middle.** Add them, measure with `--side`, and if it is still narrow, tune the instrument of one 5 cents down and that of the other 5 cents up. Find the pan by calculation: add the two exported tracks with other numbers. The width of two such tracks moves by several dB with each export, so do not search for a value that only just passes.
-3. When it is still narrow below 500 Hz with full pan, detune one side a little (a few hundredths of a semitone).
-4. Do not double drums. Spread only the band that lacks width, with an [effect that widens a band](daw.md#add-an-effect). Afterwards measure hit by hit with `hit_width.py`: an average can be right while each hit is too wide.
+2. Compare width, time-varying balance and relative phase with the original and stems. Check the existing routing, effects and sound first. When a wider layer is justified, test a reversible copy with one change at a time. A second layer does not imply a separate performer.
+3. Compare the level-matched sum with the reference in stereo and mono, including tuning, bass and cancellation. Reject a wider trial that damages the part. Verify unstable results across renders.
+4. For drums, try an [effect on the affected band](daw.md#add-an-effect) only when supported by the reference. Use `hit_width.py` to check individual hits as well as the average.
 
 Too much width can sound as if only one ear hears it. Let the user listen with headphones too.
 
 **When it is narrow below 120 Hz, find out first which part is meant.** Do not blame kick and bass, which are often in the middle in the original too. Compare each stem (bass, drums, other) with the sum of your parts in it, with `--side --low`. In the stem with the largest difference, compare the pitches that are wide with your notes. Then look at these in turn:
 
 1. **Is your lowest note an octave too high?** Compare the low pitches of the stem with your notes. Look at the low level without `--side` too.
-2. **Does the original move single notes to one side?** The average can fit while each note is elsewhere, for example low chords that change sides with every hit. Put notes that lean the same way on a track of their own.
+2. **Does the original move single notes to one side?** The average can fit while each note is elsewhere, for example low chords that change sides with every hit. Check whether movement belongs to the source before testing automation or a separate layer on a copy.
 
    ```bash
    python3 scripts/note_sides.py song.mid original-other.wav@0.05 mine-other.wav --track chord-low,r-chord-low --with chord,pad,lead --bpm 120 --cycle 8
@@ -103,12 +103,12 @@ Too much width can sound as if only one ear hears it. Let the user listen with h
    `mine-other.wav` is the sum of your parts that are in this stem. `--cycle` is the number of bars after which the pattern of sides repeats (4 if you leave it out). Too short a cycle mixes left and right and gives `middle` or `not judged`. Double it, and compare `rows judged`, not the number of `not judged`. Reasons for `not judged`: fewer than three notes at that place, sides that change (use `--bars`), low overtones covered by other sounds, or a sound whose low overtones are very weak. The output does not say which. For tracks with pitch bend add `--bend` with the semitones of a full bend.
 
    A row in which the original is `middle` or within 5 dB, marked `both` or `alone`, has no clear side. Compare other places with the same pitch before you move anything.
-3. **Is the quiet side of the original an inverted wave?** The same script prints `turned` (inverted), `alike`, `both` (changes) or `alone` (one side only) for both sounds. `shared with` means that another track plays the same pitch at that time: look at it too. When the original is `turned` and yours is `alike`, invert one side with an [effect](daw.md#add-an-effect), for the right channel only.
+3. **Is the quiet side of the original an inverted wave?** The same script prints `turned` (inverted), `alike`, `both` (changes) or `alone` (one side only) for both sounds. `shared with` means that another track plays the same pitch at that time: look at it too. Confirm inversion in the isolated waveforms as well as the mix before trying a change on a copy.
 4. **In a place with drums alone: is there a low drum on one side?**
 
 What is left after that can come from a treatment of the whole original. Do not fill it by widening one part. Tell the user how much is left.
 
-**Do not assume that a sound on one side always has an inverted wave on the other.** Measure each part and each group of bars; it can change inside one track. Then split the notes over two tracks and invert only one. Before you do it in the DAW, invert the right side of the exported file by calculation, add everything, and see whether the difference shrinks. Measure the low level again afterwards.
+**Check each part and passage before changing polarity.** Test only the affected side and range on a copy. Check the sum, mono playback, low end and neighboring notes. Keep the existing track structure unless there is evidence for a split.
 
 ## Strength of one drum hit
 

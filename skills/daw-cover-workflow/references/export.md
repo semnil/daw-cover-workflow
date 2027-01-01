@@ -8,7 +8,7 @@ Use the [reuse rules](../SKILL.md#avoid-repeating-work) to plan checks before ex
 
 - **Working correction.** Run the affected commands and any comparisons that depend on the result. Include shared effects, the combined output and interactions with earlier parts when affected. Run individual checks directly or give a working list its own output folder. Keep the full list and its reports intact. A partial run cannot pass the whole version.
 - **Finished version.** Run the complete applicable list on the exact files being approved. Use that result for the same unchanged files at handover if the checks, coverage and purpose still match. Verify the files actually delivered. Check any conversion or new combination separately.
-- **New result.** If a required check was missing, failed to measure or no longer applies to the current inputs, resolve the gap before approval. A saved finding is never a substitute for running the check. Group reviewed findings from the same list into one `--accept` run with comma-separated names when all are ready.
+- **New result.** If a required check was missing, failed to measure or no longer applies to the current inputs, resolve the gap before approval. A saved finding is never a substitute for running the check. Record several reviewed findings from the same run together by separating their names with commas.
 
 ## Check every MIDI note against audio
 
@@ -50,9 +50,11 @@ Keep a list for the current version and add rows as parts are completed. Retain 
 
 Investigate every `hint`. A difference in level can reveal a missing part. For level alone see [how far to go](mix.md#how-far-to-go). Correct errors and ask the user about deliberate musical differences.
 
-**`known`** applies only to a reviewed finding. Put the version, part or interval and reason on a `#` line immediately above the check. Review the full output first. Then run with `--accept NAME` for that row. Only a nonempty finding (exit 1) can be stored. The script records the list name, check name, kind, note, expanded command and exact output in `checks-known/LIST.reviews/NAME.json` beside the list. `LIST` includes the file extension.
+**`known`** applies only to a reviewed finding. Put the version, part or interval and reason on a `#` line immediately above the check. Run the checks once. Read the full `NAME.txt` and keep the ID printed on the `review` line of that run. Use the same list and output folder with `--accept NAME --review ID`. This records the reviewed result without running any commands. It does not approve the current files or the whole list. Only a nonempty finding (exit 1) can be stored. The script records the list name, check name, kind, note, expanded command and exact output in `checks-known/LIST.reviews/NAME.json` beside the list. `LIST` includes the file extension.
 
-A change in any of these requires review. A difference of one second and one millisecond must not share an automatic allowance. Apply any justified tolerance in the measuring tool. Old `.txt` records lack the conditions. Read them, verify the current findings and accept again only if still justified. A clean result needs no exception. A measurement failure always stays a failure.
+Each run retires the previous ID in its output folder. Keep `review.json` with its reports. A missing or changed record, another list or run, or a changed selected report blocks acceptance. Review a fresh result if needed. A successful recording returns 0 even if other checks remain unresolved. Keep the original check statuses and run the required checks on the final version.
+
+A change in any of these requires review. A difference of one second and one millisecond must not share an automatic allowance. Apply any justified tolerance in the measuring tool. Older text and JSON records do not identify results saved by this procedure. Read them, verify the current findings and accept again only if still justified. A clean result needs no exception. A measurement failure always stays a failure.
 
 - The reason says **which sound is missing or too much**, not only a number. If you cannot write that, you are not finished. Measure it, do not guess.
 - On your own you may accept only small differences of level and what comes from the way of measuring. A real difference from the original in notes, length, place, pitch, sound, space or width is corrected, or left by a decision of the user. Write the date of the answer into the reason.
@@ -128,7 +130,7 @@ A change in any of these requires review. A difference of one second and one mil
    python3 scripts/mix_parts.py bass.wav kick.wav@-16 hat.wav@-16=-5 perc.wav@-16=-6/1 --out mix.wav --replace
    ```
 
-   - For independent parts, make the test sum `mix.wav` anew whenever a part has changed; `--replace` writes over the old one.
+   - For independent parts, refresh the test sum `mix.wav` once per batch that changes its inputs. Use a disposable path only, as `--replace` writes over the old one.
    - Parts [exported as regions](daw.md#export-the-parts) can lack fader and pan. Write the dB behind `=`, using left and right changes as `=LEFT/RIGHT` when independent. Use a knob value (`=0,-32`) only for the [matching pan behavior](daw.md#set-fader-and-pan). For a drum whose values you do not know, `--like` takes an earlier mix and calculates them; this does not work for synths. Parts exported as tracks can hold both already: writing them again applies them twice.
    - **When a new sound is missing, stop. Do not use the old one silently.** A program of your own that adds the parts has to compare the names in the newest MIDI with the files, and stop on missing, old and unused ones.
    - Put "add, check, delete the sum" into one script per version, so that one command does it all. Two runs at once would delete each other's sum. Begin the script with this line:

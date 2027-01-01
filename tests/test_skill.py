@@ -18,6 +18,36 @@ def common(path): return re.sub(r"(?ms)^- \*\*[^*\n]+:\*\* \[`daws/.*?^  ```bash
 
 
 class Texts(unittest.TestCase):
+    def test_preserve_pickups_and_identity_before_the_first_export(self):
+        start = (SKILL / "references/start.md").read_text()
+        for term in ("earliest intended sound", "downbeat", "shared origin", "verified silence"):
+            self.assertIn(term, start)
+        draft = (SKILL / "SKILL.md").read_text().split("## From stems to a playable draft", 1)[1]
+        self.assertLess(draft.index("track and channel names"), draft.index("#check-every-midi-note-against-audio"))
+        self.assertIn("one presentation save", draft)
+        self.assertNotRegex(draft.lower(), r"with (the )?output muted")
+
+    def test_no_unconditional_repairs_or_unmeasured_rankings(self):
+        refs = SKILL / "references"
+        tone = (refs / "tone.md").read_text()
+        mix = (refs / "mix.md").read_text()
+        self.assertNotRegex(tone, "controller 7 with 127|Correct only values|again at 1 after each|about ten versions")
+        self.assertNotRegex(mix, "Ignore the exit code|5 cents down|measure whenever a part")
+        self.assertIn("exit 2", mix)
+        self.assertIn("do not rank", mix)
+        chords = (refs / "chords.md").read_text()
+        self.assertIn("only where the error exists", chords)
+        self.assertIn("already correct", chords)
+        self.assertIn("Without an independent check", chords)
+
+    def test_delivery_keeps_the_reviewed_render_and_uses_a_track_inventory(self):
+        finish = (SKILL / "references/finish.md").read_text()
+        self.assertLess(finish.index("precision"), finish.index("python3 scripts/join_parts.py"))
+        for term in ("--together", "only missing guides", "same_midi.py", "shared origin"):
+            self.assertIn(term, finish)
+        self.assertNotIn("add the guides afterwards when they were muted", finish)
+        self.assertIn("--accept NAME --review ID", (SKILL / "references/export.md").read_text())
+
     def test_the_head_of_the_skill(self):
         head = (SKILL / "SKILL.md").read_text().split("---")[1]; name = re.search(r"(?m)^name: *(.+)$", head)[1]; description = " ".join(head.partition("description: >-")[2].split())
         self.assertEqual(name, SKILL.name); self.assertGreater(len(description), 200); self.assertLessEqual(len(description), 1024)
