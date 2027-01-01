@@ -12,7 +12,7 @@ Use the mode available in this session for every screen step, including screensh
 - **Read access.** Identify the project and window. Check the current selection and the state of playback and recording. Report only what you can see. Leave changes to the user.
 - **Input available.** Say what you will touch and for how long. Wait for permission before sending input. If the target or focus is unclear, stop. Judging by ear stays with the user.
 
-The [checks before input](#before-you-type-or-press) apply to both assistants. Use the instructions for your own tools below. A command returning successfully does not prove the screen changed.
+The [checks before input](#before-you-type-or-press) apply to each assistant. Use the instructions for your own tools below. A command returning successfully does not prove the screen changed.
 
 ### Codex on a Mac
 
@@ -21,6 +21,18 @@ When Computer Use provides `cua`, check the running apps with `cua.listApps()` b
 - Use the current control index for `app.click(index)`. For a drag, take both points from the current screenshot. After each action, use `app.getAXState()` to check the result before choosing the next target. After a screenshot alone, request a full tree with `app.getAXState({disableDiffing: true})` before using indexes. Discard old indexes and coordinates.
 - For text, verify focus first, then use `app.typeText(text)`. Read the text back before a separate confirmation. For a named editable field you can use `app.setValue(index, text)` and read it back. A shortcut, a menu command or a drag can change the project. If you cannot verify the effect, stop and ask the user to check it before continuing.
 - Do not assume that a background action, clipboard restriction or tool response described for Claude applies to Codex. See the DAW's screen page for what was tried. Other screen actions are not verified.
+
+### Grok on a Mac
+
+Screen control with Grok is still at a difficult stage. Use the screen tools of this session only when they are offered. After every action, read the control again. A tool that returns success does not prove that the screen changed.
+
+When this session offers Computer Use, list the running apps with `computer_apps`. Read the accessibility tree with `computer_app_state` and take a screenshot with `computer_screenshot`. Click with `computer_click` on that app. If tools differ, use only what the current session documents.
+
+- A capture of one window can report that the window is covered while a capture of the display shows it. Use the display capture and the values in the tree.
+- An action aimed at one app does not move the real pointer. A pointer drawn on the capture is not the real pointer.
+- Do not send a click from the terminal with `CGEventPost` or another tool that posts mouse events, unless that process is allowed to control the Mac. Without that permission the pointer stays where it was, and the DAW does not change.
+- See the DAW's screen page for what was tried. Other screen actions are not verified.
+- When a click does not change the control, stop. Give the user one step at a time.
 
 ### Claude Code on a Mac
 

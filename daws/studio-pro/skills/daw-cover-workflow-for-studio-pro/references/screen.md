@@ -1,6 +1,6 @@
 # Studio Pro: the screen
 
-Read this directly before you operate Studio Pro, after [Operate the screen](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/screen.md), which holds the rules that do not depend on one DAW. Use the section for your assistant, then continue at [Window placement and visibility](#window-placement-and-visibility). These steps were tried on a Mac with the Japanese interface of Studio Pro 8.2.2. Where an operation is in the menus is in [operations.md](operations.md) and [instruments.md](instruments.md).
+Read this directly before you operate Studio Pro, after [Operate the screen](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/screen.md), which holds the rules that do not depend on one DAW. Use the section for your assistant, then continue at [Window placement and visibility](#window-placement-and-visibility). These steps were tried on a Mac with the Japanese interface of Studio Pro 8.2.2. Where an operation is in the menus is in [operations.md](operations.md) and [instruments.md](instruments.md). Screen control with Grok is not verified.
 
 ## Codex on a Mac
 

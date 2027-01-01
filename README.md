@@ -69,7 +69,7 @@ A practice copy or a skipped comparison does not authorize recording. Follow the
 | The skill | Claude Code 2.1.275 or later, Codex CLI (installation and skill discovery tested with 0.177.3), or Grok (plugin install and skill discovery tested with 2.0.31) |
 | All scripts | Python 3 (standard library only) and [FFmpeg](https://ffmpeg.org/) |
 | `check_original.py`, `rebuild_blind.py`, `check_space.py` | macOS |
-| Letting the assistant operate the screen | Claude Code or desktop Codex with Computer Use. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac). Screen control with Grok is not verified |
+| Letting the assistant operate the screen | Claude Code, desktop Codex, or Grok with the screen tools of that session. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac). Screen control with Grok is still difficult: see [Grok on a Mac](skills/daw-cover-workflow/references/screen.md#grok-on-a-mac) |
 | Finding out what a voice says | macOS, `whisper-cli` from [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and one of its models |
 
 The tests of the scripts run on macOS and Linux. Windows was not tried, and `run_checks.py` cannot run there.
@@ -108,7 +108,7 @@ grok plugin install daw-cover-workflow --trust
 grok plugin list
 ```
 
-Check that the last command lists the common plugin. Start a new Grok session in the folder for your song and use `/daw-cover-workflow`. To update later, run `grok plugin marketplace update daw-cover-workflow`, then `grok plugin update daw-cover-workflow`. Screen control with Grok is not verified: operate the screen yourself, or use the screen tools of that session if it offers them. Importing this repository in the Agents Window was not tried.
+Check that the last command lists the common plugin. Start a new Grok session in the folder for your song and use `/daw-cover-workflow`. To update later, run `grok plugin marketplace update daw-cover-workflow`, then `grok plugin update daw-cover-workflow`. Screen control with Grok is still difficult: see [Grok on a Mac](skills/daw-cover-workflow/references/screen.md#grok-on-a-mac). Operate the screen yourself when a click does not change the control. Importing this repository in the Agents Window was not tried.
 
 The documents and the scripts need no AI assistant: clone the repository, and run a script with `--help`.
 

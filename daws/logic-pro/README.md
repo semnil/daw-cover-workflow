@@ -14,7 +14,7 @@ This guide adapts the [DAW cover workflow](https://github.com/semnil/daw-cover-w
 | Everything | A Mac with Logic Pro, and the common `daw-cover-workflow` plugin |
 | The skills | Claude Code 2.1.275 or later, Codex CLI (installation and skill discovery tested with 0.177.3), or Grok (plugin install and skill discovery tested with 2.0.31) |
 | The scripts | Python 3 (standard library only). `take_bounce.py` also needs [FFmpeg](https://ffmpeg.org/) |
-| Letting the assistant operate the screen | Claude Code or desktop Codex with Computer Use. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow-for-logic-pro/references/screen.md#codex-on-a-mac). Screen control with Grok is not verified |
+| Letting the assistant operate the screen | Claude Code, desktop Codex, or Grok with the screen tools of that session. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow-for-logic-pro/references/screen.md#codex-on-a-mac). Screen control with Grok is still difficult: see [Grok on a Mac](skills/daw-cover-workflow-for-logic-pro/references/screen.md#grok-on-a-mac) |
 
 None of this software is part of this folder. Each has its own licence.
 
@@ -52,7 +52,7 @@ grok plugin install daw-cover-workflow-for-logic-pro --trust
 grok plugin list
 ```
 
-Check that the last command lists both plugins. Start a new Grok session in the folder for your song and use `/daw-cover-workflow-for-logic-pro`. Ask Grok to read both skills and report their paths without touching the screen. To update both later, run `grok plugin marketplace update daw-cover-workflow`, then `grok plugin update daw-cover-workflow` and `grok plugin update daw-cover-workflow-for-logic-pro`. Screen control with Grok is not verified.
+Check that the last command lists both plugins. Start a new Grok session in the folder for your song and use `/daw-cover-workflow-for-logic-pro`. Ask Grok to read both skills and report their paths without touching the screen. To update both later, run `grok plugin marketplace update daw-cover-workflow`, then `grok plugin update daw-cover-workflow` and `grok plugin update daw-cover-workflow-for-logic-pro`. Screen control with Grok is still difficult: see [Grok on a Mac](skills/daw-cover-workflow-for-logic-pro/references/screen.md#grok-on-a-mac).
 
 ## Limits
 

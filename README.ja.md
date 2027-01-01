@@ -69,7 +69,7 @@ AI は [試聴前の暫定版を保存して作業を止める](skills/daw-cover
 | スキル | Claude Code 2.1.275 以降、Codex CLI (ターミナル版。インストールとスキルの認識を 0.177.3 で確認)、または Grok (プラグインの導入とスキルの認識を 2.0.31 で確認) |
 | 全部のスクリプト | Python 3 (標準の機能だけ) と [FFmpeg](https://ffmpeg.org/) |
 | `check_original.py`、`rebuild_blind.py`、`check_space.py` | macOS |
-| 画面の操作を AI に任せる | Claude Code またはデスクトップアプリ版の Codex で画面操作の道具 (Computer Use) が使えること。使えないときは自分で操作する。[確認した範囲](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac) (英語)。Grok での画面操作は確かめていない |
+| 画面の操作を AI に任せる | Claude Code、デスクトップアプリ版の Codex、または Grok で、そのセッションの画面操作の道具が使えること。使えないときは自分で操作する。[確認した範囲](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac) (英語)。Grok での画面操作はまだ難しい段階にある。[Mac での Grok](skills/daw-cover-workflow/references/screen.md#grok-on-a-mac) (英語) |
 | 声が何を話しているかを調べる | macOS、[whisper.cpp](https://github.com/ggml-org/whisper.cpp) の `whisper-cli` と、そのモデル |
 
 スクリプトの試験は macOS と Linux で走らせている。Windows では試していない。`run_checks.py` は Windows では動かない。
@@ -108,7 +108,7 @@ grok plugin install daw-cover-workflow --trust
 grok plugin list
 ```
 
-最後のコマンドで共通版が出ることを確かめる。曲の作業フォルダーで Grok を開き直し、`/daw-cover-workflow` を使う。後で新しくするときは、`grok plugin marketplace update daw-cover-workflow`、`grok plugin update daw-cover-workflow` の順に実行する。Grok での画面操作は確かめていない。画面は自分で操作するか、そのセッションに画面操作の道具があればそれを使う。Agents Window でこのリポジトリを取り込む操作は試していない。
+最後のコマンドで共通版が出ることを確かめる。曲の作業フォルダーで Grok を開き直し、`/daw-cover-workflow` を使う。後で新しくするときは、`grok plugin marketplace update daw-cover-workflow`、`grok plugin update daw-cover-workflow` の順に実行する。Grok での画面操作はまだ難しい段階にある。[Mac での Grok](skills/daw-cover-workflow/references/screen.md#grok-on-a-mac) (英語) を見る。クリックしても操作部品が変わらないときは、画面は自分で操作する。Agents Window でこのリポジトリを取り込む操作は試していない。
 
 文書とスクリプトは、AI が無くても使える。リポジトリを clone し、スクリプトに `--help` を付けると使い方が出る。
 
