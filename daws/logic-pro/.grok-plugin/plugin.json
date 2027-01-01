@@ -1,6 +1,6 @@
 {
   "name": "daw-cover-workflow-for-logic-pro",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Find the Logic Pro commands for each workflow step and check known limitations. Use with daw-cover-workflow. In Codex and Grok, install both plugins separately.",
   "author": {
     "name": "semnil"

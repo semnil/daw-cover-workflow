@@ -14,7 +14,7 @@
 | 共通の要件 | Logic Pro の入った Mac と共通プラグイン `daw-cover-workflow` |
 | スキル | Claude Code 2.1.275 以降、Codex CLI (ターミナル版。インストールとスキルの認識を 0.177.3 で確認)、または Grok (プラグインの導入とスキルの認識を 2.0.31 で確認) |
 | スクリプト | Python 3 (標準の機能だけ)。`take_bounce.py` は [FFmpeg](https://ffmpeg.org/) も使う |
-| 画面の操作を AI に任せる | Claude Code またはデスクトップアプリ版の Codex で画面操作の道具 (Computer Use) が使えること。使えないときは自分で操作する。[確認した範囲](skills/daw-cover-workflow-for-logic-pro/references/screen.md#codex-on-a-mac) (英語)。Grok での画面操作は確かめていない |
+| 画面の操作を AI に任せる | Claude Code、デスクトップアプリ版の Codex、または Grok で、そのセッションの画面操作の道具が使えること。使えないときは自分で操作する。[確認した範囲](skills/daw-cover-workflow-for-logic-pro/references/screen.md#codex-on-a-mac) (英語)。Grok での画面操作はまだ難しい段階にある。[Mac での Grok](skills/daw-cover-workflow-for-logic-pro/references/screen.md#grok-on-a-mac) (英語) |
 
 どのソフトも、このフォルダーには入っていない。ライセンスは、それぞれ別にある。
 
@@ -52,7 +52,7 @@ grok plugin install daw-cover-workflow-for-logic-pro --trust
 grok plugin list
 ```
 
-最後のコマンドで両方のプラグインが出ることを確かめる。曲の作業フォルダーで Grok を開き直し、`/daw-cover-workflow-for-logic-pro` を使う。最初に「画面を操作せず、共通版と Logic Pro 版の両方を読んで、それぞれの場所を教えて」と頼む。後で両方を新しくするときは、`grok plugin marketplace update daw-cover-workflow`、`grok plugin update daw-cover-workflow`、`grok plugin update daw-cover-workflow-for-logic-pro` の順に実行する。Grok での画面操作は確かめていない。
+最後のコマンドで両方のプラグインが出ることを確かめる。曲の作業フォルダーで Grok を開き直し、`/daw-cover-workflow-for-logic-pro` を使う。最初に「画面を操作せず、共通版と Logic Pro 版の両方を読んで、それぞれの場所を教えて」と頼む。後で両方を新しくするときは、`grok plugin marketplace update daw-cover-workflow`、`grok plugin update daw-cover-workflow`、`grok plugin update daw-cover-workflow-for-logic-pro` の順に実行する。Grok での画面操作はまだ難しい段階にある。[Mac での Grok](skills/daw-cover-workflow-for-logic-pro/references/screen.md#grok-on-a-mac) (英語) を見る。
 
 ## 限界
 

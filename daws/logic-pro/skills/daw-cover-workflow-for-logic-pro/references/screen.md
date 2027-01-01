@@ -22,6 +22,16 @@ This part was tried with desktop Codex in Logic Pro 13.0.1 with a Japanese inter
 - **Before a new project:** check that the user has saved any work they want to keep. Write the current project path, selection and playhead into the project notes. Do not rely on a prompt to keep the old window open.
 - **After a close command** a timeout can leave the active window unknown. Do not repeat the command. With permission, open the exact original package from Finder: this brought the Tracks window back. Then check the path, selection, playhead, playback and recording again.
 
+## Grok on a Mac
+
+This part was tried with Grok on a Mac with Logic Pro 13.0.1 and a Japanese interface. Follow the [Grok instructions](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/screen.md#grok-on-a-mac), and skip Claude Code tool calls in the operations and instrument pages. In Grok, actions that are not listed here are not verified.
+
+Screen control with Grok is still difficult. Check the value after every action. When it does not change, stop and give the user the step.
+
+**Read:** The Tracks window, its title, the accessibility tree and a screenshot of the display can be read. A capture of the Logic window can report that the window is covered while the display shows Logic in front.
+
+**Act.** One click with `computer_click` on `Quick Help` turned it off: the value went from on to off, and the Quick Help area closed. Earlier presses and clicks on the same button returned success and left it on. Other actions are not verified.
+
 ## What works in the background
 
 - **Menus.** Letter shortcuts often do not arrive. Look for the same command with `app_menu`.
