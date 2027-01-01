@@ -52,7 +52,7 @@ grok plugin install daw-cover-workflow-for-logic-pro --trust
 grok plugin list
 ```
 
-Check that the last command lists both plugins. Start a new Grok session in the folder for your song and use `/daw-cover-workflow-for-logic-pro`. Ask Grok to read both skills and report their paths without touching the screen. To update both later, run `grok plugin marketplace update daw-cover-workflow`, then `grok plugin update`. Screen control with Grok is not verified.
+Check that the last command lists both plugins. Start a new Grok session in the folder for your song and use `/daw-cover-workflow-for-logic-pro`. Ask Grok to read both skills and report their paths without touching the screen. To update both later, run `grok plugin marketplace update daw-cover-workflow`, then `grok plugin update daw-cover-workflow` and `grok plugin update daw-cover-workflow-for-logic-pro`. Screen control with Grok is not verified.
 
 ## Limits
 

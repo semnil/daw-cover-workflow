@@ -54,7 +54,7 @@ grok plugin install daw-cover-workflow-for-studio-pro --trust
 grok plugin list
 ```
 
-最後のコマンドで両方のプラグインが出ることを確かめる。曲の作業フォルダーで Grok を開き直し、`/daw-cover-workflow-for-studio-pro` を使う。最初に「画面を操作せず、共通版と Studio Pro 版の両方を読んで、それぞれの場所を教えて」と頼む。後で両方を新しくするときは、`grok plugin marketplace update daw-cover-workflow`、`grok plugin update` の順に実行する。
+最後のコマンドで両方のプラグインが出ることを確かめる。曲の作業フォルダーで Grok を開き直し、`/daw-cover-workflow-for-studio-pro` を使う。最初に「画面を操作せず、共通版と Studio Pro 版の両方を読んで、それぞれの場所を教えて」と頼む。後で両方を新しくするときは、`grok plugin marketplace update daw-cover-workflow`、`grok plugin update daw-cover-workflow`、`grok plugin update daw-cover-workflow-for-studio-pro` の順に実行する。
 
 ここで確かめられるのは、インストールとスキルの認識まで。Grok での画面操作は確かめていない。
 

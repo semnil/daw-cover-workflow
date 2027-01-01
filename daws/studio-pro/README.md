@@ -54,7 +54,7 @@ grok plugin install daw-cover-workflow-for-studio-pro --trust
 grok plugin list
 ```
 
-Check that the last command lists both plugins. Start a new Grok session in the folder for your song and use `/daw-cover-workflow-for-studio-pro`. Ask Grok to read both skills and report their paths without touching the screen. To update both later, run `grok plugin marketplace update daw-cover-workflow`, then `grok plugin update`.
+Check that the last command lists both plugins. Start a new Grok session in the folder for your song and use `/daw-cover-workflow-for-studio-pro`. Ask Grok to read both skills and report their paths without touching the screen. To update both later, run `grok plugin marketplace update daw-cover-workflow`, then `grok plugin update daw-cover-workflow` and `grok plugin update daw-cover-workflow-for-studio-pro`.
 
 This covers installation and discovery. Screen control with Grok is not verified.
 
