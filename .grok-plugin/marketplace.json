@@ -1,0 +1,24 @@
+{
+  "name": "daw-cover-workflow",
+  "description": "Plan a cover project, check audio and MIDI files locally, and compare versions by ear in a DAW.",
+  "owner": {
+    "name": "semnil"
+  },
+  "plugins": [
+    {
+      "name": "daw-cover-workflow",
+      "source": "./",
+      "description": "Plan a cover project, check audio and MIDI files locally, and compare versions by ear in a DAW."
+    },
+    {
+      "name": "daw-cover-workflow-for-logic-pro",
+      "source": "./daws/logic-pro",
+      "description": "Find the Logic Pro commands for each workflow step and check known limitations. Use with daw-cover-workflow. In Codex and Grok, install both plugins separately."
+    },
+    {
+      "name": "daw-cover-workflow-for-studio-pro",
+      "source": "./daws/studio-pro",
+      "description": "Find the Studio Pro commands for each workflow step and check known limitations. Use with daw-cover-workflow. In Codex and Grok, install both plugins separately."
+    }
+  ]
+}

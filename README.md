@@ -4,7 +4,7 @@
 
 Use this workflow to recreate a backing track and a guide melody for vocal practice in a digital audio workstation (DAW).
 
-- **A skill for Claude Code and Codex.** [`skills/daw-cover-workflow/`](skills/daw-cover-workflow/SKILL.md) guides the assistant from source separation to file delivery. It explains when to ask the user for a decision. The included scripts check local audio and MIDI files for missing or extra notes, pitch errors, level, stereo width, note timing and clashes with the key.
+- **A skill for Claude Code, Codex and Grok.** [`skills/daw-cover-workflow/`](skills/daw-cover-workflow/SKILL.md) guides the assistant from source separation to file delivery. It explains when to ask the user for a decision. The included scripts check local audio and MIDI files for missing or extra notes, pitch errors, level, stereo width, note timing and clashes with the key.
 - **Background knowledge.** [`docs/en/`](docs/en/README.md) introduces beginners to terminology, production stages, sound design, recording vocals, mixing and listening comparisons. Each entry cites its sources and distinguishes how closely they agree from the type of evidence they provide.
 
 The assistant helps with preparation and measurement. It can also operate the interface when screen controls are available. The user listens and decides which version to use.
@@ -44,10 +44,10 @@ A dashed box is done only when it is needed: the key is changed only for a singe
 | Needed for | Software |
 |---|---|
 | The song itself | Any DAW |
-| The skill | Claude Code 2.1.275 or later, or Codex CLI (installation and skill discovery tested with 0.177.3) |
+| The skill | Claude Code 2.1.275 or later, Codex CLI (installation and skill discovery tested with 0.177.3), or Grok (plugin install and skill discovery tested with 2.0.31) |
 | All scripts | Python 3 (standard library only) and [FFmpeg](https://ffmpeg.org/) |
 | `check_original.py`, `rebuild_blind.py`, `check_space.py` | macOS |
-| Letting the assistant operate the screen | Claude Code or desktop Codex with Computer Use. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac) |
+| Letting the assistant operate the screen | Claude Code or desktop Codex with Computer Use. Otherwise, operate the screen yourself. See [what was checked](skills/daw-cover-workflow/references/screen.md#codex-on-a-mac). Screen control with Grok is not verified |
 | Finding out what a voice says | `whisper-cli` from [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and one of its models |
 
 The tests of the scripts run on macOS and Linux. Windows was not tried, and `run_checks.py` cannot run there.
@@ -56,7 +56,7 @@ None of this software is part of the repository. Each has its own licence: FFmpe
 
 ## Install the skill in Claude Code
 
-This repository is a plugin marketplace for Claude Code and Codex. Run this in a terminal, or use the Claude Code command for [your DAW](#use-it-with-your-daw) instead.
+This repository is a plugin marketplace for Claude Code, Codex and Grok. Run this in a terminal, or use the Claude Code command for [your DAW](#use-it-with-your-daw) instead.
 
 ```bash
 claude plugin install daw-cover-workflow --marketplace semnil/daw-cover-workflow
@@ -75,6 +75,18 @@ codex plugin list --marketplace daw-cover-workflow
 ```
 
 Check that the last command shows `installed, enabled` for the common plugin. Start Codex CLI in the folder for your song and use `/skills` to select `daw-cover-workflow:daw-cover-workflow`. To update later, run `codex plugin marketplace upgrade daw-cover-workflow`. To use Computer Use, open the project in desktop Codex and check that the skills and screen tools are available there.
+
+## Install the skill in Grok
+
+Run this in a terminal. If [your DAW](#use-it-with-your-daw) has a plugin, run its Grok command next.
+
+```bash
+grok plugin marketplace add semnil/daw-cover-workflow
+grok plugin install daw-cover-workflow --trust
+grok plugin list
+```
+
+Check that the last command lists the common plugin. Start a new Grok session in the folder for your song and use `/daw-cover-workflow`. To update later, run `grok plugin marketplace update daw-cover-workflow`, then `grok plugin update daw-cover-workflow`. Screen control with Grok is not verified: operate the screen yourself, or use the screen tools of that session if it offers them. Importing this repository in the Agents Window was not tried.
 
 The documents and the scripts need no AI assistant: clone the repository, and run a script with `--help`.
 
@@ -98,6 +110,12 @@ If a dedicated skill is available for your DAW, it lists the menus and limitatio
   codex plugin add daw-cover-workflow-for-logic-pro@daw-cover-workflow
   ```
 
+  Grok (install the common skill first)
+
+  ```bash
+  grok plugin install daw-cover-workflow-for-logic-pro --trust
+  ```
+
 - **Studio Pro:** [`daws/studio-pro/`](daws/studio-pro/README.md)
 
   Claude Code (installs both skills)
@@ -110,6 +128,12 @@ If a dedicated skill is available for your DAW, it lists the menus and limitatio
 
   ```bash
   codex plugin add daw-cover-workflow-for-studio-pro@daw-cover-workflow
+  ```
+
+  Grok (install the common skill first)
+
+  ```bash
+  grok plugin install daw-cover-workflow-for-studio-pro --trust
   ```
 
 Every other DAW can get a folder of its own under `daws/`. [Skills for single DAWs](skills/daw-cover-workflow/references/daw.md#skills-for-single-daws) says how to write one.
