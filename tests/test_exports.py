@@ -97,6 +97,24 @@ class HandingOver(made.Case):
             self.deliver(2, "wrong", "AB", "--midi", current, "--notes", guides, says="A")
             self.assertFalse((self.d / "a-wrong.wav").exists())
 
+    def test_delivery_preserves_short_linear_bend_steps_but_requires_the_original_points(self):
+        notes = {"A": [(0, 1, 60)]}
+        first, middle, last = (0, 0), (.125, .375), (.25, .75)
+        source = midi(self.d / "approved.mid", notes, {"A": [first, last]})
+        actual = midi(self.d / "steps.mid", notes, {"A": [first, middle, last]})
+        self.expect(0, "same_midi.py", actual, source)
+        self.deliver(0, "steps", "A", "--midi", actual, "--notes", source)
+        self.assertEqual((self.d / "song-steps.mid").read_bytes(), actual.read_bytes())
+        for bends in ([first, (.125, -.5), last], [first, middle], [first, middle, (.25, .74)],
+                      [first, last, (.5, .75)], [middle, last], []):
+            with self.subTest(bends=bends):
+                midi(actual, notes, {"A": bends})
+                self.deliver(2, "off", "A", "--midi", actual, "--notes", source, says="bends")
+        midi(source, notes, {"A": [first, (.5, .75)]})
+        midi(actual, notes, {"A": [first, (.25, .375), (.5, .75)]})
+        self.expect(1, "same_midi.py", actual, source)
+        self.deliver(2, "long", "A", "--midi", actual, "--notes", source, says="bends")
+
     def test_join_and_finish(self):
         self.expect(0, "join_parts.py", self.d / "backing.wav", self.parts / "chord.wav", f"{self.parts / 'bass.wav'}=-2", "--gain", -1, "--length", 32, "--fade", "29+3")
         out = self.d / "out"; out.mkdir(); self.expect(0, "finish_exports.py", "v01", "--backing", self.d / "backing.wav", "--guide", f"A={self.d / 'guide.wav'}", "--out", out)

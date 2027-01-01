@@ -100,7 +100,7 @@ With `--side`, single places can differ, because synths change their width with 
 
 ## Export the MIDI
 
-[Export all notes](daw.md#export-the-notes) or reuse the current verified export. Compare the track inventory, notes and pitch bends with the approved sources first. Muting alone does not tell you what was exported. Resolve duplicates, old versions, extra tracks and mismatched notes before delivery. Preserve correct tracks and add only missing guides. With `--midi` and `--notes`, give `finish_exports.py` the export and all approved guides. Omit trailing `-vNUMBER` from the requested names. It checks guide notes and bends at the export's tick resolution. Check the assembled file against all sources, including untouched parts:
+[Export all notes](daw.md#export-the-notes) or reuse the current verified export. Compare the track inventory, notes and pitch bends with the approved sources first. Muting alone does not tell you what was exported. Resolve duplicates, old versions, extra tracks and mismatched notes before delivery. Preserve correct tracks and add only missing guides. With `--midi` and `--notes`, give `finish_exports.py` the export and all approved guides. Omit trailing `-vNUMBER` from the requested names. It requires matching guide notes and original bend points at the export's tick resolution. It preserves added steps along a straight bend of at most 0.3 beats, within 0.02 of a full bend. The general comparison below allows small timing differences, so resolve any discrepancy before using the delivery file. Check the assembled file against all sources, including untouched parts:
 
 ```bash
 python3 scripts/same_midi.py song.mid guide.mid bass.mid drums.mid chords.mid --without HARMONY

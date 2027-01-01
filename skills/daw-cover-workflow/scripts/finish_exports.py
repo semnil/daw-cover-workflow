@@ -13,14 +13,14 @@ All sounds begin at the shared origin (including any pickup) and are 48 kHz ster
 --together   also make backing-guides-VERSION.wav. Give a pair of dB gains (left, right) per --guide in order.
           Example for two guides: --together 2.5 -7.5 -7.5 2.5. Choose the layout before export.
 --midi    the exported MIDI file. Give --notes with the approved tracks named by --guide and --alone.
-          Keep matching guides and fill gaps only. Omit a trailing version in NAME: kick-v3 becomes kick.
+          Keep matching guides, including short linear bend steps, and fill gaps only. Omit a trailing version in NAME: kick-v3 becomes kick.
 Written to FOLDER, with NAME in small letters: NAME-VERSION.wav (alone, as long as the backing and as loud as in the
 individual mix), backing-NAME-VERSION.wav for each --guide, and song-VERSION.mid when requested.
 Never overwrites, and leaves nothing behind when it stops halfway.
 Exit status: 0 made and checked, 2 something is wrong with the input or the result.
 """
 import argparse, json, math, os, re, signal, struct, subprocess, sys, tempfile
-from midi_notes import read_midi, stop
+from midi_notes import BEND_TOLERANCE, bend_step, read_midi, stop
 
 def sound(path):
     done = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
@@ -116,6 +116,21 @@ def guide_notes(path, names, beat):
         found[name] = events, [(round(at * beat), value) for at, value in bends.get(title, [])]
     return found
 
+def matches_guide(actual, source, beat):
+    """Keep every note and original bend point. Only extra steps on short ramps are allowed."""
+    notes, moves = actual
+    wanted, points = source
+    if notes != wanted: return False
+    index = 0
+    for at, value in moves:
+        if index < len(points) and (at, value) == points[index]:
+            index += 1
+            continue
+        if not 0 < index < len(points): return False
+        step = bend_step(at, points[index - 1], points[index], beat)
+        if step is None or abs(step - value) > BEND_TOLERANCE: return False
+    return index == len(points)
+
 def complete_midi(export, source, names):
     beat, tracks = chunks(export)
     old, guides = chunks(source)
@@ -134,11 +149,11 @@ def complete_midi(export, source, names):
     existing = guide_notes(export, names, beat)
     wanted = guide_notes(source, names, beat)
     for name in names:
-        if name not in wanted or (name in existing and existing[name] != wanted[name]):
+        if name not in wanted or (name in existing and not matches_guide(existing[name], wanted[name], beat)):
             stop(f"{name}: check the guide against the approved notes and bends")
     result = [track for _, track in current]
     result.extend(track for name, track in approved if name in names and name not in existing)
-    return beat, result, wanted
+    return beat, result, {**wanted, **existing}
 
 def named(text):
     name, equal, path = text.partition("=")

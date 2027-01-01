@@ -51,6 +51,16 @@ def read_midi(path, bends=None):
         if bends is not None and moves: bends.setdefault(name, []).extend(moves)
     return tracks
 
+BEND_TOLERANCE = .02  # fraction of a full bend
+
+def bend_step(at, left, right, units_per_beat=1):
+    """The value on a short linear bend, strictly between two source points."""
+    start, low = left
+    end, high = right
+    if start < at < end and end - start <= .3 * units_per_beat:
+        return low + (high - low) * (at - start) / (end - start)
+    return None
+
 def slides_of(bends, names, wide):
     """A function (track name, first beat, last beat) -> (lowest, highest), the semitones that the pitch bend adds between the two beats.
     `bends` was filled by read_midi, `wide` is how many semitones a full bend is, or None"""
