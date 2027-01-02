@@ -1,4 +1,5 @@
 """Scripts that compare the tone of a part with the original, with an accepted trial, or with the sound before"""
+import math
 import made
 from made import BASS, CHORD, LEAD, SONG, again, louder, midi, noise, play, strike, write
 
@@ -14,6 +15,12 @@ class Tone(made.Case):
         write(d / "echo.wav", play(source) + echo(.08, .01)); write(d / "echo-other-side.wav", play(source) + echo(.01, .08)); write(d / "dry.wav", play(source)); write(d / "few.wav", play(LEAD[:3]), seconds=2)
         crash = [(0, 1, 49), (16, 1, 49), (32, 1, 49), (48, 1, 49)]; write(d / "crash.wav", strike(crash, noise(6, 10, 0, 9))); write(d / "crash-cut.wav", strike(crash, noise(1, 10, 0, 9)))
 
+        low = [(k, .8, p) for k, p in enumerate((36, 28, 29, 28, 33, 35, 36, 38))]; midi(d / "low.mid", {"bass": low})
+        third = {1: -22, 2: 0, 3: 9, 4: -5, 5: -8}
+        for name, tones in {"low": {1: 0, 2: -6, 3: -12}, "low-no-base": {.5: -36, 1: 0, 1.5: -13, 2: -19, 2.5: -38}, "low-second": {.5: -39, 1: -22, 1.5: -3, 2: 0, 2.5: -2, 3: -8}, "low-fifth": {1: 0, 1.5: -1, 2: -5, 3: -6}, "low-sub": {.5: -12, 1: 0, 2: -6, 3: -12}, "low-thin": {1: -22, 2: 0, 3: -3, 4: -5, 5: -8},
+                            "low-third": third, "low-third-down": {times / 2: level for times, level in third.items()}, "low-silent": {1: -120}}.items():
+            write(d / f"{name}.wav", [event for times, level in tones.items() for event in louder(play(low, overtones=1, shift=12 * math.log2(times)), level)], seconds=5)
+
     def pair(self, status, script, trial, **says): return self.expect(status, script, self.d / "lead.wav", self.d / trial, "--midi", self.d / "song.mid", "--track", "lead", "--bpm", 120, **says)
     def test_tone_compare_equal(self): self.pair(0, "tone_compare.py", "lead.wav")
     def test_tone_compare_overtones_are_missing(self): self.pair(1, "tone_compare.py", "dull.wav", says="*")
@@ -25,6 +32,19 @@ class Tone(made.Case):
     def new(self, status, sound, **says): return self.expect(status, "new_sound.py", self.d / "song.mid", f"lead={self.d / 'lead.wav'},{self.d / sound}", "--bpm", 120, **says)
     def test_new_sound_plays_the_same(self): self.new(0, "soft.wav")
     def test_new_sound_an_octave_too_low(self): self.new(1, "octave.wav", says="octave")
+    def low(self, status, sound, **says): return self.expect(status, "new_sound.py", self.d / "low.mid", f"bass={self.d / 'low.wav'},{self.d / sound}", "--bpm", 120, **says)
+    def test_new_sound_low_notes_without_their_base(self): self.low(1, "low-no-base.wav", says=("x0.5", "by +12 semitones"))
+    def test_new_sound_low_notes_strongest_at_an_overtone(self): self.low(1, "low-second.wav", says=("x0.5", "by +12 semitones"))
+    def test_new_sound_low_notes_as_written_with_a_weak_base(self): self.low(0, "low-thin.wav")
+    def test_new_sound_a_fifth_or_a_quiet_octave_below_is_not_another_pitch(self): self.low(0, "low-fifth.wav"); self.low(0, "low-sub.wav")
+    def test_new_sound_low_notes_strongest_at_the_third_overtone(self):
+        self.low(0, "low-third.wav"); self.low(1, "low-third-down.wav", says=("x0.5", "by +12 semitones"))
+        self.expect(1, "new_sound.py", self.d / "low.mid", f"bass={self.d / 'low-third-down.wav'},{self.d / 'low.wav'}", "--bpm", 120, says=("x0.5", "by -12 semitones"))
+    def test_new_sound_nothing_sounds(self): self.low(1, "low-silent.wav", says="silent: ")
+    def test_new_sound_fast_notes_whose_octave_cannot_be_told(self):
+        fast = [(k / 4, .2, p) for k, p in enumerate((36, 28, 29, 28, 33, 35, 36, 38))]; midi(self.d / "fast.mid", {"bass": fast})
+        write(self.d / "fast.wav", [event for times, level in {1: -22, 2: 0, 3: 9, 4: -5, 5: -8}.items() for event in louder(play(fast, overtones=1, shift=12 * math.log2(times)), level)], seconds=5)
+        self.expect(1, "new_sound.py", self.d / "fast.mid", f"bass={self.d / 'fast.wav'},{self.d / 'fast.wav'}", "--bpm", 120, says="cannot be told")
     def test_new_sound_no_such_file(self): self.new(2, "none.wav")
 
     def guide(self, status, sound, **says): return self.expect(status, "guide_sound.py", self.d / "song.mid", f"lead={self.d / sound}", "--bpm", 120, **says)

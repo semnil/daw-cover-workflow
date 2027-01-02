@@ -10,7 +10,7 @@ For [notes that do not sound](https://github.com/semnil/daw-cover-workflow/blob/
 
 Take a patch that came with Logic Pro, change only the values that do not fit, and [save the result](#save-a-setting) as a setting of your own.
 
-1. Select the track, then `Library` → `Plug-in Presets` → folder → name. Read the name in the answer: the list scrolls by itself. The list inside the `Sampler` window cannot be used in the background.
+1. Select the track, then `Library` → `Plug-in Presets` → folder → name. Read the name in the answer: the list scrolls by itself. A setting that you saved is listed only while a track with the same instrument is selected, and a search in the whole library does not find it. For a track with another instrument, first load a patch that has only the wanted instrument. The list of patches can also change its order after every choice, so take a new screenshot before each press and read the name on the channel after it. The list inside the `Sampler` window cannot be used in the background.
 2. **Look at the channel.** Loading a patch can bring a send to a bus and a pan along. Take out what is not wanted. Loading can also rename the track, so find it by its number too.
 3. Open the window of the instrument and change one value at a time.
 

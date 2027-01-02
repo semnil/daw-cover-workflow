@@ -176,8 +176,8 @@ For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/da
 
 | Action | Effect |
 |---|---|
-| Click `S` | adds this row to those that play. For a guide over the song |
-| Option and click `S` | only this row plays. For changing between rows |
+| Click `S` | adds this row to those that play. For a guide over the song, or together with the original voice |
+| Option and click `S` | only this row plays. For changing between rows, also between the original voice and the guide |
 | Command and click `S` | takes off all solos. In the console, the same click again brings them back |
 | Up and down arrow | moves the solo to the next row, also while the song plays. Only with `Solo Follows Selection`, see below |
 

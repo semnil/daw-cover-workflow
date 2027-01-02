@@ -201,7 +201,9 @@ A `Track Stack` is a folder that holds several tracks in one row.
 
 A muted row plays as soon as it gets `S`. Its `M` returns when `S` goes off. **Pressing `M` after that takes the mute away.**
 
-**A guide with the song:** the folder that `Stem Splitter…` made serves as the song without the voice. Solo the folder, mute the voice inside, and solo the guide too, without taking its `M` off. Tell the user to leave the `S` of the folder on, and to press only the `S` of the guide, without `Option`, to hear the song with and without it. A new part over a finished backing is switched in the same way: the `S` of the backing stays on.
+**A guide with the original voice:** drag the track of the voice by its icon out of the folder that `Stem Splitter…` made, onto the icon of the guide. It lands below the guide, and it plays straight into the stereo output. Rename it and leave its `M` on: `S` plays it all the same, and `M` is back when `S` goes. Move only its fader to make it as loud as the guide. Hand over with `S` on the voice. To switch, the user clicks the `S` of the other track with `Option`; without `Option` both play together. The click with `Option` was not tried here in the background.
+
+**A guide with the song:** the folder that `Stem Splitter…` made serves as the song without the voice. Solo the folder, mute the voice if it is still inside, and solo the guide too, without taking its `M` off. Tell the user to leave the `S` of the folder on, and to press only the `S` of the guide, without `Option`, to hear the song with and without it. A new part over a finished backing is switched in the same way: the `S` of the backing stays on.
 
 ### Afterwards
 
@@ -249,9 +251,9 @@ With about 36 bars on the screen, drag over the upper half of the ruler from the
    python3 scripts/take_bounce.py take song.logicx chord=trial/chord-2.wav
    ```
 
-5. Check that the bounce succeeded and choose the undo by its full name. Check that the notes came back. Do not save before that. Then look at the knobs of the instrument, not only at the name of its setting: undoing can bring back the setting that was loaded before, while the screen shows the new name. Load the right one again if needed ([how](instruments.md#save-a-setting)), and save.
+5. Check that the bounce succeeded and choose the undo by its full name. Check that the notes came back. Do not save before that. Then look at the knobs of the instrument, not only at the name of its setting: undoing can bring back the setting that was loaded before, while the screen shows the new name. Load the right one again if needed ([how](instruments.md#save-a-setting)). **Knobs of effects that you turned by hand can go back too**, also when you undo an effect that was added to another track. This was seen when the project had not been saved after the knobs were turned. So save before the bounce, write the values down, read them in the window after the undo, set them again if needed, and save.
 6. The `_bip.wav` file stays after the undo. Identify the file that was just copied and follow the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small) before [removing unused sound](#remove-unused-sound).
-7. For several tracks, verify the first one step by step. Read the rows again after every undo. The list can move by one row. Stop if the selection or focus changes unexpectedly.
+7. For several tracks, verify the first one step by step. Read the rows again after every undo. The list can move by one row. Stop if the selection or focus changes unexpectedly. With knobs turned by hand, read them after every undo (step 5), before the next bounce.
 
 **All tracks at once:** save, then `File` → `Bounce` → `And Replace All Tracks…` → `OK`. Copy the new files, then undo. **Do not save before the undo**, or the project keeps sound in place of all notes. Save again afterwards, compare the settings in their windows, and follow the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small) for the new files.
 

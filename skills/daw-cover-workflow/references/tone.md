@@ -185,6 +185,8 @@ An effect or a cymbal that grows and fades like the original can wait. Ask befor
 4. Use `note_levels.py` to compare repeats against the original dynamics. For unintended variation, test a fixed start phase on a copy only if the instrument supports it. Check width and mono level for cancellation.
 5. Group independent corrections for the same revision. Reuse matching solo, sum and full-mix renders across checks. Repeat only affected measurements, keeping tests that isolate causes separate. Then check [bands, fader and width](mix.md).
 
+**A bass with too little at the bottom may play in the wrong octave.** Look at `octave` before you choose another patch. When the patch sounds an octave lower than written, the written pitch is only an overtone, and the lowest notes lose their base. After the pitch is moved, the base is there.
+
 Other checks can point here: rows of `missing always` exactly 12 or 24 semitones from the written notes mean another octave.
 
 Loading a patch can change more than the instrument. Look at the channel for a send and a pan that you did not set, and take out what is not wanted.
