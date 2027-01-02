@@ -1,6 +1,6 @@
 {
   "name": "daw-cover-workflow-for-studio-pro",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Find the Studio Pro commands for each workflow step and check known limitations. Use with daw-cover-workflow. In Codex and Grok, install both plugins separately.",
   "author": {
     "name": "semnil"
