@@ -94,7 +94,9 @@ class AfterACorrection(made.Case):
         d = cls.d; midi(d / "song.mid", SONG); rest, lead = play(BASS, .1) + play(CHORD, .03, .01), play(LEAD, .1); two = play(LEAD, .05)
         def mix(name, *parts, **more): write(d / f"{name}.wav", sum(parts, rest), **more)
         mix("original", lead); mix("soft", play(LEAD, .05)); mix("one", play(LEAD, .1, change={20: -12})); mix("last", play(LEAD, .1, change={20: -6, 27: -40})); mix("hidden", play(LEAD, .1, change={23: -12})); mix("early", lead, lead=1)
-        mix("cancels", two, play(LEAD, .05, without=range(40, 44)), play(LEAD[40:44], -.035)); write(d / "narrow.wav", lead + play(BASS, .1) + play(CHORD, .02)); write(d / "quiet.wav", louder(rest + lead, -6)); write(d / "short.wav", rest + lead, seconds=1); write(d / "cutoff.wav", rest + lead, seconds=20); write(d / "tail.wav", rest + lead, seconds=33); write(d / "other.wav", play([(s * 1.37 % 60, l, p) for s, l, p in LEAD], .2))
+        mix("cancels", two, play(LEAD, .05, without=range(40, 44)), play(LEAD[40:44], -.035)); write(d / "narrow.wav", lead + play(BASS, .1) + play(CHORD, .02)); write(d / "quiet.wav", louder(rest + lead, -6)); write(d / "short.wav", rest + lead, seconds=1); write(d / "cutoff.wav", rest + lead, seconds=20); write(d / "tail.wav", rest + lead, seconds=33); high = [(bar * 4, 3.9, 113) for bar in range(16)]
+        for name, level in (("trace", .001), ("between", .004), ("clear", .01)): mix(name, lead, play(high, level, overtones=1))
+        write(d / "other.wav", play([(s * 1.37 % 60, l, p) for s, l, p in LEAD], .2))
         part = strike(again([(0, 0, 0), (1.5, 0, 0)], 20, 3), noise(.6, 20, seed=3), .3, change={k: -3 * (k * 7 % 8) for k in range(40)}) + play(BASS, .1); write(d / "before.wav", part); write(d / "late.wav", part, lead=.3); write(d / "notes.wav", play(LEAD, .2)); write(d / "silent.wav", [])
         for name, sound in (("cut", "equalizer=f=400:t=q:w=3:g=-12"), ("wide", "equalizer=f=400:t=q:w=1:g=-12"), ("gain", "volume=-3dB"), ("right", "pan=stereo|c0=c0|c1=.5*c1"), ("squeezed", "acompressor=threshold=-30dB:ratio=8:attack=5:release=60")):
             subprocess.run(["ffmpeg", "-v", "error", "-i", d / "before.wav", "-af", sound, "-c:a", "pcm_f32le", d / f"{name}.wav"], check=True)
@@ -114,6 +116,8 @@ class AfterACorrection(made.Case):
     def test_got_worse_only_the_bars_that_are_asked_for(self): self.worse(0, "original", "one", "--louder", 0, "--bars", "1-5,7-16", says="0 worse"); self.worse(1, "original", "one", "--louder", 0, "--bars", 6, says="notes: 8 places"); self.worse(2, "original", "one", "--bars", 30, says="ends")
     def test_got_worse_a_larger_limit(self): self.worse(0, "original", "one", "--louder", 0, "--limit", 20)
     def test_got_worse_the_sides(self): text = self.worse(1, "original", "narrow", "--louder", 0, notes=(), never="notes:"); self.assertIn(" sides ", text); self.assertNotIn(" middle ", text)
+    def test_got_worse_a_range_far_below_the_loudest_is_left_out(self):
+        self.worse(0, "trace", "between", "--louder", 0, original="trace", notes=(), says="0 worse"); self.worse(1, "clear", "between", "--louder", 0, original="clear", notes=(), says=("16 worse", "bar 2 middle 5080 Hz"))
     def test_got_worse_a_softer_mix_is_raised(self): self.worse(0, "quiet", "original", says=("raised by +6.0 dB (before) and +0.0 dB (after)", "from the original 0.0 -> 0.0 dB")); self.worse(0, "original", "quiet", says="from the original 0.0 -> 0.0 dB")
     def test_got_worse_a_file_that_begins_before_bar_1(self): self.expect(0, "got_worse.py", "early.wav@1", "original.wav", "early.wav@1", "--bpm", 120, "--midi", "song.mid", "--track", "lead", cwd=self.d, says="0 worse")
     def test_got_worse_another_song(self): self.worse(2, "other", "other"); self.worse(2, "original", "other")
