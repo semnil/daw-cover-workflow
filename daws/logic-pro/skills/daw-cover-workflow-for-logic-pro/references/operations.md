@@ -104,7 +104,7 @@ For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/
 
 1. Prepare the file: one silent event at the beginning of bar 1 of each track (controller 3, value 0), and the tracks in the order of the target tracks. One file for several tracks: drop it on the top one.
 2. Make the target tracks: `Track` → `New Tracks…` → `Software Instrument`, with the number you need. When you replace notes, read that the old ones are deleted before you drag.
-3. Put the playhead on bar 1. Drag the file from the browser on the right to the line of bar 1 on the first target track, with two points. More points did not help: nothing happened in 9 of 126 drags with two points, and in 18 of 44 with five or more. It fails more often while the user is at work. Look, then try once more; selecting another file first and then this one again helped. Do not send two in one batch. **Do not use the import button at the lower right, below the list of files:** it put the notes on the first track instead of the selected one, two of two times. Moving the new region away left the sound of that track cut. Two undos, each chosen by its full name, brought it back.
+3. Put the playhead on bar 1. Drag the file from the browser on the right to the line of bar 1 on the first target track, with two points. More points did not help: nothing happened in 9 of 126 drags with two points, and in 18 of 44 with five or more. It fails more often while the user is at work. Look, then try once more; selecting another file first and then this one again helped. Do not send two in one batch. **Do not use the import button at the lower right, below the list of files:** it put the notes on the first track instead of the selected one, two of two times. Moving the new region away left the sound of that track cut. Two undos, each chosen by its full name, brought it back. Later in the same song, after five drags without effect, it did put the notes on the selected track: the old region had been deleted and the track selected. Why it differs is not known. Use it only when dragging keeps failing, and look where the notes went.
 4. A small window may ask about the tempo of the file, sometimes on another display. Check the open windows about three seconds later (`app_list_windows` in Claude Code). If you see the tempo question, press `No`.
 5. **Read the bar in which the regions begin.** A file can land in another bar. Then undo and import again. Do not save before you see the new notes.
 6. `File` → `Import` → `MIDI File…` works too, but puts the notes on silent `GM Device` tracks. Cut them region by region, choose the target track and use `Paste at Original Position`. Delete the empty `GM Device` tracks.
@@ -119,7 +119,7 @@ For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/
 
 ### A sound
 
-**From bar 1:** select the track above, `Track` → `New Audio Track`, find the file under `All Files` in the browser, and drag its name to bar 1. Logic Pro copies it into the project (`Media/Audio Files/`), a FLAC file with only 16 bits: [import a 24-bit WAV copy](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#keep-24-bits). Before you delete the file outside, compare the sound of both (`same_sound.py --print A B`, a [script of the general skill](../SKILL.md#scripts)), save, and see `used` in [`project_audio.py`](#remove-unused-sound).
+**From bar 1:** select the track above, `Track` → `New Audio Track`, find the file under `All Files` in the browser, and drag its name to bar 1. Selecting a sound there can start to play it: the button with the loudspeaker below the list stops that. Logic Pro copies it into the project (`Media/Audio Files/`), a FLAC file with only 16 bits: [import a 24-bit WAV copy](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#keep-24-bits). Before you delete the file outside, compare the sound of both (`same_sound.py --print A B`, a [script of the general skill](../SKILL.md#scripts)), save, and see `used` in [`project_audio.py`](#remove-unused-sound).
 
 Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
 
@@ -292,7 +292,7 @@ Take away the selection of regions first, then `File` → `Bounce` → `Project 
 
 ## Set fader and pan
 
-- The numbers of volume and pan can be typed after a double click, once the field shows a blue frame. Without the frame, the characters work as shortcuts and can start a recording. The Return that confirms the number needs the full screen.
+- The numbers of volume and pan can be typed after a double click, once the field shows a blue frame. Without the frame, the characters work as shortcuts and can start a recording. The Return that confirms the number needs the full screen. In the background, confirm the volume with a click on the track in the list instead: select the track, double-click the number below the fader at the left edge, type with `app_batch` (`target: focused`, `mode: replace`), and click the track again. The answer names a text field when the number went into it. One after another, this set the volume for the automation points of a track.
 - In the background, drag pan up or down, then read it.
 - A fader does not appear in the undo list. Read the name of the channel and write down the number before you drag. It ends at +6 dB.
 - **The pan knob goes from −64 to +63 and makes only the other side softer.** `mix_parts.py` of the general skill calculates this kind, the one that a stereo track gets at first; other kinds are not verified.
@@ -306,7 +306,7 @@ Put the fade into the volume of `Stereo Out`. Background tools are enough.
 2. `Mix` → `Create Track Automation` → `Create Volume Fade-Out on Main Output`. A row `Stereo Out` appears with a line. Its length cannot be chosen. If it fits, you are done.
 3. Otherwise remove the points of this row with `Mix` → `Delete Automation`. Which of the entries in there leaves the other tracks alone is not verified; `Delete All Track Automation` does not. **Do not drag points**: with the wrong tool in hand, a drag deletes them.
 4. Show only the last bars. See that the row `Stereo Out` is selected.
-5. For each point: press in the lower half of the ruler, drag the fader of `Stereo Out`, read the number, `Mix` → `Create Track Automation` → `Create 1 Automation Point for Visible Parameter`. The fader moves further the lower it stands.
+5. For each point: press in the lower half of the ruler, drag the fader of `Stereo Out`, read the number, `Mix` → `Create Track Automation` → `Create 1 Automation Point for Visible Parameter`. This command can be chosen only while `Mix` → `Show Automation` is on. The fader moves further the lower it stands. For a track in the list [type the number](#set-fader-and-pan) instead.
 6. Move the playhead between points and compare with your table.
 7. Hide the automation, play the end, look at the meter, save.
 

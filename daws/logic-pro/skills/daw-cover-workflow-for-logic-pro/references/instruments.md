@@ -63,13 +63,19 @@ The slot `Audio FX` answers `cannotComplete`, but its list opens. Take a screens
 
 | What | Where |
 |---|---|
-| Equalizer | `Channel EQ`. The `Gain` slider on its right moves everything. In the background, drag a number up or down for large steps (100 points: about four times the frequency; 10 points: about 1 dB), then click the right or left end of its box for single steps. If dragging does nothing, the box waits for typing: close the window and open it again. Do not begin or end a drag on a pop-up menu |
+| Equalizer | `Channel EQ`. The `Gain` slider on its right moves everything. In the background, drag a number up or down for large steps (100 points: about four times the frequency; 10 points: about 1 dB), then click the right or left end of its box for single steps. If dragging does nothing, the box waits for typing: close the window and open it again. Do not begin or end a drag on a pop-up menu. For the sides only, set `Processing` to `Side Only`. [A calculated cut needs another `Q`](#a-calculated-cut-in-channel-eq) |
 | Widen one band | `Imaging` → `Stereo Spread`. This effect is in a region export; fader and pan are not |
 | Invert one side | `Phase Invert` in the `Gain` effect, for the right channel only |
 | Compressor | `Compressor`. Set `Auto Gain` to `Off` and switch `Auto Release` off. Otherwise it raises the level again and changes the release by itself |
 | Limiter | `Limiter`, with `True Peak Detection` on. **`Output Level` moves the whole sound, not only the ceiling.** For a ceiling of −1 dB set `Gain` to the wanted change plus 1 |
 
 Every effect on `Stereo Out` and on a stack is in the bounce of the whole song. Set and compare the values as in [Mix and master in the DAW](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/master.md).
+
+### A calculated cut in Channel EQ
+
+A cut in `Channel EQ` is narrower than the one that ffmpeg calculates with the same `Q`. For the same shape enter `Q × 10^(−cut in dB ÷ 40)`: a cut of 5 dB calculated with a `Q` of 8 needs 6.0.
+
+This comes from two exports of the same notes with three cuts of 9 to 18 dB. With the rule all 91 semitones were within 0.3 dB of the calculation. With the same `Q` 34 of them were more than 1 dB off. It was measured in one song. Whether it also holds when you raise a pitch is not verified. Check yours with [`eq_curve.py`](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/tune.md#equalizer).
 
 ## Delay left and right
 
