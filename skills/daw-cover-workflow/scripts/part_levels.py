@@ -36,10 +36,10 @@ Exit status: 0 no part is louder, 1 at least one is, 2 the input could not be us
 sounds of the parts, or a part named with --tracks could not be judged, even if another one is louder (the table still says LOUDER).
 """
 import sys; sys.dont_write_bytecode = True
-import argparse, array, functools, math, os, statistics
+import argparse, array, math, os, statistics
 from equal_loud import FIT, loudness, numbers, rhythm, rhythm_of, runs_with, same_recording, shifted
 from midi_notes import read_midi, stop
-from sound import RATE, bars_of, decibel, dot, hertz, load, must_reach, source, spread_out
+from sound import RATE, bars_of, decibel, dot, hertz, load, must_reach, source, spectrum, spread_out, table
 
 SIZES, SKIP, TAIL = (1280, 2560, 5120), .005, .05        # samples measured of a note, the longest that fits; seconds left out at its start, and added after its end
 OVERTONES, NEAR, TOP = 8, .03, .475                      # of a note; half of the width as a ratio; highest frequency as a share of the samples in a second
@@ -73,15 +73,6 @@ raise_song = same_recording(song, without); ours = loudness(*without, [(0, end)]
 for sound, (path, _) in zip(sounds, (song, without, mix)): must_reach(sound, max(start for start, *_ in everything) * beat, path)
 runs_with(rhythm(sounds[2]), rhythm(sounds[1]), mix[0], without[0]); GAINS = [1, 10 ** (raise_song / 20), 10 ** (ours / 20)]
 
-@functools.lru_cache(None)
-def table(size): turn = 2 * math.pi / size; return [1 - math.cos(turn * (i + .5)) for i in range(size)], [math.cos(turn * i) for i in range(size)], [math.sin(turn * i) for i in range(size)]
-@functools.lru_cache(None)
-def waves(size, k):
-    hann, even, odd = table(size); at = [k * i % size for i in range(size)]; return array.array("f", map(float.__mul__, hann, map(even.__getitem__, at))), array.array("f", map(float.__mul__, hann, map(odd.__getitem__, at)))
-def spectrum(sound, first, size, places):
-    """Both sides at these frequencies, as plain numbers, so that sounds can be added and taken away"""
-    cuts = [side[first:first + size] for side in sound]; cuts = [cut if len(cut) == size else cut + array.array("f", bytes(4 * (size - len(cut)))) for cut in cuts]
-    return [dot(cut, wave) * 2 / size for cut in cuts for k in places for wave in waves(size, k)]
 def same_pitch(start, last, pitch, others): return any(key == pitch and begin < last and start < stopped for begin, stopped, key, _ in others)
 
 def solve(rows):
