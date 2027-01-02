@@ -72,6 +72,61 @@ class Bands(made.Case):
     def test_short_sounds_no_such_file(self): self.effects(2, "none.wav")
 
 
+class SingleNotes(made.Case):
+    """note_balance"""
+    @classmethod
+    def make(cls):
+        d = cls.d; bells = again([(6, .8, 120), (7, .8, 108)], 8, 8); many = [(k / 2, .4, 60 + k * 5 % 12) for k in range(128)]
+        midi(d / "song.mid", {**SONG, "sung": again([(8, .8, 60)], 4, 16), "bells": bells, "many": many})
+        cls.rest = play(CHORD, .05, .04, change={k: -(k // 3 * 7 % 11) for k in range(len(CHORD))}) + play(BASS, .1); lead = play(LEAD, .1, fall=6)
+        def mix(name, part, file=None, **more): write(d / f"{name}.wav", cls.rest + part, **more); write(d / f"{name}-part.wav", file or part, **more)
+        mix("song", lead); mix("soft", lead); write(d / "soft.wav", louder(cls.rest + lead, -7)); write(d / "soft-original.wav", louder(cls.rest + lead, -3)); mix("short", lead, seconds=20); mix("long", lead, seconds=36)
+        loop = play(CHORD, .05, .04) + play(BASS, .1); write(d / "loop-original.wav", loop + lead); write(d / "loop.wav", loop + play(LEAD, .1, fall=6, change={10: -8})); write(d / "loop-part.wav", play(LEAD, .1, fall=6, change={10: -8}))
+        mix("one", play(LEAD, .1, fall=6, change={10: -8})); mix("pitch", play(LEAD, .1, fall=6, change={k: -5 for k, note in enumerate(LEAD) if note[2] == 72}))
+        mix("bright", lead + play([(at, length, pitch + 12) for at, length, pitch in LEAD], .1, fall=6)); mix("fades", play(LEAD, .1, fall=30))
+        mix("panned", play(LEAD, .1, .05, fall=6, change={10: -8}), play(LEAD, .2, fall=6, change={10: -8})); mix("faded", play(LEAD, .1, fall=6, change={k: -3 * (k // 10) for k in range(64)}), lead); mix("late", lead, [(at + .013, *more) for at, *more in lead])
+        write(d / "faint-original.wav", cls.rest + play(LEAD, .1, fall=6, change={10: -30}))
+        for name, others, own, whole in (("doubled", .05, .05, .079), ("under", .1, .02, .1), ("nearly", .05, .1, .11)):
+            write(d / f"{name}.wav", play(LEAD[:8], others) + play(LEAD, own)); write(d / f"{name}-part.wav", play(LEAD, own)); write(d / f"{name}-original.wav", play(LEAD[:8], whole) + play(LEAD, own, without=range(8)))
+        mix("bells", play(bells, .1, overtones=1)); mix("many-original", play(many, .1)); mix("many", play(many, .1, change={k: -8 if k % 2 else 0 for k in range(128)}))
+
+    def notes(self, status, name, *more, original="song", track="lead", **says):
+        return self.expect(status, "note_balance.py", self.d / f"{original}.wav", self.d / f"{name}.wav", "--part", self.d / f"{name}-part.wav", "--midi", self.d / "song.mid", "--track", track, "--bpm", 120, *more, **says)
+    def listed(self, text): return [line[:20].strip() for line in text.splitlines() if line.startswith("bar ")]
+    def row(self, text, pitch): return next(line.split() for line in text.splitlines() if line.startswith(f"{pitch} "))
+    def test_note_balance_equal(self): self.notes(0, "song", says=("64 of 64 notes judged", "from the original: 0.0 dB away", "0 notes to play louder"))
+    def test_note_balance_the_whole_mix_is_softer(self): self.notes(0, "soft", says="raised by +7.0 dB")
+    def test_note_balance_a_softer_copy_of_the_original_changes_nothing(self): self.notes(0, "song", original="soft-original", says=("raised by -3.0 dB", "from the original: 0.0 dB away"))
+    def test_note_balance_a_level_that_is_given(self): self.assertEqual(self.row(self.notes(1, "soft", "--louder", 0), "E4")[4], "-7.0")
+    def test_note_balance_one_note_is_softer(self):
+        text = self.notes(1, "one"); self.assertEqual(self.listed(text), ["bar 3 beat 3"]); line = next(line for line in text.splitlines() if line.startswith("bar ")).split()
+        self.assertEqual(line[4:7], ["5.0", "G4", "100"]); self.assertAlmostEqual(float(line[7]), -8, delta=.8); self.assertAlmostEqual(float(line[-1]), .7 * 8, delta=.5)
+    def test_note_balance_a_song_that_repeats_itself(self): self.assertEqual(self.listed(self.notes(1, "loop", original="loop-original")), ["bar 3 beat 3"])
+    def test_note_balance_one_pitch_is_softer(self):
+        text = self.notes(1, "pitch", says="from the middle of their own pitch: 0.0 dB away"); self.assertAlmostEqual(float(self.row(text, "C5")[4]), -5, delta=.5); self.assertLess(abs(float(self.row(text, "E4")[4])), .6); self.assertEqual(len(self.listed(text)), 4)
+    def test_note_balance_only_the_bars_that_are_asked_for(self): self.notes(0, "one", "--bars", "5-8", says="16 of 16 notes judged"); self.notes(2, "one", "--bars", "40", says="no note of lead in these bars")
+    def test_note_balance_too_many_overtones(self): self.notes(1, "bright", "--louder", 0, says="\n0 notes to play louder or softer, 64 only for their overtones")
+    def test_note_balance_a_note_fades_sooner(self): _, _, _, _, _, start, later, *_ = self.row(self.notes(1, "fades"), "C5"); self.assertLess(float(later), float(start) - 3)
+    def test_note_balance_fader_and_pan_are_found(self):
+        text = self.notes(1, "panned", "--louder", 1.2); self.assertEqual(self.listed(text), ["bar 3 beat 3"]); self.assertAlmostEqual(float(next(line for line in text.splitlines() if line.startswith("bar ")).split()[-1]), 5.6, delta=.5); found = text.split("in the mix at ")[1].split(" dB")[0].split(", "); self.assertAlmostEqual(float(found[0]), -6, delta=.4); self.assertAlmostEqual(float(found[1]), -12, delta=.4)
+    def test_note_balance_the_part_begins_elsewhere(self): self.notes(2, "late", says="is not in")
+    def test_note_balance_a_part_that_is_faded_in_the_mix_only(self): self.notes(2, "faded", original="faded", says="at one level")
+    def test_note_balance_all_files_a_bar_off(self): self.expect(2, "note_balance.py", *(f"{self.d / 'song'}{end}" for end in (".wav@-2", ".wav@-2")), "--part", f"{self.d / 'song-part.wav'}@-2", "--midi", self.d / "song.mid", "--track", "lead", "--bpm", 120, says="they fit better 4 beats later")
+    def test_note_balance_another_tempo(self): self.expect(2, "note_balance.py", self.d / "long.wav", self.d / "long.wav", "--part", self.d / "long-part.wav", "--midi", self.d / "song.mid", "--track", "lead", "--bpm", 116, says=("beats earlier", "Check --bpm"))
+    def test_note_balance_the_part_is_not_in_the_mix(self): self.expect(2, "note_balance.py", self.d / "song.wav", self.d / "song.wav", "--part", self.d / "bells-part.wav", "--midi", self.d / "song.mid", "--track", "bells", "--bpm", 120, says="is not in")
+    def test_note_balance_a_note_that_is_sung_is_not_judged(self): self.assertEqual(self.listed(self.notes(1, "one", "--voice", "sung", says="4 sung")), ["bar 3 beat 3"])
+    def test_note_balance_a_note_that_is_faint_in_the_original(self): self.notes(0, "song", original="faint-original", says="63 of 64 notes judged, 1 faint")
+    def test_note_balance_another_part_plays_the_same_louder(self): self.notes(0, "under", "--louder", 0, original="under-original", says="56 of 64 notes judged, 8 covered")
+    def test_note_balance_too_loud_together_but_the_part_is_too_soft(self): self.notes(0, "doubled", "--louder", 0, original="doubled-original", says="56 of 64 notes judged, 8 contradictory")
+    def test_note_balance_a_move_that_is_too_small_is_left_out(self): self.notes(0, "nearly", "--louder", 0, original="nearly-original", says=("64 of 64 notes judged", "0 notes to play louder or softer"))
+    def test_note_balance_too_high(self): self.notes(0, "bells", original="bells", track="bells", says=("8 of 16 notes judged, 8 too high",))
+    def test_note_balance_many_notes(self):
+        text = self.notes(1, "many", original="many-original", track="many", says="... the 40 largest of 64; --notes lists all"); self.assertEqual(len(self.listed(text)), 40)
+        text = self.notes(1, "many", "--notes", original="many-original", track="many", never="largest"); self.assertEqual(len(self.listed(text)), 64); self.assertEqual(self.listed(text)[:2], ["bar 1 beat 1.5", "bar 1 beat 2.5"])
+    def test_note_balance_the_file_ends_early(self): self.notes(2, "short", says="ends")
+    def test_note_balance_an_unknown_track(self): self.notes(2, "song", track="flute", says="no notes in flute")
+
+
 class SingleHits(made.Case):
     """hit_balance, hit_decay, hit_width, same_hits, attack_shape"""
     @classmethod
