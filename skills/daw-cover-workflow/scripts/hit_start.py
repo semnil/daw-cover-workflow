@@ -42,7 +42,7 @@ wishes = [wish for wish in args.others.split(",") if wish]
 unknown = [wish for wish in wishes if not any(fnmatch.fnmatchcase(name, wish) for name in tracks)]
 if unknown: stop(f"--others: no track called {', '.join(unknown)}")
 joined = sorted(note[0] * beat for name in tracks if name != args.track and any(fnmatch.fnmatchcase(name, wish) for wish in wishes) for note in tracks[name])
-hits = sorted({round(note[0], 3) for note in tracks[args.track]})
+hits = sorted({note[0] for note in tracks[args.track]})         # not rounded: 1/3 of a beat would begin 0.17 ms off at 120 BPM
 
 def alone(at):
     first = bisect.bisect_left(joined, at - EARLIER); return first == len(joined) or joined[first] > at + LATER
@@ -83,7 +83,7 @@ last = hits[-1] * beat + LENGTH
 for (path, _), sound in zip(files, sounds): must_reach([sound], last, path, RATE)
 if args.louder is None:
     shared = min(map(len, sounds)) / RATE; one, two = (loudness(path, start, shared) for (path, start) in files); args.louder = one - two
-    print(f"mix.wav is {'raised' if args.louder >= 0 else 'lowered'} by {abs(args.louder):.1f} dB to the loudness of the original")
+    print(f"{files[1][0]} is {'raised' if args.louder >= 0 else 'lowered'} by {abs(args.louder):.1f} dB to the loudness of the original")
 names = [f"{low}-{high}" for low, high in BANDS[:-1]] + ["all", "highest"]
 print(f"{args.track}, the first {FIRST * 1000:.0f} ms, mix minus original in dB (Hz)\n{'bars':>12s}{'hits':>6s}" + "".join(f"{name:>11s}" for name in names))
 sharper, unjudged = [], []

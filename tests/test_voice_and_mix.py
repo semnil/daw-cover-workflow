@@ -74,6 +74,14 @@ class FirstMoment(made.Case):
 
     def start(self, status, mix, track="kick", *more, **says): return self.expect(status, "hit_start.py", self.d / "song.wav", self.d / mix, "--midi", self.d / "song.mid", "--track", track, "--bpm", 120, *more, **says)
     def test_hit_start_equal(self): self.start(0, "song.wav", says="not sharper")
+    def test_hit_start_at_every_part_of_a_beat(self):
+        """The written time is used as it stands in the file (480 ticks a beat): a third of a beat is no round number"""
+        for parts in (3, 6, 7):
+            ticks = [round((1 + 2 * k + k % parts / parts) * 480) for k in range(14)]; midi(self.d / "parts.mid", {"kick": [(tick / 480, .1, 36) for tick in ticks]})
+            low, body, click = tone(40, .2, 1, 60, HIGH), tone(76, .05, 2, 400, HIGH), noise(.004, 1500, 0, 8, HIGH)
+            for name, gain in (("even.wav", 0), ("strong.wav", 9)): write(self.d / name, [(tick / 480 * BEAT, one, much, much) for tick in ticks for one, much in ((low, .3), (body, .1), (click, .1 * 10 ** (gain / 20)))], 15, rate=HIGH)
+            for status, name in ((0, "even.wav"), (1, "strong.wav")):
+                with self.subTest(parts=parts, mix=name): self.expect(status, "hit_start.py", self.d / "even.wav", self.d / name, "--midi", self.d / "parts.mid", "--track", "kick", "--bpm", 120, says=name)
     def test_hit_start_softer_is_no_finding(self): self.start(0, "dull.wav")
     def test_hit_start_sharper(self): self.start(1, "sharp.wav", says="begins sharper than in the original")
     def test_hit_start_not_at_the_written_times(self): self.start(2, "slower.wav", says="does not begin at its written times")
