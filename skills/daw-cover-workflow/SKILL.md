@@ -459,8 +459,8 @@ python3 scripts/run_checks.py /path/to/project/checks.txt
 | 1 | Is the original in it? | `check_original.py`; `rebuild_blind.py`, `same_sound.py` |
 | 2 | Silent parts, extra sound, forgotten parts | `check_export.py` |
 | 3 | [Does every expected note sound in the right place?](references/export.md#check-every-midi-note-against-audio) | `check_notes.py`, for drums `check_hits.py`, inspect uncovered notes separately |
-| 4 | Mistakes in the notes themselves | `only_one_sounds.py`; outside 4/4, with a changing tempo or without repeats [search in another way](references/export.md#search-passages-that-do-not-repeat) |
-| 5 | What the original plays and the notes do not have | `check_notes.py` with `--song` and `--mix`; otherwise as in 4 |
+| 4 | Mistakes in the notes themselves | `only_one_sounds.py`, with or without repeats; outside 4/4 or with a changing tempo [search in another way](references/export.md#search-passages-that-do-not-repeat) |
+| 5 | What the original plays and the notes do not have | `check_notes.py` with `--song` and `--mix`; for bars that come fewer than three times, outside 4/4 or with a changing tempo, search in the other way of 4 |
 | 6 | Settings of instruments and effects | no script: [in their windows](references/tone.md#keep-the-settings-of-an-accepted-sound) |
 | 7 | Same as the accepted trial | `same_as_trial.py`, `same_hits.py` |
 | 8 | Level of the whole song in bands, and each part at its own pitches | `mix_parts.py`, then `band_levels.py`; `part_levels.py` |
