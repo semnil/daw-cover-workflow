@@ -2,7 +2,7 @@
 import ast, concurrent.futures, pathlib, re, subprocess, sys, tempfile, unittest
 from made import ROOT, SCRIPTS, SKILL, noise, write
 
-SHARED = "midi_notes.py", "sound.py"         # used by the others, no commands of their own
+SHARED = "midi_notes.py", "sound.py", "equal_loud.py"         # used by the others, no commands of their own
 TEXTS, ALL = [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md"))], sorted(SCRIPTS.glob("*.py")); COMMANDS = [path for path in ALL if path.name not in SHARED]
 # the common documents, without the lists of sources: the title of a source can hold the name of a DAW
 DOCUMENTS = [*sorted(ROOT.glob("README*.md")), ROOT / "AGENTS.md", *(path for path in sorted((ROOT / "docs").rglob("*.md")) if path.name != "sources.md")]
