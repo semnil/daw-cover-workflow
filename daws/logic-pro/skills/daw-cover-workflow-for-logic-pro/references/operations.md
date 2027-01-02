@@ -201,7 +201,9 @@ A `Track Stack` is a folder that holds several tracks in one row.
 
 A muted row plays as soon as it gets `S`. Its `M` returns when `S` goes off. **Pressing `M` after that takes the mute away.**
 
-**A guide with the song:** the folder that `Stem Splitter…` made serves as the song without the voice. Solo the folder, mute the voice inside, and solo the guide too, without taking its `M` off. Tell the user to leave the `S` of the folder on, and to press only the `S` of the guide, without `Option`, to hear the song with and without it. A new part over a finished backing is switched in the same way: the `S` of the backing stays on.
+**A guide with the original voice:** drag the track of the voice by its icon out of the folder that `Stem Splitter…` made, onto the icon of the guide. It lands below the guide, and it plays straight into the stereo output. Rename it and leave its `M` on: `S` plays it all the same, and `M` is back when `S` goes. Move only its fader to make it as loud as the guide. Hand over with `S` on the voice. To switch, the user clicks the `S` of the other track with `Option`; without `Option` both play together. The click with `Option` was not tried here in the background.
+
+**A guide with the song:** the folder that `Stem Splitter…` made serves as the song without the voice. Solo the folder, mute the voice if it is still inside, and solo the guide too, without taking its `M` off. Tell the user to leave the `S` of the folder on, and to press only the `S` of the guide, without `Option`, to hear the song with and without it. A new part over a finished backing is switched in the same way: the `S` of the backing stays on.
 
 ### Afterwards
 

@@ -244,6 +244,18 @@ class Texts(unittest.TestCase):
                 self.assertIn(rule, check)
         self.assertLess(check.index("including echoes"), check.index("excluding echoes"))
 
+    def test_guide_is_checked_against_the_original_voice(self):
+        skill = (SKILL / "SKILL.md").read_text()
+        guides = skill.split("### Guides\n", 1)[1].split("\n### ", 1)[0]
+        notes, backing = guides.split("**To judge the sound or the level of the guide**", 1)
+        for rule in ("switch between the original voice and the guide", "next to the guide",
+                     "fader of the voice only", "voice alone, guide alone and both", "the voice is muted"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, notes)
+        self.assertIn("Do not make song and guide equally loud", backing)
+        setup = skill.split("### Set up the draft for listening\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("[next to the guide](#guides) stays muted", setup)
+
     def test_repeated_guide_sections_use_audio_before_accepting_differences(self):
         skill = (SKILL / "SKILL.md").read_text()
         draft = skill.split("### Check note timing and overlaps\n", 1)[1].split("\n### ", 1)[0]
