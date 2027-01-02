@@ -83,7 +83,7 @@ Read this when starting or resuming a song and when a stage ends. Mark progress 
 | 2 | Tempo and sections | timing [measured in two ways](references/start.md#measure-the-tempo-in-two-ways) holds to the end, the sections are listed and the limits of the checks are known | to listen to the [section borders](references/start.md#tempo-and-sections), then whether to check [undecided beats](references/start.md#when-a-beat-stays-undecided) with another tool | timing drifts or the source changes |
 | 2a | [Choose the production DAW](references/start.md#choose-the-production-daw) | the user's choice and usable version are recorded for this project | which DAW to use if still open | the choice becomes unavailable or a required operation cannot be done |
 | 3 | Guide melody | each assigned line has been checked for pitch, timing, length, missing and extra notes, and the user accepts the guide | who sings what, whether it passes, then any open questions about players and key | an unexplained difference or gap remains, including a [count difference](references/melody.md#compare-with-the-number-of-sounds-in-the-lyrics) where counts apply |
-| 4 | Finish the backing with the sounds of the DAW | it works without the original, no part [hides the voice more than in the original](references/mix.md#check-that-no-part-hides-the-voice) or the rest is listed, required corrections are done and the user has heard the whole and either agreed to record over it or named improvements | which parts pass, agreed omissions and [whether to compare other sounds](#decide-on-stage-5) | a check or listening reveals a missing, extra or wrong sound |
+| 4 | Finish the backing with the sounds of the DAW | it works without the original, no part [hides the voice more than in the original](references/mix.md#check-that-no-part-hides-the-voice) or the rest is listed, required corrections are done, the user has heard the whole and either agreed to record over it or named improvements, and has decided [which known differences to correct](#ask-whether-to-correct-known-differences) | which parts pass, agreed omissions, [whether to correct known differences](#ask-whether-to-correct-known-differences) and after that [whether to compare other sounds](#decide-on-stage-5) | a check or listening reveals a missing, extra or wrong sound |
 | 5 | Compare only the selected parts | the user has chosen what to keep for each part due now and heard the result in the whole backing | whether each change is better and whether this version is ready for recording | a change fails to improve the sound, so restore the previous one |
 | 6 | Prepare the [files for their intended use](references/finish.md#agree-on-what-to-hand-over) | the requested set is checked and identified by version and purpose | what to give to whom and when | a [delivered file changes](references/finish.md#when-there-is-a-new-version-after-the-handover) |
 | 7 | Singer, conditions and key | the singer agrees, key and harmony are settled and the [recording conditions](#before-recording) below hold | who contacts the singer if needed, and any outstanding decisions | the key changes or a selected comparison was waiting for it |
@@ -103,7 +103,7 @@ A backing for others can go through stage 9 without 7 and 8, before any voice is
 
 Ask once at the end of stage 4. Only the user selects parts. If the recorded voice later reveals a new problem, reopen the choice only for that part. A required correction stays due even if the user skips optional comparisons.
 
-1. Use the whole-backing listen at the end of stage 4 to identify parts to improve. If the user already heard this version, ask only for missing decisions. Show other measured differences separately, after that. For each proposed trial write into the project notes what should improve, how to tell, and when to stop. [Tell it after the comparison](#the-request-and-the-answer). Respect any agreed time or attempt limit. If the user hears no improvement, keep the present sound.
+1. Use the whole-backing listen at the end of stage 4 to identify parts to improve. If the user already heard this version, ask only for missing decisions. After that show the other measured differences and [ask whether to correct them](#ask-whether-to-correct-known-differences). Begin with stage 5 when that is answered and the chosen corrections are done. For each proposed trial write into the project notes what should improve, how to tell, and when to stop. [Tell it after the comparison](#the-request-and-the-answer). Respect any agreed time or attempt limit. If the user hears no improvement, keep the present sound.
 2. List what could be tried for each of them:
    - instruments that the user owns ([how to list them](references/start.md#available-tools)), with their [terms of use](references/tone.md#choose-another-instrument)
    - for short sounds such as a single drum hit, a calculated sound ([compare it](references/tone.md#compare-the-first-moment-of-a-drum), [play it from notes](references/tone.md#short-sounds-in-a-sampler))
@@ -374,7 +374,7 @@ Offer "the same, or I cannot tell" as an answer. Do not say beforehand that the 
 - Answer what the user asks, also before listening.
 - The report of a [provisional draft](#from-stems-to-a-playable-draft) still names the places to revisit, because the user jumps to them. There is no before and after in it yet.
 
-**Right after the answer tell everything that was changed:** part or bars, before, after and the reason, in a table, and which instruments or plug-ins made this version. State the weak points and the differences from the original that you know: what, why, and when they will be corrected. Do this before the next stage begins, and say that the answer can still be changed. **Whether something may stay different is for the user to decide.**
+**Right after the answer tell everything that was changed:** part or bars, before, after and the reason, in a table, and which instruments or plug-ins made this version. State the weak points and the differences from the original that you know: what and why. [Ask in the same message whether to correct them](#ask-whether-to-correct-known-differences). Do this before the next stage begins, and say that the answer can still be changed. **Whether something may stay different is for the user to decide.**
 
 At "the same, or I cannot tell", keep corrections of missing notes and of length, leave the sound itself as it was, and do not ask to listen again. When something bothers the user and it is unclear what, offer these words. Do not show them before.
 
@@ -401,6 +401,16 @@ python3 scripts/find_gains.py accepted.wav@-46 no-voice.wav GUIDE-A.wav GUIDE-B.
 ```
 
 When you find something better after a part has passed, do not change it silently: [compare before and after](#the-request-and-the-answer) and ask. What the user has already told you to correct is corrected without asking again. Put a question that you announced before the next stage begins.
+
+#### Ask whether to correct known differences
+
+**Telling the user about a difference from the original is not enough. Ask whether to correct it,** at any stage and also after the sound was accepted. "Say so if you want something changed", followed by a question about something else, is no such question.
+
+1. In a part that has not been accepted yet, correct what you know how to correct before the user listens. Ask about what is left after that, and about what you find later in an accepted part.
+2. After the user has listened and answered, show everything that is left in one table: part, bars, difference, how it would be corrected, [how much the whole would change](references/mix.md#how-much-does-it-change-the-song), time. Write "not measured" where that is so. Keep differences that you cannot correct or decide in the table, with the reason.
+3. End that message with this question only: correct all of them, none, or the parts that the user names. Suggest all. Ask whether to go on or to compare other sounds after the answer.
+4. Correct what was chosen, then [let the user compare](#prepare-a-listening-comparison) before and after. Do not repeat the table in that request.
+5. Write down what stays different, with the date of the answer. Do not ask about it again unless the sound and the difference have changed.
 
 ## Change the DAW
 

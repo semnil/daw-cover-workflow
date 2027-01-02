@@ -61,7 +61,7 @@ AI は [試聴前の暫定版を保存して作業を止める](skills/daw-cover
 
 歌を録らずに伴奏だけを配るときは、段階 4 か 5 から段階 9 の [DAW でのミックスとマスタリング](skills/daw-cover-workflow/references/master.md)（英語）へ進める。1 つの DAW で試した。録った歌を入れた形では未確認。
 
-2 つの版を聴き比べるとき、AI は [どちらが変更前で、どちらが変更後かだけを伝える](skills/daw-cover-workflow/SKILL.md#the-request-and-the-answer)（英語）。何をなぜ変えたかは、先入観を与えないように、答えを聞いたすぐ後に伝える。
+2 つの版を聴き比べるとき、AI は [どちらが変更前で、どちらが変更後かだけを伝える](skills/daw-cover-workflow/SKILL.md#the-request-and-the-answer)（英語）。何をなぜ変えたかは、先入観を与えないように、答えを聞いたすぐ後に伝える。その後に、[原曲と違うと分かっている所を直すかを尋ねる](skills/daw-cover-workflow/SKILL.md#ask-whether-to-correct-known-differences)（英語）。
 
 練習用の音を渡したことや比較を見送ったことだけでは、本番録音に進めない。[段階の表](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) と [録音前の確認](skills/daw-cover-workflow/SKILL.md#before-recording)（英語）に沿って進める。公開してよいかは別に確認する。
 

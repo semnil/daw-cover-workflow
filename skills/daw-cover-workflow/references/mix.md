@@ -48,7 +48,7 @@ Do this before you begin to correct parts, and before you add an echo or reverb.
 3. Look at the bands too. A hi-hat is small in the whole and large at the top.
 4. For an echo or reverb that you would add, add its distance to the level of the source.
 5. Begin with the part that changes the song most. What the user has named, or has decided to correct, comes before that. Before you touch the DAW, [check the relevant differences](tone.md#match-the-length).
-6. Group small remaining differences for one decision. Include location, effect on the whole and effort where known. Do not reopen agreed work. A small measured difference alone is no reason to omit a sound.
+6. Group small remaining differences for [one decision of the user](../SKILL.md#ask-whether-to-correct-known-differences). Include location, effect on the whole and effort where known. Do not reopen agreed work. A small measured difference alone is no reason to omit a sound.
 
 Use the agreed priorities and listening interval. If either is unclear, propose an order and ask how often to review the whole song before beginning.
 
@@ -190,7 +190,7 @@ First [make the original without its voice](#make-the-original-without-its-voice
    - When it ends with `have no rhythm in common`, look whether the mix holds sounds with a clear beginning, such as a piano. In one song a mix of held sounds alone stopped here, and could not be measured.
    - **Do not lower the numbers in `equal_loud.py` to get past it.** In one trial a copy with a lower limit and a shorter search took a mix that was one bar late for right.
    - Outside 4/4 or with a changing tempo, [give the bars in another way](start.md#measure-what-hides-the-voice-in-another-metre).
-3. **Decide which part gives way:** the one marked `LOUDER`. When two parts cover each other, it is the one that differs from the original. A bar that only step 2 lists is not corrected now. Write its number and what covers the voice there into the project notes, and [tell the user after the whole song was heard](../SKILL.md#the-request-and-the-answer).
+3. **Decide which part gives way:** the one marked `LOUDER`. When two parts cover each other, it is the one that differs from the original. A bar that only step 2 lists is not corrected now. Write its number and what covers the voice there into the project notes, and after the whole song was heard tell the user and [ask whether to correct it](../SKILL.md#ask-whether-to-correct-known-differences).
 4. **Correct a `LOUDER` part once.** See where it is loud, compared with the original with its voice. Give `--louder` the dB that step 1 prints after `our mix by` in its first line. Without it the answer can be the opposite.
 
    ```bash

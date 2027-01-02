@@ -35,13 +35,13 @@ Before you begin, ask in one message what must not be touched and what is wished
 | where to keep the original for comparison | in a separate project |
 | level of a backing for others | the loudest form whose line `+0` of [`voice_room.py`](#leave-room-in-a-backing-that-others-sing-to) never reaches 0 dB |
 | which groups get a compressor | try drums and chords in the [usual order](#decide-the-processing-of-a-group-by-ear). Keep what stays inside the limits. None on the other groups or on the whole backing |
-| a recorded voice | level as in the original relative to the backing. In single bars that are still hidden, raise the voice by 1 dB, then 2 dB. Leave the rest and tell it after the answer. No equalizer in the backing |
-| whether a correction passes | all measurements pass. Leave what numbers cannot decide as it is |
+| a recorded voice | level as in the original relative to the backing. In single bars that are still hidden, raise the voice by 1 dB, then 2 dB. Leave the rest, tell it after the answer and [ask whether to correct it](../SKILL.md#ask-whether-to-correct-known-differences). No equalizer in the backing |
+| whether a correction passes | all measurements pass. Leave what numbers cannot decide as it is, tell it after the answer and [ask](../SKILL.md#ask-whether-to-correct-known-differences) |
 | a second finish | on a copy, with plug-ins that may be used and whose terms allow automated use. Replace the limiter and the processing of drums and chords only |
 
 **Never decide alone:** whether the sound is accepted, publishing, replacing what was handed out, deleting what cannot be made again or was there before, buying, and taking the screen.
 
-Hand over like this. If there are two finishes, let the user [compare](../SKILL.md#prepare-a-listening-comparison) them at matched loudness first. Then let the user hear the chosen one in full. **After the answer give a table of everything you decided:** what, with which values, why, what was left out, and how to take it off again. Build each step so that it can be switched off alone. Correct only the places that the user names. If it is unclear which step causes one, compare with that step switched off.
+Hand over like this. If there are two finishes, let the user [compare](../SKILL.md#prepare-a-listening-comparison) them at matched loudness first. Then let the user hear the chosen one in full. **After the answer give a table of everything you decided:** what, with which values, why, what was left out, and how to take it off again. Build each step so that it can be switched off alone. [Ask whether to correct](../SKILL.md#ask-whether-to-correct-known-differences) the differences that are left. Correct only those that the user chooses and the places that the user names. If it is unclear which step causes one, compare with that step switched off.
 
 The user can change to this way in the middle. Add "leave the rest to you" to the question about groups and to the one about a second finish. Keep what was decided until then.
 
@@ -194,7 +194,7 @@ It is finished when the user says that the words can be followed to the end. Thi
 
 Ask after the first finish was accepted. The user decides.
 
-1. Let the user name what bothers them in the first finish. Tell weak points that you measured after that.
+1. Let the user name what bothers them in the first finish. After that tell the weak points that you measured, and [ask whether to correct them](../SKILL.md#ask-whether-to-correct-known-differences).
 2. List the plug-ins that the user owns and may use ([available tools](start.md#available-tools)). Installed does not mean usable: a licence can have ended, or a device can be missing. Open it in the DAW and see that no window for a licence or trial appears.
 3. **Read the terms of use before a program drives a plug-in,** as for [instruments](tone.md#choose-another-instrument). Where automated use is forbidden, the user inserts, sets and exports. Say so in the list, and pass the rule on to any agent that helps.
 

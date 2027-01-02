@@ -61,7 +61,7 @@ At the end of stage 4 the user chooses which parts, if any, to compare in stage 
 
 A backing for others, without a recorded voice, can go straight from stage 4 or 5 to stage 9: [mix and master in the DAW](skills/daw-cover-workflow/references/master.md). This was tried in one DAW. With a recorded voice it is not verified.
 
-When the user compares two versions, the assistant [tells only which one is before the change and which is after](skills/daw-cover-workflow/SKILL.md#the-request-and-the-answer). What was changed and why follows right after the answer, so that it does not shape what is heard.
+When the user compares two versions, the assistant [tells only which one is before the change and which is after](skills/daw-cover-workflow/SKILL.md#the-request-and-the-answer). What was changed and why follows right after the answer, so that it does not shape what is heard. The assistant then [asks whether to correct the differences from the original that it knows](skills/daw-cover-workflow/SKILL.md#ask-whether-to-correct-known-differences).
 
 A practice copy or a skipped comparison does not authorize recording. Follow the [stage table](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) and [checks before recording](skills/daw-cover-workflow/SKILL.md#before-recording). Permission to publish is separate.
 

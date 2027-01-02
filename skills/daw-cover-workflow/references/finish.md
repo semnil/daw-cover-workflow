@@ -137,7 +137,7 @@ Compare the new sound with what each recipient actually received. If their audio
 
 Tell the user which version is ready for which use. Keep approval of notes and timing, approval for recording and permission to publish separate. Reuse each answer while it applies.
 
-1. Summarize the current backing and any known differences. Use the [stage 5 decision](../SKILL.md#decide-on-stage-5) from the end of stage 4. Ask only if it is missing. A skipped comparison leaves the current sound in place.
+1. Summarize the current backing and any known differences. [Ask whether to correct](../SKILL.md#ask-whether-to-correct-known-differences) those that the user has not decided yet. Use the [stage 5 decision](../SKILL.md#decide-on-stage-5) from the end of stage 4. Ask only if it is missing. A skipped comparison leaves the current sound in place.
 2. Follow [Before recording](../SKILL.md#before-recording). Agree who records what, the files to use, how to align and return the recording, and whether a short test is needed. Early discussions of availability or range need not wait until this point.
 3. [Mix and master in the DAW](master.md), for the song with the voice and for a backing that others get without one. If somebody else does it, pass on the chosen files and any intended differences. If a part no longer fits with the voice, return to it only as agreed. Have the user judge the finished sound before deciding whether to publish. Check the intended use and rights again before publication.
 
