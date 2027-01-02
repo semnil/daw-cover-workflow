@@ -185,6 +185,11 @@ First [make the original without its voice](#make-the-original-without-its-voice
    ```
 
    Give one `--bars` for each section with a voice. Only bars that both pairs show are listed. With one pair, take a listed bar as a place to listen to, not as a fault. This script does not notice a wrong `--bpm`. Step 1 does, so run it first. A pass here does not replace step 1. Exit code 2 with `not judged` names a section in which the voice sounds too briefly to measure: listen to it.
+   **A song without drums can be measured too.** Before they measure, steps 1 and 2 see from where sounds begin whether your mix and the original run together. Without drums the two are alike by little, but at the right place by far more than at any other.
+
+   - When it ends with `have no rhythm in common`, look whether the mix holds sounds with a clear beginning, such as a piano. In one song a mix of held sounds alone stopped here, and could not be measured.
+   - **Do not lower the numbers in `equal_loud.py` to get past it.** In one trial a copy with a lower limit and a shorter search took a mix that was one bar late for right.
+   - Outside 4/4 or with a changing tempo, [give the bars in another way](start.md#measure-what-hides-the-voice-in-another-metre).
 3. **Decide which part gives way:** the one marked `LOUDER`. When two parts cover each other, it is the one that differs from the original. A bar that only step 2 lists is not corrected now. Write its number and what covers the voice there into the project notes, and [tell the user after the whole song was heard](../SKILL.md#the-request-and-the-answer).
 4. **Correct a `LOUDER` part once.** See where it is loud, compared with the original with its voice. Give `--louder` the dB that step 1 prints after `our mix by` in its first line. Without it the answer can be the opposite.
 

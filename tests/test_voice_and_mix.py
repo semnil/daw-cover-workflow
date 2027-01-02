@@ -1,5 +1,5 @@
 """Scripts for the mix: does a part or the whole cover the voice, does a drum begin too sharply, is there room for a voice"""
-import random
+import contextlib, io, random, sys, unittest
 import made
 from made import BEAT, RATE, louder, midi, noise, play, strike, tone, write
 
@@ -60,6 +60,26 @@ class Voice(made.Case):
     def test_voice_room_enough(self): self.room(0, "soft.wav", "voice.wav", says="reaches 0 dB in 0 of 31")
     def test_voice_room_too_little(self): write(self.d / "full.wav", [(0., tone(60, 32., 1), .9, .9)]); self.room(1, "full.wav", "voice.wav", says="reaches 0 dB in 31 of 31")
     def test_voice_room_a_silent_voice(self): self.room(2, "soft.wav", "silent.wav", says="silent")
+
+
+class Together(unittest.TestCase):
+    """equal_loud.runs_with: whether two sounds begin together, from the places where their notes begin"""
+    def runs(self, mine, original, says=None, size=24000):
+        sys.path.insert(0, str(made.SCRIPTS)); self.addCleanup(sys.path.remove, str(made.SCRIPTS)); from equal_loud import rhythm_of, runs_with
+        one, other = (rhythm_of(starts, size) for starts in (mine, original))
+        if says is None: return runs_with(one, other, "mine", "original")
+        with contextlib.redirect_stderr(io.StringIO()) as text, self.assertRaises(SystemExit) as end: runs_with(one, other, "mine", "original")
+        self.assertEqual(end.exception.code, 2); self.assertIn(says, text.getvalue())
+    def notes(self, seed, count): dice = random.Random(seed); return [dice.uniform(3, 117) for _ in range(count)]
+    def setUp(self): self.both = self.notes(1, 60); self.mine, self.original = self.both + self.notes(2, 200), self.both + self.notes(3, 200)
+    def test_a_song_without_drums_few_beginnings_in_common(self): self.assertLess(self.runs(self.mine, self.original), .3)
+    def test_few_beginnings_in_common_and_a_bar_late(self): self.runs([start + 1.8 for start in self.mine], self.original, "comes 1.80 s too late")
+    def test_few_beginnings_in_common_and_a_bar_early(self): self.runs([start - 1.8 for start in self.mine], self.original, "comes 1.80 s too early")
+    def test_nothing_in_common(self): self.runs(self.notes(2, 260), self.notes(3, 260), "no rhythm in common")
+    def test_nothing_in_common_but_both_begin_softly(self):
+        """Nearly all notes lie in the last 72 of 240 s. Every shift is then alike by a little, and the best of them means nothing"""
+        late = lambda seed: [168 + start * .6 for start in self.notes(seed, 690)] + [start * 1.4 for start in self.notes(seed + 50, 10)]; self.runs(late(2), late(3), "no rhythm in common", size=48000)
+    def test_no_beginnings_at_all(self): self.runs([], [], "no rhythm in common"); self.runs([], [], "no rhythm in common", size=0)
 
 
 class FirstMoment(made.Case):
