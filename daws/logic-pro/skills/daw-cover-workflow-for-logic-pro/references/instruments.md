@@ -73,26 +73,22 @@ Every effect on `Stereo Out` and on a stack is in the bounce of the whole song. 
 
 ### A calculated cut in Channel EQ
 
-`Channel EQ` changes its width with the gain, so the same `Q` gives another shape than in ffmpeg. How much depends on `Q-Couple` and its strength, which a setting stores as `gain-q-coupling` (1 is on) and `gain-q-couple-strength`. With `Q-Couple` on, a cut is narrower than in ffmpeg. `dB` is the size of the cut or the raise, without a sign:
+`Channel EQ` changes its width with the gain, so the same `Q` gives another shape than in ffmpeg. How much depends on `Q-Couple` and on the strength that is chosen for it. With `Q-Couple` on, a cut is narrower than in ffmpeg. Two ways were measured. `dB` is the size of the cut or the raise, without a sign:
 
-| Strength in the setting | Seen in | For a cut enter | To raise enter |
+| Way | Seen in | For a cut enter | To raise enter |
 |---|---|---|---|
-| 10 | equalizers added with one click on the slot `EQ` | `Q × 10^(−dB ÷ 40)` | not verified |
-| −1 | the default file of Logic Pro, and settings made from it | `Q ÷ (1.26 × 10^(1.2 × dB ÷ 40))` | `Q ÷ (0.92 × 10^(0.46 × dB ÷ 40))` |
+| A | equalizers added with one click on the slot `EQ` | `Q × 10^(−dB ÷ 40)` | not verified |
+| B | settings made from the default setting of Logic Pro | `Q ÷ (1.26 × 10^(1.2 × dB ÷ 40))` | `Q ÷ (0.92 × 10^(0.46 × dB ÷ 40))` |
 
-A cut of 5 dB calculated with a `Q` of 8 needs 6.0 in the first row and 4.5 in the second. With a strength of −1 a shelf needs `Q ÷ (0.87 × 10^(−0.1 × dB ÷ 40))`. With 10 a shelf of −4 dB fitted with the same `Q`.
+A cut of 5 dB calculated with a `Q` of 8 needs 6.0 in way A and 4.5 in way B. In way B a shelf needs `Q ÷ (0.87 × 10^(−0.1 × dB ÷ 40))`. In way A a shelf of −4 dB fitted with the same `Q`.
 
-- **Strength 10:** two exports of the same notes with three cuts of 9 to 18 dB. With the rule all 91 semitones were within 0.3 dB of the calculation. With the same `Q` 34 of them were more than 1 dB off. A third export with four other cuts fitted in 75 of 76 semitones.
-- **Strength −1:** the rule was fitted to the exports of two pianos, each with four bands and two shelves. It is within 0.2 dB of both. With the rule for 10 they were up to 4.1 and 1.5 dB off.
+**Find out which way yours has:** calculate with one row, export, and compare with [`eq_curve.py`](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/tune.md#equalizer). If many semitones differ, use the other row. Do this once for every equalizer that was made in another way.
+
+- **Way A:** two exports of the same notes with three cuts of 9 to 18 dB. With the rule all 91 semitones were within 0.3 dB of the calculation. With the same `Q` 34 of them were more than 1 dB off. A third export with four other cuts fitted in 75 of 76 semitones.
+- **Way B:** the rule was fitted to the exports of two pianos, each with four bands and two shelves. It is within 0.2 dB of both. With the rule for A they were up to 4.1 and 1.5 dB off.
 - **`Q-Couple` off:** one cut only. 7 dB at 900 Hz with a `Q` of 1.50 was like a `Q` of 1 in ffmpeg, so the cut is wider there.
 
-Other strengths, and which entry of the menu is which number, are not verified. So always check yours with [`eq_curve.py`](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/tune.md#equalizer). If many semitones differ, try the other row.
-
-To read both values of a saved setting, `Q-Couple` first:
-
-```bash
-python3 -c 'import struct, sys; print(*struct.unpack_from("<2f", open(sys.argv[1], "rb").read(), 192))' FILE.pst
-```
+Which entry in the menu of `Q-Couple` belongs to which way, and what the other entries do, is not verified.
 
 ## Delay left and right
 
