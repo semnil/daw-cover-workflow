@@ -111,7 +111,7 @@ A DAW used for this analysis does not settle the [production choice](#choose-the
 4. Take the position that is nearer to the attack. A beat without a clear sound gets its place from its neighbours: mark it as such. Before you leave it undecided, measure the attacks in the low, middle and high range separately. One of them can have a clear start.
 5. Correct the project where it is wrong. Give each steady passage one tempo, because an analysis by beats moves a little at every beat. Compare again after that.
 
-With another metre than 4/4 or with a changing tempo, scripts with `--bpm` do not apply, and a wrong bar gives no error.
+With another metre than 4/4 or with a changing tempo, scripts with `--bpm` do not apply, and a wrong bar gives no error. Search for missing notes [in another way](export.md#search-passages-that-do-not-repeat).
 
 ### When a beat stays undecided
 

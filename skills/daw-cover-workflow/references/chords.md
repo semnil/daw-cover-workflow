@@ -20,7 +20,11 @@ Use this page for overlapping notes. A chord name alone cannot identify the note
    python3 scripts/check_notes.py chords.mid other.wav --bpm 120 --bar1 0.05 --repeat 9-24/4 --repeat 25-40,57-72/4
    ```
 
-   A stem that holds several instruments gives many candidates, even for right notes. Check candidates against the unsplit sound. Fewer findings can also mean missing material. Look at rows with `always` first, then at places that come up in every repeat. Some missing notes stay hidden, so an empty list is no proof. Then [look for clashes](../SKILL.md#look-for-clashes-before-anybody-listens).
+   A stem that holds several instruments gives many candidates, even for right notes. Check candidates against the unsplit sound. Fewer findings can also mean missing material. Look at rows with `always` first, then at places that come up in every repeat. Some missing notes stay hidden, so an empty list is no proof.
+
+   **To see whether a note is written an octave too high, measure at 1.5 times its frequency.** If the real note is one octave lower, its third harmonic is there. In one song with one flute-like sound, notes written an octave too high were at most 10 dB softer at that place than at the written pitch, and right ones 16 to 51 dB softer. Measure the difference first on notes whose octave is certain. The test fails while another note sounds a fifth above, because that one has the same frequency. Before you move a note down, see that the lower pitch itself sounds.
+
+   Then [look for clashes](../SKILL.md#look-for-clashes-before-anybody-listens).
 6. Match the length with [Match the length](tone.md#match-the-length). Chords overlap, so use `note_ends.py`.
 7. Make the sound with [Match the sound](tone.md). Check how it sits with any deliberate level changes in the backing.
 8. For a rewrite, [test a clear occurrence first](#test-a-rewrite-before-extending-it). After extending a pattern, export and run `only_one_sounds.py`: the original may stop earlier, or play something more ([list](export.md#what-goes-into-the-list), 4 and 5).

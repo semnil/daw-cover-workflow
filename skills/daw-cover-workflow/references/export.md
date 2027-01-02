@@ -115,13 +115,14 @@ A change in any of these requires review. A difference of one second and one mil
    - `only in mine`: a candidate to delete. **First measure the same pitch in the song before the split**: stems lose the end of a note.
    - `only in the original`: a missing note, an echo, or another instrument.
    - Anything shorter than four sixteenths, and a second pitch over a sound of yours, does not appear here. Use check 5.
+   - Not for another metre than 4/4 or a changing tempo. [Search those passages in another way](#search-passages-that-do-not-repeat).
 5. **What sounds although no note says so.** Run `check_notes.py` on the same stem, with the song before the split and with your whole mix.
 
    ```bash
    python3 scripts/check_notes.py song.mid original-guitar.wav --tracks gtr-1,gtr-2 --bpm 120 --bar1 0.05 --repeat 9-24/4 --repeat 33-40,57-64/4 --song no-voice.wav --mix mix.wav
    ```
 
-   `NOT IN YOUR MIX, or too weak`: 6 dB louder in the song. `your mix has it`: the sound of another part that leaked into the stem. **Do not call it a leak only because something sounds there**: compare the level. Rows with `overtone?` (with `--all`) are mostly a matter of sound, but can hide a missing note: look at those with the largest difference first.
+   `NOT IN YOUR MIX, or too weak`: 6 dB louder in the song. `your mix has it`: the sound of another part that leaked into the stem. **Do not call it a leak only because something sounds there**: compare the level. Rows with `overtone?` (with `--all`) are mostly a matter of sound, but can hide a missing note: look at those with the largest difference first. Bars that do not come three times or more are not measured: [search them in another way](#search-passages-that-do-not-repeat).
 6. **Settings** of all instruments and effects in use. No script reads them: compare them in their windows ([how](tone.md#keep-the-settings-of-an-accepted-sound)).
 7. **Accepted trials:** `same_as_trial.py`. Drums that keep their sound and are only played in another way: `same_hits.py` ([how](tone.md#short-sounds-in-a-sampler)).
 8. **Level of the whole song**, a few bars at a time in bands (`band_levels.py`). Use the [accepted mix](finish.md#use-the-accepted-sound-itself) if separate parts cannot reproduce its processing.
@@ -142,6 +143,15 @@ A change in any of these requires review. A difference of one second and one mil
 9. **Width** at the same places (`band_levels.py` with `--side --low`), note by note (`note_sides.py`), hit by hit (`hit_width.py`). See [Level and width](mix.md).
 10. **Kick and snare** (`hit_balance.py`, [how](mix.md#strength-of-one-drum-hit)), and after a change of sound also `hit_decay.py` ([how](tone.md#does-a-drum-stay-too-long)).
 11. **Length of the notes.** `note_times.py` for one note at a time, `note_ends.py` for chords ([how](tone.md#match-the-length)). Lengths that differ on purpose appear too: let the user decide, and write reason and date into the list.
+
+## Search passages that do not repeat
+
+`only_one_sounds.py` and `check_notes.py` expect 4/4 and one tempo, and `check_notes.py` measures only what comes three times or more. `only_one_sounds.py` needs no repeats and lists what is only in yours too. In 4/4 with one tempo, run it over the whole song first. Then search the passages that do not repeat for what it cannot see: short sounds, and a second pitch over a sound of yours. In another metre or with a changing tempo, search the whole song as below. Do this before the user listens. A clean result elsewhere says nothing about these passages. No script here does this search. Write one for the song, with the time of every beat.
+
+1. For each stem of the original, add up only your own parts that are in it, and compare these two. **Do not compare the two whole mixes.** In one trial that gave more than 100 places with a difference of 10 dB or more, and at most two of the five places where notes were really missing were among them.
+2. Write down the level of every pitch in both, every half beat. Include the high pitches for which you wrote no note. Take a place as a candidate when the stem is clearly louder. In one song 7 dB was useful: set the limit with notes that you leave out on purpose. Where yours is clearly louder, a note may be too many (this direction was not tried). Measure the same pitch in the song before the split before you delete it.
+3. Test each candidate. It can be an overtone of a lower note, the voice, or another instrument. Some instruments that play recorded samples give nearly the same waveform at every strike of a pitch. Others change the recording with the velocity or from strike to strike. First compare two or more certain strikes of that pitch with similar strength. When they fit each other, take one as a template and measure how well it fits at the candidate. Set the limit with notes that are certain and with pitches that are certainly silent. When they do not fit each other, or there is only one, do not drop a candidate because of a poor fit.
+4. Add the notes, then run the same search again. Do not add a weak sound that you cannot decide. Write down how many are left and where, and tell the user [after the answer](../SKILL.md#the-request-and-the-answer).
 
 ## When a check fails
 

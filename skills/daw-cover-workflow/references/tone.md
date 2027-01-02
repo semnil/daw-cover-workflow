@@ -43,6 +43,10 @@ Do this for every part after its notes are written and before the user listens. 
 
 Before changing a part, check the relevant findings together, including missing notes, length, decay, echoes and stereo position where applicable. Group related corrections. After approval, apply only changes the user requested or agreed to. Recheck what they affect.
 
+**When the user names one part, measure the same point in all parts.** Where reverb and width are set per track, correcting one leaves the others as they were, and the same remark can come back for the next part. When you find the same difference in a part that was not named, ask whether to change that part too, without saying what you measured. Tell where and how much [after the answer](../SKILL.md#the-request-and-the-answer).
+
+**Compare a note that grows or fades at its loudest moment too**, not only over the passage. The level of the passage can fit while the peak of the swell is far too soft. List the level of that pitch every quarter beat in both, and draw the curve with a controller.
+
 **For drums, compare the [first moment](#compare-the-first-moment-of-a-drum) before you match decay and brightness.** When it is another kind of sound, suggest another sound instead of matching the tail.
 
 **Split "too long" and "too short" into four.** Otherwise you change notes and it still does not fit.
