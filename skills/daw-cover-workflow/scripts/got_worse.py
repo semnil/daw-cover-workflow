@@ -48,9 +48,9 @@ loud = [args.louder] * 2 if args.louder is not None else [loudness(*files[0], [(
 def levels(task):
     """The middle and the sides of one file in one range, in dB for every bar"""
     (path, start), hz = task; out = []
-    left, right = load(path, start - WAIT, f"atrim=end={min(start, WAIT) + length:.6f},apad=pad_dur={WAIT},firequalizer=gain='if(between(f,{hz / HALF:.3f},{hz * HALF:.3f}),0,-90)':delay={WAIT}")
+    left, right = load(path, start - WAIT, f"atrim=end={min(start, WAIT) + length:.6f},firequalizer=gain='if(between(f,{hz / HALF:.3f},{hz * HALF:.3f}),0,-90)':delay={WAIT}")
     for bar in bars:
-        first, last = (round((2 * WAIT + min(length, number * 4 * beat)) * RATE) for number in (bar - 1, bar)); size = last - first; one, two = (side[first:last] for side in (left, right)); both, across = dot(one, one) + dot(two, two), 2 * dot(one, two)
+        first, size = round((2 * WAIT + (bar - 1) * 4 * beat) * RATE), round(4 * beat * RATE); one, two = (side[first:first + size] for side in (left, right)); both, across = dot(one, one) + dot(two, two), 2 * dot(one, two)
         out.append([decibel(max(0, value) / 4 / size) for value in (both + across, both - across)])
     return out
 def strength(task):
