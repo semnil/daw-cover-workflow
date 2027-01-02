@@ -45,6 +45,8 @@ Before changing a part, check the relevant findings together, including missing 
 
 **When the user names one part, measure the same point in all parts.** Where reverb and width are set per track, correcting one leaves the others as they were, and the same remark can come back for the next part. Tell the user where else you found the difference before you change a part that was not named.
 
+**Compare a note that grows or fades at its loudest moment too**, not only over the passage. The level of the passage can fit while the peak of the swell is far too soft. List the level of that pitch every quarter beat in both, and draw the curve with a controller.
+
 **For drums, compare the [first moment](#compare-the-first-moment-of-a-drum) before you match decay and brightness.** When it is another kind of sound, suggest another sound instead of matching the tail.
 
 **Split "too long" and "too short" into four.** Otherwise you change notes and it still does not fit.
