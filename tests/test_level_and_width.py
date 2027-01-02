@@ -46,6 +46,14 @@ class Bands(made.Case):
     def test_mix_parts_no_such_file(self): self.expect(2, "mix_parts.py", self.d / "none.wav", "--out", self.d / "nothing.wav")
 
     def test_find_gains(self): self.expect(0, "find_gains.py", self.d / "sum.wav", *self.parts(), "--seconds", 10, says=("-3.0", "2.0"))
+    def test_find_gains_shows_a_shifted_start(self):
+        """The files are lined up first, so only `moved` tells that one of them begins 20 ms late. Each step of the finish that uses the script asks for it"""
+        for lead, moved in ((0, "+0.0"), (.02, "+20.0"), (-.02, "-20.0")):
+            with self.subTest(lead=lead):
+                write(self.d / "begins.wav", self.lead + self.chord, lead=lead); write(self.d / "right.wav", self.lead + self.chord)
+                self.expect(0, "find_gains.py", self.d / "right.wav", self.d / "begins.wav", "--seconds", 10, says=("both   +0.0", f"moved {moved} ms"))
+        steps = [line for line in (made.SKILL / "references" / "master.md").read_text().splitlines() if "`left over` is below" in line or "`left over` below" in line]
+        self.assertEqual(len(steps), 2); [self.assertIn("`moved`", line) for line in steps]
     def test_find_gains_a_part_is_missing(self): self.expect(2, "find_gains.py", self.d / "sum.wav", self.d / "chord.wav", self.d / "lead.wav", "--seconds", 10)
 
     def steps(self, status, mine, **says): return self.expect(status, "step_levels.py", self.d / "song.wav", self.d / mine, "--bpm", 120, "--bars", "1-16", "--period", 4, **says)

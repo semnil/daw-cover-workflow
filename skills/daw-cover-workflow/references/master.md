@@ -90,7 +90,7 @@ Values, tables and places on the screen belong in the notes of the song.
    python3 scripts/same_sound.py --print bounce-1.wav bounce-2.wav
    ```
 
-   It fits when `left over` is below −60 dB **and** `both` is 0.0. Read the numbers: a file that differs in level alone also returns 0. For a large `left over` look for a missing file or a shifted start, for another `both` for a level or normalize. **Export everything twice, here and later, and compare the two.** An export can lack a few hundredths of a second without any message. With instruments playing live the two always differ.
+   It fits when `left over` is below −60 dB, `both` is 0.0 **and** `moved` is 0.0 ms. Read the numbers: a file that differs in level or in its start alone also returns 0, because the script lines the files up before it compares them. For a large `left over` look for a missing file, for another `both` for a level or normalize, for another `moved` for a shifted start. **Export everything twice, here and later, and compare the two.** An export can lack a few hundredths of a second without any message. With instruments playing live the two always differ.
 3. **Decide what to correct by measuring.** With a recorded voice, settle its level first and check [what hides it](#make-room-for-a-recorded-voice). Then mute voice and guide and compare the backing with the [original without its voice](mix.md#make-the-original-without-its-voice). Leave alone what nobody would hear.
    - the level in bands across the song ([Measure](mix.md#measure)). If one part is off in a few bars only, change the gain there only
    - the highest peak. Settle the level of the delivered backing now ([how](#leave-room-in-a-backing-that-others-sing-to)). If a voice would not fit on top, a limiter on the bus `backing` can hold single peaks
@@ -129,7 +129,7 @@ This decides whether a group such as drums or chords gets a compressor, which re
 **The user decides by listening, one group at a time.** Numbers find values and side effects. A small change, or a change that does not clearly move toward the original, is no reason to withhold a comparison.
 
 1. **Ask once which groups to hear.** List all of them, "none" and "leave the rest to you". Do not say what difference to expect. Suggest drums and chords. Offer the whole backing too, and measure first whether that helps.
-2. **Check that the group holds the right parts.** On a copy, switch off the effects inside it and the limiter. Set solo on the group and export. Compare with the sum of its parts from `mix_parts.py`, using `find_gains.py`. Only the gain of the bus may be left, with `left over` below −60 dB.
+2. **Check that the group holds the right parts.** On a copy, switch off the effects inside it and the limiter. Set solo on the group and export. Compare with the sum of its parts from `mix_parts.py`, using `find_gains.py`. Only the gain of the bus may be left, with `left over` below −60 dB and `moved` at 0.0 ms.
 3. **Choose one thing to correct first:** what the user named, or the largest difference from the original, such as the start of hits, their length or the contrast between sections. Begin weakly and move one value at a time. A long attack often makes the start of a kick stronger. Processing that reacts to the whole group also lowers long chords. If that happens, let it react to part of the range only.
 4. **Measure the group off and on,** with the voice and guide muted and the same limiter. Name the files `before.wav` and `after.wav`.
 
