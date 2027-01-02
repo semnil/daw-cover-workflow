@@ -18,6 +18,8 @@ Take a patch that came with Logic Pro, change only the values that do not fit, a
 - More overtones in ES2: `drive`.
 - Detuned voices are called `Unison` and `Detune`, moving pitch `Pitch Mod`.
 - **A held note that grows or fades in `Studio Strings`:** turn on `Dynamics via CC` (on the screen: `Dynamics via Ctrl`), and put the values of a controller into the MIDI next to the note. `Dynamic Controller` in the extended parameters tells which one. In the patch that was tried it was controller 1, and its values changed the level by more than 10 dB. With the switch off, controller 11 did not change the level. In the mode `Controller (Absolute)`, velocity has no effect on the dynamics ([Studio Strings extended parameters](https://support.apple.com/guide/logicpro/extended-parameters-lgcpeedd5d4a/mac), vendor documentation). `Vibrato Controller` can have the same number. Whether the vibrato then changes too is not verified, so listen.
+- **Velocity changes the level of some instruments only a little.** In one song one step gave 0.12 to 0.17 dB in `Studio Strings` and about 0.3 dB in `Steinway Grand Piano`. Measure it for your patch before you correct levels with velocity. For larger differences use a controller or another track.
+- **A held note that grows in `Sampler`:** in the one patch that was tried (`Sweet Dream Flute`), controller 11 changed the level: 13 dB softer at 64 and 25 dB softer at 32 than at 127. Controller 1 made no clear difference. Pitch bend made a small vibrato: a quarter of its range gave 40 to 45 cents. Try it on your patch first.
 
 ## Save a setting
 
