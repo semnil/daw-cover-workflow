@@ -91,7 +91,11 @@ def fit(rows, shift): return statistics.fmean(found) if (found := [max(levels[sh
 shifts = [k * STEP for k in range(round(-AROUND / STEP), round(AROUND / STEP) + 1)]; close = [shift for shift in shifts if -STEP <= shift <= SLOW]
 low = [note for note in notes if hertz(note[2]) * (1 + NEAR) < TOP * RATE - RATE / SIZES[0]]
 loudest = max(decibel(2 * sum(power(side, at / 4, 1 / 4) for side in part)) for at in range(int(4 * len(part[0]) / RATE) + 1))      # of the whole part: the bars asked for may be silent
-silent = [note for note, level in zip(low, spread_out(lambda note: max(strike(note, shift) for shift in close if shift >= 0), low)) if level < loudest - SILENT]
+def strongest(note):
+    """How strong the part alone is at the pitch of a note, at the strongest place between its start and its end: what comes later belongs to the next note"""
+    last = max(0, note[1] - (sizes(hertz(note[2]), note[1] * beat * RATE) / RATE + SKIP) / beat); count = min(SPOTS, 1 + math.ceil(last / STEP))
+    return max(strike(note, last * k / max(1, count - 1)) for k in range(count))
+silent = [note for note, level in zip(low, spread_out(strongest, low)) if level < loudest - SILENT]
 for some in (low, low[2 * len(low) // 3:]):              # with a wrong tempo the last notes are farthest away
     some = some if len(some) <= MANY else [some[round(k * (len(some) - 1) / (MANY - 1))] for k in range(MANY)]
     if not some: continue

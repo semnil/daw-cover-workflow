@@ -77,8 +77,8 @@ class SingleNotes(made.Case):
     @classmethod
     def make(cls):
         d = cls.d; bells = again([(6, .8, 120), (7, .8, 108)], 8, 8); many = [(k / 2, .4, 60 + k * 5 % 12) for k in range(128)]
-        bars = again([(0, .9, 60), (1, .9, 64), (2, .9, 67), (3, .9, 72)], 16, 4); steps = again([(0, 4, 69)], 8, 8); rings = again([(0, 1, 69)], 16, 4); rare = again([(0, 1, 69)], 3, 20); octaves = again([(0, 1, 69), (3, 4, 57)], 8, 8); extra = [(k, .9, 69) for k in range(44)] + [(16, .9, 72), (44, .9, 72)]
-        midi(d / "song.mid", {**SONG, "sung": again([(8, .8, 60)], 4, 16), "bells": bells, "many": many, "bars": bars, "steps": steps, "rings": rings, "rare": rare, "octaves": octaves, "extra": extra, "switches": LEAD + [(k / 2, .4, 24) for k in range(128)]})
+        bars = again([(0, .9, 60), (1, .9, 64), (2, .9, 67), (3, .9, 72)], 16, 4); steps = again([(0, 4, 69)], 8, 8); rings = again([(0, 1, 69)], 16, 4); rare = again([(0, 1, 69)], 3, 20); octaves = again([(0, 1, 69), (3, 4, 57)], 8, 8); pairs = again([(0, 1, 69), (3, 1, 69)], 16, 4); eighths = again([(0, .5, 69)], 8, 8); extra = [(k, .9, 69) for k in range(44)] + [(16, .9, 72), (44, .9, 72)]
+        midi(d / "song.mid", {**SONG, "sung": again([(8, .8, 60)], 4, 16), "bells": bells, "many": many, "bars": bars, "steps": steps, "rings": rings, "rare": rare, "octaves": octaves, "extra": extra, "pairs": pairs, "eighths": eighths, "switches": LEAD + [(k / 2, .2, 24) for k in range(128)]})
         cls.rest = play(CHORD, .05, .04, change={k: -(k // 3 * 7 % 11) for k in range(len(CHORD))}) + play(BASS, .1); lead = play(LEAD, .1, fall=6)
         def mix(name, part, file=None, **more): write(d / f"{name}.wav", cls.rest + part, **more); write(d / f"{name}-part.wav", file or part, **more)
         mix("song", lead); mix("soft", lead); write(d / "soft.wav", louder(cls.rest + lead, -7)); write(d / "soft-original.wav", louder(cls.rest + lead, -3)); mix("short", lead, seconds=20); mix("long", lead, seconds=36)
@@ -93,7 +93,7 @@ class SingleNotes(made.Case):
 
         for name, what, change in (("ending", bars, lambda k: -8 * (k >= 56)), ("turns", bars, lambda k: -8 * (k // 4 % 2)), ("rising", steps, lambda k: 2.5 * k - 17.5), ("falling", steps, lambda k: -2.5 * k)): mix(name, play(what, .1, change={k: change(k) for k in range(len(what))}), seconds=36)
         mix("rings", play(rings, .1, longer=.9, change={14: -12, 15: -12}), seconds=36); mix("octaves", play(octaves, .1, change={k: -14 for k in range(0, 16, 2)}), seconds=36); mix("extra", play(extra, .1) + play([(12, .9, 72), (40, .9, 72)], .2), seconds=36)
-        mix("rare", play(rare, .1), seconds=36); mix("swells", play([(at + k % 2, 4 - k % 2, pitch) for k, (at, _, pitch) in enumerate(steps)], .1), seconds=36)
+        mix("rare", play(rare, .1), seconds=36); mix("pairs", play(pairs, .1), seconds=36); write(d / "eighths.wav", play(eighths, .1, change={k: 2.6 * k - 18 for k in range(8)}), 36); mix("swells", play([(at + k % 2, 4 - k % 2, pitch) for k, (at, _, pitch) in enumerate(steps)], .1), seconds=36)
         mix("softer", play(LEAD, .1, fall=6, change={k: -8 for k in range(56, 64)}), seconds=36)
 
     def notes(self, status, name, *more, original="song", track="lead", **says):
@@ -134,6 +134,11 @@ class SingleNotes(made.Case):
             with self.subTest(bar1=bar1): self.shifted("turns", "bars", bar1, status=1, says=f"\nsilent: the first in bar {bar} beat 1\n")
             with self.subTest(bar1=bar1, bars=bar): self.shifted("turns", "bars", bar1, "--bars", bar, says="Check --bpm")
     def test_note_balance_no_note_sounds_where_it_is_written(self): self.shifted("rare", "rare", -5, says="plays nothing where")
+    def test_note_balance_a_note_is_silent_though_the_next_one_sounds(self):
+        """The next note of the same pitch begins where the silent one ends, or soon after it"""
+        self.notes(0, "pairs", "--bars", 1, original="pairs", track="pairs", says="2 of 2 notes judged"); self.shifted("pairs", "pairs", -2, "--bars", 1, says="plays nothing where")
+        for bpm, status, says in ((120, 0, "3 of 3 notes judged"), (128, 2, "plays nothing where")):
+            with self.subTest(bpm=bpm): self.expect(status, "note_balance.py", *[self.d / "eighths.wav"] * 2, "--part", self.d / "eighths.wav", "--midi", self.d / "song.mid", "--track", "eighths", "--bpm", bpm, "--bars", "5-9", says=says)
     def test_note_balance_a_sound_that_begins_late_is_there(self): self.notes(0, "swells", original="swells", track="steps", says="8 of 8 notes judged")
     def test_note_balance_keys_that_only_switch_the_instrument(self):
         self.notes(1, "song", original="faint-original", track="switches", says=("63 of 192 notes judged, 128 silent, 1 faint", "\nsilent: the first in bar 1 beat 1\n", "\n0 notes to play louder"))
