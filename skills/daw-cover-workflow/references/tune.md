@@ -84,7 +84,7 @@ The script prints the difference for every pitch, then the notes to change and b
    python3 scripts/eq_curve.py piano.wav piano-new.wav piano-eq.wav
    ```
 
-   It prints both curves and marks each semitone that differs by more than 1 dB. In one song a pitch next to a cut went down by 4 instead of 10 dB, because the DAW made the cut narrower.
+   It prints both curves and marks each semitone that differs by more than 1 dB. It stops when a note is missing or added in the new export. In one song a pitch next to a cut went down by 4 instead of 10 dB, because the DAW made the cut narrower.
 7. Look for [places that got worse](#places-that-got-worse) in the whole mix.
 8. When the bands of one equalizer are used up, add a second one.
 
@@ -144,7 +144,7 @@ Write the values of equalizers and faders down from their open windows at the en
 python3 scripts/got_worse.py no-voice.wav@0.05 mix-old.wav mix.wav --bpm 120 --midi song.mid --track piano,strings,bass
 ```
 
-It lists what moved away from the original, the worst first: thirds of an octave in every bar, and single notes. Add up the same files for the tracks that you did not touch, because each new export differs a little. For another metre or a changing tempo give it the same MIDI file and `--bpm` as [`note_balance.py`](#strength-note-by-note).
+It lists what moved away from the original, the worst first: thirds of an octave in every bar, and single notes. Add up the same files for the tracks that you did not touch, because each new export differs a little. Export the mixes as long as the original: the script stops when one file ends while another goes on with sound. For another metre or a changing tempo give it the same MIDI file and `--bpm` as [`note_balance.py`](#strength-note-by-note).
 
 - Find the reason for each place. A change that you wanted can be among them.
 - After large corrections ask another agent to search the whole song for places that got worse, without saying what you changed. In one song it found the note that a low cut had cancelled, and the check of the corrected places had not.
