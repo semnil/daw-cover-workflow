@@ -133,7 +133,7 @@ Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
   f=project.logicx/Alternatives/000/ProjectData; until [ -f "$f" ]; do sleep 1; done; stat -f %Sm "$f"
   ```
 
-- **Undo:** choose the item in `Edit` by its full name, such as `Undo Bounce Track in Place`. When the name does not show, click a track name or wait some seconds. Do not press an undo whose name you cannot read. A fader does not appear in the undo list.
+- **Undo:** choose the item in `Edit` by its full name, such as `Undo Bounce Track in Place`. **A list of the menu can show a bare `Undo` although the item has its name.** Do not read the list again: ask for the full name of the operation that you want back (`path` of `app_menu` in Claude Code). If that name is not there, nothing is pressed, and the answer lists the names that are. When none of them names an operation, click a track name or wait some seconds, then ask once more. Never ask for `Undo` alone: it can press an undo whose name you have not read. A fader does not appear in the undo list.
 - **A copy** takes almost no room: `cp -cR project.logicx /path/to/project/copies/copy.logicx`. When you open a copy, or an older state, and Logic Pro asks whether to open an auto-saved version, read the two times in the window. Take your own save when it is newer.
 - Before a disposable test of a control, tell the user that closing a project that was never saved asks whether to keep it. They can press `Delete` to discard the empty test.
 - On a saved trial copy, use `Don’t Save` only for changes the user has agreed to discard. Keep the saved copy.
