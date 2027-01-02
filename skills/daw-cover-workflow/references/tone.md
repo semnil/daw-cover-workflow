@@ -90,7 +90,7 @@ Before changing a part, check the relevant findings together, including missing 
 A knob that is turned later changes the project and not the setting that you saved. The next time the setting is loaded, the accepted sound is gone. This skill has no script that reads or writes settings.
 
 1. **Save.** When a sound has passed, [save the setting](daw.md#save-a-setting) of the instrument under a new name. Do the same for each effect that belongs to the sound. Do not write over the old one. Then save the project.
-2. **Correct.** When a knob is turned after that and the new sound passes, save the setting once more under another name, and write into the notes which name is the accepted one.
+2. **Correct.** When a knob is turned after that and the new sound passes, save the setting once more under another name, and write into the notes which name is the accepted one. If you write values down, read them from the open window at the end, not from notes made on the way.
 3. **Compare.** The window may not tell whether the knobs still are those of the setting. To see it, bounce the part as the project plays it, load the setting (see that it really loads, item 4), bounce again, and compare the two:
 
    ```bash
