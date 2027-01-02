@@ -26,7 +26,7 @@ listed in 36 of 92 cases with 3 dB, 62 with 4 dB, 88 with 6 dB. A range 3 dB too
 in 0 or 1; 6 dB above 2.8 kHz in 1 to 4. A wrong BAR1 of a voice is found only with two pairs, and not for the recorded voice. A wrong --bpm is not noticed: other bars
 are then compared, and the numbers of the bars are wrong. Another person or
 another key needs --voice: the separated voice does not stand for it. It takes about half a minute for a song of 4.5 minutes and two pairs.
-Exit status: 0 nothing listed, 1 something is, 2 the input could not be used.
+Exit status: 0 nothing listed, 1 something is, 2 the input could not be used, or not one bar of a section could be measured; the others are still printed.
 """
 import sys; sys.dont_write_bytecode = True
 import argparse, cmath, math, statistics
@@ -142,10 +142,14 @@ print("\nhidden, ours minus the original, in points" + (", the smaller of the tw
 for bars in args.bars:
     line = [min(new[1][bars[0], name][1] - old[1][bars[0], name][1] for new, old in results) for name in RANGES]; wide += [(bars, name, value) for name, value in zip(RANGES, line) if value >= MORE]
     print(f"{f'{bars[0]}-{bars[-1]}':12s}" + "".join(f"{value:+12.1f}{'*' if value >= MORE else ' '}" for value in line))
-bad, thin = [], 0
+bad, measured = [], set()
 for number in sorted({number for bars in args.bars for number in bars}):
     both = [(new[0][number], old[0][number]) for new, old in results]
-    if any(one[0] < ENOUGH for pair in both for one in pair): thin += 1; continue
+    if any(one[0] < ENOUGH for pair in both for one in pair): continue
+    measured.add(number)
     more, less = min(new[1] - old[1] for new, old in both), max(new[2] - old[2] for new, old in both)
     if more >= MORE and less <= LESS: bad.append(number); print(f"bar {number}: hidden {' and '.join(f'{old[1]:.0f} -> {new[1]:.0f}' for new, old in both)}, left {' and '.join(f'{old[2]:.0f} -> {new[2]:.0f}' for new, old in both)}")
-total = len({number for bars in args.bars for number in bars}); print(f"{total - thin} of {total} bars measured, in the others hardly anyone sings; {len(bad)} bars and {len(wide)} ranges hide the voice more than the original"); raise SystemExit(1 if bad or wide else 0)
+total = len({number for bars in args.bars for number in bars}); print(f"{len(measured)} of {total} bars measured, in the others hardly anyone sings; {len(bad)} bars and {len(wide)} ranges hide the voice more than the original")
+unjudged = [f"{bars[0]}-{bars[-1]}" for bars in args.bars if measured.isdisjoint(bars)]
+if unjudged: stop(f"not judged: bars {', '.join(unjudged)}: the voice sounds too briefly to measure a single bar there. Listen to it, or take a section in which someone sings longer")
+raise SystemExit(1 if bad or wide else 0)

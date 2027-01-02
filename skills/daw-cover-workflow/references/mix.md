@@ -184,7 +184,7 @@ First [make the original without its voice](#make-the-original-without-its-voice
    python3 scripts/voice_overlap.py mix.wav --pair voice-a.wav@0.05,no-voice-a.wav@0.05 --pair voice-b.wav@0.05,no-voice-b.wav@0.05 --bpm 120 --bars 9-24 --bars 25-40
    ```
 
-   Give one `--bars` for each section with a voice. Only bars that both pairs show are listed. With one pair, take a listed bar as a place to listen to, not as a fault. This script does not notice a wrong `--bpm`. Step 1 does, so run it first. A pass here does not replace step 1.
+   Give one `--bars` for each section with a voice. Only bars that both pairs show are listed. With one pair, take a listed bar as a place to listen to, not as a fault. This script does not notice a wrong `--bpm`. Step 1 does, so run it first. A pass here does not replace step 1. Exit code 2 with `not judged` names a section in which the voice sounds too briefly to measure: listen to it.
 3. **Decide which part gives way:** the one marked `LOUDER`. When two parts cover each other, it is the one that differs from the original. A bar that only step 2 lists is not corrected now. Write its number and what covers the voice there into the project notes, and [tell the user after the whole song was heard](../SKILL.md#the-request-and-the-answer).
 4. **Correct a `LOUDER` part once.** See where it is loud, compared with the original with its voice. Give `--louder` the dB that step 1 prints after `our mix by` in its first line. Without it the answer can be the opposite.
 

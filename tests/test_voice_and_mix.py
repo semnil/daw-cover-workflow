@@ -45,6 +45,15 @@ class Voice(made.Case):
     def test_voice_overlap_the_recorded_voice_is_too_soft(self): self.overlap(1, "rest.wav", "--voice", self.d / "soft-voice.wav", says="6.0 dB softer against the mix than the voice in the original: set its level first")
     def test_voice_overlap_the_mix_is_a_bar_late(self): self.overlap(2, "late.wav", says="does not run together"); self.overlap(0, "late.wav@2")
     def test_voice_overlap_the_song_in_place_of_the_voice(self): self.overlap(2, "rest.wav", voice="song.wav", says="it is no voice alone")
+    def test_voice_overlap_the_voice_is_too_brief_to_measure_a_bar(self):
+        """A call of 0.15 s in a bar: no bar can be measured, so nothing found is no pass. Longer notes with rests between them are measured"""
+        for name, seconds, bars in (("calls.wav", .15, range(8)), ("long.wav", .8, range(0, 8, 2)), ("both.wav", .8, range(8))):
+            write(self.d / name, [(bar * 2 + .5, tone(64, .15 if name == "both.wav" and bar > 3 else seconds, 12), .1, .1) for bar in bars])
+        def judge(status, voice, *bars, **says):
+            for more in ((), ("--voice", self.d / voice)):
+                with self.subTest(voice=voice, recorded=bool(more)): self.expect(status, "voice_overlap.py", self.d / "rest.wav", "--pair", f"{self.d / voice},{self.d / 'rest.wav'}", "--bpm", 120, *(word for one in bars for word in ("--bars", one)), *more, **says)
+        judge(2, "calls.wav", "1-8", says=("0 of 8 bars measured", "not judged: bars 1-8:")); judge(0, "long.wav", "1-8", says="4 of 8 bars measured", never="not judged")
+        judge(2, "both.wav", "1-4", "5-8", says=("4 of 8 bars measured", "not judged: bars 5-8:"))
     def test_voice_overlap_nobody_sings(self): self.overlap(2, "rest.wav", voice="silent.wav", says="silent")
 
     def room(self, status, *files, **says): return self.expect(status, "voice_room.py", *(self.d / name for name in files), "--at", "0,2", **says)
