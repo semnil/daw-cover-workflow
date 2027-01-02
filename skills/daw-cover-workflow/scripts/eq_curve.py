@@ -18,8 +18,8 @@ from sound import RATE, decibel, hertz, load, must_end_together, source, spectru
 
 SIZE, PITCHES, NOTHING, LIMIT = 16384, range(23, 118), 60, 1       # samples in one piece; semitones; dB; dB
 PLACES = (-.35, 0, .35)                                  # semitones around the middle of each that are measured
-SHORT = ((5120, 23), (2560, 50))                         # samples in a shorter piece, in which one missing note shows, and the lowest pitch that it can tell
-CLEAR, QUIET, GONE = 15, 40, 12                          # dB: below the loudest semitone of a piece, and that below the loudest of all, nothing is asked; by so much one semitone differs when a note is missing or added
+SHORT = (5120, 2560, 1280)                               # samples in a shorter piece, in which one missing note shows: the faster the notes, the shorter
+CLEAR, QUIET, GONE = 15, 40, 12                          # dB: below the loudest semitone of a piece, and that below the loudest of all, nothing is asked; by so much more than an EQ can do a semitone differs when a note is missing or added
 STEADY, LOUD = 1, 1000                                   # dB by which the change of one semitone may differ from second to second; only semitones with at least this part of the power of the loudest one tell it
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -30,13 +30,13 @@ must_end_together(files, sounds); size = min(len(sound[0]) for sound in sounds);
 each = 2 * len(PLACES)
 
 def piece(task):
-    """The power of each semitone from `low` up in one piece of one file"""
-    sound, first, size, low = task; values = spectrum(sounds[sound], first, size, [round(hertz(pitch + part) * size / RATE) for pitch in PITCHES if pitch >= low for part in PLACES]); half = len(values) // 2
+    """The power of each semitone in one piece of one file"""
+    sound, first, size = task; values = spectrum(sounds[sound], first, size, [round(hertz(pitch + part) * size / RATE) for pitch in PITCHES for part in PLACES]); half = len(values) // 2
     return [sum(value * value for side in (0, half) for value in values[side + k:side + k + each]) for k in range(0, half, each)]
 def added(rows): return [sum(column) for column in zip(*rows)]
-found = spread_out(piece, [(sound, first, SIZE, PITCHES[0]) for sound in range(3) for first in starts]); many = len(starts)
+found = spread_out(piece, [(sound, first, SIZE) for sound in range(3) for first in starts]); many = len(starts)
 whole = [added(found[sound * many:(sound + 1) * many]) for sound in range(3)]; top = max(whole[0])
-if top <= 0: stop(f"{files[0][0]} is silent")
+for (path, _), one in zip(files, whole): max(one) > 0 or stop(f"{path} is silent")
 heard = [k for k in range(len(PITCHES)) if whole[0][k] > top * 10 ** (-NOTHING / 10)]
 rows = [(PITCHES[k], *(decibel(whole[sound][k] / whole[0][k]) for sound in (1, 2))) for k in heard]
 least = max(map(max, found[:many])) * 10 ** (-QUIET / 10)
@@ -50,17 +50,23 @@ for pitch, done, planned in rows:
 most = max(rows, key=lambda row: abs(row[1] - row[2]))
 print(f"{len(far)} of {len(rows)} semitones differ by more than {args.limit:g} dB (*); the most at {hertz(most[0]):.0f} Hz: {most[1]:+.1f} instead of {most[2]:+.1f} dB")
 
-def odd(ones, others):
-    """{(piece, semitone): True if it is louder} where one file differs from another far more than in its other pieces"""
-    least, found = max(map(max, others)) * 10 ** (-QUIET / 10), {}; gains = []
-    for k in range(len(ones[0])):                        # how the EQs of the two differ at this pitch: where it is clearly heard, or else everywhere
-        ratios = [(two[k] > max(two) * 10 ** (-CLEAR / 10), one[k] / two[k]) for one, two in zip(ones, others) if max(two) > least and two[k]]; gains.append(statistics.median([ratio for clear, ratio in ratios if clear] or [ratio for _, ratio in ratios] or [1]))
-    for number, (one, two) in enumerate(zip(ones, others)):
-        two = [value * gain for value, gain in zip(two, gains)]; most = max(one + two)
-        if most > least: found.update({(number, k): a > b for k, (a, b) in enumerate(zip(one, two)) if max(a, b) > max(most * 10 ** (-CLEAR / 10), min(a, b) * 10 ** (GONE / 10))})
+def odd(ones, others, near):
+    """{(piece, semitone): True if it is louder} where one file differs from another by far more than an EQ can do. near: for each semitone those that the piece is too short to tell from it"""
+    least, found, known, unsure = max(map(max, others)) * 10 ** (-QUIET / 10), {}, {}, {}
+    for k in range(len(PITCHES)):                        # how the EQs of the two differ at this pitch, where it is clearly heard. Where it never is, an EQ may have hidden it: then the change in most pieces counts
+        ratios = [(one[k] / two[k], two[k] > max(two) * 10 ** (-CLEAR / 10)) for one, two in zip(ones, others) if max(two) > least and two[k]]; clear = [ratio for ratio, heard in ratios if heard]
+        if ratios: (known if clear else unsure)[k] = statistics.median(clear or [ratio for ratio, _ in ratios])
+    ranges = []
+    for group in near:
+        some, more = ([gains[k] for k in group if k in gains] for gains in (known, unsure))
+        if more or not some: some = some + more + [*known.values()]
+        ranges.append((min(some), max(some)))
+    for number, pair in enumerate(zip(ones, others)):
+        one, two = ([sum(row[other] for other in group) for group in near] for row in pair); most = max(max(one), max(value * high for value, (_, high) in zip(two, ranges)))
+        if most > least: found.update({(number, k): a > b for k, (a, b, (few, high)) in enumerate(zip(one, two, ranges)) if max(a, b * few) > most * 10 ** (-CLEAR / 10) and not b * few * 10 ** (-GONE / 10) <= a <= b * high * 10 ** (GONE / 10)})
     return found
-for short, low in SHORT:                                 # one missing note hardly moves the median. An EQ that is not the planned one blurs single pieces, but then the file is still like the one before
-    firsts = range(0, size - short + 1, short // 2); three = spread_out(piece, [(sound, first, short, low) for sound in range(3) for first in firsts]); before, after, planned = (three[sound * len(firsts):(sound + 1) * len(firsts)] for sound in range(3))
-    louder = odd(after, planned); both = louder.keys() & odd(after, before).keys()
-    if both: number = min(both)[0]; k = max((k for at, k in both if at == number), key=lambda k: before[number][k] + after[number][k]); stop(f"{files[1][0]} does not play what {files[0][0]} plays: {firsts[number] / RATE:.1f} s after its start, {pitch_name(low + k)} is much {'louder' if louder[number, k] else 'weaker'} than in the rest of the file. A note that is missing, added or changed? Or an EQ far from the planned one: see the curves")
+for short in SHORT:                                      # one missing note hardly moves the median. An EQ that is not the planned one blurs single pieces, but then the file is still like the one before
+    firsts = range(0, size - short + 1, short // 2); three = spread_out(piece, [(sound, first, short) for sound in range(3) for first in firsts]); before, after, planned = (three[sound * len(firsts):(sound + 1) * len(firsts)] for sound in range(3))
+    near = [[k for k, other in enumerate(PITCHES) if abs(hertz(other) - hertz(pitch)) < 2 * RATE / short] for pitch in PITCHES]; louder = odd(after, planned, near); both = louder.keys() & odd(after, before, near).keys()
+    if both: number = min(both)[0]; k = max((k for at, k in both if at == number), key=lambda k: before[number][k] + after[number][k]); stop(f"{files[1][0]} does not play what {files[0][0]} plays: {firsts[number] / RATE:.1f} s after its start, {pitch_name(PITCHES[k])} is much {'louder' if louder[number, k] else 'weaker'} than in the rest of the file. A note that is missing, added or changed? Or an EQ far from the planned one: see the curves")
 raise SystemExit(1 if far else 0)

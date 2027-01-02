@@ -1,7 +1,7 @@
 """Read the notes of a MIDI file. Used by the other scripts here; not a command of its own."""
 import bisect, os, struct, sys, traceback
 
-def stop(message): print(message, file=sys.stderr); sys.exit(2)
+def stop(message): sys.stdout.flush(); print(message, file=sys.stderr); sys.exit(2)       # the reason comes after all that was printed before
 
 def unused(path, replace):
     """A script that writes a file calls this first: an older file stays as it is, unless --replace was given"""

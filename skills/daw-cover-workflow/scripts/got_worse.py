@@ -41,7 +41,7 @@ files = [source(text) for text in (args.original, args.before, args.after)]; sou
 length = min(len(sound[0]) for sound in sounds) / RATE; bars = [bar for bar in range(1, math.ceil((length - LEAST) / beat / 4) + 1) if not args.bars or bar in args.bars]
 if length < 4 * beat - LEAST: stop("the files are shorter than one bar")
 if args.bars: must_reach([original[0][:round(length * RATE)]], (max(args.bars) - 1) * 4 * beat + LEAST, "the shortest of the three files")
-must_end_together(files, sounds, max(args.bars) * 4 * beat if args.bars else math.inf, ", or name the bars with --bars")
+must_end_together(files, sounds, max(args.bars) * 4 * beat - LEAST if args.bars else math.inf, ", or name the bars with --bars")
 runs_with(rhythm(before), rhythm(original), files[1][0], files[0][0]); runs_with(rhythm(after), rhythm(before), files[2][0], files[1][0])
 loud = [args.louder] * 2 if args.louder is not None else [loudness(*files[0], [(0, length)]) - loudness(*file, [(0, length)]) for file in files[1:]]
 

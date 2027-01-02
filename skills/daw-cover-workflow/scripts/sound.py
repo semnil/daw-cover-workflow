@@ -53,11 +53,11 @@ def must_reach(sound, seconds, path, rate=None):
 BELOW = 30              # dB below the average of the whole sound: what is weaker than that does not count as sound after the end
 def must_end_together(files, sounds, until=math.inf, other=""):
     """Stop if one sound goes on after another has ended, up to a moment: what only one of them holds cannot be compared. Silence after the end is no difference."""
-    ends = [len(sound[0]) for sound in sounds]; end, block = min(ends), RATE // 10
+    ends = [len(sound[0]) for sound in sounds]; end, block = min(ends), RATE // 10                 # a rest shorter than a tenth of a block is the rounding of an export
     for (path, _), sound in zip(files, sounds):
-        least = (dot(sound[0], sound[0]) + dot(sound[1], sound[1])) / len(sound[0]) * 10 ** (-BELOW / 10)
-        for first in range(end, round(min(len(sound[0]), until * RATE)), block):
-            rest = [side[first:first + block] for side in sound]
+        last = round(min(len(sound[0]), until * RATE)); whole = [side[:last] for side in sound]; least = sum(dot(side, side) for side in whole) / last * 10 ** (-BELOW / 10)
+        for first in range(end, last - block // 10, block):
+            rest = [side[first:min(first + block, last)] for side in sound]
             if sum(dot(side, side) for side in rest) > least * block: stop(f"{files[ends.index(end)][0]} ends {end / RATE:.1f} s after bar 1, but {path} goes on with sound: what only one of them holds cannot be compared. Export both to the same end{other}")
 
 def decibel(power): return 10 * math.log10(power) if power > 1e-12 else SILENT
