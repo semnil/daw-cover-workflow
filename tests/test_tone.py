@@ -108,6 +108,8 @@ class AfterACorrection(made.Case):
         part = strike(again([(0, 0, 0), (1.5, 0, 0)], 20, 3), noise(.6, 20, seed=3), .3, change={k: -3 * (k * 7 % 8) for k in range(40)}) + play(BASS[:-2], .1); write(d / "before.wav", part); write(d / "late.wav", part, lead=.3); write(d / "notes.wav", play(LEAD, .2)); write(d / "silent.wav", []); fast = [(k * .25, .2, (40, 40, 40, 40, 43, 43, 40, 40)[k % 8]) for k in range(80)]
         for name, notes in (("lead", LEAD[:40]), ("fast", fast), ("chord", CHORD[:30])):
             for what, plays in (("full", play(notes, .1)), ("first", play(notes, .1, without=(0,))), ("middle", play(notes, .1, without=(13,))), ("last", play(notes, .1, without=(len(notes) - 1,))), ("more", play(notes + [(21, .5, 76)], .1)), ("softer", play(notes, .1, change={13: -6}))): write(d / f"{name}-{what}.wav", plays, seconds=20)
+        slow = [(k, .8, (40, 40, 40, 40, 43, 43, 40, 40)[k % 8]) for k in range(16)]
+        for what, without in (("full", ()), ("last", (15,))): write(d / f"slow-{what}.wav", play(slow, .1, overtones=1, without=without), seconds=8)
         write(d / "lead-short.wav", play(LEAD[:40], .1), seconds=19); write(d / "low.wav", play([(k * .5, .4, (35, 36, 38, 41, 43, 45, 40, 36)[k % 8]) for k in range(80)], .1), seconds=20); write(d / "steep.wav", play([(k * .5, .4, (53, 55, 53, 55, 51, 55, 53, 52)[k % 8]) for k in range(40)], .1), seconds=20)
         deep = [(k * .5, .4, (35, 36, 38, 41, 43, 45, 40, 36)[k % 8]) for k in range(80)]; write(d / "deep.wav", play(deep, .1, overtones=1), seconds=20); write(d / "deep-middle.wav", play(deep, .1, overtones=1, without=(26,)), seconds=20)
         for name, pitch, gap, share, overtones in cls.QUICK:
@@ -117,7 +119,7 @@ class AfterACorrection(made.Case):
         close = [(k, .9, pitch) for pitch in (28, 31) for k in range(16)]; write(d / "close.wav", play(close, .1, overtones=1), seconds=8); write(d / "close-gap.wav", play(close, .1, overtones=1, without=(7,)), seconds=8)
         rare = [(k * .5, .45, 40 if k % 6 == 5 else (36, 56, 45, 48)[k % 4]) for k in range(80)] + [(k * .5, .45, (68, 57, 60, 48)[k % 4]) for k in range(80)]; write(d / "rare.wav", play(rare, .07), seconds=20)
         few = play([note for note in LEAD[:40] if note[0] < 12], .1); write(d / "few.wav", few, seconds=20); write(d / "hiss.wav", few + strike([(0, 0, 0)], noise(20, 0, seed=4), .0002), seconds=20)
-        for before, name, sound in (*((f"{name}-{what}", "cut", "equalizer=f=175:t=q:w=8:g=-5") for name, *_ in cls.QUICK for what in ("full", "gap")), ("low", "cut", "equalizer=f=82:t=q:w=9:g=-20"), ("notch", "cut", "equalizer=f=65.4:t=q:w=12:g=-45"), ("once", "cut", "equalizer=f=82.4:t=q:w=3:g=-30"), ("steep", "cut", "equalizer=f=164.8:t=q:w=12:g=-20"), ("lead-full", "boost", "equalizer=f=1046:t=q:w=3:g=18"), *((name, *two) for name in ("low", "rare") for two in (("two", "equalizer=f=66:t=q:w=7:g=-15,equalizer=f=102:t=q:w=7:g=-18"), ("without", "highpass=f=130:p=2,highpass=f=130:p=2"))), *((name, "cut", "equalizer=f=392:t=q:w=3:g=-12") for name in ("few", "hiss"))):
+        for before, name, sound in (*((f"{name}-{what}", "cut", "equalizer=f=175:t=q:w=8:g=-5") for name, *_ in cls.QUICK for what in ("full", "gap")), *((f"{name}-{what}", "cut", "equalizer=f=175:t=q:w=8:g=-5") for name in ("fast", "slow") for what in ("full", "last")), ("low", "cut", "equalizer=f=82:t=q:w=9:g=-20"), ("notch", "cut", "equalizer=f=65.4:t=q:w=12:g=-45"), ("once", "cut", "equalizer=f=82.4:t=q:w=3:g=-30"), ("steep", "cut", "equalizer=f=164.8:t=q:w=12:g=-20"), ("lead-full", "boost", "equalizer=f=1046:t=q:w=3:g=18"), *((name, *two) for name in ("low", "rare") for two in (("two", "equalizer=f=66:t=q:w=7:g=-15,equalizer=f=102:t=q:w=7:g=-18"), ("without", "highpass=f=130:p=2,highpass=f=130:p=2"))), *((name, "cut", "equalizer=f=392:t=q:w=3:g=-12") for name in ("few", "hiss")), ("few", "half", "equalizer=f=392:t=q:w=3:g=-6")):
             subprocess.run(["ffmpeg", "-v", "error", "-i", d / f"{before}.wav", "-af", sound, "-c:a", "pcm_f32le", d / f"{before}-{name}.wav"], check=True)
         for name, sound in (("cut", "equalizer=f=400:t=q:w=3:g=-12"), ("wide", "equalizer=f=400:t=q:w=1:g=-12"), ("gain", "volume=-3dB"), ("right", "pan=stereo|c0=c0|c1=.5*c1"), ("squeezed", "acompressor=threshold=-30dB:ratio=8:attack=5:release=60")):
             subprocess.run(["ffmpeg", "-v", "error", "-i", d / "before.wav", "-af", sound, "-c:a", "pcm_f32le", d / f"{name}.wav"], check=True)
@@ -191,6 +193,9 @@ class AfterACorrection(made.Case):
     def test_eq_curve_one_of_many_fast_low_notes(self):
         for name, *_ in self.QUICK:
             with self.subTest(name): self.curve(2, f"{name}-gap-cut", f"{name}-full-cut", before=f"{name}-full", says="is much weaker"); self.curve(2, f"{name}-full-cut", f"{name}-gap-cut", before=f"{name}-gap", says="is much louder"); self.curve(0, f"{name}-full-cut", f"{name}-full-cut", before=f"{name}-full", says="\n0 of ")
+    def test_eq_curve_names_the_place_where_the_two_files_differ(self):        # another pitch is clearly heard only where the last note is missing, so it looks odd everywhere else
+        for name, at in (("fast", 9.8), ("slow", 7.4)):
+            with self.subTest(name): self.curve(2, f"{name}-last-cut", f"{name}-full-cut", before=f"{name}-full", says=f"plays: {at} s after its start, E2 is much weaker"); self.curve(2, f"{name}-full-cut", f"{name}-last-cut", before=f"{name}-last", says=f"plays: {at} s after its start, E2 is much louder")
     def test_eq_curve_one_of_two_low_notes_close_together(self): self.curve(2, "close-gap", "close", before="close", says="is much weaker"); self.curve(2, "close", "close-gap", before="close-gap", says="is much louder")
     def test_eq_curve_the_reason_comes_last(self):
         done = subprocess.run([sys.executable, "-B", str(made.SCRIPTS / "eq_curve.py"), "lead-full.wav", "lead-middle.wav", "lead-full.wav"], cwd=self.d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env={**os.environ, "CHECK_WORKERS": "1"}); self.assertIn("does not play", done.stdout.splitlines()[-1])
@@ -203,7 +208,7 @@ class AfterACorrection(made.Case):
         self.curve(1, "notch", "notch-cut", before="notch-cut", says="at 65 Hz: +4"); self.curve(1, "once-cut", "once", before="once", says="at 82 Hz: -")
         self.curve(1, "lead-full-boost", "lead-full", before="lead-full", says="at 1047 Hz: +18.0 instead of +0.0 dB")
     def test_eq_curve_a_steep_cut_as_planned(self): self.curve(0, "steep-cut", "steep-cut", before="steep", says="\n0 of ")
-    def test_eq_curve_noise_in_a_long_rest(self): self.curve(0, "few-cut", "hiss-cut", before="hiss", says="\n0 of "); self.curve(0, "hiss-cut", "few-cut", before="few", says="\n0 of ")
+    def test_eq_curve_noise_in_a_long_rest(self): self.curve(0, "few-cut", "hiss-cut", before="hiss", says="\n0 of "); self.curve(0, "hiss-cut", "few-cut", before="few", says="\n0 of "); self.curve(1, "few-half", "hiss-cut", before="hiss", says="at 392 Hz: -6.0 instead of -12.0 dB")
     def test_eq_curve_one_file_is_cut_off(self): self.curve(2, "lead-short", "lead-full", before="lead-full", says="lead-short.wav ends 19.0 s")
     def test_eq_curve_the_start_is_given(self): self.expect(0, "eq_curve.py", "before.wav", "late.wav@0.3", "before.wav", cwd=self.d)
     def test_eq_curve_silence(self):

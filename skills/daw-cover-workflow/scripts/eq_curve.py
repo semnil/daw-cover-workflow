@@ -51,7 +51,7 @@ most = max(rows, key=lambda row: abs(row[1] - row[2]))
 print(f"{len(far)} of {len(rows)} semitones differ by more than {args.limit:g} dB (*); the most at {hertz(most[0]):.0f} Hz: {most[1]:+.1f} instead of {most[2]:+.1f} dB")
 
 def odd(ones, others, near):
-    """{(piece, semitone): True if it is louder} where one file differs from another by far more than an EQ can do. near: for each semitone those that the piece is too short to tell from it"""
+    """{(piece, semitone): dB by which one file is louder there} where it differs from another by far more than an EQ can do. near: for each semitone those that the piece is too short to tell from it"""
     least, found, known, unsure = max(map(max, others)) * 10 ** (-QUIET / 10), {}, {}, {}
     for k in range(len(PITCHES)):                        # how the EQs of the two differ at this pitch, where it is clearly heard. Where it never is, an EQ may have hidden it: then the change in most pieces counts
         ratios = [(one[k] / two[k], two[k] > max(two) * 10 ** (-CLEAR / 10)) for one, two in zip(ones, others) if max(two) > least and two[k]]; clear = [ratio for ratio, heard in ratios if heard]
@@ -63,10 +63,10 @@ def odd(ones, others, near):
         ranges.append((min(some), max(some)))
     for number, pair in enumerate(zip(ones, others)):
         one, two = ([sum(row[other] for other in group) for group in near] for row in pair); most = max(max(one), max(value * high for value, (_, high) in zip(two, ranges)))
-        if most > least: found.update({(number, k): a > b for k, (a, b, (few, high)) in enumerate(zip(one, two, ranges)) if max(a, b * few) > most * 10 ** (-CLEAR / 10) and not b * few * 10 ** (-GONE / 10) <= a <= b * high * 10 ** (GONE / 10)})
+        if most > least: found.update({(number, k): decibel(a) - decibel(b) for k, (a, b, (few, high)) in enumerate(zip(one, two, ranges)) if max(a, b * few) > most * 10 ** (-CLEAR / 10) and not b * few * 10 ** (-GONE / 10) <= a <= b * high * 10 ** (GONE / 10)})
     return found
 for short in SHORT:                                      # one missing note hardly moves the median. An EQ that is not the planned one blurs single pieces, but then the file is still like the one before
     firsts = range(0, size - short + 1, short // 2); three = spread_out(piece, [(sound, first, short) for sound in range(3) for first in firsts]); before, after, planned = (three[sound * len(firsts):(sound + 1) * len(firsts)] for sound in range(3))
-    near = [[k for k, other in enumerate(PITCHES) if abs(hertz(other) - hertz(pitch)) < 2 * RATE / short] for pitch in PITCHES]; louder = odd(after, planned, near); both = louder.keys() & odd(after, before, near).keys()
-    if both: number = min(both)[0]; k = max((k for at, k in both if at == number), key=lambda k: before[number][k] + after[number][k]); stop(f"{files[1][0]} does not play what {files[0][0]} plays: {firsts[number] / RATE:.1f} s after its start, {pitch_name(PITCHES[k])} is much {'louder' if louder[number, k] else 'weaker'} than in the rest of the file. A note that is missing, added or changed? Or an EQ far from the planned one: see the curves")
+    near = [[k for k, other in enumerate(PITCHES) if abs(hertz(other) - hertz(pitch)) < 2 * RATE / short] for pitch in PITCHES]; change = odd(after, planned, near); both = [at for at in change.keys() & odd(after, before, near).keys() if abs(change[at]) > LIMIT]      # a pitch that is clearly heard only at the missing note looks odd everywhere else too, but nothing differs there
+    if both: number = min(both)[0]; k = max((k for at, k in both if at == number), key=lambda k: before[number][k] + after[number][k]); stop(f"{files[1][0]} does not play what {files[0][0]} plays: {firsts[number] / RATE:.1f} s after its start, {pitch_name(PITCHES[k])} is much {'louder' if change[number, k] > 0 else 'weaker'} than in the rest of the file. A note that is missing, added or changed? Or an EQ far from the planned one: see the curves")
 raise SystemExit(1 if far else 0)
