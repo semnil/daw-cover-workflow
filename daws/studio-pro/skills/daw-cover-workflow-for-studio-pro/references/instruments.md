@@ -68,6 +68,7 @@ The order of the work and the measuring are in [Short sounds in a sampler](https
 | Equalizer | `Pro EQ3` (not verified) |
 | Louder or softer, one side inverted, sides swapped | `Mixtool`: `Gain`, `Ø Invert Left`, `Ø Invert Right`, `Swap Channels`. A double click on the number of `Gain` opens it. The manual does not describe it; the names are in English on the Japanese screen too |
 | Widen one band | no effect for it was found. The `Binaural` panner widens everything |
+| Compressor, limiter | not verified. Before you set a limiter, measure whether its ceiling only cuts the peaks or moves the whole sound too |
 
 Effects are in both lists of `Export Stems`, in the whole song, and in a bounced part. In a bounced event they are only after [`Bounce to New Track`](operations.md#bounce-one-track).
 

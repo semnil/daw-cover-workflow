@@ -108,7 +108,7 @@ A simple model of the wave, filter and decay can help narrow the search when the
 4. Compare how the level of each band moves during the first 0.1 s, not only the average.
 5. When a band is missing, do not force the filter: put an [equalizer](daw.md#add-an-effect) behind it.
 6. When two tracks contribute to one sound, check their sum. The gain depends on how the waveforms combine.
-7. Check the individual part with `same_as_trial.py` and the whole with `band_levels.py` where applicable. Repeat the onset check. These comparisons cannot by themselves establish that the same tone was preserved. Tell the user about audible differences before replacing an accepted sound.
+7. Check the individual part with `same_as_trial.py` and the whole with `band_levels.py` where applicable. Repeat the onset check. These comparisons cannot by themselves establish that the same tone was preserved. Let the user [compare before and after](../SKILL.md#the-request-and-the-answer) before an accepted sound is replaced.
 
 ## Choose another instrument
 

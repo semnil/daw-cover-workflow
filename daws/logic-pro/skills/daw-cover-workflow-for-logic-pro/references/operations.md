@@ -31,11 +31,33 @@ First [check the user's chosen project folder](https://github.com/semnil/daw-cov
 
 1. Choose `Empty Project`, or a [template](#make-a-template). Set tempo, the agreed sample rate, and the audio input and output that the project names under `Details`.
 2. Save under the agreed name and location. Verify the saved project path before importing anything.
-3. Check the project rate before importing. If conversion was approved and is still needed, [use the DAW for conversion](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#use-the-daw-for-conversion). Import a separate copy and choose `Convert File` when offered for the agreed rate. If no conversion is due, use the verified file and stop on an unexpected conversion prompt.
-4. Locate the file actually in use and [verify the working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#verify-the-working-file) before analysis or separation.
+3. Check the project rate before importing. If conversion was approved and is still needed, [use the DAW for conversion](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#use-the-daw-for-conversion). Import a separate [24-bit WAV copy](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#keep-24-bits) and choose `Convert File` when offered for the agreed rate. **A FLAC file arrives as a 16-bit copy,** without a message, even with `Bit Depth` at 24-bit in the recording settings. If no conversion is due, use the verified file and stop on an unexpected conversion prompt.
+4. Locate the file actually in use in `Media/Audio Files/` of the project, and [verify the working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#verify-the-working-file) before analysis or separation.
 5. Set the key in the display.
 
 **Save even a short song trial in the chosen folder.** Verify its path before importing or editing. Only a [disposable test of a control](#save-and-go-back) with no work on the song may stay unsaved.
+
+### Analyse the tempo
+
+This is the side of the DAW in [Measure the tempo in two ways](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#measure-the-tempo-in-two-ways). It was tried on one song that slows down at the end. **Without the corrections below, the last three bars were half a beat off, and no message said so.**
+
+1. Turn Flex and Smart Tempo off for imported files (`File` → `Project Settings` → `Smart Tempo…`, `Set Imported Files To`: `Flex Off`) before the import. Save the project and [make a copy](#save-and-go-back).
+2. In the same settings set `Export Tempo Resolution` to `Beats`. With `Smoothed`, its first value, most beats came about 30 ms late. The setting belongs to the project: read it every time.
+3. Select the region of the original, `Window` → `Open Smart Tempo Editor`, and press `Analyze`. It can work although the screen tool returns an error: take a screenshot before you press again.
+4. **Read the metre that it found.** It can differ from that of the project.
+5. In the menu `Edit` inside that window choose `Apply Region Tempo to Project Tempo…`, then save. Opening this menu, dragging a beat marker and selecting a range with shift need the full screen.
+6. Read the bar numbers again. Applying can move the region, and bar 1 of the song can lie at bar 2 of the project.
+7. Read the beats in the `Tempo List` of the list editors. It shows the position and the tempo of every beat. Compare them with your table.
+
+Correct where the table from the file is nearer to the attack:
+
+- **The first beat of a bar:** put the playhead there and press control and D (`Set Downbeat to Playhead Position`). Beats in the next bar can move too: look at both sides.
+- **One beat:** switch `Hint Mode` off, select the beat marker, and drag its `Move Marker` handle, the uppermost one. The lower ones stretch all beats.
+- **One tempo for a steady passage:** take the tick off `Edit` → `Snap to Transients` first, or the beats jump back without a message. Select the passage without the part that slows down, and choose `Set Average Tempo for Selection`. Read the tempo at the upper left. Do all passages, then apply to the project once more.
+- **One or two beats later on:** change the values in the `Tempo List`, which keeps the steady passages. The tempo of a beat is 60 divided by the seconds to the next beat. See that the next correct beat stays where it was.
+- An extra bar before the song is cut with `Edit` → `Cut/Insert Time`. This uses the clipboard of the user: tell them first.
+
+The analysis is stored at the end of the audio file. The sound itself stayed the same.
 
 ## Shift the start
 
@@ -47,10 +69,10 @@ In the background, drag the number up or down, then read it: large steps first, 
 
 Check the [agreed rate and working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate) before splitting.
 
-1. Select the region for the verified working file and choose `Functions` → `Stem Splitter…`. Select missing stems among `Vocals`, `Drums`, `Bass`, `Guitar`, `Piano`, `Other` where available, then `Apply`. Selection combinations are not verified. If the set is fixed, use one pass and reuse the outputs.
-2. The stems arrive in one folder, and the original is muted. Check the actual parts and time coverage against the original.
+1. Select the region for the verified working file and choose `Functions` → `Stem Splitter…`. Select missing stems among `Vocals`, `Drums`, `Bass`, `Guitar`, `Piano`, `Other` where available. For the drums choose `Individual Kit Pieces` too, which is off at first and splits them in the same pass into kick, snare, hi-hat, toms, cymbals and the rest. Then `Apply`. Selection combinations are not verified, nor is the result with the kit pieces. If the set is fixed, use one pass and reuse the outputs.
+2. The stems arrive in one folder, and the original is muted. The kit pieces get a stack of their own inside. Whether the undivided drum stem stays is not documented: look. If it does not, [play the pieces together](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#split-a-song) for the checks. Check the actual parts and time coverage against the original.
 3. Set `Delay` of the stems ([above](#shift-the-start)).
-4. Only for needed kit detail still missing, select the drum stem and split it again with the preset `Drums (Individual Kit Pieces)`. `Delay` is back at 0: restore the verified offset if required.
+4. Only if the kit pieces were left out of the first pass and detail is missing, select the drum stem and split it again with the preset `Drums (Individual Kit Pieces)`. `Delay` is back at 0: restore the verified offset if required.
 
 For production, follow the [playable draft steps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft) and continue with [Turn sound into notes](#turn-sound-into-notes) for the requested stems.
 
@@ -97,7 +119,7 @@ For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/
 
 ### A sound
 
-**From bar 1:** select the track above, `Track` → `New Audio Track`, find the file under `All Files` in the browser, and drag its name to bar 1. Logic Pro copies it into the project (`Media/Audio Files/`). Before you delete the file outside, compare the sound of both (`same_sound.py --print A B`, a [script of the general skill](../SKILL.md#scripts)), save, and see `used` in [`project_audio.py`](#remove-unused-sound).
+**From bar 1:** select the track above, `Track` → `New Audio Track`, find the file under `All Files` in the browser, and drag its name to bar 1. Logic Pro copies it into the project (`Media/Audio Files/`), a FLAC file with only 16 bits: [import a 24-bit WAV copy](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#keep-24-bits). Before you delete the file outside, compare the sound of both (`same_sound.py --print A B`, a [script of the general skill](../SKILL.md#scripts)), save, and see `used` in [`project_audio.py`](#remove-unused-sound).
 
 Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
 
@@ -134,7 +156,9 @@ A `Track Stack` is a folder that holds several tracks in one row.
 - Select all of them in the mixer, `Track` → `Create Track Stack…` → `Folder Stack` → `Create`. Name it.
 - Do not make a folder of one track and drag the others in later: that does not work in the background.
 - `Flatten Stack` takes a folder apart and keeps the tracks.
-- **`Folder Stack`, not `Summing Stack`:** the second changes the output of the tracks.
+- **For listening `Folder Stack`, not `Summing Stack`:** the second changes the output of the tracks.
+- **For the [mix](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/master.md#use-one-project-for-the-voice-and-the-backing) `Summing Stack`:** all its tracks go through one bus, so one fader and one effect act on all of them. One can lie inside another.
+- **Switch a track off** with the `On/Off` button in its head. This frees the computing that its plug-ins use, which `M` does not. The button is hidden at first: `Track` → `Configure Track Header…`.
 - When +6 dB on a fader are not enough: `Create Track Stack…` → `Summing Stack` on that one row gives a second fader. Take `M` off inside. Hand this over without saving, and undo it afterwards step by step with `Edit`. `Flatten Stack` would leave the output of the rows on a bus.
 
 ## Switch between rows
@@ -169,10 +193,10 @@ A `Track Stack` is a folder that holds several tracks in one row.
 - **How to see it.** The row with the yellow `S` plays. A green meter moves in it, or in the rows inside its folder.
 - **With no `S` at all, hidden rows play too.** Hiding does not mute.
 
-**Inside the backing** no `S` is set, and `new sound` and `original` have `M`:
+**Inside the backing** no `S` is set, and `after` and `original` have `M`:
 
-- Space starts the backing with `sound now`. No row should have a yellow `S`.
-- Press `M` on `sound now` and take `M` off `new sound` to hear the new one; the other way round to go back. `M` is on when the button is filled.
+- Space starts the backing with `before`. No row should have a yellow `S`.
+- Press `M` on `before` and take `M` off `after` to hear the changed one; the other way round to go back. `M` is on when the button is filled.
 - For the original, press only its `S`. Press it again to return to the backing. While `S` is on, the `M` of that row goes off by itself and other `M` letters blink. Both are right; do not touch `M`.
 
 A muted row plays as soon as it gets `S`. Its `M` returns when `S` goes off. **Pressing `M` after that takes the mute away.**

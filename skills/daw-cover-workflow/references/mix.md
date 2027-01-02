@@ -14,6 +14,7 @@ While you make the backing, set the level roughly. A mix with the voice and a ma
 - Investigate the sound behind each warning. Do not move levels just to pass. Only use [known](export.md#write-a-check-list) within the limits of that rule. Missing material or an unexplained difference remains open.
 - For a level that is heard, move the fader once and let the user listen again. Do not begin to calculate each band, or to build the sound again, because of a level.
 - Agree on an audible goal, for example that no part unintentionally sticks out or disappears.
+- One correction by pitch is an exception: a part that [hides the voice more than in the original](#check-that-no-part-hides-the-voice).
 
 ## Match playback loudness
 
@@ -52,6 +53,23 @@ Do this before you begin to correct parts, and before you add an echo or reverb.
 Use the agreed priorities and listening interval. If either is unclear, propose an order and ask how often to review the whole song before beginning.
 
 **Whether something is left out is for the user to decide.** That it is small is neither a reason to drop it nor a reason not to mention it.
+
+## Make the original without its voice
+
+An original with a voice and a backing without one cannot be compared as they are. Take the separated voice away from the original. Do not use the sum of the separated instruments for measuring: what the separation lost is missing in it, so parts that fit look wrong. Use the result only to measure and to compare on this computer. It never goes into a finished file.
+
+```bash
+python3 scripts/find_bar1.py song.wav@0.05 voice-a.wav voice-b.wav
+ffmpeg -i song.wav -i voice-a.wav -filter_complex "[1:a]volume=-1:precision=double[v];[0:a][v]amix=inputs=2:normalize=0:duration=shortest" -c:a pcm_f32le no-voice-a.wav
+ffmpeg -i song.wav -i voice-b.wav -filter_complex "[1:a]volume=-1:precision=double[v];[0:a][v]amix=inputs=2:normalize=0:duration=shortest" -c:a pcm_f32le no-voice-b.wav
+ffmpeg -i no-voice-a.wav -af volume=-8dB -c:a pcm_s24le no-voice.wav
+```
+
+- `song.wav` is the original before any split. `voice-a.wav` and `voice-b.wav` are its voice from two different [local separations](start.md#split-a-song). With one only, leave out the lines with `-b`.
+- **Look at the first line before you subtract.** Both voices have to begin at the same second as `song.wav`. If one does not, align it first. Do not change its level. A shift of 0.001 s already leaves the voice in, and no error appears.
+- **Give every file made from the original the same `@` seconds as `song.wav`,** in every command. Only a file that was cut at bar 1 gets none. A forgotten value hardly changes `band_levels.py` and makes `hit_balance.py` report differences that are not there.
+- `no-voice-a.wav` and `no-voice-b.wav` are for the [voice check](#check-that-no-part-hides-the-voice). Everything else uses `no-voice.wav`, which is 8 dB softer: the difference can rise above 0 dB, and `band_levels.py` measures after cutting that off. Give the constant difference to your own sound to `--louder`.
+- For a song that nobody sings, make none of them. Write `song.wav` wherever a page says `no-voice.wav`.
 
 ## Measure
 
@@ -132,11 +150,61 @@ python3 scripts/hit_balance.py no-voice.wav mix.wav --part kick.wav@-16=-2 --mid
 
 A drum that passes alone can be too strong with the other parts: measure again after adding. How long it stays is measured by [`hit_decay.py`](tone.md#does-a-drum-stay-too-long). Sounds that begin softly, and sounds with fewer than eight hits, cannot be decided here.
 
+### Compare the very start of a hit
+
+`hit_balance.py` takes the first moment of a hit as one value, and a peak of one or two milliseconds is lost in it. Measure that moment alone before the whole song is heard, even if `hit_balance.py` passes.
+
+```bash
+python3 scripts/hit_start.py no-voice.wav@0.05 mix.wav --midi song.mid --track kick --bpm 120 --others 'snare,hat' --bars 9-40 --bars 41-72
+```
+
+1. Give one `--bars` for each section whose drum may sound different, and the other drums to `--others`.
+2. Exit code 1 means that the drum begins sharper than in the original. Find the band that stands out in the table and lower only that band, narrowly, with an [equalizer](daw.md#add-an-effect) on that track. Leave the fader: the level of the whole hit fits.
+3. Export and measure again. Look at `all` besides `highest`. A wide cut can bring the highest point to the original and take away upper bands that already fitted. When the two disagree, let the user compare.
+4. Stop when it passes. Do not tune toward 0. Less than in the original is no finding here, so [listen](../SKILL.md#prepare-a-listening-comparison) in the song for a hit that became too weak.
+
+It cannot judge a snare made of new noise at every hit, a hi-hat or a track with several pitches. With fewer than 12 hits, a value near the limit tells nothing.
+
+## Check that no part hides the voice
+
+Do this at the end of stage 4, before the user hears the whole song, and again after sounds were replaced. Do it for a backing that nobody here will sing to as well, because others may. **Correct only what differs from the original.** An equalizer that makes room for a voice waits until [a real voice was recorded](master.md#make-room-for-a-recorded-voice): its pitch and tone are not known before.
+
+First [make the original without its voice](#make-the-original-without-its-voice). For a song that nobody sings, give `song.wav` twice in step 1, leave out `--voice`, and skip step 2.
+
+1. **Measure every part by itself,** at the pitches of its own notes. `band_levels.py` adds up all that sounds in a wide band, so one thin, high part that is far too loud does not have to show there.
+
+   ```bash
+   python3 scripts/part_levels.py song.wav@0.05 no-voice-a.wav@0.05 mix.wav --midi song.mid --parts stems --bpm 120 --voice guide,harmony
+   ```
+
+   `stems` holds the parts that `mix.wav` was made of, named like the tracks in the MIDI file and all beginning at bar 1. `--voice` names the tracks of the sung melody and its harmony. `LOUDER` is above the limit against the original with its voice and without it. Parts marked `no voice only`, `few` or `no pitch` are not decided here. Compare drums and noise with `hit_balance.py` and `short_sounds.py`.
+2. **Measure how much the whole hides the voice,** bar by bar, with the voice of the original over its own backing and over yours.
+
+   ```bash
+   python3 scripts/voice_overlap.py mix.wav --pair voice-a.wav@0.05,no-voice-a.wav@0.05 --pair voice-b.wav@0.05,no-voice-b.wav@0.05 --bpm 120 --bars 9-24 --bars 25-40
+   ```
+
+   Give one `--bars` for each section with a voice. Only bars that both pairs show are listed. With one pair, take a listed bar as a place to listen to, not as a fault. This script does not notice a wrong `--bpm`. Step 1 does, so run it first. A pass here does not replace step 1.
+3. **Decide which part gives way:** the one marked `LOUDER`. When two parts cover each other, it is the one that differs from the original. A bar that only step 2 lists is not corrected now. Write its number and what covers the voice there into the project notes, and [tell the user after the whole song was heard](../SKILL.md#the-request-and-the-answer).
+4. **Correct a `LOUDER` part once.** See where it is loud, compared with the original with its voice. Give `--louder` the dB that step 1 prints after `our mix by` in its first line. Without it the answer can be the opposite.
+
+   ```bash
+   python3 scripts/tone_compare.py song.wav@0.05 mix.wav --midi song.mid --track bell --bpm 120 --louder 7
+   ```
+
+   Read the rows, not the exit code. `h1` is the level at the written pitch, `h2` and `h3` are the overtones relative to it.
+   - `h2` and `h3` near 0: the whole part is loud. Lower its fader. Do the same when you cannot tell.
+   - `h1` high and `h3` low by about the same: only the written pitch is loud. Lower that range in the sound or with a narrow equalizer on the track.
+   - The amount lies between the two numbers that step 1 prints for the part. Leave the notes alone. Parts listed together as `A + B` get the same change.
+5. Export, and repeat steps 1 and 2. Then stop, even if something is still listed: add it to the list for the user.
+
+**The user decides by ear whether the corrected form is used.** Keep the form from before. The limits come from one song, and the mix of it that was accepted by ear still had listed places. For a part that already passed, ask before you change it. Measure in the key of the original: in another key the pitches do not match.
+
 ## Level of the whole
 
 Read the last line of `mix_parts.py` before you export the whole. The number behind `its loudest moment is` is the peak of the sum. What goes over 0 dB is cut off in an export with 16 or 24 bits and distorts.
 
-1. Leave room for the planned additions. One estimate for a voice to be added later is the peak plus 6 dB of room and 1 dB for differences between calculation and export. Choose the margin for this use and check the actual output.
+1. Leave room for the planned additions. For a finished backing that others sing to, [measure that room](master.md#leave-room-in-a-backing-that-others-sing-to). One estimate for a voice to be added later is the peak plus 6 dB of room and 1 dB for differences between calculation and export. Choose the margin for this use and check the actual output.
 2. Where the summed parts represent the backing, compare the whole export with the calculated sum. Give the reduction to `--louder`. A width difference alone can come from changing synth waveforms. Verify the cause before accepting it.
 
    ```bash

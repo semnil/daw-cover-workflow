@@ -53,16 +53,76 @@ Only convert after the user chooses a converted copy. First look for a verified 
 
 When importing creates a distinct converted file and leaves the original intact, use that file directly. Otherwise protect the original by converting a separate copy. If support is uncertain, check it before proceeding. Use an external converter only when the built-in function cannot meet these conditions. Explain the limitation first.
 
+### Keep 24 bits
+
+**Work with 24-bit sound inside the project, even when the source has 16 bits.** Resampling and level changes make fractions that 16 bits cannot hold. Some DAWs write a 16-bit copy when they import a compressed file, without a message, and a project set to 24 bits does not have to prevent it. So import a 24-bit WAV copy instead of the compressed file.
+
+1. Make the copy in the chosen folder. The original stays as it is.
+
+   ```bash
+   ffmpeg -i source.flac -map 0:a:0 -c:a pcm_s24le working-24bit.wav
+   ```
+
+2. Compare both. The two sums have to be equal.
+
+   ```bash
+   ffmpeg -v error -i source.flac -map 0:a:0 -c:a pcm_s24le -f md5 -
+   ffmpeg -v error -i working-24bit.wav -map 0:a:0 -c:a pcm_s24le -f md5 -
+   ```
+
+   A source with more than 24 bits is cut to 24 on both sides, so equal sums say nothing about the rest. Keep such a source.
+3. Import the copy. At a question about the rate, take the [agreed one](#choose-the-project-sample-rate).
+4. [Measure the file that the project really uses](#verify-the-working-file). Delete the copy only when the sound is inside the project and passed.
+
+Do the same for accepted parts and recorded voices that are kept in a compressed form.
+
 ### Verify the working file
 
-Before analysis or separation, identify the actual file in use. One verification covers both steps while that same file and its settings remain unchanged. For a converted copy, run the same `ffprobe` check on that file and confirm the original is intact. A project setting or a conversion prompt alone cannot establish the file's rate. For unchanged audio, use the measurement of the same source. Record the working path, measured rate and conversion method if used. For later analysis and separation, references to the original mean this verified working file. Keep the untouched source separately. Stop if the rate cannot be verified or differs from the decision. Recheck the working file when it changes or when resuming.
+Before analysis or separation, identify the actual file in use. One verification covers both steps while that same file and its settings remain unchanged. For a converted copy, run the same `ffprobe` check on that file and confirm the original is intact. A project setting or a conversion prompt alone cannot establish the file's rate. For unchanged audio, use the measurement of the same source. Record the working path, measured rate, bits and conversion method if used.
+
+```bash
+ffprobe -v error -select_streams a:0 -show_entries stream=sample_rate,bits_per_sample,bits_per_raw_sample,duration -of default=noprint_wrappers=1 "/path/to/file/in/the/project"
+```
+
+It has to show the agreed rate, at least 24 bits and the duration of the source. For FLAC, `bits_per_sample` shows 0: read `bits_per_raw_sample`. A file with 16 bits goes back to [Keep 24 bits](#keep-24-bits).
+
+For later analysis and separation, references to the original mean this verified working file. Keep the untouched source separately. Stop if the rate cannot be verified or differs from the decision. Recheck the working file when it changes or when resuming.
 
 ## Tempo and sections
 
-1. Check metre and tempo across the song, including transitions. For a steady passage use widely spaced beats (`BPM = 60 × number of beats ÷ seconds between them`). Check that the result still fits elsewhere. Outside 4/4 with a constant tempo, mark beat-based checks unavailable. You can still check elapsed times, listen to boundaries and compare files independently of the beat grid. State the limits of that coverage.
+1. Check metre and tempo across the song, including transitions. [Measure in two ways and compare](#measure-the-tempo-in-two-ways). Outside 4/4 with a constant tempo, mark beat-based checks unavailable. You can still check elapsed times, listen to boundaries and compare files independently of the beat grid. State the limits of that coverage.
 2. Record the earliest intended sound (including a pickup before the first downbeat) and the musical downbeat separately. Choose a shared origin at or before that sound. Allow enough whole bars of lead-in to put the downbeat on the grid. Record its bar, the origin time in each file and the offset between them. Project bar 1 is this origin. [Shift the start](daw.md#shift-the-start) of the references accordingly. Trim only verified silence on a copy. When there is no room, add lead-in to all parts together. Check the first sound, downbeat and end of the original, stems, MIDI and exports after import or separation.
 3. List the sections with their first and last bar. Look for the bars in which drums, bass, voice or chords begin or stop. Where the level tells nothing, look for the bar in which the melody changes and for the length after which the bass repeats.
-4. Let the user hear the borders with context on each side. Check the entrances and the pulse against the metronome through the end, including passages without drums. Revisit timing if the click drifts. Do not claim full coverage from a short trial.
+4. Let the user hear the borders with context on each side. Check the entrances and the pulse against the metronome through the end, including passages without drums. Revisit timing if the click drifts. Do not claim full coverage from a short trial. Then deal with [beats that stay undecided](#when-a-beat-stays-undecided).
+
+### Measure the tempo in two ways
+
+**Let the DAW analyse the tempo, measure it from the file as well, and compare the two.** Either can be wrong without a message. In one song the analysis of the DAW was half a beat off in the last three bars.
+
+A DAW used for this analysis does not settle the [production choice](#choose-the-production-daw). Measure from the file alone only if no DAW at hand has such an analysis, its screen may not be used, or the user wants no DAW opened before the choice. Say so, write it into the notes, and compare as soon as a DAW with an analysis is in use, before the first trial.
+
+1. Let the [DAW analyse](daw.md#set-up-a-project) the [working file](#verify-the-working-file) on a saved copy of the project. Read the metre too. Write down the second of each beat.
+2. Measure from the file **without looking at that result,** or the same mistake is made twice.
+   - Find the attacks across the whole song. For a steady passage use widely spaced beats (`BPM = 60 × number of beats ÷ seconds between them`). Places where the attacks leave that tempo are candidates for a change.
+   - Where the tempo changes, fit every single beat to an attack.
+   - Keep a table with bar, beat and second for each beat.
+   - **Try the program on a sound of your own first,** whose tempo and metre you know, with a passage that slows down.
+3. Compare every beat, and each group of about eight bars. Look at beats that differ by more than 20 ms. Treat more than 50 ms as wrong in one of the two. These starting limits come from one song. **Do not trust the average:** nearly all beats can agree while the end has drifted. Compare bar 1 by itself too, since a shift of the whole does not show in the differences between beats.
+4. Take the position that is nearer to the attack. A beat without a clear sound gets its place from its neighbours: mark it as such. Before you leave it undecided, measure the attacks in the low, middle and high range separately. One of them can have a clear start.
+5. Correct the project where it is wrong. Give each steady passage one tempo, because an analysis by beats moves a little at every beat. Compare again after that.
+
+With another metre than 4/4 or with a changing tempo, scripts with `--bpm` do not apply, and a wrong bar gives no error.
+
+### When a beat stays undecided
+
+This is a beat at which the two results differ and no attack decides.
+
+1. Choose one more local tool that could place this beat. Check that it is installed and whether it needs the screen. If there is none, say so in step 3 and go on with step 5.
+2. Let the user hear the original with the metronome from beginning to end. Do not say that beats are undecided ([why](../SKILL.md#the-request-and-the-answer)).
+3. **Right after the answer, even if it is "fine", tell which bars and beats are undecided, how far the two results are apart and why measuring did not decide. Ask whether to check with another tool.** Name the tool, whether it needs the screen and how long it takes, or that the time is unknown. Say what happens with each answer.
+4. **Yes:** measure the 24-bit copy with that tool. The sound does not leave this computer. When two of the three results agree within 20 ms, take that place. Otherwise say that it stayed undecided and go on as with "no".
+5. **No:** use the place from the table measured from the file.
+6. Correct only these beats, compare once more, and write down how each was decided.
 
 ## Choose the production DAW
 
@@ -83,7 +143,7 @@ Confirm the [project sample rate](#choose-the-project-sample-rate) and [verify t
 
 1. Identify all the parts needed for the planned checks. Reuse matching stems with verified coverage. Record what is missing or lost in separation. For missing material only, group compatible requests in one pass where possible. Use [local separation](daw.md#split-a-song) only after confirming that the audio stays on this computer. If this cannot be established, leave that tool unused. Compare with the unsplit original where possible and record any remaining gaps. Mute reference tracks outside comparisons. If a tool returns a fixed set, use that single pass for all relevant parts.
 2. For new stems, record each start and check alignment as in [Tempo and sections](#tempo-and-sections). If a sound crosses stems or an attack is missing, [compare the stems and their sum](chords.md#trace-a-chord-across-stems) with the same passage of the original before choosing another separation.
-3. Split drums further only for missing detail, if separate kit pieces help and the tool supports it. Check alignment again.
+3. **Split the drums into kit pieces in this first pass too** (kick, snare, hi-hat and so on) when the tool can. This saves a second split and its alignment. Find out [whether the undivided drum stem stays](daw.md#split-a-song). If it does not, play the pieces together into one file and use that as the drum stem in the checks. Compare it with the original, because a hit can get lost in every split. If the tool cannot do it in the same pass, split the drum stem once more, only for detail that the checks need. Check alignment again.
 4. If using a separated voice, [check for gaps](melody.md#measure-gaps-in-the-separated-voice) before trusting it.
 
 For production, [continue from stems to a playable draft](../SKILL.md#from-stems-to-a-playable-draft) without waiting for another instruction. If separation was part of analysis, finish the analysis and [settle the production DAW](#choose-the-production-daw) first. Stop at the requested output for separation-only or analysis-only work.

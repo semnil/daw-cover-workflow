@@ -4,8 +4,8 @@ Read this before you write drum notes. Commands start in the folder of the skill
 
 Use these checks for the drums present. Confirm which kit pieces can be distinguished. Steps based on a grid and repeats apply only to matching patterns. Check fills, variations and unique passages individually in the unsplit sound.
 
-1. Follow the [separation plan](start.md). Reuse matching kit pieces and MIDI. Only [split](daw.md#split-a-song) or [convert](daw.md#turn-sound-into-notes) missing detail when it helps resolve a hit. Otherwise check the combined sound and mark hits you cannot isolate.
-2. Compare the notes with the drum stem from before any further split, if available. For each sixteenth, the script names extra and missing hits. It learns the bands of each drum from the sound, and counts a hit only where all of them rise.
+1. Follow the [separation plan](start.md#split-a-song), which makes the kit pieces in the first pass where the tool can. Reuse matching kit pieces and MIDI. Only [split](daw.md#split-a-song) again or [convert](daw.md#turn-sound-into-notes) missing detail when it helps resolve a hit. Otherwise check the combined sound and mark hits you cannot isolate.
+2. Compare the notes with the undivided drum stem. If the tool left none, play the kit pieces together into one file with `mix_parts.py`, use it as `drums.wav`, and give the original with `--song` too. For each sixteenth, the script names extra and missing hits. It learns the bands of each drum from the sound, and counts a hit only where all of them rise.
 
    ```bash
    python3 scripts/check_hits.py drums.mid drums.wav --bpm 120 --bar1 0.05 --repeat 9-40/2 --repeat 49-80/2

@@ -36,9 +36,16 @@ First [check the user's chosen project folder](https://github.com/semnil/daw-cov
 3. Verify the folder containing the saved `.song` file and the rate in `Session Setup`. If a reference is needed, [import the verified working file](#a-sound), or a separate copy of the source if conversion is still due. Stop on any unexpected conversion prompt. Set `Tempo` to `Don't Follow` in the inspector of the reference track.
 4. The audio device is in the preferences, under `Audio Setup`. The inputs and outputs of the session are in `Session Setup`, `Audio I/O Setup` (stated in the manual).
 5. If conversion was approved and is still needed, [use the DAW for conversion](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#use-the-daw-for-conversion). Check the file created on import first. If it already matches the target, skip a second conversion. Otherwise check whether `Convert Files` in the `Pool` can safely convert the copy to the session rate (not verified). Use it when supported.
-6. Identify the file the session uses and [verify the working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#verify-the-working-file) before analysis or separation.
+6. Identify the file the session uses and [verify the working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#verify-the-working-file) before analysis or separation. How many bits the copy of a compressed file has is not verified: [import a 24-bit WAV copy](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#keep-24-bits) and measure the file in `Media`.
 
 A session is a folder. It holds the `.song` file, `Media` (imported sound), `Samples` (sound inside samplers), `Bounces`, `Stems`, `Mixdown` and `History` (earlier versions).
+
+### Analyse the tempo
+
+This is the side of the DAW in [Measure the tempo in two ways](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#measure-the-tempo-in-two-ways). The steps come from the manual and are not verified. Use a separate session for it.
+
+1. Right-click the original and choose `Detect Tempo`. Then `Extract to Tempo Track` writes the changes of tempo into the tempo track.
+2. Read the result there, or export the notes as a MIDI file and read its tempo. Check the metre and the last bars yourself.
 
 ## Shift the start
 
@@ -54,7 +61,7 @@ Check the [agreed rate and working file](https://github.com/semnil/daw-cover-wor
 1. Select the event for the verified working file and choose `Separate Stems`. It needs an extension that is installed separately. The available types include vocals, drums, bass, guitar, piano and other. Request only missing stems where selectable (selection combinations not verified). If the set is fixed, split once and reuse the outputs. The computing is done on this computer.
 2. The stems arrive in a folder track under the original, and the event of the original is muted. Check that the resulting files cover the needed parts and time range. Their sum is not exactly the original, so keep the original. For the draft, [check the track and event mutes separately](#switch-between-rows).
 3. **Do not use the items named after Moises.** They send the sound to a server. The licence agreement says so in section 9.3 ([sources](https://github.com/semnil/daw-cover-workflow/blob/main/daws/studio-pro/docs/en/sources.md#s001)).
-4. Single drums out of the drum stem: no such function was found. Use another local tool only for required detail still missing.
+4. Single drums, in the same pass or out of the drum stem: no such function was found. So [the kit pieces of the first pass](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#split-a-song) are not available here. Use another local tool only for required detail still missing.
 5. Words at the end of a line, sung softly, can be missing in the stem of the voice. [Measure the gaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/melody.md#measure-gaps-in-the-separated-voice) before you trust it.
 
 For production, follow the [playable draft steps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft) and continue with [Turn sound into notes](#turn-sound-into-notes) for the requested stems.
@@ -151,6 +158,7 @@ For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/da
 - Select the tracks and choose `Pack Folder`. The folder has no output of its own at first, so the sound does not change its way. Leave it like that: only choosing a bus on the folder changes it.
 - `S` and `M` of the folder act on all tracks inside.
 - **There is no item that takes a folder apart.** Open it, select a track outside first and then only the one that you want, and drag its head above the folder. While the folder is selected too, the whole folder moves.
+- **For the [mix](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/master.md#use-one-project-for-the-voice-and-the-backing)** the folder needs a bus: choose one on the folder, and its tracks go through it. One fader and one effect then act on all of them (not verified).
 - The other way of grouping, with `Edit Groups`, ties the tracks together for editing. It is not needed here.
 
 ## Switch between rows

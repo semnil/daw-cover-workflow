@@ -61,6 +61,10 @@ The slot `Audio FX` answers `cannotComplete`, but its list opens. Take a screens
 | Equalizer | `Channel EQ`. The `Gain` slider on its right moves everything |
 | Widen one band | `Imaging` → `Stereo Spread`. This effect is in a region export; fader and pan are not |
 | Invert one side | `Phase Invert` in the `Gain` effect, for the right channel only |
+| Compressor | `Compressor`. Set `Auto Gain` to `Off` and switch `Auto Release` off. Otherwise it raises the level again and changes the release by itself |
+| Limiter | `Limiter`, with `True Peak Detection` on. **`Output Level` moves the whole sound, not only the ceiling.** For a ceiling of −1 dB set `Gain` to the wanted change plus 1 |
+
+Every effect on `Stereo Out` and on a stack is in the bounce of the whole song. Set and compare the values as in [Mix and master in the DAW](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/master.md).
 
 ## Delay left and right
 

@@ -23,7 +23,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **Before creating or opening a project:** [confirm the project folder](start.md#choose-the-project-folder). Find out whether the DAW adds a folder of its own and where to read the saved location.
 - **For:** the grid of bars on which everything is compared.
-- **Find out:** where tempo, metre, key, sample rate, audio input and output are set. Where can you verify the [agreed sample rate](start.md#choose-the-project-sample-rate) before import? If conversion was selected, find the [built-in operation](start.md#use-the-daw-for-conversion) and where the DAW writes the [file to verify](start.md#verify-the-working-file). Stop if a conversion prompt conflicts with the choice.
+- **Find out:** where tempo, metre, key, sample rate, audio input and output are set. Where can you verify the [agreed sample rate](start.md#choose-the-project-sample-rate) before import? Can the DAW analyse the tempo of a recording, beat by beat, and where do the metre and the place of each beat appear ([why](start.md#measure-the-tempo-in-two-ways))? Does applying the result move bar 1? If conversion was selected, find the [built-in operation](start.md#use-the-daw-for-conversion) and where the DAW writes the [file to verify](start.md#verify-the-working-file). Stop if a conversion prompt conflicts with the choice.
 
 ### Shift the start
 
@@ -33,8 +33,8 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Split a song
 
-- **For:** a draft of each part, and something to compare with. Follow the [separation plan](start.md) once and reuse verified results.
-- **Find out:** which parts can be had? Can the drums be split once more into kit pieces? **Does it work on this computer only?** The original must not be sent away.
+- **For:** a draft of each part, and something to compare with. Follow the [separation plan](start.md#split-a-song) once and reuse verified results.
+- **Find out:** which parts can be had? Can the drums be split into kit pieces in the same pass as the other parts, or only in a second one? Does the undivided drum stem stay? **Does it work on this computer only?** The original must not be sent away.
 - **Without it:** consider another permitted local tool. If none is available, work from the unsplit recording and flag checks that need separate tracks.
 
 ### Turn sound into notes
@@ -46,7 +46,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 ### Put notes or sound in
 
 - **For:** notes that were corrected in a MIDI file, candidates for a sound, the original.
-- **Find out:** where does a dropped file land? Does the DAW ask about the tempo of the file (keep that of the project)? On which instrument do the notes end up? Is a sound copied into the project, or only linked?
+- **Find out:** where does a dropped file land? Does the DAW ask about the tempo of the file (keep that of the project)? On which instrument do the notes end up? Is a sound copied into the project, or only linked? How many bits has the copy, also for a compressed file ([keep 24](start.md#keep-24-bits))?
 - **Check:** preserve the silence before the first note. Read where regions begin and compare the exported notes with the input (`same_midi.py`). If the DAW drops leading silence, a silent event at bar 1 on each track (controller 3, value 0) is one workaround. Use it only after checking that the instrument ignores it and the round trip preserves timing.
 
 ### Save and go back
@@ -65,7 +65,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 ### Group tracks
 
 - **For:** keeping the separated stems together in the [draft](../SKILL.md#set-up-the-draft-for-listening), apart from the visible full mix and generated performance, or switching several tracks together in a comparison.
-- **Find out:** does a folder change where its tracks send their sound? Take the kind that does not: a fader or an effect of the folder would change the sound without anything to see on the track. If there is only the other kind, leave its fader at 0 without effects, and measure once that the sound stays the same. Can a folder be taken apart without losing the tracks?
+- **Find out:** does a folder change where its tracks send their sound? Take the kind that does not: a fader or an effect of the folder would change the sound without anything to see on the track. If there is only the other kind, leave its fader at 0 without effects, and measure once that the sound stays the same. Can a folder be taken apart without losing the tracks? For a [mix](master.md#use-one-project-for-the-voice-and-the-backing) the other kind is needed, which sends its tracks through one bus: does the DAW have it, and can one lie inside another? How is a track switched off so that its instrument uses no computing?
 - **Without it:** keep references and generated tracks in separate, clearly labelled blocks. Keep each guide editable and independently switchable. A bounce can stand in for a group during a comparison only.
 
 ### Switch between rows
@@ -190,8 +190,8 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Add an effect
 
-- **For:** an equalizer; an effect that widens only one band; one that inverts one side.
-- **Find out:** is the effect in each kind of export?
+- **For:** an equalizer; an effect that widens only one band; one that inverts one side; for the [finish](master.md) a compressor and a limiter.
+- **Find out:** is the effect in each kind of export? Does the ceiling of the limiter only cut the peaks, or does it move the whole sound too?
 
 ### Delay left and right
 
