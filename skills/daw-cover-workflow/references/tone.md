@@ -233,7 +233,7 @@ Before you choose a drum sound, and when drums sound rough, sharp or loose, **co
 One number for the likeness of two hits hides a tail that is too long. Measure after every change of a drum sound, before the user listens. The files are those of [`hit_balance.py`](mix.md#strength-of-one-drum-hit).
 
 ```bash
-python3 scripts/hit_decay.py no-voice.wav mix.wav --part snare.wav@-16=-1.5 --midi song.mid --track snare --bpm 120 --bars 9-40
+python3 scripts/hit_decay.py no-voice.wav@0.05 mix.wav --part snare.wav@-16=-1.5 --midi song.mid --track snare --bpm 120 --bars 9-40
 ```
 
 - `@` belongs only to files that begin inside the song. A wrong value gives a similar table and no error: run `check_export.py` with the same value first.
@@ -291,7 +291,7 @@ A guide is there to learn pitch and length from. A sound that is good in the bac
 3. Set the level over the original without the voice. The script prints by how much to **move** the fader so that the guide stands out as much as the old one did.
 
    ```bash
-   python3 scripts/guide_sound.py song.mid guide=old/guide.wav,new/guide.wav=-4 --bpm 120 --over no-voice.wav
+   python3 scripts/guide_sound.py song.mid guide=old/guide.wav,new/guide.wav=-4 --bpm 120 --over no-voice.wav@0.05
    ```
 
    - **Old guide, new guide and song must have gone through the same faders.** `=` takes the dB that a file still lacks: a bounced track that does not hold the level of the output lacks it (`=-4` when the output stands at −4 dB). If you forget it, no error appears.

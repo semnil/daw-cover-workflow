@@ -36,7 +36,7 @@ An earlier step changes the values of a later one. In another order you do the w
 
 ```bash
 python3 scripts/mix_parts.py piano.wav=-3 strings.wav=0,-20 bass.wav --out mix.wav --replace
-python3 scripts/note_balance.py no-voice.wav mix.wav --part strings.wav --midi song.mid --track strings --voice guide --bpm 120
+python3 scripts/note_balance.py no-voice.wav@0.05 mix.wav --part strings.wav --midi song.mid --track strings --voice guide --bpm 120
 ```
 
 The script prints the difference for every pitch, then the notes to change and by how much. Its `--help` explains each column. It stops with 2 when the notes are not where the track plays them, for example with a wrong `--bpm`. For another metre or a changing tempo give it the [second MIDI file](start.md#measure-what-hides-the-voice-in-another-metre) and that `--bpm`. Its bars and beats are then those of that file: find the note by the column `second`.
@@ -72,7 +72,7 @@ The script prints the difference for every pitch, then the notes to change and b
    ```bash
    ffmpeg -i piano.wav -af "equalizer=f=175:t=q:w=8:g=-5" -c:a pcm_f32le piano-eq.wav
    python3 scripts/mix_parts.py piano-eq.wav=-3 strings.wav=0,-20 bass.wav --out mix-eq.wav --replace
-   python3 scripts/note_balance.py no-voice.wav mix-eq.wav --part piano-eq.wav --midi song.mid --track piano --voice guide --bpm 120
+   python3 scripts/note_balance.py no-voice.wav@0.05 mix-eq.wav --part piano-eq.wav --midi song.mid --track piano --voice guide --bpm 120
    ```
 
    Look at the neighbouring pitches, at the bands of single bars, and at the loudest moment that `mix_parts.py` prints.

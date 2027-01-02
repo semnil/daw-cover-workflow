@@ -398,7 +398,7 @@ python3 scripts/same_as_trial.py trial.wav export.wav --midi song.mid --track ec
 When levels were accepted in a file, move them to the faders of the DAW at once: they exist only in the command that made the file. If the numbers are gone, calculate them. `against the first` is the level against the first part. If `left over` exceeds −10 dB, discard the displayed gain estimates. Check for missing or incorrect files, misaligned start times and processing applied to the mix.
 
 ```bash
-python3 scripts/find_gains.py accepted.wav@-46 no-voice.wav GUIDE-A.wav GUIDE-B.wav
+python3 scripts/find_gains.py accepted.wav@-46 no-voice.wav@0.05 GUIDE-A.wav GUIDE-B.wav
 ```
 
 When you find something better after a part has passed, do not change it silently: [compare before and after](#the-request-and-the-answer) and ask. What the user has already told you to correct is corrected without asking again. Put a question that you announced before the next stage begins.
