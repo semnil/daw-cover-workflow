@@ -8,7 +8,8 @@ mix.wav       all of your own parts together, from mix_parts.py. part.wav is one
               loud the part is in the mix, left and right, is calculated, within about half a dB. An effect on the whole mix has to be off.
               Compare the first line with the fader: another track with the same notes and the same instrument is counted in, and the level
               comes out too high
-BAR1          where bar 1 begins in that file, in seconds. The same mistake of less than two beats in all of them is not noticed
+BAR1          where bar 1 begins in that file, in seconds. The same mistake in all of them is not noticed if it is less than two beats, or less
+              than the length of the notes
 --track       the part; with commas if it is split into tracks that are added up in part.wav
 --voice       the tracks that hold the melody of the voice. A note that the voice sings too is not judged: taking the voice away left a hole or a rest of it
 --louder      how much mix.wav is raised before comparing. Left out, it is made as loud as the original over the whole song, also with --bars
@@ -45,6 +46,7 @@ SMALL, LINES = 1, 40                                     # dB: a smaller move is
 OVER, LEADS = 5, 0                                       # dB: overtones; the part must be as loud as the rest there
 PIECE, STEADY = 5, 1                                     # seconds, and dB by which the level of the part in the mix may differ between such pieces
 MANY, AROUND, STEP, SLOW, BETTER = 60, 8, .25, 2, 1.5    # notes tried at other places; beats: farthest, between two, and by how much a sound that swells may come late; dB by which another place has to fit better
+RING, LEAST_ROWS, SILENT = 1, .25, 60                    # beats for which a note may ring on; share of the notes that another place has to be judged by; dB below the loudest note where nothing is played
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("original"); parser.add_argument("mix"); parser.add_argument("--part", required=True); parser.add_argument("--midi", required=True); parser.add_argument("--track", required=True)
@@ -77,13 +79,27 @@ def strike(note, shift):
     """How strong the part alone is at the pitch of a note, where it is written or so many beats later"""
     start, length, pitch, _ = note; hz = hertz(pitch); size = sizes(hz, length * beat * RATE); first = round(((start + shift) * beat + SKIP) * RATE)
     return None if first < 0 else decibel(sum(value * value for value in spectrum(part, first, size, places_of(hz, size))))
+written = {}
+for name in names:
+    for start, length, pitch, _ in tracks[name]: written.setdefault(pitch, []).append((start, start + length))
+def expected(note, shift):
+    """Is there a sound at this pitch anyway, so many beats later? From a note that is written there, or that has just ended: of the same pitch, or an octave lower with its overtone"""
+    start, length, pitch, _ = note; at = start + shift; size = sizes(hertz(pitch), length * beat * RATE) / RATE / beat
+    return any(first < at + size and at < last + RING for one in (pitch, pitch - 12) for first, last in written.get(one, ()))
+def fit(rows, shift): return statistics.fmean(found) if (found := [max(levels[shift], top - 40) for levels in rows if levels[shift] is not None]) else -math.inf
+shifts = [k * STEP for k in range(round(-AROUND / STEP), round(AROUND / STEP) + 1)]; close = [shift for shift in shifts if -STEP <= shift <= SLOW]
 low = [note for note in notes if hertz(note[2]) * (1 + NEAR) < TOP * RATE - RATE / SIZES[0]]
 for some in (low, low[2 * len(low) // 3:]):              # with a wrong tempo the last notes are farthest away
     some = some if len(some) <= MANY else [some[round(k * (len(some) - 1) / (MANY - 1))] for k in range(MANY)]
-    tried = {k * STEP: [level for level in (strike(note, k * STEP) for note in some) if level is not None] for k in range(round(-AROUND / STEP), round(AROUND / STEP) + 1)}
-    if not tried[0]: continue
-    top = max(map(max, filter(None, tried.values()))); fits = {shift: statistics.fmean(max(level, top - 40) for level in levels) for shift, levels in tried.items() if levels}; best = max(fits, key=fits.get)
-    if fits[best] > max(fit for shift, fit in fits.items() if -STEP <= shift <= SLOW) + BETTER: stop(f"the notes of {args.midi} are not where {files[2][0]} plays them: they fit better {abs(best):g} beats {'later' if best > 0 else 'earlier'}. Check --bpm, and that bar 1 is the same in both")
+    if not some: continue
+    tried = [(note, {shift: strike(note, shift) for shift in shifts}) for note in some]; top = max(level for _, levels in tried for level in levels.values() if level is not None); better = []
+    for shift in shifts:                                 # how loud a note is played must not count: only places where nothing is written tell that the notes are elsewhere
+        rows = [levels for note, levels in tried if levels[shift] is not None and not expected(note, shift)]
+        if len(rows) >= max(2, LEAST_ROWS * len(some)) and fit(rows, shift) > max(fit(rows, one) for one in close) + BETTER: better.append(shift)
+    if better: best = max(better, key=lambda shift: fit([levels for _, levels in tried], shift)); stop(f"the notes of {args.midi} are not where {files[2][0]} plays them: they fit better about {abs(best):g} beats {'later' if best > 0 else 'earlier'}. Check --bpm, and that bar 1 is the same in both")
+heard = spread_out(lambda note: strike(note, 0), low); quiet = max(heard, default=0) - SILENT; played = {pitch for (_, _, pitch, _), level in zip(low, heard) if level > quiet}      # a pitch that never sounds may be a switch of the instrument
+absent = [note for note, level in zip(low, heard) if note[2] in played and level < quiet and all(strike(note, shift) < quiet for shift in close if shift > 0)]
+if absent: stop(f"{len(absent)} note(s) of {args.midi} do not sound in {files[2][0]}, the first in bar {int(absent[0][0] // 4) + 1} beat {round(absent[0][0] % 4 + 1, 2):g}. Check --bpm, that bar 1 is the same in both, and that no note is missing in the export")
 
 def hear(note):
     """For the note itself and for its overtones: [original, mix, part, rest, mix after the move] as power, for the whole note, then the note itself at the start and later"""
