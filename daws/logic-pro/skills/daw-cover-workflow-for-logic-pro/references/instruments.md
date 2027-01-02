@@ -17,6 +17,7 @@ Take a patch that came with Logic Pro, change only the values that do not fit, a
 - **A single wave in ES2:** switch the others off, and see on the screen that their numbers are grey. Moving the balance to one end leaves some of the others in.
 - More overtones in ES2: `drive`.
 - Detuned voices are called `Unison` and `Detune`, moving pitch `Pitch Mod`.
+- **A held note that grows or fades in `Studio Strings`:** turn on `Dynamics via CC` (on the screen: `Dynamics via Ctrl`), and put the values of a controller into the MIDI next to the note. `Dynamic Controller` in the extended parameters tells which one. In the patch that was tried it was controller 1, and its values changed the level by more than 10 dB. With the switch off, controller 11 did not change the level. In the mode `Controller (Absolute)`, velocity has no effect on the dynamics ([Studio Strings extended parameters](https://support.apple.com/guide/logicpro/extended-parameters-lgcpeedd5d4a/mac), vendor documentation). `Vibrato Controller` can have the same number. Whether the vibrato then changes too is not verified, so listen.
 
 ## Save a setting
 
