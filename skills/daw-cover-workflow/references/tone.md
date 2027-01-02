@@ -35,7 +35,7 @@ Then:
    ```
 
    Two waves in one bass sway; one wave does it less. Very soft notes behind a loud one are hidden by its tail and not measured; the first line tells how many.
-9. Export only the changed part for comparison. Check it in context before accepting it. A value inside the limit cannot settle a listening decision. For level alone see [how far to go](mix.md#how-far-to-go).
+9. Export only the changed part for comparison. Check it in context before accepting it. A value inside the limit cannot settle a listening decision. For level alone see [how far to go](mix.md#how-far-to-go), and after the user wants known differences corrected, [the order for that](tune.md#order).
 
 ## Match the length
 

@@ -160,6 +160,7 @@ Find the row, then read the linked section before you act. The steps of each par
 | Sound and level of a guide | [Sound of a guide](references/tone.md#choose-the-sound-of-a-guide), [level of the harmony guide](references/tone.md#level-of-the-harmony-guide) |
 | Which part to correct first; whether to add an echo or reverb | [How much does it change the song?](references/mix.md#how-much-does-it-change-the-song) |
 | Level, pan and width | [Level and width](references/mix.md) |
+| The user has said that known differences are to be corrected | [Correct known differences](references/tune.md) |
 | Compare with an original that has a voice | [Make the original without its voice](references/mix.md#make-the-original-without-its-voice) |
 | The end of stage 4, or sounds were replaced | [Check that no part hides the voice](references/mix.md#check-that-no-part-hides-the-voice) |
 | Mix, master, compressor, equalizer, limiter, the level of a backing for others | [Mix and master in the DAW](references/master.md) |
@@ -410,7 +411,7 @@ When you find something better after a part has passed, do not change it silentl
 2. After the user has listened and answered, show everything that is left in one table: part, bars, difference, how it would be corrected, [how much the whole would change](references/mix.md#how-much-does-it-change-the-song), time. Write "not measured" where that is so. Keep a difference without a known correction in the table too: name the other method that could decide it, or say why it has to stay.
 3. End that message with this question only: correct all of them, none, or the parts that the user names. Suggest all. "All" means every difference with a known correction. When every difference left has to stay, tell why and do not ask.
 4. If differences are left that another method could decide, ask after that answer whether to check them that way. Say what happens without the check: what the step for it says, or else they stay as they are. With yes, also correct what the check decides. When the table holds no other differences, ask this question at once, as for [an undecided beat](references/start.md#when-a-beat-stays-undecided) or [a weak sound](references/export.md#search-passages-that-do-not-repeat). Ask whether to go on or to compare other sounds after these answers.
-5. Correct what was chosen, then [let the user compare](#prepare-a-listening-comparison) before and after. Do not repeat the table in that request.
+5. Correct what was chosen ([order, measuring and when to stop](references/tune.md)), then [let the user compare](#prepare-a-listening-comparison) before and after. Do not repeat the table in that request.
 6. Write down what stays different, with the date of the answer. Do not ask about it again unless the sound and the difference have changed.
 
 ## Change the DAW
@@ -455,7 +456,7 @@ When the sound can be isolated, [bounce one track](references/daw.md#bounce-one-
 
 ### Try a correction before you export
 
-For a simple gain change, try `volume` in FFmpeg and measure before setting it in the DAW. For velocity-dependent sounds, filters or other processing that changes the waveform, test the actual instrument or mix.
+For a simple gain change, try `volume` in FFmpeg and measure before setting it in the DAW. An equalizer on a single track can be [tried in the same way](references/tune.md#equalizer). For velocity-dependent sounds, a filter inside an instrument, a compressor or a limiter, test the actual instrument or mix.
 
 ### After
 
@@ -474,7 +475,7 @@ python3 scripts/run_checks.py /path/to/project/checks.txt
 | 5 | What the original plays and the notes do not have | `check_notes.py` with `--song` and `--mix`; for bars that come fewer than three times, outside 4/4 or with a changing tempo, search in the other way of 4 |
 | 6 | Settings of instruments and effects | no script: [in their windows](references/tone.md#keep-the-settings-of-an-accepted-sound) |
 | 7 | Same as the accepted trial | `same_as_trial.py`, `same_hits.py` |
-| 8 | Level of the whole song in bands, and each part at its own pitches | `mix_parts.py`, then `band_levels.py`; `part_levels.py` |
+| 8 | Level of the whole song in bands, and each part at its own pitches | `mix_parts.py`, then `band_levels.py`; `part_levels.py`; note by note, only [after the user wants it corrected](references/tune.md), `note_balance.py` |
 | 9 | Width | `band_levels.py --side --low`, `note_sides.py`, `hit_width.py` |
 | 10 | Kick and snare: strength, first moment, decay | `hit_balance.py`, `attack_shape.py`, `hit_start.py` in the whole mix, `hit_decay.py` |
 | 11 | Length of the notes | `note_times.py`, `note_ends.py` |

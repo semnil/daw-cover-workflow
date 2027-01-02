@@ -13,6 +13,7 @@ While you make the backing, set the level roughly. A mix with the voice and a ma
 - Correct what is clearly heard. Missing and wrong sounds are no difference of level: correct them.
 - Investigate the sound behind each warning. Do not move levels just to pass. Only use [known](export.md#write-a-check-list) within the limits of that rule. Missing material or an unexplained difference remains open.
 - For a level that is heard, move the fader once and let the user listen again. Do not begin to calculate each band, or to build the sound again, because of a level.
+- **Fine work begins only after the user has said that a known difference is to be corrected.** Then follow [Correct known differences](tune.md).
 - Agree on an audible goal, for example that no part unintentionally sticks out or disappears.
 - One correction by pitch is an exception: a part that [hides the voice more than in the original](#check-that-no-part-hides-the-voice).
 
