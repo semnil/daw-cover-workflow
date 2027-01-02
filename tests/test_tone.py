@@ -1,5 +1,5 @@
 """Scripts that compare the tone of a part with the original, with an accepted trial, or with the sound before"""
-import math
+import math, subprocess
 import made
 from made import BASS, CHORD, LEAD, SONG, again, louder, midi, noise, play, strike, write
 
@@ -85,3 +85,53 @@ class Tone(made.Case):
     def test_sound_shape_equal(self): self.shape(0, "crash.wav", says="0 move")
     def test_sound_shape_cut_off(self): self.shape(1, "crash-cut.wav", says="weaker")
     def test_sound_shape_no_such_file(self): self.shape(2, "none.wav")
+
+
+class AfterACorrection(made.Case):
+    """got_worse, eq_curve"""
+    @classmethod
+    def make(cls):
+        d = cls.d; midi(d / "song.mid", SONG); rest, lead = play(BASS, .1) + play(CHORD, .03, .01), play(LEAD, .1); two = play(LEAD, .05)
+        def mix(name, *parts, **more): write(d / f"{name}.wav", sum(parts, rest), **more)
+        mix("original", lead); mix("soft", play(LEAD, .05)); mix("one", play(LEAD, .1, change={20: -12})); mix("last", play(LEAD, .1, change={20: -6, 27: -40})); mix("hidden", play(LEAD, .1, change={23: -12})); mix("early", lead, lead=1)
+        mix("cancels", two, play(LEAD, .05, without=range(40, 44)), play(LEAD[40:44], -.035)); write(d / "narrow.wav", lead + play(BASS, .1) + play(CHORD, .02)); write(d / "quiet.wav", louder(rest + lead, -6)); write(d / "short.wav", rest + lead, seconds=1); write(d / "cutoff.wav", rest + lead, seconds=20); write(d / "tail.wav", rest + lead, seconds=33); write(d / "other.wav", play([(s * 1.37 % 60, l, p) for s, l, p in LEAD], .2))
+        part = strike(again([(0, 0, 0), (1.5, 0, 0)], 20, 3), noise(.6, 20, seed=3), .3, change={k: -3 * (k * 7 % 8) for k in range(40)}) + play(BASS, .1); write(d / "before.wav", part); write(d / "late.wav", part, lead=.3); write(d / "notes.wav", play(LEAD, .2)); write(d / "silent.wav", [])
+        for name, sound in (("cut", "equalizer=f=400:t=q:w=3:g=-12"), ("wide", "equalizer=f=400:t=q:w=1:g=-12"), ("gain", "volume=-3dB"), ("right", "pan=stereo|c0=c0|c1=.5*c1"), ("squeezed", "acompressor=threshold=-30dB:ratio=8:attack=5:release=60")):
+            subprocess.run(["ffmpeg", "-v", "error", "-i", d / "before.wav", "-af", sound, "-c:a", "pcm_f32le", d / f"{name}.wav"], check=True)
+
+    def worse(self, status, before, after, *more, original="original", notes=("--midi", "song.mid", "--track", "lead"), **says):
+        return self.expect(status, "got_worse.py", *(f"{name}.wav" for name in (original, before, after)), "--bpm", 120, *notes, *more, cwd=self.d, **says)
+    def test_got_worse_nothing(self): self.worse(0, "soft", "original", says=("raised by +2.3 dB (before) and +0.0 dB (after)", "ranges: ", "notes: 128 places", "-> 0.0 dB on average; 0 worse by more than 2 dB, 128 better"))
+    def test_got_worse_every_note(self): text = self.worse(1, "original", "soft", "--louder", 0, says=("raised by +0.0 dB (before) and +0.0 dB (after)", "128 worse", "... and 113 more")); self.assertEqual(text.split("notes: ")[1].count("\n  bar "), 15)
+    def test_got_worse_one_note(self):
+        text = self.worse(1, "original", "one", "--louder", 0, says="; 2 worse by more than 2 dB, 0 better"); self.assertEqual(sorted(line[:30].split() for line in text.split("notes: ")[1].splitlines()[1:]), [["bar", "6", "beat", beat, "G4", "lead"] for beat in ("1", "1.5")])
+        self.assertRegex(text, r"bar 6 beat 1 G4 lead +from  [+-]0\.\d to -1[12]\.\d"); self.assertRegex(text, r"bar 6 middle \d+ Hz")
+    def test_got_worse_a_note_that_its_neighbours_hide_in_the_ranges(self): self.worse(1, "original", "hidden", "--louder", 0, says=("dB on average; 0 worse", "; 2 worse by more than 2 dB"))
+    def test_got_worse_the_last_note_of_a_bar(self):
+        text = self.worse(1, "original", "last", "--louder", 0, says="bar 7 middle 504 Hz"); self.assertNotIn("bar 8 ", text); self.assertNotIn("bar 5 ", text)
+        self.assertEqual([line.split()[1] for line in text.split("notes: ")[1].splitlines()[1:]], ["7", "7", "6", "6"])
+    def test_got_worse_two_parts_cancel_each_other(self): self.worse(1, "original", "cancels", "--louder", 0, says=("bar 11 beat 1 ", "; 8 worse by more than 2 dB"))
+    def test_got_worse_only_the_bars_that_are_asked_for(self): self.worse(0, "original", "one", "--louder", 0, "--bars", "1-5,7-16", says="0 worse"); self.worse(1, "original", "one", "--louder", 0, "--bars", 6, says="notes: 8 places"); self.worse(2, "original", "one", "--bars", 30, says="ends")
+    def test_got_worse_a_larger_limit(self): self.worse(0, "original", "one", "--louder", 0, "--limit", 20)
+    def test_got_worse_the_sides(self): text = self.worse(1, "original", "narrow", "--louder", 0, notes=(), never="notes:"); self.assertIn(" sides ", text); self.assertNotIn(" middle ", text)
+    def test_got_worse_a_softer_mix_is_raised(self): self.worse(0, "quiet", "original", says=("raised by +6.0 dB (before) and +0.0 dB (after)", "from the original 0.0 -> 0.0 dB")); self.worse(0, "original", "quiet", says="from the original 0.0 -> 0.0 dB")
+    def test_got_worse_a_file_that_begins_before_bar_1(self): self.expect(0, "got_worse.py", "early.wav@1", "original.wav", "early.wav@1", "--bpm", 120, "--midi", "song.mid", "--track", "lead", cwd=self.d, says="0 worse")
+    def test_got_worse_another_song(self): self.worse(2, "other", "other"); self.worse(2, "original", "other")
+    def test_got_worse_shorter_than_a_bar(self): self.worse(2, "short", "short", original="short", notes=(), says="shorter than one bar")
+    def test_got_worse_one_mix_is_cut_off(self):
+        for pair in (("original", "cutoff"), ("cutoff", "original")): self.worse(2, *pair, notes=(), says=("20.0 s", "32.0 s", "--bars")); self.worse(0, *pair, "--bars", "1-9", notes=(), says="0 worse")
+        self.worse(0, "original", "tail", notes=(), says="0 worse"); self.worse(0, "cutoff", "cutoff", notes=(), says="0 worse")
+    def test_got_worse_wrong_words(self): self.worse(2, "soft", "original", notes=("--midi", "song.mid"), says="--midi needs --track"); self.worse(2, "soft", "original", notes=("--midi", "song.mid", "--track", "flute"), says="no notes in flute"); self.expect(2, "got_worse.py", "original.wav", "soft.wav", "one.wav", "--bpm", 0, cwd=self.d, says="--bpm must be above 0")
+
+    def curve(self, status, after, planned, *more, before="before", **says): return self.expect(status, "eq_curve.py", *(f"{name}.wav" for name in (before, after, planned)), *more, cwd=self.d, **says)
+    def test_eq_curve_the_same(self): text = self.curve(0, "cut", "cut", says="\n0 of "); self.assertAlmostEqual(float(next(line for line in text.splitlines() if line.startswith("G4 ")).split()[2]), -11.3, delta=.4)
+    def test_eq_curve_wider_than_planned(self): text = self.curve(1, "wide", "cut", says=" instead of "); self.assertRegex(text, r"\nC4 +262 +-\d+\.\d +-\d\.\d \*")
+    def test_eq_curve_a_larger_limit(self): self.curve(0, "wide", "cut", "--limit", 9)
+    def test_eq_curve_the_level_counts(self): self.curve(1, "gain", "before", says="-3.0 instead of +0.0 dB")
+    def test_eq_curve_both_sides_count(self): self.curve(1, "right", "before", says="-2.0 instead of +0.0 dB")
+    def test_eq_curve_something_else_was_done(self):
+        for after in ("squeezed", "late", "notes"):
+            with self.subTest(after): self.curve(2, after, "cut", says=f"{after}.wav is not before.wav with another EQ")
+        self.curve(2, "cut", "notes", says="notes.wav is not before.wav")
+    def test_eq_curve_the_start_is_given(self): self.expect(0, "eq_curve.py", "before.wav", "late.wav@0.3", "before.wav", cwd=self.d)
+    def test_eq_curve_silence(self): self.curve(2, "cut", "cut", before="silent", says="silent.wav is silent")

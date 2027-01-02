@@ -36,11 +36,10 @@ import sys; sys.dont_write_bytecode = True
 import argparse, math, statistics
 from equal_loud import loudness, numbers, rhythm, runs_with
 from midi_notes import pitch_name, read_midi, stop
-from sound import RATE, bars_of, decibel, dot, ear, hertz, load, must_reach, power, source, spectrum, spread_out
+from sound import RATE, SIZES, TONE, around, bars_of, decibel, dot, ear, hertz, load, must_reach, power, source, spectrum, spread_out, window
 
-SIZES, APART = (1280, 2560, 5120, 10240, 20480), 34      # samples measured at once; so many cycles of a note tell it from the next semitone
 SKIP, TAIL, START, SPOTS = .005, .05, .3, 12             # seconds left out at the start of a note, added after its end, and until "later"; places looked at in a long note
-NEAR, TOP, OVERTONES = .03, .475, range(2, 11)           # half of the width of a tone as a ratio; highest frequency as a share of the samples in a second
+TOP, OVERTONES = .475, range(2, 11)                      # highest frequency as a share of the samples in a second
 SAY, FAINT, SUNG = -5, 20, .3                            # dB of the part against the rest; dB below the middle note of the original; share of a note that the voice sings too
 LEAST, PART, UP, DOWN, LEFT = 2, .7, 8, 7, 9             # dB that are left alone; share moved at once; most dB that count up and down; the part has to fill at least what lies this many dB below the original
 SMALL, LINES = 1, 40                                     # dB: a smaller move is not worth it; lines printed without --notes
@@ -74,26 +73,24 @@ if steady > STEADY: stop(f"{files[2][0]} is not in {files[1][0]} at one level (i
 end = max(start + length for track in tracks.values() for start, length, *_ in track) * beat
 louder = args.louder if args.louder is not None else loudness(*files[0], [(0, end)]) - loudness(*files[1], [(0, end)]); RAISE = 10 ** (louder / 20)
 
-def sizes(hz, long): return max((one for one in SIZES if one <= min(next((size for size in SIZES if size >= APART / hz * RATE), SIZES[-1]), long)), default=SIZES[0])
-def places_of(hz, size): return sorted({*range(math.ceil(hz * (1 - NEAR) * size / RATE), math.floor(hz * (1 + NEAR) * size / RATE) + 1), round(hz * size / RATE)})
 def strike(note, shift):
     """How strong the part alone is at the pitch of a note, where it is written or so many beats later"""
-    start, length, pitch, _ = note; hz = hertz(pitch); size = sizes(hz, length * beat * RATE); first = round(((start + shift) * beat + SKIP) * RATE)
-    return None if first < 0 else decibel(sum(value * value for value in spectrum(part, first, size, places_of(hz, size))))
+    start, length, pitch, _ = note; hz = hertz(pitch); size = window(hz, length * beat * RATE); first = round(((start + shift) * beat + SKIP) * RATE)
+    return None if first < 0 else decibel(sum(value * value for value in spectrum(part, first, size, around(hz, size))))
 written = {}
 for name in names:
     for start, length, pitch, _ in tracks[name]: written.setdefault(pitch, []).append((start, start + length))
 def expected(note, shift):
     """Is there a sound at this pitch anyway, so many beats later? From a note that is written there, or that has just ended: of the same pitch, or an octave lower with its overtone"""
-    start, length, pitch, _ = note; at = start + shift; size = sizes(hertz(pitch), length * beat * RATE) / RATE / beat
+    start, length, pitch, _ = note; at = start + shift; size = window(hertz(pitch), length * beat * RATE) / RATE / beat
     return any(first < at + size and at < last + RING for one in (pitch, pitch - 12) for first, last in written.get(one, ()))
 def fit(rows, shift): return statistics.fmean(found) if (found := [max(levels[shift], top - 40) for levels in rows if levels[shift] is not None]) else -math.inf
 shifts = [k * STEP for k in range(round(-AROUND / STEP), round(AROUND / STEP) + 1)]; close = [shift for shift in shifts if -STEP <= shift <= SLOW]
-low = [note for note in notes if hertz(note[2]) * (1 + NEAR) < TOP * RATE - RATE / SIZES[0]]
+low = [note for note in notes if hertz(note[2]) * (1 + TONE) < TOP * RATE - RATE / SIZES[0]]
 loudest = max(decibel(2 * sum(power(side, at / 4, 1 / 4) for side in part)) for at in range(int(4 * len(part[0]) / RATE) + 1))      # of the whole part: the bars asked for may be silent
 def strongest(note):
     """How strong the part alone is at the pitch of a note, at the strongest place between its start and its end: what comes later belongs to the next note"""
-    last = max(0, note[1] - (sizes(hertz(note[2]), note[1] * beat * RATE) / RATE + SKIP) / beat); count = min(SPOTS, 1 + math.ceil(last / STEP))
+    last = max(0, note[1] - (window(hertz(note[2]), note[1] * beat * RATE) / RATE + SKIP) / beat); count = min(SPOTS, 1 + math.ceil(last / STEP))
     return max(strike(note, last * k / max(1, count - 1)) for k in range(count))
 silent = [note for note, level in zip(low, spread_out(strongest, low)) if level < loudest - SILENT]
 for some in (low, low[2 * len(low) // 3:]):              # with a wrong tempo the last notes are farthest away
@@ -109,12 +106,12 @@ if silent and silent == low: stop(f"{files[2][0]} plays nothing where {args.midi
 def hear(note):
     """For the note itself and for its overtones: [original, mix, part, rest, mix after the move] as power, for the whole note, then the note itself at the start and later"""
     start, length, pitch, _ = note; hz = hertz(pitch); long = (length * beat + TAIL - SKIP) * RATE; first = round((start * beat + SKIP) * RATE)
-    size = sizes(hz, long)
+    size = window(hz, long)
     at = list(range(first, max(first, first + int(long) - size) + 1, size // 2)); at = at if len(at) <= SPOTS else [at[round(k * (len(at) - 1) / (SPOTS - 1))] for k in range(SPOTS)]
     def heard(spot, overtones):
         rows = []
         for h in overtones:
-            places = places_of(h * hz, size)
+            places = around(h * hz, size)
             if places[-1] > TOP * size: break
             weight = 10 ** ((ear(h * hz) - ear(hz)) / 20); one, two, mine = (spectrum(sound, spot, size, places) for sound in sounds); half = len(mine) // 2
             mine = [value * gain for value, gain in zip(mine, [GAINS[0]] * half + [GAINS[1]] * half)]; rows.append([[value * weight * loud for value in values] for values, loud in ((one, 1), (two, RAISE), (mine, RAISE))])
@@ -128,7 +125,7 @@ def gap(powers): return decibel(powers[1]) - decibel(powers[0])
 found = spread_out(hear, notes); middle = statistics.median(decibel(whole[0]) for note, (whole, *_) in zip(notes, found) if note not in silent); judged, left = [], dict.fromkeys(("too high", "silent", "sung", "covered", "faint", "contradictory"), 0)
 for note, (whole, after, move, start, later, over) in zip(notes, found):
     first, length, pitch, _ = note; off, share = gap(whole), min(30, decibel(whole[2]) - decibel(whole[3]))
-    if hertz(pitch) * (1 + NEAR) > TOP * RATE - RATE / SIZES[0]: left["too high"] += 1; continue
+    if hertz(pitch) * (1 + TONE) > TOP * RATE - RATE / SIZES[0]: left["too high"] += 1; continue
     if note in silent: left["silent"] += 1; continue
     if sum(max(0, min(first + length, a + b) - max(first, a)) for a, b, key, _ in sung if key == pitch) >= SUNG * length: left["sung"] += 1; continue
     if decibel(whole[0]) < middle - FAINT: left["faint"] += 1; continue

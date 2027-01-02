@@ -475,7 +475,7 @@ python3 scripts/run_checks.py /path/to/project/checks.txt
 | 5 | What the original plays and the notes do not have | `check_notes.py` with `--song` and `--mix`; for bars that come fewer than three times, outside 4/4 or with a changing tempo, search in the other way of 4 |
 | 6 | Settings of instruments and effects | no script: [in their windows](references/tone.md#keep-the-settings-of-an-accepted-sound) |
 | 7 | Same as the accepted trial | `same_as_trial.py`, `same_hits.py` |
-| 8 | Level of the whole song in bands, and each part at its own pitches | `mix_parts.py`, then `band_levels.py`; `part_levels.py`; note by note, only [after the user wants it corrected](references/tune.md), `note_balance.py` |
+| 8 | Level of the whole song in bands, and each part at its own pitches | `mix_parts.py`, then `band_levels.py`; `part_levels.py`; note by note, only [after the user wants it corrected](references/tune.md), `note_balance.py`; after a correction `got_worse.py`, `eq_curve.py` |
 | 9 | Width | `band_levels.py --side --low`, `note_sides.py`, `hit_width.py` |
 | 10 | Kick and snare: strength, first moment, decay | `hit_balance.py`, `attack_shape.py`, `hit_start.py` in the whole mix, `hit_decay.py` |
 | 11 | Length of the notes | `note_times.py`, `note_ends.py` |

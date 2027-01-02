@@ -85,6 +85,14 @@ def spectrum(sound, first, size, places):
     cuts = [side[first:first + size] for side in sound]; cuts = [cut if len(cut) == size else cut + array.array("f", bytes(4 * (size - len(cut)))) for cut in cuts]
     return [dot(cut, wave) * 2 / size for cut in cuts for k in places for wave in waves(size, k)]
 
+SIZES, CYCLES, TONE = (1280, 2560, 5120, 10240, 20480), 34, .03     # samples measured at once; so many cycles of a note tell it from the next semitone; half of the width of a tone as a ratio
+def window(hz, most=math.inf):
+    """How many samples to measure at once for a note: enough to tell it from the next semitone, but no more than `most`, where that is possible"""
+    return max((size for size in SIZES if size <= min(next((size for size in SIZES if size >= CYCLES / hz * RATE), SIZES[-1]), most)), default=SIZES[0])
+def around(hz, size):
+    """The places of a tone in spectrum(), a little more than it is wide"""
+    return sorted({*range(math.ceil(hz * (1 - TONE) * size / RATE), math.floor(hz * (1 + TONE) * size / RATE) + 1), round(hz * size / RATE)})
+
 def power(channel, at, length, rate=None):
     rate = rate or RATE
     first, size = max(0, round(at * rate)), max(1, round(length * rate))

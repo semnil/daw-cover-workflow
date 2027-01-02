@@ -115,7 +115,7 @@ With another metre than 4/4 or with a changing tempo, scripts with `--bpm` do no
 
 ### Measure what hides the voice in another metre
 
-[`part_levels.py` and `voice_overlap.py`](mix.md#check-that-no-part-hides-the-voice) need bars of one length in seconds, not four beats. So does [`note_balance.py`](tune.md#strength-note-by-note): steps 1 and 2 are for it too. This way was tried with one song in 3/4 that slows down six times.
+[`part_levels.py` and `voice_overlap.py`](mix.md#check-that-no-part-hides-the-voice) need bars of one length in seconds, not four beats. So do [`note_balance.py`](tune.md#strength-note-by-note) and [`got_worse.py`](tune.md#places-that-got-worse): steps 1 and 2 are for them too. This way was tried with one song in 3/4 that slows down six times.
 
 1. Take the length in seconds of a bar in the steady passages. `--bpm` is 240 divided by it: 133.3333 for a bar of 1.8 seconds.
 2. Write a second MIDI file for `part_levels.py`. Put each note at its second, counted from bar 1, divided by a quarter of that length, and do the same with its duration. Write one tempo and no other changes. Never import this file into the project.
