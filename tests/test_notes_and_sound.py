@@ -18,6 +18,22 @@ class Melody(made.Case):
     def notes(self, status, sound, **more): return self.expect(status, "check_notes.py", self.d / "song.mid", self.d / sound, "--bpm", 120, "--repeat", "1-16/4", "--tracks", "lead", **more)
     def test_check_notes_all_there(self): self.notes(0, "lead.wav")
     def test_check_notes_a_missing_note(self): self.notes(1, "lead-hole.wav", says=("bar 1 4-1", "silent"))
+
+    def test_thinning_both_notes_and_audio_can_hide_lost_attacks(self):
+        kept = [note for i, note in enumerate(LEAD) if i % 16 != 3]
+        score = midi(self.d / "thinned.mid", {"lead": kept})
+        self.expect(0, "check_notes.py", score, self.d / "lead-hole.wav", "--bpm", 120,
+                    "--repeat", "1-16/4", "--tracks", "lead", says="60 of 60 notes checked, 0 in trouble")
+        self.notes(1, "lead-hole.wav", says=("64 of 64 notes checked", "4 silent"))
+
+    def test_missing_key_and_local_accent_are_independent(self):
+        silent_key = [i for i, (_, _, pitch) in enumerate(LEAD) if pitch == 72]
+        self.assertEqual(len(silent_key), 4)
+        for name, missing in (("unmapped.wav", silent_key), ("restored.wav", [])):
+            write(self.d / name, play(LEAD, without=missing, change={10: 6}))
+            self.notes(1 if missing else 0, name, says="4 silent" if missing else "0 in trouble")
+            self.levels(1, name, says="6.0 dB")
+
     def test_check_notes_no_such_track(self): self.expect(2, "check_notes.py", self.d / "song.mid", self.d / "lead.wav", "--bpm", 120, "--repeat", "1-16/4", "--tracks", "guide")
 
     def times(self, status, sound, **more): return self.expect(status, "note_times.py", self.d / "lead.wav", self.d / sound, "--midi", self.d / "song.mid", "--track", "lead", "--bpm", 120, **more)
@@ -25,6 +41,12 @@ class Melody(made.Case):
     def test_note_times_too_short(self): self.times(1, "lead-short.wav")
     def test_note_times_too_late(self): self.times(1, "lead-late.wav")
     def test_note_times_no_such_file(self): self.times(2, "none.wav")
+
+    def test_utf8_guide_name_selects_the_intended_track(self):
+        guide = "\u30ac\u30a4\u30c9\u30e1\u30ed\u30c7\u30a3\u30fc"
+        path = midi(self.d / "named.mid", {guide: LEAD, "backing": BASS})
+        self.expect(1, "note_times.py", self.d / "lead.wav", self.d / "lead-late.wav",
+                    "--midi", path, "--track", guide, "--bpm", 120, says="later")
 
     def ends(self, status, sound, **more): return self.expect(status, "note_ends.py", self.d / "song.mid", self.d / sound, "--track", "lead", "--bpm", 120, "--original", self.d / "lead.wav", "none", "--original", self.d / "lead-again.wav", "none", **more)
     def test_note_ends_equal(self): self.ends(0, "lead.wav", says="0 off")
@@ -52,6 +74,21 @@ class Melody(made.Case):
     def test_whole_chords_no_such_file(self): self.chords(2, "none.wav")
 
     def test_pitch_table(self): self.expect(0, "pitch_table.py", self.d / "lead.wav", "--bpm", 120, "--repeat", "1-16/4", says=("C4", "G4"))
+
+    def test_pitch_table_a_replayed_chord_can_look_like_a_delay(self):
+        notes = [(bar * 4 + beat, .28, pitch) for bar in range(8) for beat in (0, 2) for pitch in (65, 69, 72)]
+        first = play(notes, .08, overtones=1)
+        delay = [(t + .75 * made.BEAT, wave, left / 2, right / 2) for t, wave, left, right in first]
+        replay = play([(beat + .75, length, pitch) for beat, length, pitch in notes], .04, overtones=1)
+        reports = []
+        for name, events in (("delay.wav", delay), ("replay.wav", replay)):
+            write(self.d / name, first + events, seconds=16)
+            reports.append(self.expect(0, "pitch_table.py", self.d / name, "--bpm", 120,
+                                       "--repeat", "1-8/1", "--range", "F4-C5",
+                                       says=("3 sixteenths later", "candidates", "fresh strike")))
+        self.assertEqual((self.d / "delay.wav").read_bytes(), (self.d / "replay.wav").read_bytes())
+        self.assertEqual(reports[0], reports[1])
+
     def test_pitch_table_file_too_short(self): self.expect(2, "pitch_table.py", self.d / "short.wav", "--bpm", 120, "--repeat", "1-16/4")
 
 
@@ -85,8 +122,22 @@ class Voices(made.Case):
         write(d / "slide.wav", play(slide()), seconds=9); write(d / "loose.wav", play(slide(.3)), seconds=9)
 
     def stems(self, status, one, two, **more): return self.expect(status, "compare_stems.py", "--bpm", 120, "--at", "1,3,5,7", f"one={self.d / one}", f"two={self.d / two}", **more)
-    def test_compare_stems_whole(self): self.stems(0, "whole.wav", "other.wav", says="best")
-    def test_compare_stems_a_dropped_word(self): self.stems(1, "whole.wav", "dropped.wav", says="best")
+    def test_compare_stems_whole(self):
+        self.stems(0, "whole.wav", "other.wav", says=("one: 0 possible gaps", "two: 0 possible gaps"), never="best:")
+
+    def test_compare_stems_a_dropped_word(self):
+        self.stems(1, "whole.wav", "dropped.wav", says=("one: 0 possible gaps", "two: 2 possible gaps"), never="best:")
+
+    def test_compare_stems_a_consistently_missing_phrase_cannot_win(self):
+        write(self.d / "partial.wav", play(again([(0, .9, 60)], 8, 8)))
+        self.expect(1, "compare_stems.py", "--bpm", 120, "--repeat", "1-2=5",
+                    f"one={self.d / 'dropped.wav'}", f"two={self.d / 'partial.wav'}",
+                    says=("one 2 of 15", "two 0 of 4", "unsplit original"), never="best:")
+
+    def test_compare_stems_shared_gaps_need_the_original(self):
+        self.stems(0, "dropped.wav", "dropped.wav", says=("quiet in every voice at bar 5", "shared quiet positions: 2",
+                                                         "one: 0 possible gaps", "unsplit original"), never="best:")
+
     def test_compare_stems_no_such_file(self): self.stems(2, "whole.wav", "none.wav")
 
     def glide(self, status, sound, **more): return self.expect(status, "glide_end.py", self.d / sound, "--bpm", 120, "--to", "A3", "--at", "1:2-1,2:2-1,3:2-1,4:2-1", **more)

@@ -18,7 +18,8 @@ The [general skill](https://github.com/semnil/daw-cover-workflow/blob/main/skill
 
 1. Find the common skill in the list by its exact name, `daw-cover-workflow` or `daw-cover-workflow:daw-cover-workflow` in a plugin listing. In Codex and Grok, installing this part alone leaves out the common skill. If it is missing, explain which checks are unavailable and offer the [installation steps](https://github.com/semnil/daw-cover-workflow/blob/main/README.md). Wait for it before starting the combined workflow.
 2. Read the general skill by its listed name, then continue here. If it sent you here, it is already loaded.
-3. Directly before the first click, key or drag, read [Operate the screen](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/screen.md) of the general skill, then [the screen of Logic Pro](references/screen.md).
+3. Before starting or resuming a song, follow the common [project folder check](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-folder). Before creating a project, importing, converting or separating audio, follow the [sample rate decision](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate).
+4. Directly before the first click, key or drag, read [Operate the screen](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/screen.md) of the general skill, then [the screen of Logic Pro](references/screen.md).
 
 The links to the general skill lead to GitHub. When it is installed, open the same file in its folder instead.
 
@@ -29,6 +30,7 @@ The links to the general skill lead to GitHub. When it is installed, open the sa
 | Any click, key, drag or window | [Screen](references/screen.md), in full |
 | Set up a project, shift the start, split a song, turn sound into notes, put notes or sound in, save and go back | [Operations](references/operations.md), the heading of the same name |
 | Copy or group tracks, switch between rows, loop a range, hide rows | [Operations](references/operations.md) |
+| Mark passages for listening before saving a draft | [Mark passages for listening](references/operations.md#mark-passages-for-listening) |
 | Bounce one track, export the parts, the song or the notes | [Operations](references/operations.md) |
 | Set fader and pan, fade the whole song, transpose the notes | [Operations](references/operations.md) |
 | Remove unused sound, tidy the project, make a template | [Operations](references/operations.md) |

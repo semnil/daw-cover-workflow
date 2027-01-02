@@ -10,7 +10,7 @@ short way (up to 0.3 beats) from one bend to the next with steps makes no differ
 Exit status: 0 the same, 1 something listed, 2 the input could not be used. Assumes 4/4 for the bar numbers.
 """
 import argparse, bisect
-from midi_notes import pitch_name, read_midi, slides_of, stop
+from midi_notes import BEND_TOLERANCE, bend_step, pitch_name, read_midi, slides_of, stop
 from sound import place
 
 NEAR = .03              # beats
@@ -36,9 +36,10 @@ def lost(moves, others, filled):
     reach = slides_of({"": others}, [""], 1); known = sorted(others, key=lambda move: move[0]); begins = [at for at, _ in known]
     def way(at):        # a short way can be filled with steps, a long one not
         k = bisect.bisect(begins, at)
-        if not filled or not 0 < k < len(known) or begins[k] - begins[k - 1] > .3: return []
-        return [known[k - 1][1] + (known[k][1] - known[k - 1][1]) * (at - begins[k - 1]) / (begins[k] - begins[k - 1])]
-    return [(at, value) for at, value in moves for values in [[*reach("", at - NEAR, at + NEAR), *way(at)]] if not min(values) - .02 <= value <= max(values) + .02]
+        if not filled or not 0 < k < len(known): return []
+        step = bend_step(at, known[k - 1], known[k])
+        return [] if step is None else [step]
+    return [(at, value) for at, value in moves for values in [[*reach("", at - NEAR, at + NEAR), *way(at)]] if not min(values) - BEND_TOLERANCE <= value <= max(values) + BEND_TOLERANCE]
 for name in sorted((set(wanted) & set(exported)) - leave):
     for one, other, where in ((wanted[name][2], bent.get(name, []), "source"), (bent.get(name, []), wanted[name][2], "exported file")):
         missing = lost(one, other, where != "source")

@@ -2,7 +2,11 @@
 
 Read this in full directly before you operate a DAW, and before you decide to give the user a list of steps instead. Read the [skill of the DAW](daw.md#skills-for-single-daws) too. Check which tools this session offers. A terminal that runs the scripts may have no access to the screen.
 
+For project dialogs, compare the full path with the [chosen project folder](start.md#choose-the-project-folder) before confirming. Check the saved location again before importing anything. A matching name alone is insufficient.
+
 ## Take over the screen
+
+Use the mode available in this session for every screen step, including screenshots and checks before export. If you cannot see a state, ask the user to verify it. Apply display placement instructions only when the user has chosen a display and it is available. Follow platform examples only where the named controls exist.
 
 - **No screen tools or no permission.** Give one step at a time. Name the control and the result to check. Wait for that result before relying on it. You can still measure files the user exports locally.
 - **Read access.** Identify the project and window. Check the current selection and the state of playback and recording. Report only what you can see. Leave changes to the user.
@@ -55,7 +59,7 @@ Start with the **background tools** (`app_click`, `app_drag`, `app_menu`, `app_t
 
 ### Read solo and mute of all tracks
 
-Scroll to the top, take a screenshot, enlarge it, then scroll on until the end, without leaving a row out. Count the rows that play and compare with the number of your tracks. Folders, and rows inside a muted folder, do not count.
+Scroll to the top, take a screenshot, enlarge it, then scroll on until the end, without leaving a row out. Inspect parent folders and hidden tracks before counting. A muted parent can silence a track that looks enabled. Check region and track mutes separately. Count the tracks that actually play, excluding folder rows and silenced children. Restore the intended visibility afterwards.
 
 ## Before you type or press
 

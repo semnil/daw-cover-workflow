@@ -4,7 +4,7 @@ The headings have the names and the order of [What the DAW has to do](https://gi
 
 The English labels come from the Logic Pro 13 user guide. Neither the labels nor the steps have been verified in the English interface. Labels may vary by language and version. Look up the operation in Apple’s [Logic Pro User Guide](https://support.apple.com/guide/logicpro/welcome/mac) in the user’s language. For Japanese, insert `ja-jp/` after `support.apple.com/`.
 
-Contents: [Where things are](#where-things-are) · Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-start) · [Split](#split-a-song) · [Turn sound into notes](#turn-sound-into-notes) · [Put notes or sound in](#put-notes-or-sound-in) · [Save and go back](#save-and-go-back) · Listen: [Copy a track](#copy-a-track) · [Group tracks](#group-tracks) · [Switch between rows](#switch-between-rows) · [Loop a range](#loop-a-range) · [Hide rows](#hide-rows) · Sound out: [Bounce one track](#bounce-one-track) · [Export the parts](#export-the-parts) · [Export the whole song](#export-the-whole-song) · [Export the notes](#export-the-notes) · Level: [Fader and pan](#set-fader-and-pan) · [Fade](#fade-the-whole-song) · [Transpose](#transpose-the-notes) · Clean up: [Remove unused sound](#remove-unused-sound) · [Tidy](#tidy-the-project) · [Template](#make-a-template)
+Contents: [Where things are](#where-things-are) · Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-start) · [Split](#split-a-song) · [Turn sound into notes](#turn-sound-into-notes) · [Put notes or sound in](#put-notes-or-sound-in) · [Save and go back](#save-and-go-back) · Listen: [Copy a track](#copy-a-track) · [Group tracks](#group-tracks) · [Switch between rows](#switch-between-rows) · [Mark passages for listening](#mark-passages-for-listening) · [Loop a range](#loop-a-range) · [Hide rows](#hide-rows) · Sound out: [Bounce one track](#bounce-one-track) · [Export the parts](#export-the-parts) · [Export the whole song](#export-the-whole-song) · [Export the notes](#export-the-notes) · Level: [Fader and pan](#set-fader-and-pan) · [Fade](#fade-the-whole-song) · [Transpose](#transpose-the-notes) · Clean up: [Remove unused sound](#remove-unused-sound) · [Tidy](#tidy-the-project) · [Template](#make-a-template)
 
 ## Where things are
 
@@ -27,27 +27,32 @@ Contents: [Where things are](#where-things-are) · Begin: [Set up](#set-up-a-pro
 
 ## Set up a project
 
-Which file to use, and whom not to give the project to, is in [Begin a song](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#set-up).
+First [check the user's chosen project folder](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-folder). Before creating a project, follow the [common sample rate decision](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate). For the source and sharing limits, see [Begin a song](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#set-up).
 
-1. Choose `Empty Project`, or a [template](#make-a-template). Set tempo, sample rate, and the audio input and output that the project names under `Details`.
-2. Save it under its name at once.
-3. Import the original. When its sample rate differs from that of the project, Logic Pro asks: choose `Convert File` and keep the project as it is.
-4. Set the key in the display.
+1. Choose `Empty Project`, or a [template](#make-a-template). Set tempo, the agreed sample rate, and the audio input and output that the project names under `Details`.
+2. Save under the agreed name and location. Verify the saved project path before importing anything.
+3. Check the project rate before importing. If conversion was approved and is still needed, [use the DAW for conversion](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#use-the-daw-for-conversion). Import a separate copy and choose `Convert File` when offered for the agreed rate. If no conversion is due, use the verified file and stop on an unexpected conversion prompt.
+4. Locate the file actually in use and [verify the working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#verify-the-working-file) before analysis or separation.
+5. Set the key in the display.
 
-**Before you make a new project for a trial, tell the user that they will have to press `Delete` once at the end.** Closing a project that was never saved asks whether to keep it.
+**Save even a short song trial in the chosen folder.** Verify its path before importing or editing. Only a [disposable test of a control](#save-and-go-back) with no work on the song may stay unsaved.
 
 ## Shift the start
 
-Select the original and its stems, and set `Delay` in the region inspector to minus the empty time before the first strong beat. `Delay` counts ticks, 960 per beat: `ticks = seconds × tempo ÷ 60 × 960`. The picture does not move, the sound does. Leave `Delay` at 0 for the guide and for all parts of your own.
+Place the original and stems relative to the shared origin at project bar 1. Preserve any pickup before the downbeat. In the region inspector use negative `Delay` only for verified silence before the origin. If a file starts later, keep its positive offset. At constant tempo `Delay` counts ticks, 960 per beat: `ticks = seconds × tempo ÷ 60 × 960`. The picture does not move, the sound does. Leave `Delay` at 0 for the guide and for all parts of your own. Check the first sound, downbeat and tail after export. The pickup procedure is not verified.
 
 In the background, drag the number up or down, then read it: large steps first, short ones to finish.
 
 ## Split a song
 
-1. Select the original and choose `Functions` → `Stem Splitter…`. Take `Vocals`, `Drums`, `Bass`, `Guitar`, `Piano`, `Other`, then `Apply`. It takes about a minute and works on this Mac.
-2. The stems arrive in one folder, and the original is muted.
+Check the [agreed rate and working file](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate) before splitting.
+
+1. Select the region for the verified working file and choose `Functions` → `Stem Splitter…`. Select missing stems among `Vocals`, `Drums`, `Bass`, `Guitar`, `Piano`, `Other` where available, then `Apply`. Selection combinations are not verified. If the set is fixed, use one pass and reuse the outputs.
+2. The stems arrive in one folder, and the original is muted. Check the actual parts and time coverage against the original.
 3. Set `Delay` of the stems ([above](#shift-the-start)).
-4. For single drums, select the drum stem and split it again with the preset `Drums (Individual Kit Pieces)`. `Delay` is back at 0: set it again.
+4. Only for needed kit detail still missing, select the drum stem and split it again with the preset `Drums (Individual Kit Pieces)`. `Delay` is back at 0: restore the verified offset if required.
+
+For production, follow the [playable draft steps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft) and continue with [Turn sound into notes](#turn-sound-into-notes) for the requested stems.
 
 ## Turn sound into notes
 
@@ -69,6 +74,8 @@ The draft has more notes than the lyrics have sounds, because the voice slides. 
 
 **Chords: names only.** Right-click the region of the original and choose `Analyze Chords`. The chord track then shows a name for each bar. In sections where the harmony changes its pattern, some names are wrong. Which notes sound, where, and in how many instruments has to be measured ([Chords](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/chords.md)).
 
+For the [playable draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft), check the timing against the aligned stem after accounting for `Delay`. Keep a suitable `Software Instrument` track or [put the notes on one](#a-midi-file). A silent `GM Device` track still needs an instrument. [Check the patch and channel](instruments.md#change-an-instrument). [Check every note in the instrument output](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/export.md#check-every-midi-note-against-audio). Correct [timing and overlaps](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#check-note-timing-and-overlaps), [set up the draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) and [mark passages for listening](#mark-passages-for-listening) before you [save and verify the project](#save-and-go-back).
+
 ## Put notes or sound in
 
 ### A MIDI file
@@ -79,7 +86,7 @@ The draft has more notes than the lyrics have sounds, because the voice slides. 
 4. A small window may ask about the tempo of the file, sometimes on another display. Check the open windows about three seconds later (`app_list_windows` in Claude Code). If you see the tempo question, press `No`.
 5. **Read the bar in which the regions begin.** A file can land in another bar. Then undo and import again. Do not save before you see the new notes.
 6. `File` → `Import` → `MIDI File…` works too, but puts the notes on silent `GM Device` tracks. Cut them region by region, choose the target track and use `Paste at Original Position`. Delete the empty `GM Device` tracks.
-7. Export all MIDI and compare it with your file. `general` is the [folder of the general skill](../SKILL.md#scripts):
+7. Check track names and their channel mapping after instrument assignment, before exporting by name. Export all MIDI once per changed batch. Compare edits with their sources and untouched tracks with the preceding export. `general` is the [folder of the general skill](../SKILL.md#scripts):
 
    ```bash
    general="FOLDER OF THE GENERAL SKILL"
@@ -105,8 +112,9 @@ Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
   ```
 
 - **Undo:** choose the item in `Edit` by its full name, such as `Undo Bounce Track in Place`. When the name does not show, click a track name or wait some seconds. Do not press an undo whose name you cannot read. A fader does not appear in the undo list.
-- **A copy** takes almost no room: `cp -cR project.logicx /path/to/temporary/copy.logicx`. When you open a copy, or an older state, and Logic Pro asks whether to open an auto-saved version, read the two times in the window. Take your own save when it is newer.
-- Close a copy that was only for a trial with `Don’t Save`.
+- **A copy** takes almost no room: `cp -cR project.logicx /path/to/project/copies/copy.logicx`. When you open a copy, or an older state, and Logic Pro asks whether to open an auto-saved version, read the two times in the window. Take your own save when it is newer.
+- Before a disposable test of a control, tell the user that closing a project that was never saved asks whether to keep it. They can press `Delete` to discard the empty test.
+- On a saved trial copy, use `Don’t Save` only for changes the user has agreed to discard. Keep the saved copy.
 - Quit from the menu. See that it has ended: `pgrep -lf "Logic Pro.app/Contents/MacOS"`.
 
 ## Copy a track
@@ -119,6 +127,8 @@ Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
 
 ## Group tracks
 
+For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening), [check the guide name](#copy-a-track) and channel against the mapping made when loading the patch. Keep the original full mix visible on a separate track outside the `Stem Splitter…` folder and any performance stack. Use `Folder Stack` for visual grouping where needed. Check the stack and child mutes before you [hide the stems](#hide-rows) or close their stack.
+
 A `Track Stack` is a folder that holds several tracks in one row.
 
 - Select all of them in the mixer, `Track` → `Create Track Stack…` → `Folder Stack` → `Create`. Name it.
@@ -129,23 +139,29 @@ A `Track Stack` is a folder that holds several tracks in one row.
 
 ## Switch between rows
 
-What becomes a row, what to check and what to write for the user is in [Prepare a listening comparison](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#prepare-a-listening-comparison).
+**For the [draft](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening) before listening:** start with no `S` active and use the original track's `M` for the track mute. Keep the generated backing and guide enabled. The full sequence is not verified on screen.
+
+1. Stop, note the output state and silence monitoring downstream while preserving solo. Keep `Stereo Out` at normal output level for measurements. If only an output mute is available, use it for a silent switch test only after checking solo behavior. Measure equivalent local renders at normal level with playback stopped (not verified). Select only one track. Check the original's region mute in the region inspector after [separation](#split-a-song). With the track still muted, clear `Mute` only on regions needed for the full mix. Check parent stacks, hidden rows and channels exempt from solo.
+2. Play a passage with the performance active and monitoring silent. Click `S` on the original track only. Verify the full mix alone reaches the output. Click that same `S` again. Check that the original track mute returns, the performance resumes and the guide keeps its previous state. Check the channels inside each stack and allow time for meters to fall.
+3. Follow the [switch checks](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#switch-between-rows) for both guide states and any leakage. Click `M` on the guide track once to mute it and again to restore it. Stop, verify all `S` buttons are off and restore the output state. Give the user only the controls verified on this project.
+
+**For later comparisons:** what becomes a row, what to check and what to write for the user is in [Prepare a listening comparison](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#prepare-a-listening-comparison).
 
 1. Take a screenshot of the present state and save: cycle and its range, faders, `S`, `M`.
-2. Add the rows, next to each other. Add an empty track for the original just above them and [drag the sound in](#a-sound); leave the old row of the original muted.
+2. Reuse matching rows and put missing ones next to them. Only if the original needs its own comparison copy, add an empty track above them and [drag the sound in](#a-sound). Mute the unused reference.
    - **When only the pitch of notes differs**, add no sound. Select the present row, [copy it](#copy-a-track) without notes, name the new row, and put a MIDI file with the other pitches at bar 1. Bounce it and measure pitch and level before you hand over.
 3. Put tracks that belong to one row into a [folder](#group-tracks).
 4. Make start and level equal. For empty time at the beginning of the original, lower [`Delay`](#shift-the-start). Then measure and move only the faders of the rows that you added. For a folder, move the faders of the tracks inside by the same amount.
-   - Do this before you set `S`: undoing a bounce can take `S` away. Delete the `_bip.wav` afterwards.
+   - Do this before you set `S`: undoing a bounce can take `S` away. For the `_bip.wav` file, follow [Bounce one track](#bounce-one-track).
    - To play a row on one side, drag its pan knob. The further it is turned, the softer it sounds at the same fader: measure again.
 5. [Hide](#hide-rows) what is not needed, and make the rows high and wide enough to see the waves.
 6. Make a [cycle](#loop-a-range).
 7. Select one track only. With many selected, one `S` goes to all.
-8. Try the switch without sound: mute `Stereo Out`, play, press `S` in turns, stop, unmute.
+8. Test candidate rows and the guide alone with monitoring silent as above. Play, switch `S` in both directions, verify the intended tracks and stop. Restore the output and solo states.
    - Pressing play while it plays starts again from the beginning of the range: use stop.
    - A row that plays has a green meter; regions of a silent row are grey. An open folder shows neither: look at the rows inside. A closed folder can stay dark although it plays.
    - A meter takes some seconds to fall. The number above it stays.
-9. Set `S` on the first row only, see that `Stereo Out` is not muted, and save.
+9. Set `S` on the first row only, verify normal playback settings and save.
 
 ### What to tell the user
 
@@ -165,15 +181,25 @@ A muted row plays as soon as it gets `S`. Its `M` returns when `S` goes off. **P
 
 ### Afterwards
 
-**Put everything back after the answer.** Without `S`, old and new sound play together, and an original left in its row gets into the next export.
+**Put everything back after the answer.** Without `S`, old and new sound play together, and an unmuted original gets into the next export.
 
-- Take off all `S` and the cycle.
-- Delete the row of the original **that you added**. The older, muted row of the original stays.
-- New sound not chosen: delete the rows that you added, see that the present sound is not muted, and [remove the audio from the project](#remove-unused-sound). In a folder, delete the added tracks one by one; the folder goes with the last one. Whether deleting the row of the folder deletes the tracks inside is not verified. When an older track lies in it, take the folder apart with `Flatten Stack` first.
-- New sound chosen: unmute it, **mute the old track and keep it**. When the new sound covers only the bars that were heard, replace it by one for the whole song first. When both folders hold a copy of another drum, do not mute the whole old folder, or that drum is gone: mute only the replaced track in it, and delete the copy in the new folder.
-- Give the rows names that tell the part. Then search all scripts and check lists for the old name.
+- Clear all solos and restore the previous cycle range and state.
+- Mute the comparison reference and any unused copies.
+- New sound not chosen: mute the candidate and check that the present sound plays.
+- New sound chosen: unmute it, **mute the old track and keep it**. If you compared only a few bars, first check the new sound in every passage it affects. When both folders hold a copy of another drum, do not mute the whole old folder, or that drum is gone: mute only the replaced track in it, and mute the copy in the new folder.
+- Retain role names set at assignment. Update affected scripts and check lists for any changed name.
 - Leave the fader of an accepted row as it was heard.
-- `Track` → `Unhide All Tracks`, and set height and width back.
+- Use `Track` → `Unhide All Tracks`, restore the previous visibility, height and width, and check which tracks play.
+- Keep the unused rows muted until the user approves their removal under the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small). For approved tracks in a folder, [remove them one by one](#remove-unused-sound). The folder goes with the last one. Whether deleting the folder row deletes its tracks is not verified. If an older track is inside, take the folder apart with `Flatten Stack` first.
+
+## Mark passages for listening
+
+Use a separate set for the [remaining candidates](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#identify-passages-to-revisit). [Marker controls](https://github.com/semnil/daw-cover-workflow/blob/main/daws/logic-pro/docs/en/names-and-limits.md#listening-markers) are described in the manual. This procedure is not verified on screen.
+
+1. Stop playback. Choose `View` → `Show List Editors` and open `Marker`. In the `Marker List`, note the original set, its entries and lengths, the playhead, cycle state, locators and export range.
+2. In `Marker Set`, select the matching review set. If a new one is needed, choose `New Set` and use `Rename Set` to identify the draft. Only the selected set is visible. Check which set is selected before adding anything.
+3. Move the playhead to each unmarked position. In the list choose `Options` → `Create Without Rounding` to keep the exact beat or subdivision. Confirm a new entry appeared in the review set before editing it. Double-click its name and enter the label in the marker text area. If the position differs, double-click that new entry's `Position` value and type the exact location. Recheck all positions and lengths before saving. Leave the cycle and all other sets alone.
+4. [Save](#save-and-go-back) with the review set selected, visibility, switch and levels ready in one presentation save. After saving, check the selected set and click the name of each review marker to verify the playhead position. Switch to the original set to check its entries, then return to the review set. Verify the cycle, locators and export range, and restore the playhead. Tell the user both set names and how to switch back.
 
 ## Loop a range
 
@@ -190,7 +216,7 @@ With about 36 bars on the screen, drag over the upper half of the ruler from the
 `File` → `Bounce` → `Track in Place…` makes one track into sound and needs no save window. While you try sounds, use it for one track at a time.
 
 1. Save first. Muted tracks give no sound: take `M` off while you measure.
-2. Click the name of the track, `Track in Place…`, `OK`.
+2. Click the track name and choose `Track in Place…`. Check the name in the small window before `OK` on every bounce.
 3. **The sound already holds the fader and the pan of its track, but not the level of `Stereo Out`.** Note the fader before you measure, and add the result to it. To compare a bounced track with a file from the whole project, add the dB of `Stereo Out` to the bounced one. If you forget it, no error appears.
 4. **Do not choose the file by its name.** The first is `NAME_bip.wav`. While that one is there, the next becomes `NAME_bip_1.wav`, and you measure the old sound again. The script waits for the new one and copies it. Run `start` once before the first bounce, and `take` after each `OK`.
 
@@ -199,11 +225,11 @@ With about 36 bars on the screen, drag over the upper half of the ruler from the
    python3 scripts/take_bounce.py take song.logicx chord=trial/chord-2.wav
    ```
 
-5. Undo, so that the notes come back. Do not save before that. Then look at the knobs of the instrument, not only at the name of its setting: undoing can bring back the setting that was loaded before, while the screen shows the new name. Load the right one again if needed ([how](instruments.md#save-a-setting)), and save.
-6. `_bip.wav` stays after the undo. Delete what you have copied, every time.
-7. For several tracks, do the first one step by step. Read the name in the small window before `OK`, and read the rows again after the undo: the list can move by one row. Then send the rest in one go. Choose the undo by its full name, so that nothing else is undone when a bounce did not happen.
+5. Check that the bounce succeeded and choose the undo by its full name. Check that the notes came back. Do not save before that. Then look at the knobs of the instrument, not only at the name of its setting: undoing can bring back the setting that was loaded before, while the screen shows the new name. Load the right one again if needed ([how](instruments.md#save-a-setting)), and save.
+6. The `_bip.wav` file stays after the undo. Identify the file that was just copied and follow the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small) before [removing unused sound](#remove-unused-sound).
+7. For several tracks, verify the first one step by step. Read the rows again after every undo. The list can move by one row. Stop if the selection or focus changes unexpectedly.
 
-**All tracks at once:** save, then `File` → `Bounce` → `And Replace All Tracks…` → `OK`. Copy the new files, then undo. **Do not save before the undo**, or the project keeps sound in place of all notes. Save again afterwards, compare the settings in their windows, and delete the new files from the project.
+**All tracks at once:** save, then `File` → `Bounce` → `And Replace All Tracks…` → `OK`. Copy the new files, then undo. **Do not save before the undo**, or the project keeps sound in place of all notes. Save again afterwards, compare the settings in their windows, and follow the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small) for the new files.
 
 ## Export the parts
 
@@ -260,6 +286,8 @@ From now on the fader of `Stereo Out` follows the line: to change the level, cha
 
 ## Transpose the notes
 
+For [missing notes after a key change](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/export.md#check-every-midi-note-against-audio), read `Transpose` on each affected region and compare the actual pitch with the instrument range. Check whether the [MIDI export](#export-the-notes) already includes the shift before applying it in a check.
+
 Select the regions and type the number of semitones into `Transpose` of the region inspector: double-click, type, Return. This needs the full screen. Read the number of selected regions. Afterwards the names of the regions show the change, for example `(-2)`. Do not stop there: [measure](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/key.md#measure-the-change).
 
 ## Remove unused sound
@@ -281,9 +309,9 @@ python3 scripts/project_audio.py project.logicx --delete old-part.wav
 
 ## Tidy the project
 
-Delete old and trial tracks, and set order, colours, names, icons and hidden rows. Background tools are enough, except for the pictures of the icons. When to offer it is in [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#tidy-the-project).
+Remove only the tracks approved for deletion, and set order, colours, names, icons and hidden rows. Background tools are enough, except for the pictures of the icons. When to offer it is in [What the DAW has to do](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/daw.md#tidy-the-project).
 
-1. Save, make one copy of the project, and take screenshots of the mixer with all tracks that stay: name, `M`, `S`, fader, pan, instrument, effects.
+1. Save, make one copy of the project, verify that backup and take screenshots of the mixer with all tracks that stay: name, `M`, `S`, fader, pan, instrument, effects.
 2. **Write the list of tracks to keep first:** those in the export, the guides, the original for comparisons. `M` alone does not decide: kept rows can be muted.
 3. **Delete.** First remove the regions of the rows that go, and only of those, from the bottom to the top: click the name, `Edit` → `Delete`. Rows stay in place, so one screen can go in one batch. Read the names in the answers, and see in a screenshot that only these regions are gone. `is disabled` in an answer means that nothing was deleted. Then select a track that stays, and press `Track` → `Delete Unused Tracks` once. **It deletes every track without a region, selected or not**, also one that you have not filled yet. When such a track has to stay, use `Track` → `Delete Track` for each of the others instead. Remove the audio as [above](#remove-unused-sound), from step 3 on.
 4. **Order.** Put the same kind of instrument together. Colour and folder then take one step each.
@@ -291,8 +319,8 @@ Delete old and trial tracks, and set order, colours, names, icons and hidden row
 6. **Folders.** `Folder Stack`, not `Summing Stack` ([why](#group-tracks)).
 7. **Icons.** Decide on the pictures before you take the screen. Then right-click the icon of a track and press the kind on the left and the picture on the right. With several tracks selected, all get it. In Claude Code, send `app_release` first if you used background tools on the app. One-colour pictures take the colour of the track.
 8. **Hide.** See that the tracks are muted, then [hide them](#hide-rows).
-9. Save, and compare the tracks that stayed with the screenshots of step 1. Undo what changed. Then bounce the tracks that you moved or renamed and compare them with their accepted sound (`same_as_trial.py` of the general skill). No script compares two projects. Read the list of tracks that are gone as well.
-10. After renaming, search scripts, check lists and notes for the old names and run the checks once. Delete the screenshots and the bounced files.
+9. Save, and compare the tracks that stayed with the screenshots of step 1. Undo unintended changes. For verified name-only changes reuse the matching audio. Bounce tracks with changed or uncertain routing and compare them with their accepted sound (`same_as_trial.py` of the general skill). No script compares two projects. Read the list of tracks that are gone as well.
+10. After renaming, search scripts, check lists and notes for the old names and run the affected checks once. Check the screenshots and bounced files against the [cleanup rules](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small) before removing any of them.
 
 ## Make a template
 
@@ -300,11 +328,11 @@ Names, order, folders, colours and icons of a finished song make a template for 
 
 **Do not take instruments out of the copy one by one.** Channels that no track uses keep the old instrument, and the next new track may get it. Empty the copy, then import only the frame from the song.
 
-1. **Copy.** Save the song and close it. Then open the copy, and see its name in the title.
+1. **Copy.** Save the song and close it. Use a fresh, empty folder for the copies inside the chosen project folder, outside the source package. After copying, open the copy and verify its full path before editing.
 
    ```bash
-   cp -c song.logicx/Alternatives/000/ProjectData /path/to/temporary/before
-   cp -c -R song.logicx /path/to/temporary/frame.logicx
+   cp -c song.logicx/Alternatives/000/ProjectData /path/to/project/copies/before
+   cp -c -R song.logicx /path/to/project/copies/frame.logicx
    ```
 
    The first file is there to see in step 10 that the song has not changed.
@@ -315,8 +343,8 @@ Names, order, folders, colours and icons of a finished song make a template for 
 6. **History.** `Edit` → `Delete Undo History` → `Delete`, save, and close. The history holds the settings of the old song. Then, inside the copy only (read the path before you press Return):
 
    ```bash
-   rm -r "/path/to/temporary/frame.logicx/Media" "/path/to/temporary/frame.logicx/Alternatives/000/Project File Backups"
-   plutil -remove ExternalRecordPath "/path/to/temporary/frame.logicx/Resources/ProjectInformation.plist"
+   rm -r "/path/to/project/copies/frame.logicx/Media" "/path/to/project/copies/frame.logicx/Alternatives/000/Project File Backups"
+   plutil -remove ExternalRecordPath "/path/to/project/copies/frame.logicx/Resources/ProjectInformation.plist"
    ```
 
    `ExternalRecordPath` is the folder for recordings. It still points into the old song.
@@ -326,7 +354,7 @@ Names, order, folders, colours and icons of a finished song make a template for 
 10. **See that the song has not changed** before you open it again. Delete copy and `before` only when this prints `same`:
 
     ```bash
-    cmp song.logicx/Alternatives/000/ProjectData /path/to/temporary/before && echo same
+    cmp song.logicx/Alternatives/000/ProjectData /path/to/project/copies/before && echo same
     ```
 
-**Begin a song with it:** choose it under `My Templates`, set tempo, key, metre and sample rate below (they show the values of the old song; changing them there is not verified), press `Choose`, and save under a new name at once. Delete rows one by one with `Delete Track`. `Delete Unused Tracks` would remove all empty rows.
+**Begin a song with it:** check the [agreed sample rate](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate), then choose it under `My Templates`, set tempo, key, metre and sample rate below (they show the values of the old song; changing them there is not verified), press `Choose`, then [save under a new name and verify the folder](#set-up-a-project) before editing. Delete rows one by one with `Delete Track`. `Delete Unused Tracks` would remove all empty rows.

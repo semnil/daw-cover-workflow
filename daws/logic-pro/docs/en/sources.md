@@ -251,3 +251,35 @@ Bounce a project to an audio file in Logic Pro for Mac — Apple
 <https://support.apple.com/guide/logicpro/bounce-a-project-to-an-audio-file-lgcp785a41c3/mac>
 
 - [Importing, meters and exporting](names-and-limits.md#importing-meters-and-exporting) (vendor documentation): the explanation of Normalize. Off does nothing. On raises the sound until the loudest moment reaches the limit. The setting in between only turns it down when the limit is exceeded.
+
+### S032
+
+Use marker sets in Logic Pro for Mac — Apple. 2026
+
+<https://support.apple.com/guide/logicpro/use-marker-sets-lgcp481bd380/mac>
+
+- [Listening markers](names-and-limits.md#listening-markers) (vendor documentation). The current set controls which markers are visible and where new ones are created. Sets can be named and switched.
+
+### S033
+
+Logic Pro for Mac Marker List interface — Apple. 2026
+
+<https://support.apple.com/guide/logicpro/lgcp31f1cf25/mac>
+
+- [Listening markers](names-and-limits.md#listening-markers) (vendor documentation). The list shows positions and lengths. You can enter a position directly and jump to a marker by name.
+
+### S034
+
+Rename markers in Logic Pro for Mac — Apple. 2026
+
+<https://support.apple.com/guide/logicpro/rename-markers-lgcp4d438ec1/mac>
+
+- [Listening markers](names-and-limits.md#listening-markers) (vendor documentation). The name can be edited from the list. Limited space may shorten the displayed label.
+
+### S035
+
+Add markers in Logic Pro for Mac — Apple. 2026
+
+<https://support.apple.com/guide/logicpro/add-markers-lgcp564d6a94/mac>
+
+- [Listening markers](names-and-limits.md#listening-markers) (vendor documentation). The creation method determines whether a location snaps to a beat or bar. The list offers a command that keeps the exact playhead position.

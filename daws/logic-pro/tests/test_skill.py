@@ -16,6 +16,22 @@ def options(words): return re.findall(r"(?<!\S)--[a-z][a-z0-9-]*", words)
 
 
 class Texts(unittest.TestCase):
+    def test_pickup_split_and_sampler_scope(self):
+        ops = (SKILL / "references/operations.md").read_text()
+        sounds = (SKILL / "references/instruments.md").read_text()
+        for term in ("shared origin", "pickup", "missing stems", "one presentation save", "normal output level"):
+            self.assertIn(term, ops)
+        self.assertNotIn("controller 7 with 127", sounds)
+        self.assertIn("last verified value", sounds)
+        self.assertNotIn("minus the empty time before the first strong beat", ops)
+
+    def test_echo_corrections_check_the_combined_return(self):
+        page = (SKILL / "references" / "instruments.md").read_text()
+        section = page.partition("## Delay left and right\n")[2].split("\n## ", 1)[0]
+        self.assertIn("combined return", section)
+        self.assertIn("shared delay twice", section)
+        self.assertNotIn("both get the same delay", section)
+
     def leads(self, there, anchor):
         self.assertTrue(there.exists(), there)
         if anchor: self.assertIn(anchor, anchors(there))
@@ -78,6 +94,98 @@ class Operations(unittest.TestCase):
 
     def test_the_same_names_in_the_same_order(self):
         wanted = re.findall(r"(?m)^### (.+)$", (THERE / "references" / "daw.md").read_text()); self.assertGreater(len(wanted), 20); self.assertEqual(self.headings(), wanted)
+
+    def test_setup_and_split_use_the_common_rate_decision(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        decision = WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-sample-rate"
+        with self.subTest(page="SKILL.md"):
+            self.assertIn(decision, links(SKILL / "SKILL.md"))
+        for heading in ("Set up a project", "Split a song", "Make a template"):
+            with self.subTest(operation=heading):
+                section = text.split("## " + heading, 1)[1].split("\n## ", 1)[0]
+                self.assertIn(decision, section)
+
+        setup = text.split("## Set up a project", 1)[1].split("\n## ", 1)[0]
+        self.assertIn(WEB + "skills/daw-cover-workflow/references/start.md#use-the-daw-for-conversion", setup)
+        self.assertIn("`Convert File`", setup)
+        self.assertIn(WEB + "skills/daw-cover-workflow/references/start.md#verify-the-working-file", setup)
+
+    def test_stems_lead_to_instruments_and_a_saved_draft(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        draft = WEB + "skills/daw-cover-workflow/SKILL.md#from-stems-to-a-playable-draft"
+        for heading in ("Split a song", "Turn sound into notes"):
+            section = text.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0]
+            with self.subTest(operation=heading):
+                self.assertIn(draft, section)
+        notes = text.split("## Turn sound into notes\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("instruments.md#change-an-instrument", notes)
+        self.assertIn("](#save-and-go-back)", notes)
+
+    def test_draft_controls_are_separate_from_comparisons(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        target = WEB + "skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening"
+        for heading in ("Turn sound into notes", "Group tracks", "Switch between rows"):
+            section = text.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0]
+            with self.subTest(operation=heading):
+                self.assertIn(target, section)
+        group = text.split("## Group tracks\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("](#hide-rows)", group)
+        switch = text.split("## Switch between rows\n", 1)[1].split("\n## ", 1)[0]
+        draft = next(line for line in switch.splitlines() if target in line)
+        self.assertIn("`M`", draft)
+        self.assertIn("`S`", draft)
+
+    def test_full_mix_switch_uses_only_the_reference_track_solo(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        group = text.split("## Group tracks\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("full mix visible", group)
+        draft = text.split("## Switch between rows\n", 1)[1].split("**For later comparisons:**", 1)[0]
+        for rule in ("region mute", "region inspector", "Stereo Out", "one track", "parent", "guide", "full mix alone"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, draft)
+        self.assertLess(draft.index("track mute"), draft.index("region mute"))
+        self.assertIn("track mute returns", draft.split("full mix alone", 1)[1])
+
+    def test_listening_markers_use_a_separate_set_and_check_jumps(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        section = text.split("## Mark passages for listening\n", 1)[1].split("\n## ", 1)[0]
+        draft = text.split("## Turn sound into notes\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("](#mark-passages-for-listening)", draft.split("](#save-and-go-back)", 1)[0])
+        self.assertIn("references/operations.md#mark-passages-for-listening", links(SKILL / "SKILL.md"))
+        self.assertIn(WEB + "skills/daw-cover-workflow/SKILL.md#identify-passages-to-revisit", section)
+        for item in ("New Set", "Marker List", "original set", "cycle", "click the name", "After saving", "not verified"):
+            with self.subTest(item=item):
+                self.assertIn(item, section)
+
+    def test_listening_markers_keep_positions_inside_a_bar(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        section = text.split("## Mark passages for listening\n", 1)[1].split("\n## ", 1)[0]
+        before, after = section.split("[Save]", 1)
+        self.assertIn("`Options` → `Create Without Rounding`", before)
+        self.assertNotIn("`Create`", before)
+        self.assertIn("`Position`", before)
+        self.assertIn("playhead position", after)
+
+    def test_instruments_and_transposition_require_a_note_check(self):
+        link = WEB + "skills/daw-cover-workflow/references/export.md#check-every-midi-note-against-audio"
+        for page, heading in (("instruments", "Change an instrument"), ("operations", "Transpose the notes")):
+            with self.subTest(operation=heading):
+                text = (SKILL / "references" / (page + ".md")).read_text()
+                self.assertIn(link, text.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0])
+
+    def test_entry_and_setup_refer_to_the_project_folder_check(self):
+        link = WEB + "skills/daw-cover-workflow/references/start.md#choose-the-project-folder"
+        self.assertIn(link, links(SKILL / "SKILL.md"))
+        setup = (SKILL / "references" / "operations.md").read_text().split("## Set up a project", 1)[1].split("\n## ", 1)[0]
+        self.assertIn(link, setup)
+        self.assertNotIn("`Delete`", setup, "starting a song trial must not instruct the user to discard it")
+
+    def test_comparison_and_bounce_refer_to_the_cleanup_rules(self):
+        text = (SKILL / "references" / "operations.md").read_text()
+        for heading in ("Switch between rows", "Bounce one track"):
+            with self.subTest(operation=heading):
+                section = text.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0]
+                self.assertIn(WEB + "skills/daw-cover-workflow/SKILL.md#keep-the-work-folder-small", section)
 
     def test_every_operation_is_in_the_contents(self):
         """of its page, in the same order"""

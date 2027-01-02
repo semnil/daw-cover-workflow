@@ -38,9 +38,26 @@ class Tone(made.Case):
     def test_harmony_level_no_such_file(self): self.harmony(2, "none.wav")
 
     def echo(self, status, *files, **says): return self.expect(status, "echo_sides.py", self.d / "song.mid", *(self.d / f for f in files), "--track", "ping", "--with", "none", "--bpm", 120, "--gaps", 8, **says)
-    def test_echo_sides_found(self): self.echo(0, "echo.wav", says="3 later left")
+    def test_echo_sides_found(self): self.echo(0, "echo.wav", says=("echo candidate", "3 later left"))
     def test_echo_sides_none(self): self.echo(1, "dry.wav", says="none found")
-    def test_echo_sides_the_same_in_the_trial(self): self.echo(0, "echo.wav", "echo.wav")
+    def test_echo_sides_the_same_in_the_trial(self): self.echo(0, "echo.wav", "echo.wav", says="candidate levels agree")
+
+    def test_echo_sides_a_repeat_beyond_the_search_is_not_ruled_out(self):
+        notes = [(4 * bar, .5, 60) for bar in range(16)]
+        late = play([(beat + 2.5, length, pitch) for beat, length, pitch in notes], .05)
+        write(self.d / "late.wav", play(notes) + late)
+        self.echo(1, "late.wav", "late.wav", says="no reference candidate in the measured range",
+                  never="no echo in the original")
+        self.expect(0, "echo_sides.py", self.d / "song.mid", self.d / "late.wav", "--track", "ping",
+                    "--with", "none", "--bpm", 120, "--gaps", 12, says="10 later left")
+
+    def test_echo_sides_louder_repeat_can_fall_outside_the_candidate_range(self):
+        notes = [(4 * bar, .5, 60) for bar in range(16)]
+        strong = play([(beat + .75, length, pitch) for beat, length, pitch in notes], .15, .01)
+        write(self.d / "strong.wav", play(notes) + strong)
+        self.echo(1, "echo.wav", "strong.wav", says=("candidate only in the original", "trial -2 dB"),
+                  never="nothing starts there")
+
     def test_echo_sides_on_the_other_side(self): self.echo(1, "echo.wav", "echo-other-side.wav")
     def test_echo_sides_no_such_file(self): self.echo(2, "none.wav")
 

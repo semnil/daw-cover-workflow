@@ -6,12 +6,14 @@ Contents: [Order](#order-of-the-work) · [Length](#match-the-length) · [Accepte
 
 ## Order of the work
 
-Most time goes into exporting and measuring again. This order keeps that number small.
+Use the sections for the problem at hand. Separate a required correction from a proposed improvement. For the latter, agree which difference matters and how to judge it in the whole backing before trying settings.
+
+Before adjusting a single accent, [verify the surrounding notes in the instrument output](export.md#check-every-midi-note-against-audio). Restore missing sounds first. Compare the corrected passage with the original and stem, then adjust the note's level and tone only if the difference remains.
 
 Before you make anything:
 
 1. Choose the bars of the original to compare with, if possible without drums and voice.
-2. Decide where you stop: which bands, how many dB, at all places that will be heard. Give it to `--limit`.
+2. Choose the bands and places that reveal the problem. Use `--limit` to flag candidate differences. Check the threshold on comparable material before relying on it.
 
 Then:
 
@@ -24,22 +26,22 @@ Then:
    python3 scripts/band_levels.py original.wav@0.05 trial.wav --seconds 8 --at 48,64,80 --louder 8
    ```
 
-6. Correct only values with `*`. The scripts print differences because a table of plain levels is misread easily: a treble that is far too weak or too strong passes unseen. Put both commands into one [check list](export.md#write-a-check-list), so that none is left out.
+6. Treat `*` as a reason to inspect the sound. Check unmarked outliers too. Compare against the original at the same position before editing. Keep applicable commands in one [check list](export.md#write-a-check-list).
 7. When a band differs at some places only, measure the song before the split there. Stems lose treble in places. If the song has it, leave the sound.
-8. See that equal notes have equal level. One place alone does not show a sound that sways.
+8. Compare repeated notes at several positions. Preserve intentional accents and changes in level.
 
    ```bash
    python3 scripts/note_levels.py song.mid bass.wav --track bass --bpm 120
    ```
 
    Two waves in one bass sway; one wave does it less. Very soft notes behind a loud one are hidden by its tail and not measured; the first line tells how many.
-9. Export only the part that you corrected. Stop when all places are inside the limit. When only the level is left, see [how far to go](mix.md#how-far-to-go).
+9. Export only the changed part for comparison. Check it in context before accepting it. A value inside the limit cannot settle a listening decision. For level alone see [how far to go](mix.md#how-far-to-go).
 
 ## Match the length
 
-Do this for every part after its notes are written and before the user listens. The checks for pitch and place do not notice wrong lengths, and wrong lengths change the feel of the song.
+Do this for every part after its notes are written and before the user listens. The checks for pitch and place do not notice wrong lengths, and wrong lengths change the feel of the song. If one sound carries several parts, [separate extra attacks from lingering tails](chords.md#check-extra-notes-in-a-mixed-stem) before shortening notes or changing the release for the whole track.
 
-**Before you touch the DAW to correct a part, measure everything about it and put all corrections in at once:** missing notes (`check_notes.py`, `check_hits.py`), length and decay (below), echo (`echo_sides.py`), sides (`note_sides.py`, `hit_width.py`). Measured one by one, they bring you back to the same track again and again. What shows only after the correction may still be corrected before the part has passed. After that, everything except the length needs the consent of the user.
+Before changing a part, check the relevant findings together, including missing notes, length, decay, echoes and stereo position where applicable. Group related corrections. After approval, apply only changes the user requested or agreed to. Recheck what they affect.
 
 **For drums, compare the [first moment](#compare-the-first-moment-of-a-drum) before you match decay and brightness.** When it is another kind of sound, suggest another sound instead of matching the tail.
 
@@ -50,10 +52,10 @@ Do this for every part after its notes are written and before the user listens. 
 | Length of the note | how long the key is down | `note_times.py` for one note at a time, `note_ends.py` for chords | the MIDI note |
 | Release | what sounds after the key is up | `step_levels.py`, level between the notes | the instrument |
 | Decay | how fast it gets softer while the key is down | `tone_compare.py`, `+60` to `+240` (`.`: the note has ended) | the instrument; note by note see item 6 |
-| Echo | the same sound again a little later | [echoes](effects.md#measure-echoes-left-and-right) | the notes of the echo, or the effect |
+| Echo | a delayed copy of the source | [echoes](effects.md#measure-echoes-left-and-right) | adjust the delay or the offset copy. Add a MIDI note only for a [fresh attack in the original](chords.md#trace-a-chord-across-stems) |
 
-1. **First measure how far two separations differ from each other.** Do not aim finer than that. `note_ends.py` measures it by itself and passes 20 ms or this difference, whichever is larger. For `note_times.py` give it two stems ([Bass](bass.md), item 4).
-2. **Measure all repeats and use the middle.** One place alone may be covered by another sound. Both scripts do it. Correct only where two sources agree: two separations, or a stem and the song.
+1. **When two separations are available, first measure how far they differ.** Do not aim finer than that. `note_ends.py` measures it by itself and passes 20 ms or this difference, whichever is larger. For `note_times.py` give it two stems ([Bass](bass.md), item 4).
+2. Use comparable repeats where available. Verify candidate endings against a second observation such as the unsplit recording. Without reliable repeats or an independent comparison, listen to individual events and record uncertainty rather than forcing a correction.
 
    ```bash
    python3 scripts/note_times.py stem-a.wav@0.05 bass.wav --midi song.mid --track bass --bpm 120
@@ -69,10 +71,10 @@ Do this for every part after its notes are written and before the user listens. 
 4. **When a note seems long, suspect these before you change it:** a short note with an echo; a slow release; the same note played twice; a pitch that slides; two slightly detuned waves that get louder and softer in turns. A high, soft note that seems short just before a chord may be covered by the treble of that chord: measure its lowest pitch alone. Be careful when the new length would reach over the next note.
    - **Look for pitch bend on the track first.** Measured at a fixed pitch, the beginning of a slide looks like the end of the note. `note_ends.py` leaves such notes out (`slide away from their written pitch`). Give `--bend` when a full bend is not 12 semitones. A slide that only the original has is not noticed, nor is one in the last tenth of a second. Then the time at which the slide begins is wrong, not the length: move the pitch bend and leave the note. Find the beginning by laying a straight line of falling pitch over the sound, in stem and song, and use places where both agree within 10 ms.
 5. Write each correction as one line into a file: track, bar, place, pitch, length, reason. Let a program apply it to the MIDI. **A line that fits no note is an error**, so that a wrong bar number does not stay hidden. Compare the result with the old MIDI (`same_midi.py`): only the lengths may differ. Write down too what you measured and left as it is, or it will be "corrected" the next day.
-6. A sound that falls quickly right after the start does not fit by length. In a synth, let the modulation wheel (controller 1) set the decay, bounce one test with a row of wheel values, and take the closest.
+6. Where decay changes the perceived length, test the instrument's available decay control. Use a controller only when its assignment has been confirmed.
 7. Samples can play to their end although the note is shorter, and one key can hold a long and a short stroke. When two decay times appear, split them.
 8. **Afterwards let the user hear the feel of the rhythm with everything playing.** No number tells it. First the corrected places, then the whole song as often as [agreed](mix.md#how-much-does-it-change-the-song).
-9. Put the length into the check list: `note_times.py` as `must`, `note_ends.py` as `hint`. A part in which every note slides always gives 2: leave its row out and write the reason in a `#` line.
+9. Put the length into the check list: `note_times.py` as `must`, `note_ends.py` as `hint`. If slides prevent measurement, record the gap and check the note endings separately. Follow the [coverage rules](export.md#write-a-check-list).
 
    ```text
    must bass-length: note_times.py ../stem-a.wav@0.05 ../parts/bass.wav --midi ../song.mid --track bass --bpm 120
@@ -98,15 +100,15 @@ A knob that is turned later changes the project and not the setting that you sav
 
 Read this when a sound that you calculated has passed and a synth is to play it.
 
-**Do not try setting, bounce, measurement in circles.** Each turn takes a minute or two. Write a small model of the synth (overtones of the wave, filter, decay) and search with it.
+A simple model of the wave, filter and decay can help narrow the search when the controls are understood. If the model does not predict what you hear, use direct comparisons. Stop optional trials at the agreed limit.
 
 1. Bounce three or four settings and fit the model to what you measure.
 2. Search with the model for the setting closest to the trial.
 3. Bounce and measure that one.
 4. Compare how the level of each band moves during the first 0.1 s, not only the average.
 5. When a band is missing, do not force the filter: put an [equalizer](daw.md#add-an-effect) behind it.
-6. The same sound on two tracks gains almost 6 dB in the bass and less in the treble. Match the sum of both.
-7. Compare with `same_as_trial.py`, compare the whole song with `band_levels.py`, and measure item 4 again: the two scripts look at the level only. When everything fits, no new hearing is needed. **When a difference is left, name it and let the user choose whether to listen.**
+6. When two tracks contribute to one sound, check their sum. The gain depends on how the waveforms combine.
+7. Check the individual part with `same_as_trial.py` and the whole with `band_levels.py` where applicable. Repeat the onset check. These comparisons cannot by themselves establish that the same tone was preserved. Tell the user about audible differences before replacing an accepted sound.
 
 ## Choose another instrument
 
@@ -117,11 +119,11 @@ In [stage 4](../SKILL.md#stages-of-a-song), choose among the sounds that come wi
 There are two ways to get closer: the first belongs to stage 4, the second to stage 5. When the first is enough, say whether you tried the second.
 
 1. Add the reverb, echo and width of the original to the present sound.
-2. Try another instrument. **Do not narrow the candidates on your own.** Everything that the user allows is a candidate. When you want to leave some out, give the reason before you begin and wait for the answer.
+2. Compare other instruments only for [selected parts](../SKILL.md#decide-on-stage-5). Offer candidates that fit the requested improvement, availability and terms. Agree on the scope and respect an explicit request to try all permitted choices. Explain exclusions before proceeding.
 
 An effect or a cymbal that grows and fades like the original can wait. Ask before you leave it for good.
 
-1. [List what is there](voice.md#before-you-suggest-tools-look-at-what-is-there). Measure one part before you load many instruments: recordings of a real instrument are not always closer than a synth. Recorded instruments can sound later than the note. Find the best shift and correct the second of bar 1 before you compare starts.
+1. [List what is there](start.md#available-tools). Measure one part before you load many instruments: recordings of a real instrument are not always closer than a synth. Recorded instruments can sound later than the note. Find the best shift and correct the second of bar 1 before you compare starts.
 2. **Read the terms of use before a program plays an instrument.** They are on the page of the maker or in a PDF of the program (`pdftotext`). Look for four things:
    - may music made with it be published
    - is it limited to personal use
@@ -138,7 +140,7 @@ An effect or a cymbal that grows and fades like the original can wait. Ask befor
    ```
 
    Give the part alone, and bars with the largest chord. A note that sounds in another octave counts as played. `cannot tell` counts notes covered by overtones. A long tail of the chord before can hide a missing note.
-5. Use similarity only to come down to two or three candidates. Compare in wide bands, and do not let the lowest band decide for chords, because the bass leaks into the stem. Similarity knows nothing about space, echo and movement: never take the first of the list unheard.
+5. Use similarity to help select candidates within the agreed scope. Compare in wide bands, and do not let the lowest band decide for chords, because the bass leaks into the stem. Similarity knows nothing about space, echo and movement: never take the first of the list unheard.
 6. **Test candidates that are sound files by calculation, before you put them into the DAW.** This suits single drum hits: sort them by similarity, place the best at the notes, and add all parts.
    - For bass sounds (below 100 Hz) measure over much more than one period. One period of 40 Hz takes 25 ms; with 10 ms pieces even the right sound seems wrong.
    - For hi-hats compare only above 1 kHz. Below that, other instruments leak in.
@@ -150,7 +152,7 @@ An effect or a cymbal that grows and fades like the original can wait. Ask befor
      ```
 
    - Read the terms again: do they allow loading the file into another sampler? If not, place the finished sound on an audio track and mute the old track.
-7. Let the user hear candidates inside the backing, with original and present sound, at the same bars and level. **Take every section in which the part plays.** Ask "is it better than now?", not "is it good?". Make sounds that were copied from this part, such as an echo, with the new sound too ([listening comparison](../SKILL.md#prepare-a-listening-comparison)).
+7. Have the user compare the current and proposed sounds inside the backing at matched levels in the same passages. Ask whether the change improves the intended result. Check every affected section and dependent sound, such as an echo, before adopting a change. If there is no improvement, keep the accepted version ([listening comparison](../SKILL.md#prepare-a-listening-comparison)).
 8. **When it is unclear whether a part belongs to "all", ask once before you begin**, with your suggestion. Unclear are sounds that are not in the finished work (guide, click), parts that passed and have no reason to change, and recordings.
 9. **Keep the old track.** Copy the notes to a new track and mute the old one. Make [one copy of the project](daw.md#save-and-go-back) first. **To put everything back, use that copy** instead of switching every mute back one by one: close the project, set it aside under another name, put the copy in its place, open it, and compare the settings. When the DAW offers an auto-saved version, take your own save. [Copy tracks](daw.md#copy-a-track) one at a time, and count them afterwards.
 10. Then measure as in the next section, a guide also with [Sound of a guide](#choose-the-sound-of-a-guide).
@@ -159,7 +161,7 @@ An effect or a cymbal that grows and fades like the original can wait. Ask befor
 
 **Before you touch a fader, measure whether the new sound plays the notes as the old one did.** A bass two octaves too low, or one that is gone after half a second, does not show in a table of bands.
 
-1. Bounce the new sound alone ([how](../SKILL.md#turn-one-track-into-sound)).
+1. Reuse the verified [solo render](../SKILL.md#turn-one-track-into-sound) for this revision and range, or capture it once if missing.
 2. Compare it with the old sound, or with the stem if there is none. Many parts fit into one run. Not for drums.
 
    ```bash
@@ -180,8 +182,8 @@ An effect or a cymbal that grows and fades like the original can wait. Ask befor
    ```
 
    It names bars in which the two are more than 10 dB apart for 0.4 s or longer. Listen to those with the whole song. Space and echo more than 30 dB below the sound are not noticed.
-4. See with `note_levels.py` that equal notes have equal level. If they sway, let every wave start at the same point when the instrument has a control for it (start phase). Then measure the width again: left and right can weaken each other now.
-5. Begin again at 1 after each correction. When all of it fits, match [bands, fader and width](mix.md).
+4. Use `note_levels.py` to compare repeats against the original dynamics. For unintended variation, test a fixed start phase on a copy only if the instrument supports it. Check width and mono level for cancellation.
+5. Group independent corrections for the same revision. Reuse matching solo, sum and full-mix renders across checks. Repeat only affected measurements, keeping tests that isolate causes separate. Then check [bands, fader and width](mix.md).
 
 Other checks can point here: rows of `missing always` exactly 12 or 24 semitones from the written notes mean another octave.
 
@@ -208,15 +210,15 @@ Before you choose a drum sound, and when drums sound rough, sharp or loose, **co
    - `almost silent until`: your file begins with silence. Add it to `@`.
    - End and width are printed as numbers and not judged.
 
-   **When the user asked for this comparison, stop here once.** Measure [how long it stays](#does-a-drum-stay-too-long) and item 6 too, and report everything you found before you correct.
+   **For a requested diagnosis, report before correcting.** Combine the [tail](#does-a-drum-stay-too-long), attack and item 6 in the same report. Identify any unresolved cause.
 3. Search your own sounds for the same recording, at several pitches. The likeness of the waves is far higher for the same recording than for others. Compare more than 0.02 s: shorter pieces look alike by chance. Smooth low kicks always look alike, so this does not decide for them. Read the terms before you use what you found.
 4. If there is none, calculate a sound from the measured numbers. Use the numbers only, never sound of the original.
-   - Noise is random: make about ten versions and take the one that fits best in the song.
+   - For random noise, compare trials until the attack, tone and tail meet the agreed criteria in context or further changes stop helping. Report remaining differences.
    - Measure the tail only where the next hit is far away.
 5. Measure strength and small hits ([Drums](drums.md), item 9).
 6. **Measure the treble of other parts that play at the same moment.** It is heard as part of the drum. Compare hits with and without such a part.
 7. Put the new sound into the song and measure the [tail](#does-a-drum-stay-too-long), `hit_balance.py`, `hit_width.py`, and the original in it. The same recording and calculated sounds can give `FOUND` without holding the original ([how to find out](export.md#what-goes-into-the-list)). A comparison on this computer may still use it: say so when you hand over.
-8. Before the user listens, have the first moment, the level in the song and the script checked again by somebody who did not make them, such as another agent. One average can hide a tone that is several dB too strong.
+8. Before listening, reuse the independent check of the attack, in-song level and measuring method for this version and question. For missing evidence, changed results or unresolved causes, verify those points by a second method. Inspect individual hits too.
 
 ## Does a drum stay too long?
 
@@ -247,15 +249,15 @@ Read these by eye, because 0 does not cover them:
 - anything later than 0.2 s is not measured
 
 1. **Measure two places or more: a long section, and one with few other sounds.** The last line names bars with few other notes. Where other sounds overlap, a long tail hides. **When one place gives 1, do not pass it until you know why.**
-2. **To find out which part it is, take that part out of `mix.wav` and measure again.** `--part` stays. Look at how far the number falls, not at the exit code. Two parts can add up.
-3. When the user asked for the measurement, **report the cause before you correct it**, after somebody else has measured it with a tool of their own, the first moment included.
+2. **To isolate a part, remove it from a copy of `mix.wav` and remeasure.** Keep `--part` fixed. Two parts can add up. Use the change in the measured value for diagnosis even on exit 1. On exit 2 resolve the gap before comparing.
+3. For a requested measurement, independently verify the suspected cause including the attack. Reuse a matching independent result or check the unresolved points by another method. **Report once before correcting** and separate observations from suspected causes.
 4. Shorten the sound in that band. When the band is also `too loud from the start`, lower it with an EQ first. A fader would lower the hit too. When the instrument has no knob for it, take another sound, or change the level of each band over time: measure one hit of the original in time and pitch, and cut or raise yours to that table, using only the numbers. Widen the sound before you do this, take the table where no other hit follows soon, set a limit for raising, and measure everything again.
 
 ## Choose the sound of a guide
 
 **Do not change a guide that has passed when the backing changes.** This section is for the first guide, and for a guide that somebody calls hard to hear, distorted or rough.
 
-**Do not leave a synth at its first setting.** A saw wave has many strong overtones and is soon called distorted. Then look at the peak first: below 0 dB nothing is clipped, and the cause is the treble.
+Check whether the starting sound is clear enough. If it sounds rough, check for clipping along the signal path as well as strong overtones.
 
 A guide is there to learn pitch and length from. A sound that is good in the backing can be a bad guide: wide and wavering sounds change level or pitch from note to note.
 
@@ -292,7 +294,7 @@ A guide is there to learn pitch and length from. A sound that is good in the bac
 4. Bounce again and repeat step 3: the number should be near 0. After an export with the backing, compare the exported files too; then no `=` is needed.
 5. Let the user hear it ([Guides](../SKILL.md#guides)).
 
-When only the backing changed, set the level of the guide again: treble in the backing covers it. Give the same guide twice and both backings.
+When the backing alone changes, check whether the same guide remains easy to hear. Compare it over both backings before adjusting its level. Preserve the approved tone.
 
 ```bash
 python3 scripts/guide_sound.py song.mid guide=guide.wav,guide.wav --bpm 120 --over old-backing.wav,new-backing.wav
@@ -300,7 +302,7 @@ python3 scripts/guide_sound.py song.mid guide=guide.wav,guide.wav --bpm 120 --ov
 
 ### Level of the harmony guide
 
-**The guide of the harmony is as loud as the guide of the melody.** Softer, it is of no use to the person who sings it. Do not copy the distance that both have in the original: that belongs to the finished mix.
+**Can the intended singer follow their line?** For separate practice guides, start the harmony near the melody's level. For guides heard together, check each assignment in context. Record an intentional balance for this use. Skip this comparison when there is no harmony guide.
 
 1. Settle the pan first. A sound moved to one side is softer at the same fader.
 2. Bounce harmony and melody and compare. Both sounds have to [hold fader and pan](../SKILL.md#turn-one-track-into-sound); the script cannot see that they do not. Do not compare the numbers of the faders. The first name is the harmony; any number of melodies can follow.
@@ -309,7 +311,7 @@ python3 scripts/guide_sound.py song.mid guide=guide.wav,guide.wav --bpm 120 --ov
    python3 scripts/harmony_level.py song.mid HARMONY=trial/harmony.wav MELODY=trial/melody.wav --bpm 120
    ```
 
-3. Notes that sound together are compared, and the middle of the differences is printed. Above 2 dB the script says by how much to move the fader. Then bounce and measure again.
+3. The script reports the median difference on simultaneous notes. The default `--limit` is 2 dB. A single difference over 6 dB can also trigger a finding. Check audibility before moving a fader and measure again after a change. Where the guides never overlap, compare them by listening instead.
 
 ## Change a patch only where needed
 
@@ -346,9 +348,9 @@ A sampler plays single hits by MIDI notes. Drums that came into the project as a
    | `one file has 44100 samples a second` (exit 2) | export with the same rate |
 
    Do not pick single hits: strong ones can all fit while soft ones are several dB off.
-6. **A sampler has its own idea of how much softer a soft note is.** When the difference grows towards soft notes, put the same sound on several ranges of velocity, each lower range with a lower volume. When the volumes go in steps of 1 dB, about half a dB stays.
+6. Compare the instrument's response at several input strengths with the intended dynamics. If the response differs, test a reversible adjustment using the [instrument controls](daw.md#play-short-sounds-from-keys) available. Preserve intentional accents.
 7. When every part gives 0, mute the old audio track and save. Ask before you delete the audio and [remove it from the project](daw.md#remove-unused-sound). The tracks of the old sound are another matter: they stay. After renaming tracks, correct scripts that look for names.
-8. **Read the level again before the user listens and before each export**, also after it has passed. An instrument can keep a volume that came from outside (MIDI controller 7), and then a row is softer although neither its fader nor its window shows it.
-   - **How:** play a few bars and stop, and read the peak in the meter of the row. Compare with `max_volume` of the same seconds of the FLAC (`ffmpeg -t SECONDS -i FILE.flac -af volumedetect -f null -`). Stop before the next hit begins. More than 0.5 dB: measure all hits with item 5.
-   - **Sign:** the same wave, the same dB off at every strength, and an unchanged fader.
-   - **Correct:** send controller 7 with 127 to the instrument, or put the notes on a new track with the same setting. Measure again.
+8. **Check the level before listening and each export.** Verify the current routing, instrument and volume state. Reuse a matching measurement only while that state and the input remain verified.
+   - Compare the same hits at the same signal point with the accepted sound. If a difference exceeds the repeat variation of the approved material, check all affected strengths with item 5.
+   - Separate a constant offset from a change in dynamics. Trace input messages, automation, instrument settings, routing and gain. An unchanged fader alone cannot identify the cause.
+   - Preserve deliberate changes. Restore only a verified prior value after confirming the cause and affected channels. If either is unclear, send no volume change. Recheck the affected audio and neighboring channels after a correction.

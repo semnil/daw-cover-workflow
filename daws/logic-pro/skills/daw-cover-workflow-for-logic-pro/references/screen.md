@@ -19,7 +19,7 @@ This part was tried with desktop Codex in Logic Pro 13.0.1 with a Japanese inter
 - **Level:** drag the vertical fader in the inspector. A drag on the horizontal volume control left the level unchanged. Check the track name and read the level in decibels again.
 - **Rename Track:** after this command the tool reported the focus on a different control. Do not type in that state.
 - **Files:** a new empty project, a new audio track, saving a package, importing a local WAVE file, exporting the selected region to a new folder and saving under a new name worked. In the file dialog, check the destination and the file name example before you export. With volume and pan automation excluded and normalization set to overload protection only, the exported test sound matched its input sample for sample. Check your own export.
-- **Before a new project:** check that the user has saved any work they want to keep. Write the current project path, selection and playhead into the project notes. Do not rely on a prompt to keep the old window open.
+- **Before a new project:** verify the [chosen folder](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/start.md#choose-the-project-folder) and check that the user has saved any work they want to keep. Write the current project path, selection and playhead into the project notes. Do not rely on a prompt to keep the old window open.
 - **After a close command** a timeout can leave the active window unknown. Do not repeat the command. With permission, open the exact original package from Finder: this brought the Tracks window back. Then check the path, selection, playhead, playback and recording again.
 
 ## Grok on a Mac

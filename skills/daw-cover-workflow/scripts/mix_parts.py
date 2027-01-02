@@ -10,13 +10,15 @@ PAN     the number at a pan knob that goes from -64 (left) to 63 (right) and onl
 --like  an earlier mix of the SAME parts, with faders: finds the gains that fit best, left and right, prints them, uses them,
         and measures what is left when both are subtracted. Only for parts that play recorded sounds, such as drums: a
         synth starts its waves anew on every export, so nothing cancels
-OUT.wav begins at bar 1. When it is there already, it stays as it is, and 2 comes back; --replace writes over it.
+OUT.wav begins at bar 1. It keeps the common sample rate of the parts. Mixed rates give a 48 kHz measurement file.
+When it is there already, it stays as it is, and 2 comes back; --replace writes over it.
 The last line tells how loud its loudest moment is: a file with 16 or 24 bits cuts off what is above 0 dB. Exit status: 0 written (with --like: nothing is left over), 1 written, but the
 parts are not those of the earlier mix: at more than two sixteenths of a second the rest is above -45 dB (or 30 dB below the
 loudest moment of a quiet mix), or a part is NOT IN THE MIX (needs less than -60 dB) or UPSIDE DOWN; 2 the input could not
 be used.
 """
 import argparse, math, operator, pathlib, re, subprocess
+from finish_exports import sound as probe
 from midi_notes import stop, unused
 from sound import RATE, SILENT, decibel, dot, load, source, spread_out
 
@@ -56,14 +58,16 @@ if args.like:
         for part, gain in zip(gains, solve([[found[side, min(one, two), max(one, two)] for two in range(len(parts) + 1)] for one in range(len(parts))])): part[side] = gain
 
 def word(left, right): return "NOT IN THE MIX" if max(abs(left), abs(right)) < 10 ** (GONE / 20) else "UPSIDE DOWN" if min(left, right) < -.001 else ""
+info = [probe(path) for path, _ in parts]
+rates = {int(item["sample_rate"]) for item in info}
+rate = rates.pop() if len(rates) == 1 else 48000
 graph = []
 for k, ((path, bar1), (left, right)) in enumerate(zip(parts, gains)):
-    about = subprocess.run(["ffmpeg", "-hide_banner", "-i", path], capture_output=True, text=True).stderr; mono = re.search(r"Audio:.*\bmono\b", about)
-    if "Audio:" not in about: stop(f"cannot read {path}")
-    clock = re.search(r"Duration: (\d+):(\d+):([\d.]+)", about); ends = int(clock[1]) * 3600 + int(clock[2]) * 60 + float(clock[3]) if clock else math.inf
+    mono = info[k]["channels"] == 1
+    ends = float(info[k].get("duration", math.inf))
     if bar1 >= ends: stop(f"{path}: ends at {ends:.1f} s, before bar 1 at {bar1:g} s")
-    move = f"atrim=start={bar1},asetpts=PTS-STARTPTS" if bar1 >= 0 else f"adelay=delays={round(-bar1 * 48000)}S:all=1"
-    graph.append(f"[{k}:a]aresample=48000,pan=stereo|c0={left:.6f}*c0|c1={right:.6f}*c{0 if mono else 1},{move}[p{k}]")
+    move = f"atrim=start={bar1},asetpts=PTS-STARTPTS" if bar1 >= 0 else f"adelay=delays={round(-bar1 * rate)}S:all=1"
+    graph.append(f"[{k}:a]aresample={rate},pan=stereo|c0={left:.6f}*c0|c1={right:.6f}*c{0 if mono else 1},{move}[p{k}]")
     print(f"{pathlib.Path(path).name:24s} left {20 * math.log10(abs(left) + 1e-9):+7.2f} dB  right {20 * math.log10(abs(right) + 1e-9):+7.2f} dB{'  ' + word(left, right) if word(left, right) else ''}")
 graph.append("".join(f"[p{k}]" for k in range(len(parts))) + f"amix=inputs={len(parts)}:normalize=0:duration=longest")
 done = subprocess.run(["ffmpeg", "-v", "error", "-y", *(word for path, _ in parts for word in ("-i", path)), "-filter_complex", ";".join(graph), "-c:a", "pcm_f32le", args.out], capture_output=True, text=True)

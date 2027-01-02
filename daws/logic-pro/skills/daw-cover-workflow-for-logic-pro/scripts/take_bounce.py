@@ -61,5 +61,5 @@ while wanted and time.time() < begun + args.minutes * 60:
         print(f"{track}: {name}, written {time.time() - state[0] / 1e9:.0f} s ago -> {out}", flush=True)
     if wanted: time.sleep(.25)
 there = bounced(folder)
-if there: print(f"still in the project: {len(there)} bounced files, {sum(state[1] for track, state in there.values()) / 1e6:.0f} MB. After the undo, delete those that you have copied")
+if there: print(f"still in the project: {len(there)} bounced files, {sum(state[1] for track, state in there.values()) / 1e6:.0f} MB. After the undo, follow the cleanup rules before removing any files.")
 if wanted: stop(f"no new sound of {', '.join(wanted)} within {args.minutes:g} min. Was OK pressed? A muted track makes none. There now: {told(there)}")

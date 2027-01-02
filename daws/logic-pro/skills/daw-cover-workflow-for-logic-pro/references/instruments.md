@@ -6,6 +6,8 @@ Contents: [Change an instrument](#change-an-instrument) · [Save a setting](#sav
 
 ## Change an instrument
 
+For [notes that do not sound](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/export.md#check-every-midi-note-against-audio), check that the region reached the intended `Software Instrument` track, its channel and the loaded patch. Check the playable keys and [region transposition](operations.md#transpose-the-notes). Compare the instrument channel with its bus and `Stereo Out`.
+
 Take a patch that came with Logic Pro, change only the values that do not fit, and [save the result](#save-a-setting) as a setting of your own.
 
 1. Select the track, then `Library` → `Plug-in Presets` → folder → name. Read the name in the answer: the list scrolls by itself. The list inside the `Sampler` window cannot be used in the background.
@@ -41,14 +43,14 @@ Single hits go into `Sampler` and are played by MIDI notes. The order of the wor
 1. **Make an instrument** by dragging the sounds into the `Sampler` window (not verified): one sound per key, played to its end whatever the length of the note. Put it under `~/Music/Audio Music Apps/Sampler Instruments/`. Do not move the sounds afterwards.
 2. **Save a changed instrument under a new name.** Logic Pro remembers what it loaded, and the old contents can come back. Whether the new version plays is measured.
 3. **Make an empty track for the notes** from a `Sampler` track without effects: [copy it](operations.md#copy-a-track) without notes.
-4. **`Sampler` does not lower soft notes as far as their number says.** Put the same sound on several ranges of velocity, each lower range with a lower volume. Volumes go in steps of 1 dB, so about half a dB stays. A range can only lower: when your own curve falls less steeply than that of `Sampler`, soft notes stay too soft (calculated; not verified in Logic Pro).
+4. Check the `Sampler` response to soft notes against the intended dynamics. If the response needs adjusting, try velocity ranges on a copy. The predicted 1 dB volume steps limit precision (calculated, not verified in Logic Pro). Check every affected strength before adopting the result.
 
 **A row can become much softer by itself**, also after it has passed.
 
-- **See it:** play a few bars and stop, select the row, and read the number on the right above its fader (the peak). Compare with `max_volume` of the same seconds of the accepted sound (`ffmpeg -t SECONDS -i FILE.flac -af volumedetect -f null -`). Stop before the next hit begins. More than 0.5 dB: measure all hits with `same_hits.py` of the general skill.
-- **Cause:** `Sampler` remembers a MIDI volume (controller 7) that came from outside. Neither the fader nor the window shows it. Whether other instruments do the same is not verified.
+- **See it:** play a few bars and stop, select the row, and read the number on the right above its fader (the peak). Compare with `max_volume` of the same seconds of the accepted sound (`ffmpeg -t SECONDS -i FILE.flac -af volumedetect -f null -`). Stop before the next hit begins. For unexplained drift beyond normal variation at the same signal point, measure all hits with `same_hits.py` of the general skill.
+- **Possible cause:** `Sampler` remembers a MIDI volume (controller 7) that came from outside. Neither the fader nor the window shows it. Whether other instruments do the same is not verified.
 - **Sign:** the same wave, the same dB off at every strength, and an unchanged fader.
-- **Correct:** select the row and send controller 7 with 127 to the MIDI input of Logic Pro. Whether it reaches other rows too is not verified: measure them afterwards. Or make a new track from a row with the same setting that plays correctly, put the notes in, copy name, fader and pan, and mute the old one. Loading the setting again does not help.
+- **Correct:** check controller 7 input, automation, MIDI channel and the receiving tracks. Protect intended changes. Only for a confirmed cause and isolated destination, preserve the current state and restore the last verified value for that passage. Never assume maximum volume. If the value or scope is unknown, send nothing. Verify the target and neighboring rows, and roll back unexpected changes. This restoration procedure is not verified.
 
 ## Add an effect
 
@@ -74,7 +76,7 @@ A delay that answers left and right in turns can be made with one `Stereo Delay`
 | `Output Mix` | the same on both sides: the level of the first answer. At m it is `20 × log10(m ÷ (100 − m))` dB against the source. Take the first value from this formula, then measure |
 
 - **`Output Mix` makes the source softer**, by `20 × log10(1 − m ÷ 100)` dB (−3.7 dB at 35). Give it back with the `Gain` slider of a `Channel EQ` behind the delay. Calculate it beforehand to save one bounce.
-- When the same sound plays on two tracks, left and right, both get the same delay.
+- If two tracks carry the left and right sides of one sound, check their [combined return against the original](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/effects.md#measure-echoes-left-and-right). Match the timing on each side. Do not apply a shared delay twice.
 
 ## List the sounds there are
 

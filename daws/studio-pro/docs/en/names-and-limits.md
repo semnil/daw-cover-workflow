@@ -80,6 +80,19 @@ The rules are [B33](https://github.com/semnil/daw-cover-workflow/blob/main/docs/
 - The panner is "Balance" at first. "Dual" places left and right separately, and "Binaural" changes the width. On a stereo channel, "Balance" changes only the ratio of the two sides ([S006](sources.md#s006), vendor documentation)
 - **Solo Safe:** a channel in this state plays along during any solo. Effect channels are in it from the start ([S006](sources.md#s006) and [S007](sources.md#s007), vendor documentation)
 
+### Movement and stereo width
+
+The table pairs the English manual with the Japanese manuals for [Presence](https://fenderstudiopromanual.fender.com/ja/Content/Built-In_Instruments_Topics/Presence.htm) and [the console](https://fenderstudiopromanual.fender.com/ja/Content/Mixing_Topics/The_Console.htm). The complete sequence is not verified on screen.
+
+| English manual | Japanese manual |
+|---|---|
+| `FX B` / `Pan` | `FX B` / `Pan` |
+| `Speed` / `Sync` / `Depth` | `Speed` / `Sync` / `Depth` |
+| `Binaural` | `バイノーラル` |
+
+- In Presence, `Pan` moves the sound between the speakers. `Sync` ties its speed to the tempo. `Depth` sets how far it moves. The width control in the chorus changes the modulation of a delay ([S016](sources.md#s016)).
+- The `Binaural` panner changes a stereo channel's width ([S006](sources.md#s006)). [Test the depth first](../../skills/daw-cover-workflow-for-studio-pro/references/operations.md#trace-left-right-movement) and adjust the width on that channel only if needed (inference).
+
 ## Importing and exporting
 
 The rules are [B34](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/sound.md#b34), [C15](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/vocal-mix-listening.md#c15) and [D6](https://github.com/semnil/daw-cover-workflow/blob/main/docs/en/basics.md#d6).
@@ -117,6 +130,18 @@ What to expect from separated sound is in [B17](https://github.com/semnil/daw-co
 
 - The agreement allows the audio and music files that are supplied with Studio Pro only for purposes that are not commercial. A video or a sound on a social platform counts as allowed, also when it earns money. A release on a streaming service is not allowed (section 5.9, [S001](sources.md#s001))
 - The section does not say whether the sounds of a supplied instrument, played from your own notes, count as such files. Ask the maker before you release a song with them outside of social platforms (inference)
+
+## Listening markers
+
+The following labels come from the [English manual](sources.md#s015) and the [Japanese manual](https://fenderstudiopromanual.fender.com/ja/Content/Mixing_Topics/Using_the_Marker_Track.htm). They are not verified on screen.
+
+| English manual | Japanese manual |
+|---|---|
+| `Marker Track` | `マーカートラック` |
+| `Add Marker Track` | `マーカートラックを追加` |
+
+- Extra marker tracks can use beats or absolute time. The plus button in the Inspector skips an occupied position. The session boundaries can define the export range ([S015](sources.md#s015)).
+- Keep the review markers on their own track and share a jump for simultaneous issues (inference). [Saving and checking the jumps](../../skills/daw-cover-workflow-for-studio-pro/references/operations.md#mark-passages-for-listening) is not verified on screen.
 
 ## What could not be confirmed
 

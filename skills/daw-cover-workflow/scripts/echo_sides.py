@@ -1,4 +1,4 @@
-"""Find the echoes of a part in the original, left and right apart, and compare them with a trial. Needs Python 3 and ffmpeg.
+"""Find possible echoes of a part in the original, left and right apart, and compare them with a trial. Needs Python 3 and ffmpeg.
 
 usage: echo_sides.py song.mid original.wav[@BAR1] [trial.wav[@BAR1]] --track SOURCE --bpm 120
                      --with NAME,NAME|none [--bars 9-40] [--gaps 24] [--limit DB]
@@ -12,11 +12,13 @@ Only pitches are measured that no other note of the MIDI covers at that moment, 
 pitch in SOURCE; distances where fewer than a quarter of the notes can be measured are left out and named as "not measured":
 an echo can be there all the same. For each other distance: how much quieter than the source note the left and the right are,
 middle of all notes.
-A repeat counts as an echo on a side when the pitch starts there again (it rises by more than 8 dB) and is 4-26 dB quieter.
+A repeat is an echo candidate on a side when the pitch starts there again (it rises by more than 8 dB) and is 4-26 dB quieter.
 An echo that goes left and right in turn looks like fewer repeats in the middle when both sides are measured together.
-Exit status: without trial.wav 0 when echoes are found, 1 when none are; with it 0 when every echo of the original starts again in the
-trial too, on the same side and within --limit (default 4 dB), and the trial has no other; 1 when not, or when the original has
-no echo to compare; 2 the input could not be used, or too few notes can be measured.
+Check for a fresh attack of the same instrument before attributing a candidate to a delay.
+Exit status: without trial.wav, 0 if any candidate is found and 1 otherwise. With a trial, 0 requires at least one
+reference candidate, all matched on the same sides, and level differences within --limit (default 4 dB) at all
+candidate positions in either file. Otherwise 1. Exit 2 means unusable input or insufficient measurements.
+No candidate in the measured range does not rule out a delayed repeat.
 """
 import argparse, collections, statistics
 from midi_notes import read_midi, stop
@@ -65,11 +67,11 @@ def repeats(text):
 def echoes(found): return {(gap, side): level[side] for gap, (_, level, rise) in found.items() for side in (0, 1) if rise[side] > RISE and ECHO[0] <= -level[side] <= ECHO[1]}
 results, bad = [(text, repeats(text)) for text in (args.original, args.trial) if text], 0
 for text, found in results:
-    print(f"{text}\n  sixteenths later  notes    left  right   (dB against the source; * starts again here)")
+    print(f"{text}\n  sixteenths later  notes    left  right   (dB against the source; * echo candidate)")
     marks = echoes(found)
     for gap, (count, level, _) in found.items():
         if min(-value for value in level) <= ECHO[1] and any((gap, side) in marks for side in (0, 1)): print(f"  {gap:16d}  {count:5d}  " + " ".join(f"{level[side]:+6.0f}{'*' if (gap, side) in marks else ' '}" for side in (0, 1)))
-    print("  echo: " + (", ".join(f"{gap} later {'left right'.split()[side]} {value:+.0f}" for (gap, side), value in marks.items()) or "none found"))
+    print("  echo: " + (", ".join(f"{gap} later {'left right'.split()[side]} {value:+.0f}" for (gap, side), value in marks.items()) or "none found in the measured range"))
     spans = []
     for gap in range(2, args.gaps + 1):
         if gap in found: continue
@@ -81,7 +83,14 @@ if not args.trial: raise SystemExit(0 if first else 1)
 second, level = echoes(results[1][1]), [found for _, found in results]
 for gap, side in sorted(first.keys() | second.keys()):
     one, two = (found[gap][1][side] if gap in found else -99 for found in level); name = f"{gap} later {'left right'.split()[side]}"
-    if (gap, side) not in second: bad += 1; print(f"missing in the trial: {name}, original {one:+.0f} dB, trial {two:+.0f} dB and nothing starts there")
-    elif (gap, side) not in first and abs(two - one) > args.limit: bad += 1; print(f"only in the trial: {name}, original {one:+.0f} dB, trial {two:+.0f} dB")
+    if (gap, side) not in second:
+        bad += 1
+        print(f"candidate only in the original: {name}, original {one:+.0f} dB, trial {two:+.0f} dB")
+    elif (gap, side) not in first and abs(two - one) > args.limit:
+        bad += 1
+        print(f"candidate only in the trial: {name}, original {one:+.0f} dB, trial {two:+.0f} dB")
     elif abs(two - one) > args.limit: bad += 1; print(f"{name}: trial {two - one:+.0f} dB against the original")
-print(f"{bad} differences" if bad else f"the {len(first)} echoes agree within {args.limit:g} dB" if first else "no echo in the original, so there is nothing to compare: try the split of another app"); raise SystemExit(0 if first and not bad else 1)
+if not first: print("no reference candidate in the measured range: check the source and search limits")
+if bad: print(f"{bad} differences")
+elif first: print(f"candidate levels agree within {args.limit:g} dB at {len(first)} reference positions")
+raise SystemExit(0 if first and not bad else 1)

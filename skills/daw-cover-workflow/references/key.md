@@ -2,10 +2,9 @@
 
 A singer may need another key. When everything except the drums is MIDI notes, the key can be changed without making the sounds again. Some steps touch the screen: read [Screen](screen.md) before the first click. Commands start in the folder of the skill.
 
-Do it twice:
+Distinguish a test from a decision. If a change is likely and would affect the backing, test the uncertain parts on a copy first. Use an existing trial if the material, key and settings still match. Label that trial separately and keep the accepted version unchanged.
 
-- once on a copy, before you call the backing finished, so that a problem does not appear after a singer has agreed
-- when the singer is known and the key really changes
+Once the key is settled, make a new version only if it actually differs. In either case follow [the steps before recording](../SKILL.md#before-recording), including any comparisons waiting for this decision.
 
 ## Try it on a copy
 
@@ -13,8 +12,8 @@ Do it twice:
 2. When the DAW asks whether to open an auto-saved version, read the two times. Take your own save when it is newer.
 3. Select all regions **except the drums** and [transpose](daw.md#transpose-the-notes) them by the number of semitones. Drum notes choose the drum by their pitch, so they must not move. Noises whose pitch is used for something else, such as the place between left and right, stay too.
 4. Read the number of selected regions. When the screen shows the change afterwards, do not stop there: measure.
-5. Export one part of each kind: guide, bass, chord, kick. Put something like `-keytest` behind the names, because the folder of the real parts may be offered.
-6. Close the copy without saving and open the real project again.
+5. Export a sample of each kind present, including parts that must stay put. Use a separate trial folder and distinct names.
+6. Preserve the trial and its results in the [chosen folder](start.md#choose-the-project-folder). Return to the accepted version while the decision is open.
 
 ## Measure the change
 
@@ -34,6 +33,8 @@ It does not tell:
 - noise without a pitch: 2 comes back
 - how the sound changed. An effect that does not follow the pitch makes it different. Let the user hear it once.
 
+Check the playable range and [verify every event in the exported material](export.md#check-every-midi-note-against-audio) using the effective pitches and unchanged drum map. A trial covers only its sample. For a full key change cover the whole song.
+
 ## When the key really changes
 
-Export all parts again and run `check_key.py` on each. The check list compares with the old MIDI, so `check_notes.py` would fail: export the MIDI after the change and use it in the list. See first whether the exported MIDI [holds the transposition](daw.md#export-the-notes). If not, change the numbers of the notes in the file. Let the user hear the chosen sounds in the new key.
+Keep the old version and its check list. If the saved trial matches the chosen key and current material, continue from that copy. Check what was already shifted before applying any change. For the new version export a complete set and run `check_key.py` on each. The check list compares with the old MIDI, so `check_notes.py` would fail: export the MIDI after the change and use it in the list. See first whether the exported MIDI [holds the transposition](daw.md#export-the-notes). If not, change the numbers of the notes in the file. Let the user hear the chosen sounds in the new key.

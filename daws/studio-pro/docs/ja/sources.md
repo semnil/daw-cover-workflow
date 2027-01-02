@@ -116,3 +116,19 @@ Stem Separation (Fender Studio Pro manual) — Fender Musical Instruments Corpor
 <https://fenderstudiopromanual.fender.com/en/Content/Editing_Topics/Stem%20Separation.htm>
 
 - [音の分割と、AI の機能](names-and-limits.md#音の分割とai-の機能) (作った会社の説明): ページ全体。拡張機能、分ける物の選び方、できた物の場所
+
+### S015
+
+Using the Marker Track (Fender Studio Pro manual) — Fender Musical Instruments Corporation。2026
+
+<https://fenderstudiopromanual.fender.com/en/Content/Mixing_Topics/Using_the_Marker_Track.htm>
+
+- [試聴用のマーカー](names-and-limits.md#試聴用のマーカー)（作った会社の説明）。トラックの追加、位置の単位、名前の入力、同じ位置への追加の制限、マーカーへの移動、書き出しに使うセッションの両端を説明している。
+
+### S016
+
+Presence (Fender Studio Pro manual) — Fender Musical Instruments Corporation。2026
+
+<https://fenderstudiopromanual.fender.com/en/Content/Built-In_Instruments_Topics/Presence.htm>
+
+- [左右の揺れとステレオの広がり](names-and-limits.md#左右の揺れとステレオの広がり)（作った会社の説明）。内蔵エフェクトの場所、自動で音を左右に動かす速さと深さ、コーラスの揺れを変える別のつまみを説明している。

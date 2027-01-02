@@ -1,11 +1,11 @@
 # What the DAW has to do
 
-Read this before the first step of a song, and look up a name here whenever a page sends you to one. The other pages name an operation and do not say where it is in the menus, because every DAW puts it elsewhere.
+Read this before operating a DAW for analysis or production. If production is requested, [choose the production DAW](start.md#choose-the-production-daw) after analysis. The other pages name an operation and do not say where it is in the menus, because every DAW puts it elsewhere.
 
-- **The DAW has a skill of its own** ([its name](#skills-for-single-daws)): read it before the first step, and look the same name up there.
-- **It has none:** before the first step, go through this list with the manual of the DAW, in the language of the user, so that the names match the screen. For every name write into the notes of the project: where it is, the answer to each "Find out", and what you do where it is missing. What the manual does not answer, try with one short note and measure. Then tell the user what is missing.
+- **The DAW has a skill of its own** ([its name](#skills-for-single-daws)): read it before using that DAW and look up each operation by the same name.
+- **It has none:** before using an operation, look it up in the DAW manual in the user's language. Record where to find it, the answers to "Find out" and any fallback. If necessary, try the operation on disposable material and measure. Flag unknown behavior before relying on it.
 
-Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-start) · [Split](#split-a-song) · [Turn sound into notes](#turn-sound-into-notes) · [Put notes or sound in](#put-notes-or-sound-in) · [Save and go back](#save-and-go-back) · Listen: [Copy a track](#copy-a-track) · [Group tracks](#group-tracks) · [Switch between rows](#switch-between-rows) · [Loop a range](#loop-a-range) · [Hide rows](#hide-rows) · Sound out: [Bounce one track](#bounce-one-track) · [Export the parts](#export-the-parts) · [Export the whole song](#export-the-whole-song) · [Export the notes](#export-the-notes) · Level: [Fader and pan](#set-fader-and-pan) · [Fade](#fade-the-whole-song) · [Transpose](#transpose-the-notes) · Clean up: [Remove unused sound](#remove-unused-sound) · [Tidy](#tidy-the-project) · [Template](#make-a-template) · Sounds: [Change an instrument](#change-an-instrument) · [Save a setting](#save-a-setting) · [Library](#load-a-sound-library) · [Short sounds](#play-short-sounds-from-keys) · [Effects](#add-an-effect) · [Delay](#delay-left-and-right) · [What is there](#list-the-sounds-there-are)
+Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-start) · [Split](#split-a-song) · [Turn sound into notes](#turn-sound-into-notes) · [Put notes or sound in](#put-notes-or-sound-in) · [Save and go back](#save-and-go-back) · Listen: [Copy a track](#copy-a-track) · [Group tracks](#group-tracks) · [Switch between rows](#switch-between-rows) · [Mark passages for listening](#mark-passages-for-listening) · [Loop a range](#loop-a-range) · [Hide rows](#hide-rows) · Sound out: [Bounce one track](#bounce-one-track) · [Export the parts](#export-the-parts) · [Export the whole song](#export-the-whole-song) · [Export the notes](#export-the-notes) · Level: [Fader and pan](#set-fader-and-pan) · [Fade](#fade-the-whole-song) · [Transpose](#transpose-the-notes) · Clean up: [Remove unused sound](#remove-unused-sound) · [Tidy](#tidy-the-project) · [Template](#make-a-template) · Sounds: [Change an instrument](#change-an-instrument) · [Save a setting](#save-a-setting) · [Library](#load-a-sound-library) · [Short sounds](#play-short-sounds-from-keys) · [Effects](#add-an-effect) · [Delay](#delay-left-and-right) · [What is there](#list-the-sounds-there-are)
 
 | Word | Meaning here | Other names for it |
 |---|---|---|
@@ -21,32 +21,33 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Set up a project
 
+- **Before creating or opening a project:** [confirm the project folder](start.md#choose-the-project-folder). Find out whether the DAW adds a folder of its own and where to read the saved location.
 - **For:** the grid of bars on which everything is compared.
-- **Find out:** where tempo, metre, key, sample rate, audio input and output are set. What happens to a file with another sample rate: the file has to be converted, the project stays as it is.
+- **Find out:** where tempo, metre, key, sample rate, audio input and output are set. Where can you verify the [agreed sample rate](start.md#choose-the-project-sample-rate) before import? If conversion was selected, find the [built-in operation](start.md#use-the-daw-for-conversion) and where the DAW writes the [file to verify](start.md#verify-the-working-file). Stop if a conversion prompt conflicts with the choice.
 
 ### Shift the start
 
-- **For:** bringing bar 1 of the original and its stems to the bar line, while your own notes stay on it.
+- **For:** lining up the original, stems, guides and generated parts at the shared origin. Preserve the pickup and verify the downbeat separately.
 - **Find out:** is there a delay for each track or region, and in which unit? Does an export hold it?
-- **Without it:** cut off the empty time before bar 1 in a copy of the file (`ffmpeg -ss SECONDS -i FILE -c:a pcm_s24le COPY.wav`), or move the region with snapping switched off. Bar 1 of the copy is at 0, so it needs no `@` and no `--bar1`; the uncut file keeps its number.
+- **Without it:** move the region with snapping off or trim verified silence on a copy. If the origin is before the file, place its first sample later on the timeline. Keep the original file and the signed offset for each version.
 
 ### Split a song
 
-- **For:** a draft of each part, and something to compare with.
+- **For:** a draft of each part, and something to compare with. Follow the [separation plan](start.md) once and reuse verified results.
 - **Find out:** which parts can be had? Can the drums be split once more into kit pieces? **Does it work on this computer only?** The original must not be sent away.
-- **Without it:** a separation function of another app on this computer.
+- **Without it:** consider another permitted local tool. If none is available, work from the unsplit recording and flag checks that need separate tracks.
 
 ### Turn sound into notes
 
-- **For:** a first draft of the notes ([when to use it](../SKILL.md#start-with-the-converter-of-the-daw)).
+- **For:** a first draft of the notes ([when to use it](../SKILL.md#start-with-the-converter-of-the-daw)). For production, [continue through instrument assignment and saving](../SKILL.md#from-stems-to-a-playable-draft).
 - **Find out:** is there one for a single line (voice, bass), one for drums, and one for chords (names only, or notes)? Where do the notes go?
-- **Without it:** for voice and bass, another DAW or app on this computer. For chords and patterns that repeat at least three times, list the pitches with `pitch_table.py` and write the notes from that list. For drums, write one bar and correct it with `check_hits.py`.
+- **Without it:** check [available alternatives](start.md#available-tools) or work by ear. Use `pitch_table.py` or `check_hits.py` only where their repeat and timing requirements hold.
 
 ### Put notes or sound in
 
 - **For:** notes that were corrected in a MIDI file, candidates for a sound, the original.
 - **Find out:** where does a dropped file land? Does the DAW ask about the tempo of the file (keep that of the project)? On which instrument do the notes end up? Is a sound copied into the project, or only linked?
-- **Always:** put a silent event at the beginning of bar 1 of each track (controller 3, value 0). Without it, a DAW can leave out the empty time before the first note. Read the bar in which the regions begin, then export the notes and compare them with your file (`same_midi.py`).
+- **Check:** preserve the silence before the first note. Read where regions begin and compare the exported notes with the input (`same_midi.py`). If the DAW drops leading silence, a silent event at bar 1 on each track (controller 3, value 0) is one workaround. Use it only after checking that the instrument ignores it and the round trip preserves timing.
 
 ### Save and go back
 
@@ -58,21 +59,31 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Copy a track
 
-- **For:** another sound for the same notes, next to the old one.
+- **For:** another sound for the same notes, next to the old one. For [short and sustained parts](chords.md#check-extra-notes-in-a-mixed-stem), verify independent instruments and outputs before changing settings. Check that copied notes do not play twice.
 - **Find out:** with its notes and without them. Does the copy hold instrument, effects, fader and pan? How is the new name confirmed?
 
 ### Group tracks
 
-- **For:** several tracks of one sound that are switched together.
+- **For:** keeping the separated stems together in the [draft](../SKILL.md#set-up-the-draft-for-listening), apart from the visible full mix and generated performance, or switching several tracks together in a comparison.
 - **Find out:** does a folder change where its tracks send their sound? Take the kind that does not: a fader or an effect of the folder would change the sound without anything to see on the track. If there is only the other kind, leave its fader at 0 without effects, and measure once that the sound stays the same. Can a folder be taken apart without losing the tracks?
-- **Without it:** bounce the tracks into one sound for the comparison.
+- **Without it:** keep references and generated tracks in separate, clearly labelled blocks. Keep each guide editable and independently switchable. A bounce can stand in for a group during a comparison only.
 
 ### Switch between rows
 
+- **For the [draft](../SKILL.md#set-up-the-draft-for-listening):** as for candidate rows and a guide alone, test the switch before listening with monitoring silenced safely. Include the [loudness and peak checks](mix.md#match-playback-loudness) at normal output level. Silence only the monitoring path downstream of the measurement or measure equivalent local renders. Record the playback position, loop, levels and guide state. Confirm that the same passage lines up in both versions. Inspect [mute and solo](screen.md#read-solo-and-mute-of-all-tracks) on the individual tracks and their parents, including hidden rows. Check region mutes, linked controls, sends and returns that can bypass solo. Preserve solo behavior. Restore monitoring, solos and levels with playback stopped.
+- **Verify three states at the same position:** generated backing and guide with the reference silent, original full mix alone with the entire performance silent, then backing and guide again with the original track muted and no solos. When the guide starts muted, it must stay silent and return muted. Play the same passage in each state. Check the signal reaching the output before the monitoring mute, including effects. Let tails clear and check for leakage in both directions. The stems must stay silent throughout.
+- **If solo leaks or changes the wrong tracks:** stop, clear solos and mute the outgoing version before enabling the other. Check both directions at the same position with the actual controls. Use only a verified switch. If either version leaks, stays silent or fails to restore, keep the reference muted, fix the cause and retest. If unresolved, mark the draft incomplete.
 - **For:** every [listening comparison](../SKILL.md#prepare-a-listening-comparison): the user changes between the original, the present sound and the new sound while the song plays.
 - **Find out:** which key or click sets solo on one row and takes it off all others, and which one leaves the others as they are? Both are needed: the first to change between rows, the second for a guide over the song. How does the user see which row plays? Does a muted row play when it gets solo, and is it muted again afterwards? Do hidden rows play?
-- **Try it yourself** with the output muted before you hand over: play, switch in turns, stop.
+- **Try it yourself** with monitoring silenced in a way that preserves solo states. Play, switch in turns and stop before you hand over.
 - **Without it:** one row at a time with mute.
+
+### Mark passages for listening
+
+- **For:** jumping directly to every [remaining candidate](../SKILL.md#identify-passages-to-revisit) in the provisional draft. Keep the review markers separate from existing markers. First record the current marker names, positions and lengths, playback position, loop state and ranges for playback and export.
+- **Find out:** how to create, name and revisit markers without moving existing material or changing those ranges. Identify the review group by draft. Reuse a matching group and fill only gaps. If any entries conflict or are obsolete, leave that group intact and use a new one for the current list. Place markers with playback stopped and check the actual positions for snapping or rounding.
+- **After saving:** use the same presentation save as the draft. With playback stopped, match the saved review group to the current list in both directions. Check names, positions and every jump, then verify the original markers and ranges and restore the playback position. Use the DAW's saved version and, when safe and permitted, reopen it to check persistence. Report which checks ran. Explain how to find both groups.
+- **Without it:** use another verified way to jump directly to each location. If navigation, preservation or saved state cannot be verified, keep the exact positions in the report and mark the draft incomplete. Never replace a user's marker to make room.
 
 ### Loop a range
 
@@ -81,16 +92,16 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 ### Hide rows
 
-- **For:** a screen that shows only the rows of the comparison.
+- **For:** keeping muted stems out of the way in the [draft](../SKILL.md#set-up-the-draft-for-listening) while the original full mix stays visible, or showing just the rows of a comparison.
 - **Find out:** how to bring all of them back. Does hiding mute?
-- **Without it:** move the rows to the top.
+- **Without it:** collapse the muted stem group or move it below the working tracks. Keep the full mix and guide controls in view.
 
 ## Sound out
 
 ### Bounce one track
 
-- **For:** measuring your own sound, and keeping the sound of a part that passed.
-- **Find out:** **are fader, pan and effects in it? Is the level of the output in it?** Try each one alone: bounce, change only the fader of the track by −6 dB, bounce again, and compare the levels (`max_volume` of `volumedetect` in FFmpeg). Then the same with the pan, an effect, and the fader of the output. Does the file begin at bar 1, or where the notes begin (then it needs `@`)? Is the end of an echo cut off? Where does the file go, and what is it called when one of that name is there already? Does the sound take the place of the notes, so that you have to undo?
+- **For:** measuring your own sound, and keeping the sound of a part that passed. [Plan the capture](finish.md#use-the-accepted-sound-itself) before listening and reuse the approved file.
+- **Find out:** **are fader, pan and effects in it? Is the level of the output in it?** Reuse verified settings for the same route. For unknown controls only, test separately on a copy: bounce, change only the fader of the track by −6 dB, bounce again, and compare the levels (`max_volume` of `volumedetect` in FFmpeg). Then the same with the pan, an effect, and the fader of the output. Does the file begin at bar 1, or where the notes begin (then it needs `@`)? Is the end of an echo cut off? Where does the file go, and what is it called when one of that name is there already? Does the sound take the place of the notes, so that you have to undo?
 - **Without it:** put solo on the track and [export the whole song](#export-the-whole-song). Then level, effects and fade of the output are in it: leave out `--gain` and `--fade` when you add such parts.
 
 ### Export the parts
@@ -103,7 +114,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **For:** comparing the DAW with the calculated sum.
 - **Find out:** file type, bits, sample rate, start and end, normalize. Which of them come back to another value by themselves?
-- **Choose:** WAV, 24 bits, the rate of the project, normalize off, from bar 1 to a bar after the last sound has died away, the same for all files.
+- **Choose:** a lossless format at the required precision (for example 24-bit WAV), the rate of the project, normalize off, from the shared origin at project bar 1 to a bar after the last sound has died away, the same for all files.
 
 ### Export the notes
 
@@ -115,7 +126,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 ### Set fader and pan
 
 - **For:** the level and the side of each part.
-- **Find out:** where does the fader end? **What does the pan do:** which numbers has it, does it lower one side, or raise the other too? `mix_parts.py` calculates one kind, a knob from −64 to 63 that only makes the other side softer.
+- **Find out:** where does the fader end? How does pan affect each side? The numeric knob input of `mix_parts.py` assumes −64 to 63 and a specific curve that lowers only the opposite side. Use it only when the behavior matches.
 - **With another kind of pan** (not verified in any DAW): take a recorded sound, no synth, in a file that holds the pan, once in the middle and once turned. `mix_parts.py middle.wav --like turned.wav --out try.wav` prints the dB of both sides; write them as `=LEFT/RIGHT`. Exit status 1 with a rest at many places: the knob moves sound from one side to the other, and no such pair of numbers fits. Then use only sound that already holds its pan.
 
 ### Fade the whole song
@@ -137,13 +148,13 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **For:** space. In many DAWs, a deleted track leaves its sound in the project.
 - **Find out:** where does the DAW list the sounds of the project, and does it show which are used?
-- **Order:** first the region, then the track, then the entry in that list, save, and only then the file. Before that, make one copy of the project and look whether another track plays the same file.
+- **Order:** verify one complete backup and check for shared files before the first removal. Remove approved regions and tracks once. Save and inspect unused entries before removing any. Confirm the saved project no longer needs the files. Delete from disk only with explicit permission and verified paths.
 
 ### Tidy the project
 
 - **For:** a project in which others, and you in a month, find their way.
-- **When:** offer it at two moments: when the backing is complete, and when the sound is settled. At other times old tracks stay, muted. Show the list of what would go and wait for the answer.
-- **How:** save and copy the project. Write the list of tracks to keep first: those in the export, the guides, the original for comparisons. Mute alone does not decide. Delete the rest, put the same kind of instrument together, then set colours, folders, icons and hidden rows. Afterwards bounce the tracks that you moved or renamed and compare them with their accepted sound (`same_as_trial.py`). Search scripts, check lists and notes for old names.
+- **When:** follow [the cleanup decision](../SKILL.md#keep-the-work-folder-small). Keep unused tracks muted until the user agrees to the list of changes.
+- **How:** save and verify one backup before removal. Reuse it for the same cleanup. Write the list of tracks to keep first: those in the export, the guides, the original for comparisons. Mute alone does not decide. Delete only the approved items, put the same kind of instrument together, then set colours, folders, icons and hidden rows. Check routing and playback state. For verified name-only changes reuse the matching audio. Compare new exports of tracks with changed or uncertain sound paths against the accepted sound (`same_as_trial.py`). Search scripts, check lists and notes for old names.
 
 ### Make a template
 
@@ -157,7 +168,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **For:** a [sound that fits](tone.md).
 - **Find out for each instrument:** how single waves are switched off; where the level of a held note (sustain), the end after the key is up (release), the speed of the start (attack), the filter with its own envelope, the effect of velocity, the range of the pitch bend, the start point of the waves, and detuning are.
-- **After loading a patch,** look at the channel for sends and a pan that you did not set, and at the name of the track.
+- **After loading a patch,** look at the channel for sends and a pan that you did not set, and at the name of the track. Before any export by name, map each role to its actual track, channel and exported name. Check for ambiguous or changed names. [Verify all affected notes in the actual output](export.md#check-every-midi-note-against-audio), including the extremes of the range.
 
 ### Save a setting
 
@@ -174,7 +185,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 ### Play short sounds from keys
 
 - **For:** drums and other single sounds ([steps](tone.md#short-sounds-in-a-sampler)).
-- **Find out:** can a sound play to its end although the note is short? How far does the instrument lower soft notes? Does it keep a volume that came from outside (controller 7)?
+- **Find out:** can a sound play to its end although the note is short? How far does the instrument lower soft notes? How can external volume changes be traced and their scope verified?
 - **Without it:** put the sounds on an audio track.
 
 ### Add an effect
@@ -186,7 +197,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 
 - **For:** an [echo](effects.md#measure-echoes-left-and-right) that answers left and right in turns.
 - **Find out:** can each side have its own input, and can the answer of one side go to the other? Does the knob for the amount make the source softer?
-- **Without it:** one track for each side, with the answers as notes.
+- **Without it:** for a [confirmed delayed copy](chords.md#trace-a-chord-across-stems), use separate returns or offset copies of the rendered source. Keep the original attack once and verify timing, side and level. Do not trigger new notes for the reflections.
 
 ### List the sounds there are
 

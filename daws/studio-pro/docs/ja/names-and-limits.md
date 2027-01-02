@@ -80,6 +80,19 @@
 - 左右のつまみは、はじめは「バランス」。「デュアル」は左と右を別々に置き、「バイノーラル」は広がりを変える。ステレオのチャンネルでは、「バランス」は左右の割合だけを変える ([S006](sources.md#s006)、作った会社の説明)
 - **ソロセーフ:** これが入ったチャンネルは、どのソロの間も一緒に鳴る。効果用のチャンネルは、はじめから入っている ([S006](sources.md#s006) と [S007](sources.md#s007)、作った会社の説明)
 
+### 左右の揺れとステレオの広がり
+
+表では英語の説明書と、日本語の説明書の [Presence](https://fenderstudiopromanual.fender.com/ja/Content/Built-In_Instruments_Topics/Presence.htm) と[コンソール](https://fenderstudiopromanual.fender.com/ja/Content/Mixing_Topics/The_Console.htm)の項目名を対応させた。一連の手順は画面では未確認。
+
+| 英語の説明書 | 日本語の説明書 |
+|---|---|
+| `FX B` / `Pan` | `FX B` / `Pan` |
+| `Speed` / `Sync` / `Depth` | `Speed` / `Sync` / `Depth` |
+| `Binaural` | `バイノーラル` |
+
+- Presence の `Pan` は音を左右に動かす。`Sync` で動く速さをテンポに合わせ、`Depth` で動く大きさを決める。コーラスの幅のつまみは、音を遅らせる時間の揺れを変える（[S016](sources.md#s016)）。
+- 「バイノーラル」はステレオのチャンネルの広がりを変える（[S006](sources.md#s006)）。[揺れの深さを先に試し](../../skills/daw-cover-workflow-for-studio-pro/references/operations.md#trace-left-right-movement)、必要なときだけそのチャンネルの広がりを調整する（推論）。
+
 ## 取り込みと書き出し
 
 決まりは [B34](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/sound.md#b34)、[C15](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/vocal-mix-listening.md#c15)、[D6](https://github.com/semnil/daw-cover-workflow/blob/main/docs/ja/basics.md#d6)。
@@ -117,6 +130,18 @@
 
 - 契約では、Studio Pro に付いてくる音声と音楽のファイルは、商売でない目的にだけ使える。SNS に出す動画や音は、収入があっても許される。配信サービスで曲として出すことは、許されない (5.9、[S001](sources.md#s001))
 - 付属の音源を自分の音符で鳴らした音が、このファイルに当たるかは、書かれていない。SNS の外で曲を出す前に、作った会社へ聞く (推論)
+
+## 試聴用のマーカー
+
+次の名前は[英語の説明書](sources.md#s015)と[日本語の説明書](https://fenderstudiopromanual.fender.com/ja/Content/Mixing_Topics/Using_the_Marker_Track.htm)で確認した。画面では未確認。
+
+| 英語の説明書 | 日本語の説明書 |
+|---|---|
+| `Marker Track` | `マーカートラック` |
+| `Add Marker Track` | `マーカートラックを追加` |
+
+- 追加したマーカートラックの位置は拍と実時間のどちらでも指定できる。インスペクターのプラスボタンでは、すでにマーカーがある位置には追加できない。セッションの両端は書き出す範囲の指定に使える（[S015](sources.md#s015)）。
+- 試聴専用のトラックを用意し、同じ位置の疑問点はまとめて移動できるようにする（推論）。[保存と移動先を確かめる手順](../../skills/daw-cover-workflow-for-studio-pro/references/operations.md#mark-passages-for-listening)（英語）は画面で未確認。
 
 ## 確かめられなかったこと
 
