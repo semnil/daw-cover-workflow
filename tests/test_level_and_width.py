@@ -77,8 +77,8 @@ class SingleNotes(made.Case):
     @classmethod
     def make(cls):
         d = cls.d; bells = again([(6, .8, 120), (7, .8, 108)], 8, 8); many = [(k / 2, .4, 60 + k * 5 % 12) for k in range(128)]
-        bars = again([(0, .9, 60), (1, .9, 64), (2, .9, 67), (3, .9, 72)], 16, 4); steps = again([(0, 4, 69)], 8, 8); rings = again([(0, 1, 69)], 16, 4); octaves = again([(0, 1, 69), (3, 4, 57)], 8, 8); extra = [(k, .9, 69) for k in range(44)] + [(16, .9, 72), (44, .9, 72)]
-        midi(d / "song.mid", {**SONG, "sung": again([(8, .8, 60)], 4, 16), "bells": bells, "many": many, "bars": bars, "steps": steps, "rings": rings, "octaves": octaves, "extra": extra, "switch": bars + again([(0, .2, 24)], 8, 8)})
+        bars = again([(0, .9, 60), (1, .9, 64), (2, .9, 67), (3, .9, 72)], 16, 4); steps = again([(0, 4, 69)], 8, 8); rings = again([(0, 1, 69)], 16, 4); rare = again([(0, 1, 69)], 3, 20); octaves = again([(0, 1, 69), (3, 4, 57)], 8, 8); extra = [(k, .9, 69) for k in range(44)] + [(16, .9, 72), (44, .9, 72)]
+        midi(d / "song.mid", {**SONG, "sung": again([(8, .8, 60)], 4, 16), "bells": bells, "many": many, "bars": bars, "steps": steps, "rings": rings, "rare": rare, "octaves": octaves, "extra": extra, "switches": LEAD + [(k / 2, .4, 24) for k in range(128)]})
         cls.rest = play(CHORD, .05, .04, change={k: -(k // 3 * 7 % 11) for k in range(len(CHORD))}) + play(BASS, .1); lead = play(LEAD, .1, fall=6)
         def mix(name, part, file=None, **more): write(d / f"{name}.wav", cls.rest + part, **more); write(d / f"{name}-part.wav", file or part, **more)
         mix("song", lead); mix("soft", lead); write(d / "soft.wav", louder(cls.rest + lead, -7)); write(d / "soft-original.wav", louder(cls.rest + lead, -3)); mix("short", lead, seconds=20); mix("long", lead, seconds=36)
@@ -93,11 +93,14 @@ class SingleNotes(made.Case):
 
         for name, what, change in (("ending", bars, lambda k: -8 * (k >= 56)), ("turns", bars, lambda k: -8 * (k // 4 % 2)), ("rising", steps, lambda k: 2.5 * k - 17.5), ("falling", steps, lambda k: -2.5 * k)): mix(name, play(what, .1, change={k: change(k) for k in range(len(what))}), seconds=36)
         mix("rings", play(rings, .1, longer=.9, change={14: -12, 15: -12}), seconds=36); mix("octaves", play(octaves, .1, change={k: -14 for k in range(0, 16, 2)}), seconds=36); mix("extra", play(extra, .1) + play([(12, .9, 72), (40, .9, 72)], .2), seconds=36)
-        mix("switch", play(bars, .1), seconds=36); mix("swells", play([(at + k % 2, 4 - k % 2, pitch) for k, (at, _, pitch) in enumerate(steps)], .1), seconds=36)
+        mix("rare", play(rare, .1), seconds=36); mix("swells", play([(at + k % 2, 4 - k % 2, pitch) for k, (at, _, pitch) in enumerate(steps)], .1), seconds=36)
         mix("softer", play(LEAD, .1, fall=6, change={k: -8 for k in range(56, 64)}), seconds=36)
 
     def notes(self, status, name, *more, original="song", track="lead", **says):
         return self.expect(status, "note_balance.py", self.d / f"{original}.wav", self.d / f"{name}.wav", "--part", self.d / f"{name}-part.wav", "--midi", self.d / "song.mid", "--track", track, "--bpm", 120, *more, **says)
+    def shifted(self, name, track, bar1, *more, status=2, **says):
+        """Bar 1 is given wrong by the same seconds for all files"""
+        return self.expect(status, "note_balance.py", *[f"{self.d / name}.wav@{bar1}"] * 2, "--part", f"{self.d / name}-part.wav@{bar1}", "--midi", self.d / "song.mid", "--track", track, "--bpm", 120, *more, **says)
     def listed(self, text): return [line[:20].strip() for line in text.splitlines() if line.startswith("bar ")]
     def row(self, text, pitch): return next(line.split() for line in text.splitlines() if line.startswith(f"{pitch} "))
     def test_note_balance_equal(self): self.notes(0, "song", says=("64 of 64 notes judged", "from the original: 0.0 dB away", "0 notes to play louder"))
@@ -117,7 +120,7 @@ class SingleNotes(made.Case):
         text = self.notes(1, "panned", "--louder", 1.2); self.assertEqual(self.listed(text), ["bar 3 beat 3"]); self.assertAlmostEqual(float(next(line for line in text.splitlines() if line.startswith("bar ")).split()[-1]), 5.6, delta=.5); found = text.split("in the mix at ")[1].split(" dB")[0].split(", "); self.assertAlmostEqual(float(found[0]), -6, delta=.4); self.assertAlmostEqual(float(found[1]), -12, delta=.4)
     def test_note_balance_the_part_begins_elsewhere(self): self.notes(2, "late", says="is not in")
     def test_note_balance_a_part_that_is_faded_in_the_mix_only(self): self.notes(2, "faded", original="faded", says="at one level")
-    def test_note_balance_all_files_a_bar_off(self): self.expect(2, "note_balance.py", *(f"{self.d / 'song'}{end}" for end in (".wav@-2", ".wav@-2")), "--part", f"{self.d / 'song-part.wav'}@-2", "--midi", self.d / "song.mid", "--track", "lead", "--bpm", 120, says="they fit better about 4 beats later")
+    def test_note_balance_all_files_a_bar_off(self): self.shifted("song", "lead", -2, says="they fit better about 4 beats later")
     def test_note_balance_another_tempo(self): self.expect(2, "note_balance.py", self.d / "long.wav", self.d / "long.wav", "--part", self.d / "long-part.wav", "--midi", self.d / "song.mid", "--track", "lead", "--bpm", 116, says=("beats earlier", "Check --bpm"))
     def test_note_balance_loud_and_soft_passages_are_no_other_place(self):
         for name, track, *some in (("ending", "bars", "1-16", "1", "2", "15-16"), ("turns", "bars", "1-16", "1", "2", "15-16"), ("rising", "steps", "3-4", "9-10"), ("falling", "steps", "1-16", "3-4")):
@@ -127,13 +130,16 @@ class SingleNotes(made.Case):
     def test_note_balance_the_overtone_of_a_low_note_is_no_other_place(self): self.notes(0, "octaves", original="octaves", track="octaves", says="16 of 16 notes judged")
     def test_note_balance_a_few_sounds_that_are_not_written_are_no_other_place(self): self.notes(0, "extra", original="extra", track="extra", says="46 of 46 notes judged"); self.notes(0, "extra", "--bars", 12, original="extra", track="extra", says="1 of 1 notes judged")
     def test_note_balance_a_bar_off_where_every_bar_is_the_same(self):
-        for bar1, where in ((-2, "bar 1 beat 1"), (2, "bar 16 beat 1")):
-            with self.subTest(bar1=bar1): self.expect(2, "note_balance.py", *[f"{self.d / 'turns.wav'}@{bar1}"] * 2, "--part", f"{self.d / 'turns-part.wav'}@{bar1}", "--midi", self.d / "song.mid", "--track", "bars", "--bpm", 120, says=f"do not sound in {self.d / 'turns-part.wav'}, the first in {where}")
+        for bar1, bar in ((-2, 1), (2, 16)):
+            with self.subTest(bar1=bar1): self.shifted("turns", "bars", bar1, status=1, says=f"\nsilent: the first in bar {bar} beat 1\n")
+            with self.subTest(bar1=bar1, bars=bar): self.shifted("turns", "bars", bar1, "--bars", bar, says="Check --bpm")
+    def test_note_balance_no_note_sounds_where_it_is_written(self): self.shifted("rare", "rare", -5, says="plays nothing where")
     def test_note_balance_a_sound_that_begins_late_is_there(self): self.notes(0, "swells", original="swells", track="steps", says="8 of 8 notes judged")
-    def test_note_balance_notes_that_only_switch_the_instrument(self): self.notes(0, "switch", original="switch", track="switch", says="64 of 72 notes judged")
+    def test_note_balance_keys_that_only_switch_the_instrument(self):
+        self.notes(1, "song", original="faint-original", track="switches", says=("63 of 192 notes judged, 128 silent, 1 faint", "\nsilent: the first in bar 1 beat 1\n", "\n0 notes to play louder"))
     def test_note_balance_another_tempo_with_loud_and_soft_passages(self):
-        for name, track, bpm in (("softer", "lead", 128), *((name, "steps", bpm) for name in ("rising", "falling") for bpm in (112, 128))):
-            with self.subTest(name, bpm=bpm): self.expect(2, "note_balance.py", self.d / f"{name}.wav", self.d / f"{name}.wav", "--part", self.d / f"{name}-part.wav", "--midi", self.d / "song.mid", "--track", track, "--bpm", bpm, says="Check --bpm")
+        for name, track, bpm, status, says in (("softer", "lead", 128, 2, "Check --bpm"), *((name, "steps", *more) for name in ("rising", "falling") for more in ((112, 1, "silent: the first in bar 15 beat 1"), (128, 2, "Check --bpm")))):
+            with self.subTest(name, bpm=bpm): self.expect(status, "note_balance.py", self.d / f"{name}.wav", self.d / f"{name}.wav", "--part", self.d / f"{name}-part.wav", "--midi", self.d / "song.mid", "--track", track, "--bpm", bpm, says=says)
     def test_note_balance_the_part_is_not_in_the_mix(self): self.expect(2, "note_balance.py", self.d / "song.wav", self.d / "song.wav", "--part", self.d / "bells-part.wav", "--midi", self.d / "song.mid", "--track", "bells", "--bpm", 120, says="is not in")
     def test_note_balance_a_note_that_is_sung_is_not_judged(self): self.assertEqual(self.listed(self.notes(1, "one", "--voice", "sung", says="4 sung")), ["bar 3 beat 3"])
     def test_note_balance_a_note_that_is_faint_in_the_original(self): self.notes(0, "song", original="faint-original", says="63 of 64 notes judged, 1 faint")

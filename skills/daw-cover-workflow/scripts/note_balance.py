@@ -8,8 +8,8 @@ mix.wav       all of your own parts together, from mix_parts.py. part.wav is one
               loud the part is in the mix, left and right, is calculated, within about half a dB. An effect on the whole mix has to be off.
               Compare the first line with the fader: another track with the same notes and the same instrument is counted in, and the level
               comes out too high
-BAR1          where bar 1 begins in that file, in seconds. The same mistake in all of them is not noticed if it is less than two beats, or less
-              than the length of the notes
+BAR1          where bar 1 begins in that file, in seconds. The same mistake in all of them is not noticed if it is two beats or less, or less than
+              the length of the notes
 --track       the part; with commas if it is split into tracks that are added up in part.wav
 --voice       the tracks that hold the melody of the voice. A note that the voice sings too is not judged: taking the voice away left a hole or a rest of it
 --louder      how much mix.wav is raised before comparing. Left out, it is made as loud as the original over the whole song, also with --bars
@@ -22,20 +22,21 @@ All numbers are dB, mix minus original. For every pitch the middle of its judged
 Then the notes to change. "second" counts from bar 1, "share" is the part against everything else at that pitch (30: alone), "move" how much louder the note
 should be. A note is listed if it is 2 dB or more away and the part has a say there (share above -5 dB). "move" is 70 % of what is missing, of which no more
 than 8 dB up and 7 dB down count: every note changes what the others meet. No move: only its overtones are more than 5 dB too strong or too weak.
-Not judged: too high (above 7300 Hz); sung; covered by the other parts; faint, 20 dB below the middle of the notes in the original; contradictory, where the mix is
-too loud although the part is too soft, or the other way round, because two parts cancel each other. A note that is missing or too many is not
-found here: run check_notes.py and only_one_sounds.py first.
+Not judged: too high (above 7300 Hz); silent, where part.wav plays nothing: a key that only switches the instrument, a note that is missing in the
+export, or a wrong --bpm or BAR1; sung; covered by the other parts; faint, 20 dB below the middle of the notes in the original; contradictory, where
+the mix is too loud although the part is too soft, or the other way round, because two parts cancel each other. A note that is missing or too many in
+the original is not found here: run check_notes.py and only_one_sounds.py first.
 The last line is what the calculation expects after these moves. Turn dB into the strength of a note by the instrument's own curve, which has to be
 measured first. Written for 4/4 and one tempo, like the other scripts with --bpm.
 The limits were chosen with one song. Its user accepted the corrected version, but did not compare it with the one before.
-Exit status: 0 no note to change, 1 some are listed, 2 nothing could be judged, or the input could not be used, such as notes that are not where
+Exit status: 0 no note to change, 1 some are listed or silent, 2 nothing could be judged, or the input could not be used, such as notes that are not where
 part.wav plays them: a wrong --bpm or BAR1.
 """
 import sys; sys.dont_write_bytecode = True
 import argparse, math, statistics
 from equal_loud import loudness, numbers, rhythm, runs_with
 from midi_notes import pitch_name, read_midi, stop
-from sound import RATE, bars_of, decibel, dot, ear, hertz, load, must_reach, source, spectrum, spread_out
+from sound import RATE, bars_of, decibel, dot, ear, hertz, load, must_reach, power, source, spectrum, spread_out
 
 SIZES, APART = (1280, 2560, 5120, 10240, 20480), 34      # samples measured at once; so many cycles of a note tell it from the next semitone
 SKIP, TAIL, START, SPOTS = .005, .05, .3, 12             # seconds left out at the start of a note, added after its end, and until "later"; places looked at in a long note
@@ -46,7 +47,7 @@ SMALL, LINES = 1, 40                                     # dB: a smaller move is
 OVER, LEADS = 5, 0                                       # dB: overtones; the part must be as loud as the rest there
 PIECE, STEADY = 5, 1                                     # seconds, and dB by which the level of the part in the mix may differ between such pieces
 MANY, AROUND, STEP, SLOW, BETTER = 60, 8, .25, 2, 1.5    # notes tried at other places; beats: farthest, between two, and by how much a sound that swells may come late; dB by which another place has to fit better
-RING, LEAST_ROWS, SILENT = 1, .25, 60                    # beats for which a note may ring on; share of the notes that another place has to be judged by; dB below the loudest note where nothing is played
+RING, LEAST_ROWS, SILENT = 1, .25, 60                    # beats for which a note may ring on; share of the notes that another place has to be judged by; dB below the loudest moment of the part where it plays nothing
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("original"); parser.add_argument("mix"); parser.add_argument("--part", required=True); parser.add_argument("--midi", required=True); parser.add_argument("--track", required=True)
@@ -89,6 +90,8 @@ def expected(note, shift):
 def fit(rows, shift): return statistics.fmean(found) if (found := [max(levels[shift], top - 40) for levels in rows if levels[shift] is not None]) else -math.inf
 shifts = [k * STEP for k in range(round(-AROUND / STEP), round(AROUND / STEP) + 1)]; close = [shift for shift in shifts if -STEP <= shift <= SLOW]
 low = [note for note in notes if hertz(note[2]) * (1 + NEAR) < TOP * RATE - RATE / SIZES[0]]
+loudest = max(decibel(2 * sum(power(side, at / 4, 1 / 4) for side in part)) for at in range(int(4 * len(part[0]) / RATE) + 1))      # of the whole part: the bars asked for may be silent
+silent = [note for note, level in zip(low, spread_out(lambda note: max(strike(note, shift) for shift in close if shift >= 0), low)) if level < loudest - SILENT]
 for some in (low, low[2 * len(low) // 3:]):              # with a wrong tempo the last notes are farthest away
     some = some if len(some) <= MANY else [some[round(k * (len(some) - 1) / (MANY - 1))] for k in range(MANY)]
     if not some: continue
@@ -97,9 +100,7 @@ for some in (low, low[2 * len(low) // 3:]):              # with a wrong tempo th
         rows = [levels for note, levels in tried if levels[shift] is not None and not expected(note, shift)]
         if len(rows) >= max(2, LEAST_ROWS * len(some)) and fit(rows, shift) > max(fit(rows, one) for one in close) + BETTER: better.append(shift)
     if better: best = max(better, key=lambda shift: fit([levels for _, levels in tried], shift)); stop(f"the notes of {args.midi} are not where {files[2][0]} plays them: they fit better about {abs(best):g} beats {'later' if best > 0 else 'earlier'}. Check --bpm, and that bar 1 is the same in both")
-heard = spread_out(lambda note: strike(note, 0), low); quiet = max(heard, default=0) - SILENT; played = {pitch for (_, _, pitch, _), level in zip(low, heard) if level > quiet}      # a pitch that never sounds may be a switch of the instrument
-absent = [note for note, level in zip(low, heard) if note[2] in played and level < quiet and all(strike(note, shift) < quiet for shift in close if shift > 0)]
-if absent: stop(f"{len(absent)} note(s) of {args.midi} do not sound in {files[2][0]}, the first in bar {int(absent[0][0] // 4) + 1} beat {round(absent[0][0] % 4 + 1, 2):g}. Check --bpm, that bar 1 is the same in both, and that no note is missing in the export")
+if silent and silent == low: stop(f"{files[2][0]} plays nothing where {args.midi} has these notes. Check --bpm, that bar 1 is the same in both, and the export")
 
 def hear(note):
     """For the note itself and for its overtones: [original, mix, part, rest, mix after the move] as power, for the whole note, then the note itself at the start and later"""
@@ -120,10 +121,11 @@ def hear(note):
     return whole, after, move, sums(own[:1]), sums([cell for spot, cell in zip(at, own) if spot - first >= START * RATE]), sums([heard(spot, OVERTONES) for spot in at])
 
 def gap(powers): return decibel(powers[1]) - decibel(powers[0])
-found = spread_out(hear, notes); middle = statistics.median(decibel(whole[0]) for whole, *_ in found); judged, left = [], dict.fromkeys(("too high", "sung", "covered", "faint", "contradictory"), 0)
+found = spread_out(hear, notes); middle = statistics.median(decibel(whole[0]) for note, (whole, *_) in zip(notes, found) if note not in silent); judged, left = [], dict.fromkeys(("too high", "silent", "sung", "covered", "faint", "contradictory"), 0)
 for note, (whole, after, move, start, later, over) in zip(notes, found):
     first, length, pitch, _ = note; off, share = gap(whole), min(30, decibel(whole[2]) - decibel(whole[3]))
     if hertz(pitch) * (1 + NEAR) > TOP * RATE - RATE / SIZES[0]: left["too high"] += 1; continue
+    if note in silent: left["silent"] += 1; continue
     if sum(max(0, min(first + length, a + b) - max(first, a)) for a, b, key, _ in sung if key == pitch) >= SUNG * length: left["sung"] += 1; continue
     if decibel(whole[0]) < middle - FAINT: left["faint"] += 1; continue
     if share < SAY: left["covered"] += 1; continue
@@ -145,6 +147,6 @@ for (start, _, pitch, velocity), off, begin, later, rich, share, move, _ in show
 if len(shown) < len(change): print(f"... the {len(shown)} largest of {len(change)}; --notes lists all")
 middles = {pitch: statistics.median(row[1] for row in judged if row[0][2] == pitch) for pitch in {row[0][2] for row in judged}}
 def far(values): values = [abs(value) for value in values]; return f"{statistics.fmean(values):.1f} dB away on average, {100 * sum(value > 3 for value in values) / len(values):.0f} % more than 3 dB"
-print(f"\n{len(judged)} of {len(notes)} notes judged" + "".join(f", {count} {name}" for name, count in left.items() if count) + f"\nfrom the original: {far(row[1] for row in judged)}\nfrom the middle of their own pitch: {far(row[1] - middles[row[0][2]] for row in judged)}")
+print(f"\n{len(judged)} of {len(notes)} notes judged" + "".join(f", {count} {name}" for name, count in left.items() if count) + (f"\nsilent: the first in bar {int(silent[0][0] // 4) + 1} beat {round(silent[0][0] % 4 + 1, 2):g}" if silent else "") + f"\nfrom the original: {far(row[1] for row in judged)}\nfrom the middle of their own pitch: {far(row[1] - middles[row[0][2]] for row in judged)}")
 moved = sum(bool(row[6]) for row in judged); print(f"{moved} notes to play louder or softer, {len(change) - moved} only for their overtones" + (f"\nexpected after these moves: {far(row[7] for row in judged)}" if moved else ""))
-raise SystemExit(1 if change else 0)
+raise SystemExit(1 if change or silent else 0)
