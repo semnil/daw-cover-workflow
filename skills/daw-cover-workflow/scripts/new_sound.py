@@ -9,7 +9,8 @@ Four questions for every part, each answered by comparing the new sound with the
   octave  the lowest octave of the written pitch that is at most 6 dB below the strongest multiple: the ear takes the pitch from
           there. Patches often answer one or two octaves away from the key. A low note can lack its own tone, so that the strongest
           one is an overtone. Then the octave is the one whose overtones are there: 3 and 5 times its pitch, each 10 dB above what
-          lies beside it. Only notes that sound alone for 0.2 s or more are asked for that, so a fast line can still be misread
+          lies beside it. Only notes that sound alone for 0.2 s or more are asked for that, so a fast line can still be misread.
+          When neither way finds an octave, it says so: listen to that sound
   held    notes of 0.4 s and more: does the end of the note fall 10 dB deeper, compared with its beginning? One such note in a
           whole song is listed too. A note under other notes of the same part can hide
   soft    is the loudness of soft notes against loud ones off by more than 10 dB? Some patches play every note equally loud
@@ -62,13 +63,14 @@ def lower(sound, notes):
     return next((one for one in UNDER if votes[one] and statistics.mean(votes[one]) > .5), None)
 
 def octave(sound, notes):
+    """The octave that is heard, 0 if the tones do not tell, None if nothing sounds"""
     longest = sorted(sorted(notes, key=lambda note: -note[1])[:max(MANY, len(notes) // 3)]); seen = collections.defaultdict(list)
     for start, length, pitch, _ in longest[::max(1, len(longest) // MANY)][:MANY]:
         levels = {multiple: tones(sound, start * beat + .02, min(.35, max(.12, length * beat)), hertz(pitch) * multiple) for multiple in MULTIPLES}
         if max(levels.values()) > LEAST:
             for multiple, value in levels.items(): seen[multiple].append(value - max(levels.values()))
     strong = next((one for one in OCTAVES if seen and statistics.median(seen[one]) >= -NEAR), None); below = lower(sound, sorted(notes))
-    return min(strong, below) if strong and below else strong
+    return min(strong, below) if strong and below else strong or below or (0 if seen else None)
 
 def falls(sound, spans):
     return [both(sound, start + .01, length / 4 - .01) - both(sound, start + length * .75, length / 4 - .01) for start, length in spans]
@@ -97,6 +99,7 @@ def look(job):
     for sound, (path, _) in zip(sounds, files): must_reach(sound, max(notes)[0] * beat, path)
     was, now = (octave(sound, notes) for sound in sounds)
     if was is None or now is None: found.append(f"silent: {', '.join(path for (path, _), one in zip(files, (was, now)) if one is None)}")
+    elif not (was and now): found.append(f"octave: cannot be told, listen to it: {', '.join(path for (path, _), one in zip(files, (was, now)) if not one)}")
     elif was != now: found.append(f"octave: the old sound is heard at x{was:g} of the written pitch, the new one at x{now:g}. Move it by {12 * math.log2(was / now):+.0f} semitones")
 
     spans = sorted({(round(start * beat, 3), round(length * beat, 3)) for start, length, _, _ in notes if length * beat >= LONG})
@@ -125,7 +128,7 @@ def look(job):
         else:
             slide = f"{a}, {b}"
             if a != b: found.append(f"slide: the old sound slides by {a} semitones at the end of the bend, the new one by {b}")
-    show = lambda one: "?" if one is None else f"x{one:g}"
+    show = lambda one: f"x{one:g}" if one else "?"
     return name, f"{show(was)}, {show(now)}", f"{len(died)} of {len(spans)}" if spans else "-", "?" if even is None else f"{even:+.0f} dB", slide or "-", found
 
 print(f"{'part':22s}{'octave':14s}{'held':12s}{'soft':9s}slide          (old, new)"); bad = 0
