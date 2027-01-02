@@ -236,7 +236,7 @@ One number for the likeness of two hits hides a tail that is too long. Measure a
 python3 scripts/hit_decay.py no-voice.wav@0.05 mix.wav --part snare.wav@-16=-1.5 --midi song.mid --track snare --bpm 120 --bars 9-40
 ```
 
-- `@` belongs only to files that begin inside the song. A wrong value gives a similar table and no error: run `check_export.py` with the same value first.
+- Give files made from the original [the same `@` seconds as `song.wav`](mix.md#make-the-original-without-its-voice). Your own export needs a negative value if it begins after bar 1, and no `@` if it begins at bar 1. A wrong value gives a similar table and no error: run `check_export.py` with the same value first.
 - Bar 1 has to be right within 1 ms. Measure it for the original with `find_bar1.py`. For your own export, calculate it from the bar where the export begins.
 - `--louder` takes what the mix was made softer on purpose.
 - Where your song has a spoken voice, give the original with the voice: the separation takes the speech out with the singing.
