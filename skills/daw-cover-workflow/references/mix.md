@@ -13,6 +13,7 @@ While you make the backing, set the level roughly. A mix with the voice and a ma
 - Correct what is clearly heard. Missing and wrong sounds are no difference of level: correct them.
 - Investigate the sound behind each warning. Do not move levels just to pass. Only use [known](export.md#write-a-check-list) within the limits of that rule. Missing material or an unexplained difference remains open.
 - For a level that is heard, move the fader once and let the user listen again. Do not begin to calculate each band, or to build the sound again, because of a level.
+- **Fine work begins only after the user has said that a known difference is to be corrected.** Then follow [Correct known differences](tune.md).
 - Agree on an audible goal, for example that no part unintentionally sticks out or disappears.
 - One correction by pitch is an exception: a part that [hides the voice more than in the original](#check-that-no-part-hides-the-voice).
 
@@ -83,8 +84,8 @@ ffmpeg -i no-voice-a.wav -af volume=-8dB -c:a pcm_s24le no-voice.wav
 2. Compare representative intervals across the whole song with a suitable reference. The usual starting limits are 2 dB for level and 5 dB for width. Check them against comparable accepted material. Use `--limit` when justified and record why. A vocal or other part present on only one side of the comparison limits what you can conclude.
 
    ```bash
-   python3 scripts/band_levels.py no-voice.wav mix.wav --seconds 8 --at 16,24,32,40
-   python3 scripts/band_levels.py no-voice.wav mix.wav --seconds 8 --at 16,24,32,40 --side --low
+   python3 scripts/band_levels.py no-voice.wav@0.05 mix.wav --seconds 8 --at 16,24,32,40
+   python3 scripts/band_levels.py no-voice.wav@0.05 mix.wav --seconds 8 --at 16,24,32,40 --side --low
    ```
 
    `no width`: left and right are equal. Without `--low`, everything below 120 Hz is cut off first and a narrow bass range stays hidden.
@@ -139,7 +140,7 @@ For an isolated part in 4/4 at a steady tempo, `note_levels.py` can flag level c
 For the overall balance of kick or snare, use the following check.
 
 ```bash
-python3 scripts/hit_balance.py no-voice.wav mix.wav --part kick.wav@-16=-2 --midi drums.mid --track kick --bpm 120
+python3 scripts/hit_balance.py no-voice.wav@0.05 mix.wav --part kick.wav@-16=-2 --midi drums.mid --track kick --bpm 120
 ```
 
 `--part` is the drum alone, with the dB of its fader in `mix.wav`. The script compares the first 0.08 s in bands and reports the median across hits for each band and time window. **A pass can miss one loud hit.** It counts cells where the drum contributes about half the power or more. An absolute difference above 9 dB in a counted cell or above 2.5 dB in the median of counted cells gives 1. Check the instrument and missing hits before adjusting the level.

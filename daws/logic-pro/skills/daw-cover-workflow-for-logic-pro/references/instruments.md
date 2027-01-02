@@ -18,7 +18,8 @@ Take a patch that came with Logic Pro, change only the values that do not fit, a
 - More overtones in ES2: `drive`.
 - Detuned voices are called `Unison` and `Detune`, moving pitch `Pitch Mod`.
 - **A held note that grows or fades in `Studio Strings`:** turn on `Dynamics via CC` (on the screen: `Dynamics via Ctrl`), and put the values of a controller into the MIDI next to the note. `Dynamic Controller` in the extended parameters tells which one. In the patch that was tried it was controller 1, and its values changed the level by more than 10 dB. With the switch off, controller 11 did not change the level. In the mode `Controller (Absolute)`, velocity has no effect on the dynamics ([Studio Strings extended parameters](https://support.apple.com/guide/logicpro/extended-parameters-lgcpeedd5d4a/mac), vendor documentation). `Vibrato Controller` can have the same number. Whether the vibrato then changes too is not verified, so listen.
-- **Velocity changes the level of some instruments only a little.** In one song one step gave 0.12 to 0.17 dB in `Studio Strings` and about 0.3 dB in `Steinway Grand Piano`. Measure it for your patch before you correct levels with velocity. For larger differences use a controller or another track.
+- **Velocity changes the level of some instruments only a little.** In one song one step gave 0.12 to 0.17 dB in `Studio Strings` and about 0.3 dB in `Steinway Grand Piano`. In the piano the level jumped by about 3 dB between 89 and 90. [Measure it for your patch](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/tune.md#strength-note-by-note) before you correct levels with velocity. For larger differences use a controller or another track.
+- **A plucked bass that fades in `Studio Bass`:** in the one patch that was tried, controller 20 (`Mute`) shortened the sound like a hand on the string, and controller 11 changed the level (about `38 × log10(value ÷ 127)` dB). Draw controller 11 in steps of 40 ticks or so.
 - **A held note that grows in `Sampler`:** in the one patch that was tried (`Sweet Dream Flute`), controller 11 changed the level: 13 dB softer at 64 and 25 dB softer at 32 than at 127. Controller 1 made no clear difference. Pitch bend made a small vibrato: a quarter of its range gave 40 to 45 cents. Try it on your patch first.
 
 ## Save a setting
@@ -46,7 +47,8 @@ Single hits go into `Sampler` and are played by MIDI notes. The order of the wor
 1. **Make an instrument** by dragging the sounds into the `Sampler` window (not verified): one sound per key, played to its end whatever the length of the note. Put it under `~/Music/Audio Music Apps/Sampler Instruments/`. Do not move the sounds afterwards.
 2. **Save a changed instrument under a new name.** Logic Pro remembers what it loaded, and the old contents can come back. Whether the new version plays is measured.
 3. **Make an empty track for the notes** from a `Sampler` track without effects: [copy it](operations.md#copy-a-track) without notes.
-4. Check the `Sampler` response to soft notes against the intended dynamics. If the response needs adjusting, try velocity ranges on a copy. The predicted 1 dB volume steps limit precision (calculated, not verified in Logic Pro). Check every affected strength before adopting the result.
+4. Set `Sample Select Random` to 0 before you measure single hits. Otherwise `Sampler` can take another recording at each hit, and the start of the hit moves with every export.
+5. Check the `Sampler` response to soft notes against the intended dynamics. If the response needs adjusting, try velocity ranges on a copy. The predicted 1 dB volume steps limit precision (calculated, not verified in Logic Pro). Check every affected strength before adopting the result.
 
 **A row can become much softer by itself**, also after it has passed.
 
@@ -61,7 +63,7 @@ The slot `Audio FX` answers `cannotComplete`, but its list opens. Take a screens
 
 | What | Where |
 |---|---|
-| Equalizer | `Channel EQ`. The `Gain` slider on its right moves everything |
+| Equalizer | `Channel EQ`. The `Gain` slider on its right moves everything. In the background, drag a number up or down for large steps (100 points: about four times the frequency; 10 points: about 1 dB), then click the right or left end of its box for single steps. If dragging does nothing, the box waits for typing: close the window and open it again. Do not begin or end a drag on a pop-up menu |
 | Widen one band | `Imaging` → `Stereo Spread`. This effect is in a region export; fader and pan are not |
 | Invert one side | `Phase Invert` in the `Gain` effect, for the right channel only |
 | Compressor | `Compressor`. Set `Auto Gain` to `Off` and switch `Auto Release` off. Otherwise it raises the level again and changes the release by itself |

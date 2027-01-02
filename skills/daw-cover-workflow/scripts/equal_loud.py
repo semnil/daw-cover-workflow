@@ -7,6 +7,7 @@ LOW, TOGETHER = "highpass=f=40,lowpass=f=150,lowpass=f=150", .9     # low tones,
 MIXED = .5      # so alike in the low tones are no voice and its accompaniment
 GATE, PIECE, STEP = -70, .4, .1     # LUFS; seconds: the pieces that the meter measures, and how often
 HOP, FAR, OFF, CLEAR, FIT = .005, 40, 2, .3, .2     # seconds: piece of the rhythm, farthest shift looked at; pieces of it that do not matter; how alike two rhythms must be at least, and notes and sound
+TIE = .002                                             # so much more alike says nothing about the place
 RARE = 7        # or so many spreads above the mean of all shifts: without drums the right place was alike by .18 only, but that was 11 spreads above. Pieces of 15 s and more of songs that have nothing in common reached 5.1
 
 def both_sides(path):
@@ -71,9 +72,9 @@ def shifted(one, other, lag=0):
     return dot(a, b) / math.sqrt(dot(a, a) * dot(b, b) + 1e-12)
 
 def runs_with(one, other, name, against):
-    """Stop if two rhythms fit better with one of them shifted. A shift of whole bars is found too, as long as the song does not repeat itself exactly."""
+    """Stop if two rhythms fit better with one of them shifted. A shift of whole bars is found too, as long as the song does not repeat itself exactly: where a shift fits no better than the files as given, they stay as given."""
     def alike(lag): return shifted(one, other, lag)
-    reach = max(0, min(round(FAR / HOP), min(len(one), len(other)) // 2)); every = [alike(lag) for lag in range(-reach, reach + 1)]; best = every.index(max(every)) - reach
+    reach = max(0, min(round(FAR / HOP), min(len(one), len(other)) // 2)); every = [alike(lag) for lag in range(-reach, reach + 1)]; best = 0 if alike(0) > max(every) - TIE else every.index(max(every)) - reach
     if reach == 0 or max(every) <= min(CLEAR, statistics.fmean(every) + RARE * statistics.pstdev(every)): stop(f"{name} and {against} have no rhythm in common, so nobody can say whether they run together" + (f" ({alike(best):.2f})" if reach > 0 else ""))
     if abs(best) > OFF: stop(f"{name} does not run together with {against}: it comes {abs(best) * HOP:.2f} s too {'late' if best > 0 else 'early'} (alike by {alike(best):.2f} if it is moved, {alike(0):.2f} as given). Check BAR1 of both")
     return alike(best)

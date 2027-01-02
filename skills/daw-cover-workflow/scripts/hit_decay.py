@@ -40,7 +40,7 @@ Exit status: 0 nothing stays too long, 1 something does, 2 the input could not b
 """
 import argparse, bisect, cmath, collections, functools, math, os, statistics
 from midi_notes import read_midi, stop
-from sound import bars_of, decibel, load, source, spread_out
+from sound import bars_of, decibel, ear, load, source, spread_out
 
 CENTRES = [125 * 2 ** (n / 3) for n in range(-5, 22)]                                                   # Hz, 39 to 16000
 TIMES = (-.002, .008), (.008, .020), (.020, .050), (.050, .100), (.100, .200)                          # seconds after the hit
@@ -93,9 +93,6 @@ def measure(task):
         return sum((abs(y[k]) ** 2 + abs(y[-k]) ** 2) * max(0, min(high, k + .5) - max(low, k - .5)) for k in range(max(1, int(low)), min(SIZE // 2, int(high) + 2)))
     return [decibel(band(centre) / SIZE / sum(w * w for w in shape) / 2) for centre in CENTRES]
 
-def ear(hz):
-    """How much weaker the ear hears a height than 1000 Hz, in dB (A-weighting)"""
-    f = hz * hz; return 2 + 20 * math.log10(12194 ** 2 * f * f / ((f + 20.6 ** 2) * math.sqrt((f + 107.7 ** 2) * (f + 737.9 ** 2)) * (f + 12194 ** 2)))
 HEARD = [ear(centre) for centre in CENTRES]
 
 tasks = [(number, hit, time) for time in TIMES for number in range(3) for hit in hits if room(hit) >= time[1]]

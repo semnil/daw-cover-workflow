@@ -57,6 +57,9 @@ def covers(low, high, hz, near):
     return math.floor((hz + near) / hertz(low)) >= max(1, math.ceil((hz - near) / hertz(high)))
 
 def hertz(pitch): return 440 * 2 ** ((pitch - 69) / 12)
+def ear(hz):
+    """How much weaker the ear hears a height than 1000 Hz, in dB (A-weighting)"""
+    f = hz * hz; return 2 + 20 * math.log10(12194 ** 2 * f * f / ((f + 20.6 ** 2) * math.sqrt((f + 107.7 ** 2) * (f + 737.9 ** 2)) * (f + 12194 ** 2)))
 
 @functools.lru_cache(4096)
 def wave(size, hz):
@@ -71,6 +74,16 @@ def tone(channel, at, length, hz):
     part, (even, odd) = channel[first:first + size], wave(size, hz)
     if len(part) < size: part = part + array.array("f", bytes(4 * (size - len(part))))   # the file ends here: silence follows
     return decibel((dot(part, even) ** 2 + dot(part, odd) ** 2) * 4 / size ** 2)
+
+@functools.lru_cache(None)
+def table(size): turn = 2 * math.pi / size; return [1 - math.cos(turn * (i + .5)) for i in range(size)], [math.cos(turn * i) for i in range(size)], [math.sin(turn * i) for i in range(size)]
+@functools.lru_cache(None)
+def waves(size, k):
+    hann, even, odd = table(size); at = [k * i % size for i in range(size)]; return array.array("f", map(float.__mul__, hann, map(even.__getitem__, at))), array.array("f", map(float.__mul__, hann, map(odd.__getitem__, at)))
+def spectrum(sound, first, size, places):
+    """Both sides at these frequencies, as plain numbers, so that sounds can be added and taken away"""
+    cuts = [side[first:first + size] for side in sound]; cuts = [cut if len(cut) == size else cut + array.array("f", bytes(4 * (size - len(cut)))) for cut in cuts]
+    return [dot(cut, wave) * 2 / size for cut in cuts for k in places for wave in waves(size, k)]
 
 def power(channel, at, length, rate=None):
     rate = rate or RATE

@@ -35,7 +35,7 @@ Then:
    ```
 
    Two waves in one bass sway; one wave does it less. Very soft notes behind a loud one are hidden by its tail and not measured; the first line tells how many.
-9. Export only the changed part for comparison. Check it in context before accepting it. A value inside the limit cannot settle a listening decision. For level alone see [how far to go](mix.md#how-far-to-go).
+9. Export only the changed part for comparison. Check it in context before accepting it. A value inside the limit cannot settle a listening decision. For level alone see [how far to go](mix.md#how-far-to-go), and after the user wants known differences corrected, [the order for that](tune.md#order).
 
 ## Match the length
 
@@ -90,7 +90,7 @@ Before changing a part, check the relevant findings together, including missing 
 A knob that is turned later changes the project and not the setting that you saved. The next time the setting is loaded, the accepted sound is gone. This skill has no script that reads or writes settings.
 
 1. **Save.** When a sound has passed, [save the setting](daw.md#save-a-setting) of the instrument under a new name. Do the same for each effect that belongs to the sound. Do not write over the old one. Then save the project.
-2. **Correct.** When a knob is turned after that and the new sound passes, save the setting once more under another name, and write into the notes which name is the accepted one.
+2. **Correct.** When a knob is turned after that and the new sound passes, save the setting once more under another name, and write into the notes which name is the accepted one. If you write values down, read them from the open window at the end, not from notes made on the way.
 3. **Compare.** The window may not tell whether the knobs still are those of the setting. To see it, bounce the part as the project plays it, load the setting (see that it really loads, item 4), bounce again, and compare the two:
 
    ```bash
@@ -233,10 +233,10 @@ Before you choose a drum sound, and when drums sound rough, sharp or loose, **co
 One number for the likeness of two hits hides a tail that is too long. Measure after every change of a drum sound, before the user listens. The files are those of [`hit_balance.py`](mix.md#strength-of-one-drum-hit).
 
 ```bash
-python3 scripts/hit_decay.py no-voice.wav mix.wav --part snare.wav@-16=-1.5 --midi song.mid --track snare --bpm 120 --bars 9-40
+python3 scripts/hit_decay.py no-voice.wav@0.05 mix.wav --part snare.wav@-16=-1.5 --midi song.mid --track snare --bpm 120 --bars 9-40
 ```
 
-- `@` belongs only to files that begin inside the song. A wrong value gives a similar table and no error: run `check_export.py` with the same value first.
+- Give files made from the original [the same `@` seconds as `song.wav`](mix.md#make-the-original-without-its-voice). Your own export needs a negative value if it begins after bar 1, and no `@` if it begins at bar 1. A wrong value gives a similar table and no error: run `check_export.py` with the same value first.
 - Bar 1 has to be right within 1 ms. Measure it for the original with `find_bar1.py`. For your own export, calculate it from the bar where the export begins.
 - `--louder` takes what the mix was made softer on purpose.
 - Where your song has a spoken voice, give the original with the voice: the separation takes the speech out with the singing.
@@ -291,7 +291,7 @@ A guide is there to learn pitch and length from. A sound that is good in the bac
 3. Set the level over the original without the voice. The script prints by how much to **move** the fader so that the guide stands out as much as the old one did.
 
    ```bash
-   python3 scripts/guide_sound.py song.mid guide=old/guide.wav,new/guide.wav=-4 --bpm 120 --over no-voice.wav
+   python3 scripts/guide_sound.py song.mid guide=old/guide.wav,new/guide.wav=-4 --bpm 120 --over no-voice.wav@0.05
    ```
 
    - **Old guide, new guide and song must have gone through the same faders.** `=` takes the dB that a file still lacks: a bounced track that does not hold the level of the output lacks it (`=-4` when the output stands at −4 dB). If you forget it, no error appears.
