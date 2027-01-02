@@ -1,5 +1,5 @@
 """Scripts for the mix: does a part or the whole cover the voice, does a drum begin too sharply, is there room for a voice"""
-import random
+import contextlib, io, random, sys, unittest
 import made
 from made import BEAT, RATE, louder, midi, noise, play, strike, tone, write
 
@@ -26,6 +26,9 @@ class Voice(made.Case):
         file("rest.wav", rest); file("song.wav", rest, cls.sung); file("voice.wav", cls.sung); file("soft-voice.wav", louder(cls.sung, -6)); file("silent.wav", [])
         file("soft.wav", louder(rest, -7)); file("loud-bell.wav", rest, louder(parts["bell"], 5 - 7.2)); file("lost-bell.wav", *(louder(part, -9) if name == "bell" else part for name, part in parts.items()))
         file("late.wav", rest, lead=2, seconds=34); file("hiss.wav", rest, [(10., noise(2, 0, 0, 4), .12, .12)]); file("short.wav", rest, seconds=20)
+        file("loud-end.wav", [one for one in rest if one[0] < 24], louder([one for one in rest if one[0] >= 24], 6)); hiss = [(20., noise(2, 0, 0, 4), .12, .12)]
+        def waits(events): return [(at + .7 * (at >= 16), *more) for at, *more in events]
+        file("waits-rest.wav", waits(rest), seconds=33); file("waits-voice.wav", waits(cls.sung), seconds=33); file("waits-hiss.wav", waits(rest + hiss), seconds=33); file("late-hiss.wav", rest, hiss)
 
     def levels(self, status, mix, *more, song="song.wav", without="rest.wav", bpm=120, **says):
         return self.expect(status, "part_levels.py", *(self.d / name for name in (song, without, mix)), "--midi", self.d / "song.mid", "--parts", self.d / "parts", "--bpm", bpm, "--voice", "sung", *more, **says)
@@ -54,12 +57,49 @@ class Voice(made.Case):
                 with self.subTest(voice=voice, recorded=bool(more)): self.expect(status, "voice_overlap.py", self.d / "rest.wav", "--pair", f"{self.d / voice},{self.d / 'rest.wav'}", "--bpm", 120, *(word for one in bars for word in ("--bars", one)), *more, **says)
         judge(2, "calls.wav", "1-8", says=("0 of 8 bars measured", "not judged: bars 1-8:")); judge(0, "long.wav", "1-8", says="4 of 8 bars measured", never="not judged")
         judge(2, "both.wav", "1-4", "5-8", says=("4 of 8 bars measured", "not judged: bars 5-8:"))
+    def sections(self, status, mix, *bars, before="", **says):
+        return self.expect(status, "voice_overlap.py", self.d / f"{before}{mix}", "--pair", f"{self.d / f'{before}voice.wav'},{self.d / f'{before}rest.wav'}", "--bpm", 120, *(word for one in bars for word in ("--bars", one)), **says)
+    def test_voice_overlap_one_section_is_too_loud(self):
+        """One run for all sections finds it. The section alone is brought to the loudness of the original, and nothing is left to find"""
+        text = self.sections(1, "loud-end.wav", "1-12", "13-16"); self.assertLessEqual({line.split(":")[0] for line in text.splitlines() if line.startswith("bar ")}, {f"bar {number}" for number in range(13, 17)})
+        self.assertIn("*", next(line for line in reversed(text.splitlines()) if line.startswith("13-16"))); self.sections(0, "loud-end.wav", "13-16")
+    def test_voice_overlap_the_second_half_begins_later(self):
+        """The song waits .7 s before bar 9: with the number of seconds after the @ the same is measured as in the song that does not wait"""
+        steady = self.sections(1, "late-hiss.wav", "1-8", "9-16"); self.assertEqual([line.split(":")[0] for line in steady.splitlines() if line.startswith("bar ")], ["bar 11"])
+        def places(text): return [line.split(",")[0] for line in text.splitlines() if line.startswith(("bar ", "1-8", "9-16"))]
+        def numbers(text): return [float(word.strip("*")) for line in text.splitlines() if line.startswith(("1-8", "9-16")) for word in line.split()[1:] if word != "->"]
+        waiting = self.sections(1, "hiss.wav", "1-8", "9-16@0.7", before="waits-"); self.assertEqual([line.split(":")[0] for line in waiting.splitlines() if line.startswith("bar ")], ["bar 11"])
+        for one, other in zip(numbers(steady), numbers(waiting), strict=True): self.assertAlmostEqual(one, other, delta=1)
+        self.assertNotEqual(places(self.sections(1, "hiss.wav", "1-8", "9-16", before="waits-")), places(waiting))
+    def test_voice_overlap_a_start_that_cannot_be_used(self):
+        for bars, says in ((["1-8@nan"], "needs one number"), (["1-8", "8-16@0.7"], "two places"), (["1-8@-0.5"], "before bar 1"), (["1-8@x"], "not a list of bars"), (["1-16@2"], "ends")):
+            with self.subTest(bars=bars): self.sections(2, "rest.wav", *bars, says=says)
     def test_voice_overlap_nobody_sings(self): self.overlap(2, "rest.wav", voice="silent.wav", says="silent")
 
     def room(self, status, *files, **says): return self.expect(status, "voice_room.py", *(self.d / name for name in files), "--at", "0,2", **says)
     def test_voice_room_enough(self): self.room(0, "soft.wav", "voice.wav", says="reaches 0 dB in 0 of 31")
     def test_voice_room_too_little(self): write(self.d / "full.wav", [(0., tone(60, 32., 1), .9, .9)]); self.room(1, "full.wav", "voice.wav", says="reaches 0 dB in 31 of 31")
     def test_voice_room_a_silent_voice(self): self.room(2, "soft.wav", "silent.wav", says="silent")
+
+
+class Together(unittest.TestCase):
+    """equal_loud.runs_with: whether two sounds begin together, from the places where their notes begin"""
+    def runs(self, mine, original, says=None, size=24000):
+        sys.path.insert(0, str(made.SCRIPTS)); self.addCleanup(sys.path.remove, str(made.SCRIPTS)); from equal_loud import rhythm_of, runs_with
+        one, other = (rhythm_of(starts, size) for starts in (mine, original))
+        if says is None: return runs_with(one, other, "mine", "original")
+        with contextlib.redirect_stderr(io.StringIO()) as text, self.assertRaises(SystemExit) as end: runs_with(one, other, "mine", "original")
+        self.assertEqual(end.exception.code, 2); self.assertIn(says, text.getvalue())
+    def notes(self, seed, count): dice = random.Random(seed); return [dice.uniform(3, 117) for _ in range(count)]
+    def setUp(self): self.both = self.notes(1, 60); self.mine, self.original = self.both + self.notes(2, 200), self.both + self.notes(3, 200)
+    def test_a_song_without_drums_few_beginnings_in_common(self): self.assertLess(self.runs(self.mine, self.original), .3)
+    def test_few_beginnings_in_common_and_a_bar_late(self): self.runs([start + 1.8 for start in self.mine], self.original, "comes 1.80 s too late")
+    def test_few_beginnings_in_common_and_a_bar_early(self): self.runs([start - 1.8 for start in self.mine], self.original, "comes 1.80 s too early")
+    def test_nothing_in_common(self): self.runs(self.notes(2, 260), self.notes(3, 260), "no rhythm in common")
+    def test_nothing_in_common_but_both_begin_softly(self):
+        """Nearly all notes lie in the last 72 of 240 s. Every shift is then alike by a little, and the best of them means nothing"""
+        late = lambda seed: [168 + start * .6 for start in self.notes(seed, 690)] + [start * 1.4 for start in self.notes(seed + 50, 10)]; self.runs(late(2), late(3), "no rhythm in common", size=48000)
+    def test_no_beginnings_at_all(self): self.runs([], [], "no rhythm in common"); self.runs([], [], "no rhythm in common", size=0)
 
 
 class FirstMoment(made.Case):

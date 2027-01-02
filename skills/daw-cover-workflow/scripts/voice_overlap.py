@@ -1,18 +1,20 @@
 """Does our mix hide the voice more than the original does? Needs Python 3 and ffmpeg. No sound is written.
 
 usage: voice_overlap.py mix.wav[@BAR1] --pair voice-a.wav[@BAR1],no-voice-a.wav[@BAR1] [--pair voice-b.wav[@BAR1],no-voice-b.wav[@BAR1]]
-                        --bpm 120 --bars 9-24 --bars 25-40 [--voice recorded.wav[@BAR1]]
+                        --bpm 120 --bars 9-24[@LATER] --bars 25-40[@LATER] [--voice recorded.wav[@BAR1]]
 Use it when the parts have their levels and part_levels.py was answered, and again with --voice when a voice was recorded.
 mix.wav   our mix without the voice that is measured
 --pair    the voice and all the rest of the original, as one separation made them: do not change the level of one of the two. A separation
           takes sound away from both, so give two pairs from different ones. Only what both show is listed. With one pair some bars
           are listed although nothing is wrong (up to 5 of 92 in one song): take them as places to listen to
---bars    a section in which someone sings, one option for each section. Whole sections: a voice is measured against its own mean there
+--bars    a section in which someone sings, one option for each section. Whole sections: a voice is measured against its own mean there.
+          All sections in one run: the loudness is matched once over all of them, so a run for each would hide that one section is too loud
+LATER     for a song that changes its tempo: by how many seconds the section begins later than it would at --bpm from bar 1 on, below 0 earlier
 --voice   the recorded voice as it sounds in the mix (its fader and effects in the file), exported like mix.wav. The difference in level
           between these two files is kept. Set it first: a voice 2 dB too soft was listed in 24 of 92 bars. Another voice also has another
           tone colour, so then a range that is listed says little: another take of the same singer gave up to 3 bars and 4 ranges.
           Without it, mix.wav is brought to the loudness of each no-voice file and gets the original voice
-BAR1 is where bar 1 begins in the file, in seconds. 4/4 and one tempo.
+BAR1 is where bar 1 begins in the file, in seconds. A bar lasts 240 / --bpm seconds, whatever its metre, and the tempo is steady inside a section.
 The bars are cut into steps of 1/64 note and 20 bands of a third octave, 100 Hz to 8 kHz. Two numbers that are found in different ways:
   hidden  share of the places where the voice has something to lose (no more than 15 dB below its own mean in the band) in which it is 5 dB or more
           below the mix, with what loud sound lower down covers. Places count by what the band is worth for words (ANSI S3.5)
@@ -44,13 +46,18 @@ MORE, LESS, ENOUGH, FAINT, ALIKE, SOFT = 8, -5, 8, -20, 3, 1       # points of "
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("mix"); parser.add_argument("--pair", action="append", required=True); parser.add_argument("--bpm", type=float, required=True)
-parser.add_argument("--bars", type=bars_of, action="append", required=True); parser.add_argument("--voice")
+parser.add_argument("--bars", action="append", required=True); parser.add_argument("--voice")
 args = parser.parse_args()
 if not args.bpm > 0: stop("--bpm must be above 0")
 if len(args.pair) > 2 or any(pair.count(",") != 1 for pair in args.pair): stop("give one or two --pair voice.wav@BAR1,no-voice.wav@BAR1")
+args.bars, shifts = zip(*((bars_of(bars), later) for bars, later in (source(text) for text in args.bars)))
 if any(bars != list(range(bars[0], bars[-1] + 1)) or bars[0] < 1 for bars in args.bars): stop("--bars: one option for each section, such as --bars 9-24 --bars 25-40")
+LATER = {}
+for bars, later in zip(args.bars, shifts):
+    if not math.isfinite(later) or any(LATER.setdefault(number, later) != later for number in bars): stop("--bars: a section needs one number of seconds after the @, and a bar cannot begin at two places")
 bar, mix, pairs = 240 / args.bpm, source(args.mix), [[source(text) for text in pair.split(",")] for pair in args.pair]; recorded = source(args.voice) if args.voice else None
-spans = [((bars[0] - 1) * bar, bars[-1] * bar) for bars in args.bars]; first, count = min(bars[0] for bars in args.bars) - 1, max(bars[-1] for bars in args.bars)
+spans = [((bars[0] - 1) * bar + later, bars[-1] * bar + later) for bars, later in zip(args.bars, shifts)]; first, count = min(bars[0] for bars in args.bars) - 1, max(bars[-1] for bars in args.bars)
+if min(start for start, _ in spans) < 0: stop("--bars: a section begins before bar 1")
 
 def band_filter(centre, rate):
     """Three ffmpeg filters that together are a Butterworth filter of order 3 for this third octave, and by how many seconds they delay the sound"""
@@ -68,8 +75,9 @@ def band_filter(centre, rate):
 def powers(task):
     """Mean power of one band of one sound in every step from the first bar to the last, both sides added"""
     (path, bar1), band = task; rate = 16000 if NAMES[band] < 4000 else 48000; text, late = band_filter(CENTRES[band], rate); sound = load(path, bar1, text, rate)
-    edges = [round((first * bar + step * bar / STEPS + late) * rate) for step in range((count - first) * STEPS + 1)]
-    return [sum(dot(side[a:b], side[a:b]) for side in sound) / (b - a) for a, b in zip(edges, edges[1:])]
+    def edge(number, step): return round(((number - 1) * bar + step * bar / STEPS + LATER[number] + late) * rate)
+    edges = [(edge(number, step), edge(number, step + 1)) if number in LATER else (0, 1) for number in range(first + 1, count + 1) for step in range(STEPS)]
+    return [sum(dot(side[a:b], side[a:b]) for side in sound) / (b - a) for a, b in edges]
 
 def covered(mix, raised):
     """Power in each band and step that the mix covers, spread upwards as in ANSI S3.5. raised: dB from the power of the file to the pressure at the ear"""
