@@ -43,6 +43,8 @@ Do this for every part after its notes are written and before the user listens. 
 
 Before changing a part, check the relevant findings together, including missing notes, length, decay, echoes and stereo position where applicable. Group related corrections. After approval, apply only changes the user requested or agreed to. Recheck what they affect.
 
+**When the user names one part, measure the same point in all parts.** Where reverb and width are set per track, correcting one leaves the others as they were, and the same remark can come back for the next part. Tell the user where else you found the difference before you change a part that was not named.
+
 **For drums, compare the [first moment](#compare-the-first-moment-of-a-drum) before you match decay and brightness.** When it is another kind of sound, suggest another sound instead of matching the tail.
 
 **Split "too long" and "too short" into four.** Otherwise you change notes and it still does not fit.
