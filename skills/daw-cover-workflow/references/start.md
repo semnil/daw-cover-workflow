@@ -119,8 +119,8 @@ With another metre than 4/4 or with a changing tempo, scripts with `--bpm` do no
 
 1. Take the length in seconds of a bar in the steady passages. `--bpm` is 240 divided by it: 133.3333 for a bar of 1.8 seconds.
 2. Write a second MIDI file for `part_levels.py`. Put each note at its second, counted from bar 1, divided by a quarter of that length, and do the same with its duration. Write one tempo and no other changes. Never import this file into the project.
-3. Run `voice_overlap.py` once for each section with a voice. After each `@` write the second at which bar 1 begins in that file, plus the second at which the section begins counted from bar 1, minus (number of its first bar - 1) times the length of a bar. The printed numbers are then those of the song. With one value for the whole song, later sections were off by a whole bar. Divide a section in which the tempo changes much.
-4. Run the sections one after another. Each run already uses several processor cores. Six at once gave the same result for almost seven times the work.
+3. Run `voice_overlap.py` once, with one `--bars` for each section with a voice, such as `--bars 37-44@0.95`. After the `@` of a section write by how many seconds it begins later than in a steady tempo: the second at which it begins counted from bar 1, minus (number of its first bar - 1) times the length of a bar. The printed numbers are then those of the song. Without it, later sections were off by a whole bar. Divide a section in which the tempo changes much.
+4. Do not give each section a run of its own. Each run brings your mix to the loudness of the original, so a section that is too loud as a whole is no longer found. One section was raised by 6 dB: in one run for all sections seven of its eight bars were listed, in its own run none.
 5. Test it with known answers. With the original without its voice in place of your mix, `voice_overlap.py` shows no difference at all. With one part raised by 6 dB, in the mix and in its own file, `part_levels.py` lists that part only.
 
 ### When a beat stays undecided

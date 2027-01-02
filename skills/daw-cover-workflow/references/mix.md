@@ -184,7 +184,7 @@ First [make the original without its voice](#make-the-original-without-its-voice
    python3 scripts/voice_overlap.py mix.wav --pair voice-a.wav@0.05,no-voice-a.wav@0.05 --pair voice-b.wav@0.05,no-voice-b.wav@0.05 --bpm 120 --bars 9-24 --bars 25-40
    ```
 
-   Give one `--bars` for each section with a voice. Only bars that both pairs show are listed. With one pair, take a listed bar as a place to listen to, not as a fault. This script does not notice a wrong `--bpm`. Step 1 does, so run it first. A pass here does not replace step 1. Exit code 2 with `not judged` names a section in which the voice sounds too briefly to measure: listen to it.
+   Give one `--bars` for each section with a voice, all in one run ([why](start.md#measure-what-hides-the-voice-in-another-metre)). Only bars that both pairs show are listed. With one pair, take a listed bar as a place to listen to, not as a fault. This script does not notice a wrong `--bpm`. Step 1 does, so run it first. A pass here does not replace step 1. Exit code 2 with `not judged` names a section in which the voice sounds too briefly to measure: listen to it.
    **A song without drums can be measured too.** Before they measure, steps 1 and 2 see from where sounds begin whether your mix and the original run together. Without drums the two are alike by little, but at the right place by far more than at any other.
 
    - When it ends with `have no rhythm in common`, look whether the mix holds sounds with a clear beginning, such as a piano. In one song a mix of held sounds alone stopped here, and could not be measured.

@@ -26,6 +26,9 @@ class Voice(made.Case):
         file("rest.wav", rest); file("song.wav", rest, cls.sung); file("voice.wav", cls.sung); file("soft-voice.wav", louder(cls.sung, -6)); file("silent.wav", [])
         file("soft.wav", louder(rest, -7)); file("loud-bell.wav", rest, louder(parts["bell"], 5 - 7.2)); file("lost-bell.wav", *(louder(part, -9) if name == "bell" else part for name, part in parts.items()))
         file("late.wav", rest, lead=2, seconds=34); file("hiss.wav", rest, [(10., noise(2, 0, 0, 4), .12, .12)]); file("short.wav", rest, seconds=20)
+        file("loud-end.wav", [one for one in rest if one[0] < 24], louder([one for one in rest if one[0] >= 24], 6)); hiss = [(20., noise(2, 0, 0, 4), .12, .12)]
+        def waits(events): return [(at + .7 * (at >= 16), *more) for at, *more in events]
+        file("waits-rest.wav", waits(rest), seconds=33); file("waits-voice.wav", waits(cls.sung), seconds=33); file("waits-hiss.wav", waits(rest + hiss), seconds=33); file("late-hiss.wav", rest, hiss)
 
     def levels(self, status, mix, *more, song="song.wav", without="rest.wav", bpm=120, **says):
         return self.expect(status, "part_levels.py", *(self.d / name for name in (song, without, mix)), "--midi", self.d / "song.mid", "--parts", self.d / "parts", "--bpm", bpm, "--voice", "sung", *more, **says)
@@ -54,6 +57,23 @@ class Voice(made.Case):
                 with self.subTest(voice=voice, recorded=bool(more)): self.expect(status, "voice_overlap.py", self.d / "rest.wav", "--pair", f"{self.d / voice},{self.d / 'rest.wav'}", "--bpm", 120, *(word for one in bars for word in ("--bars", one)), *more, **says)
         judge(2, "calls.wav", "1-8", says=("0 of 8 bars measured", "not judged: bars 1-8:")); judge(0, "long.wav", "1-8", says="4 of 8 bars measured", never="not judged")
         judge(2, "both.wav", "1-4", "5-8", says=("4 of 8 bars measured", "not judged: bars 5-8:"))
+    def sections(self, status, mix, *bars, before="", **says):
+        return self.expect(status, "voice_overlap.py", self.d / f"{before}{mix}", "--pair", f"{self.d / f'{before}voice.wav'},{self.d / f'{before}rest.wav'}", "--bpm", 120, *(word for one in bars for word in ("--bars", one)), **says)
+    def test_voice_overlap_one_section_is_too_loud(self):
+        """One run for all sections finds it. The section alone is brought to the loudness of the original, and nothing is left to find"""
+        text = self.sections(1, "loud-end.wav", "1-12", "13-16"); self.assertLessEqual({line.split(":")[0] for line in text.splitlines() if line.startswith("bar ")}, {f"bar {number}" for number in range(13, 17)})
+        self.assertIn("*", next(line for line in reversed(text.splitlines()) if line.startswith("13-16"))); self.sections(0, "loud-end.wav", "13-16")
+    def test_voice_overlap_the_second_half_begins_later(self):
+        """The song waits .7 s before bar 9: with the number of seconds after the @ the same is measured as in the song that does not wait"""
+        steady = self.sections(1, "late-hiss.wav", "1-8", "9-16"); self.assertEqual([line.split(":")[0] for line in steady.splitlines() if line.startswith("bar ")], ["bar 11"])
+        def places(text): return [line.split(",")[0] for line in text.splitlines() if line.startswith(("bar ", "1-8", "9-16"))]
+        def numbers(text): return [float(word.strip("*")) for line in text.splitlines() if line.startswith(("1-8", "9-16")) for word in line.split()[1:] if word != "->"]
+        waiting = self.sections(1, "hiss.wav", "1-8", "9-16@0.7", before="waits-"); self.assertEqual([line.split(":")[0] for line in waiting.splitlines() if line.startswith("bar ")], ["bar 11"])
+        for one, other in zip(numbers(steady), numbers(waiting), strict=True): self.assertAlmostEqual(one, other, delta=1)
+        self.assertNotEqual(places(self.sections(1, "hiss.wav", "1-8", "9-16", before="waits-")), places(waiting))
+    def test_voice_overlap_a_start_that_cannot_be_used(self):
+        for bars, says in ((["1-8@nan"], "needs one number"), (["1-8", "8-16@0.7"], "two places"), (["1-8@-0.5"], "before bar 1"), (["1-8@x"], "not a list of bars"), (["1-16@2"], "ends")):
+            with self.subTest(bars=bars): self.sections(2, "rest.wav", *bars, says=says)
     def test_voice_overlap_nobody_sings(self): self.overlap(2, "rest.wav", voice="silent.wav", says="silent")
 
     def room(self, status, *files, **says): return self.expect(status, "voice_room.py", *(self.d / name for name in files), "--at", "0,2", **says)
