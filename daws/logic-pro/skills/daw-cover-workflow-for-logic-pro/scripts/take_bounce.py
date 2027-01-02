@@ -1,11 +1,12 @@
 """Copy the sound of a track that Logic Pro has just bounced in place out of the project, never the sound of an earlier time. Needs Python 3 and ffmpeg.
 
 usage: take_bounce.py start PROJECT.logicx                                      once, BEFORE the first track is bounced
-       take_bounce.py take PROJECT.logicx TRACK=OUT.wav [TRACK=OUT.wav ...] [--minutes 1]       after OK was pressed, before the undo
+       take_bounce.py take PROJECT.logicx TRACK=OUT.wav [TRACK=OUT.wav ...] [--minutes 3]       after OK was pressed, before the undo
 Logic writes the sound of TRACK to Media/Audio Files/TRACK_bip.wav. When an older one is still there, the new one is called
 TRACK_bip_1.wav, and whoever goes by the name alone measures the old sound again. start remembers which ones are there now.
 take waits for one of TRACK that was not there or has changed, copies it to OUT.wav and remembers it, so start is not needed again
-between two tracks. A file is finished when it has kept its size for 2 seconds and ffmpeg can read it.
+between two tracks. A file is finished when it has kept its size for 2 seconds and ffmpeg can read it. take ends as soon as all are copied;
+--minutes is how long it waits at most. A track as long as a song can take nearly two minutes.
 OUT.wav is never overwritten. Nothing in the project is changed or deleted: take ends with the number and size of the bounced files
 that are still there, which stay after the undo.
 Exit status: 0 every sound is copied, 2 not (the tracks are named: was OK pressed, is the track muted?). It cannot tell whether the
@@ -28,7 +29,7 @@ def readable(path): return not subprocess.run(["ffmpeg", "-v", "error", "-xerror
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("what", choices=["start", "take"]); parser.add_argument("project", type=pathlib.Path)
-parser.add_argument("sounds", nargs="*", metavar="TRACK=OUT.wav"); parser.add_argument("--minutes", type=float, default=1)
+parser.add_argument("sounds", nargs="*", metavar="TRACK=OUT.wav"); parser.add_argument("--minutes", type=float, default=3)
 args = parser.parse_args(); folder = args.project / "Media" / "Audio Files"
 if not folder.is_dir(): stop(f"{folder}: no such folder")
 known = pathlib.Path(tempfile.gettempdir()) / f"take_bounce-{hashlib.sha256(str(folder.resolve()).encode()).hexdigest()[:16]}.json"
