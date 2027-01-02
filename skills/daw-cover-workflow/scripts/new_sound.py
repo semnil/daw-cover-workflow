@@ -7,7 +7,9 @@ parts with a pitch, not for drums. old.wav is the sound that was accepted, or th
 @BAR1     where bar 1 begins in the file, default 0; negative when the export starts later
 Four questions for every part, each answered by comparing the new sound with the old one:
   octave  the lowest octave of the written pitch that is at most 6 dB below the strongest multiple: the ear takes the pitch from
-          there. Patches often answer one or two octaves away from the key
+          there. Patches often answer one or two octaves away from the key. A low note can lack its own tone, so that the strongest
+          one is an overtone. Then the octave is the one whose overtones are there: 3 and 5 times its pitch, each 10 dB above what
+          lies beside it. Only notes that sound alone for 0.2 s or more are asked for that, so a fast line can still be misread
   held    notes of 0.4 s and more: does the end of the note fall 10 dB deeper, compared with its beginning? One such note in a
           whole song is listed too. A note under other notes of the same part can hide
   soft    is the loudness of soft notes against loud ones off by more than 10 dB? Some patches play every note equally loud
@@ -22,8 +24,10 @@ from midi_notes import pitch_name, read_midi, stop
 from sound import SILENT, decibel, hertz, load, must_reach, place, power, source, spread_out, tone
 
 MULTIPLES, OCTAVES, NEAR = (.25, .5, .75, 1, 1.5, 2, 3, 4), (.25, .5, 1, 2, 4), 6           # dB below the strongest multiple
+UNDER, FAINT, STANDS, STEADY = (.25, .5, 1), 20, 10, .8   # octaves that can lie under the strongest multiple; dB below it; dB above the surroundings; seconds
 MANY, LEAST = 24, -60                       # notes to look at for the octave; dB: quieter tones say nothing
 LONG, DEEPER = .4, 10                       # seconds, dB
+LEAST_LONG = .2                             # seconds: a shorter note is too blurred to tell overtones apart
 SOFT, TWICE, SOME = 10, 2, 3                # dB; how much stronger the loud notes must be; how many of each are needed
 RANGES, BENT, WINDOW, PLACES = (0, 2, 4, 7, 12, 24), .07, .05, 120         # semitones; part of the full bend; seconds; places to look at
 CLEAR, GONE = 1.15, 30                      # how much better the best range must fit than the middle of all; dB below the start of the note
@@ -41,13 +45,30 @@ for item in args.parts:
 def both(sound, at, length): return decibel(sum(power(side, at, length) for side in sound) / 2)
 def tones(sound, at, length, hz): return max(tone(side, at, length, hz) for side in sound)
 
+def lower(sound, notes):
+    """The lowest octave whose 3rd and 5th overtone are there in most of the notes that sound alone, or None"""
+    alone, until = [], -math.inf
+    for note, after in zip(notes, notes[1:] + [(math.inf,)]):
+        if note[0] >= until - .01 and after[0] >= note[0] + note[1] - .01 and note[1] * beat >= LEAST_LONG: alone.append(note)
+        until = max(until, note[0] + note[1])
+    votes = {one: [] for one in UNDER}
+    for start, length, pitch, _ in alone[::max(1, len(alone) // MANY)][:MANY]:
+        hear = lambda multiple: tones(sound, start * beat + .05, min(STEADY, length * beat - .05), hertz(pitch) * multiple)
+        top = max(map(hear, (.5, 1, 1.5, 2, 3)))
+        if top <= LEAST: continue
+        for one in UNDER:
+            stands = all(hear(one * odd) >= STANDS + max(hear(one * (odd - .5)), hear(one * (odd + .5))) for odd in (3, 5))
+            votes[one].append(stands and hear(one * 3) >= top - FAINT)
+    return next((one for one in UNDER if votes[one] and statistics.mean(votes[one]) > .5), None)
+
 def octave(sound, notes):
     longest = sorted(sorted(notes, key=lambda note: -note[1])[:max(MANY, len(notes) // 3)]); seen = collections.defaultdict(list)
     for start, length, pitch, _ in longest[::max(1, len(longest) // MANY)][:MANY]:
         levels = {multiple: tones(sound, start * beat + .02, min(.35, max(.12, length * beat)), hertz(pitch) * multiple) for multiple in MULTIPLES}
         if max(levels.values()) > LEAST:
             for multiple, value in levels.items(): seen[multiple].append(value - max(levels.values()))
-    return next((one for one in OCTAVES if seen and statistics.median(seen[one]) >= -NEAR), None)
+    strong = next((one for one in OCTAVES if seen and statistics.median(seen[one]) >= -NEAR), None); below = lower(sound, sorted(notes))
+    return min(strong, below) if strong and below else strong
 
 def falls(sound, spans):
     return [both(sound, start + .01, length / 4 - .01) - both(sound, start + length * .75, length / 4 - .01) for start, length in spans]
