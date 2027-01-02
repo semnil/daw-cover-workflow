@@ -111,7 +111,17 @@ A DAW used for this analysis does not settle the [production choice](#choose-the
 4. Take the position that is nearer to the attack. A beat without a clear sound gets its place from its neighbours: mark it as such. Before you leave it undecided, measure the attacks in the low, middle and high range separately. One of them can have a clear start.
 5. Correct the project where it is wrong. Give each steady passage one tempo, because an analysis by beats moves a little at every beat. Compare again after that.
 
-With another metre than 4/4 or with a changing tempo, scripts with `--bpm` do not apply, and a wrong bar gives no error. Search for missing notes [in another way](export.md#search-passages-that-do-not-repeat).
+With another metre than 4/4 or with a changing tempo, scripts with `--bpm` do not apply as they are, and a wrong bar gives no error. Search for missing notes [in another way](export.md#search-passages-that-do-not-repeat).
+
+### Measure what hides the voice in another metre
+
+[`part_levels.py` and `voice_overlap.py`](mix.md#check-that-no-part-hides-the-voice) need bars of one length in seconds, not four beats. This way was tried with one song in 3/4 that slows down six times.
+
+1. Take the length in seconds of a bar in the steady passages. `--bpm` is 240 divided by it: 133.3333 for a bar of 1.8 seconds.
+2. Write a second MIDI file for `part_levels.py`. Put each note at its second, counted from bar 1, divided by a quarter of that length, and do the same with its duration. Write one tempo and no other changes. Never import this file into the project.
+3. Run `voice_overlap.py` once for each section with a voice. After each `@` write the second at which bar 1 begins in that file, plus the second at which the section begins counted from bar 1, minus (number of its first bar - 1) times the length of a bar. The printed numbers are then those of the song. With one value for the whole song, later sections were off by a whole bar. Divide a section in which the tempo changes much.
+4. Run the sections one after another. Each run already uses several processor cores. Six at once gave the same result for almost seven times the work.
+5. Test it with known answers. With the original without its voice in place of your mix, `voice_overlap.py` shows no difference at all. With one part raised by 6 dB, in the mix and in its own file, `part_levels.py` lists that part only.
 
 ### When a beat stays undecided
 
