@@ -143,6 +143,7 @@ Sound for a few bars goes to the line of its bar, not to bar 1 (not verified).
 
 - **With its notes:** `Track` → `Other` → `New Track with Duplicate Settings and Content`. One track at a time: with many selected, it copies only one.
 - **Without notes:** `Track` → `Other` → `New Track with Duplicate Settings`.
+- **When both are grey:** this happens in the background now and then. The cause is not known. Selecting the track again did not help, and the button for it above the track list made no track. Do not repeat. Make an empty track with `Track` → `New Software Instrument Track`, or `New Audio Track` for sound: both could still be chosen then. [Load the same setting](instruments.md#save-a-setting) and put the notes in. For many copies, ask for the full screen: with Logic Pro in front, the button worked.
 - **Name it:** click the name, `Track` → `Rename Track`, verify the name field has focus, replace its text (Claude Code uses `app_type` with `mode: replace`), then **click the name of another track**. That confirms it. When the regions have the right names: select all regions, `Functions` → `Name Tracks by Region/Cell Name`; `Color Tracks by Region/Cell Color` does the same for colours.
 - **Move it:** drag from the icon of one row to the icon of another. Upwards it lands above the target, downwards below it. After each move the rows between shift by one.
 - **Delete it:** select it, read its name, then `Track` → `Delete Track`. Afterwards the next track is selected.
