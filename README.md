@@ -39,7 +39,7 @@ flowchart TD
     ready -->|Yes| later
     ready -->|No| review["Resolve the remaining<br>checks or decisions"]
     review --> ready
-    subgraph later["Not tried with this skill yet"]
+    subgraph later["8 and 10 not tried yet, 9 for a backing only"]
         direction LR
         record["8. Record, clean<br>and tune<br>the voice"] --> mix["9. Mix,<br>then master"] --> publish["10. Publish"]
     end
@@ -58,6 +58,10 @@ For remaining clashes, missing or extra drum hits and unusually loud notes, the 
 The assistant [saves a provisional version and stops before listening](skills/daw-cover-workflow/SKILL.md#set-up-the-draft-for-listening). The generated backing and guide play together. The original full mix stays visible on its own muted track. The separated tracks stay muted and hidden or collapsed. Before listening, the assistant matches the loudness of both outputs over the same passage and checks their peaks. The source file and the balance between instruments stay intact. The report explains how to switch to the original at the same position and back without mixing the two versions, and how to mute and restore the guide alone. You decide which parts pass after listening.
 
 At the end of stage 4 the user chooses which parts, if any, to compare in stage 5. Some can wait for stage 7. Dashed boxes apply independently. Once the key is settled, change it only if needed, compare all selected parts that waited even if the key stayed the same, and replace delivered audio only if it changed and the user agrees.
+
+A backing for others, without a recorded voice, can go straight from stage 4 or 5 to stage 9: [mix and master in the DAW](skills/daw-cover-workflow/references/master.md). This was tried in one DAW. With a recorded voice it is not verified.
+
+When the user compares two versions, the assistant [tells only which one is before the change and which is after](skills/daw-cover-workflow/SKILL.md#the-request-and-the-answer). What was changed and why follows right after the answer, so that it does not shape what is heard.
 
 A practice copy or a skipped comparison does not authorize recording. Follow the [stage table](skills/daw-cover-workflow/SKILL.md#stages-of-a-song) and [checks before recording](skills/daw-cover-workflow/SKILL.md#before-recording). Permission to publish is separate.
 
@@ -162,7 +166,7 @@ Every other DAW can get a folder of its own under `daws/`. [Skills for single DA
 
 ## Limits
 
-- A song was completed in only 1 DAW. Each other DAW's page lists the steps tried there. Other steps are not verified.
+- A backing was completed and finished in only 1 DAW, without a recorded voice. Each other DAW's page lists the steps tried there. Other steps are not verified.
 - Beat-based checks assume 4/4 and a constant tempo. A passage without enough matching repeats needs separate review. A missing measurement never counts as a pass.
 - Most thresholds come from parts approved by ear for 1 song. Check them on comparable approved material and a known error when available. Distinguish a warning from a technical requirement.
 - For `known` findings, [review the current report](skills/daw-cover-workflow/references/export.md#write-a-check-list) and use `--accept NAME --review ID` with the printed ID. This records the reviewed result without running checks. Review older approvals again.

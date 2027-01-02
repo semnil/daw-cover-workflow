@@ -5,7 +5,7 @@ description: >-
   Use the included scripts to check local audio and MIDI files for missing or extra notes, pitch errors, gaps in separated stems,
   clashes with the key and leaks from the original recording. Measure level, stereo width, tone and note length. Check the final files.
   Use before: splitting a song into stems, turning audio into MIDI, transcribing melody, drums, chords, bass, guitar or effects by ear,
-  making or changing a sound, setting level and pan, changing the key, a listening comparison, operating or changing a DAW,
+  making or changing a sound, setting level and pan, changing the key, a listening comparison, mixing, mastering, operating or changing a DAW,
   exporting, handing files over, clearing work files. Triggers: cover song, backing track, guide melody, stem, audio to MIDI, missing note,
   wrong pitch, dissonant, too loud, sounds different, too long, clipping, transpose, template, next step.
   Read it even if nobody says "skill". Not for: lyrics, videos, cleaning a recorded voice, legal research.
@@ -80,16 +80,18 @@ Read this when starting or resuming a song and when a stage ends. Mark progress 
 | Before work | [Choose the project folder](references/start.md#choose-the-project-folder) | the user has selected a persistent location and `check_project_folder.py` passes | where to keep the project if no valid choice is recorded | a path is temporary, uncertain, inaccessible or different from the agreed location |
 | 1 | Rights and material | the user has confirmed the manager for every author and the material that may be used | whether to go on | the use changes or an arrangement, translation or new words are wanted |
 | After 1 | [Choose the project sample rate](references/start.md#choose-the-project-sample-rate) | the source is unchanged and the measured working file rate matches the agreed project rate | for a source other than 48 kHz, whether to use a converted copy at 48 kHz or keep the source rate | the source changes, its rate is unknown or the agreed rate is unavailable |
-| 2 | Tempo and sections | timing holds to the end, the sections are listed and the limits of the checks are known | to listen to the [section borders](references/start.md#tempo-and-sections) | timing drifts or the source changes |
+| 2 | Tempo and sections | timing [measured in two ways](references/start.md#measure-the-tempo-in-two-ways) holds to the end, the sections are listed and the limits of the checks are known | to listen to the [section borders](references/start.md#tempo-and-sections), then whether to check [undecided beats](references/start.md#when-a-beat-stays-undecided) with another tool | timing drifts or the source changes |
 | 2a | [Choose the production DAW](references/start.md#choose-the-production-daw) | the user's choice and usable version are recorded for this project | which DAW to use if still open | the choice becomes unavailable or a required operation cannot be done |
 | 3 | Guide melody | each assigned line has been checked for pitch, timing, length, missing and extra notes, and the user accepts the guide | who sings what, whether it passes, then any open questions about players and key | an unexplained difference or gap remains, including a [count difference](references/melody.md#compare-with-the-number-of-sounds-in-the-lyrics) where counts apply |
-| 4 | Finish the backing with the sounds of the DAW | it works without the original, required corrections are done and the user has heard the whole and either agreed to record over it or named improvements | which parts pass, agreed omissions and [whether to compare other sounds](#decide-on-stage-5) | a check or listening reveals a missing, extra or wrong sound |
+| 4 | Finish the backing with the sounds of the DAW | it works without the original, no part [hides the voice more than in the original](references/mix.md#check-that-no-part-hides-the-voice) or the rest is listed, required corrections are done and the user has heard the whole and either agreed to record over it or named improvements | which parts pass, agreed omissions and [whether to compare other sounds](#decide-on-stage-5) | a check or listening reveals a missing, extra or wrong sound |
 | 5 | Compare only the selected parts | the user has chosen what to keep for each part due now and heard the result in the whole backing | whether each change is better and whether this version is ready for recording | a change fails to improve the sound, so restore the previous one |
 | 6 | Prepare the [files for their intended use](references/finish.md#agree-on-what-to-hand-over) | the requested set is checked and identified by version and purpose | what to give to whom and when | a [delivered file changes](references/finish.md#when-there-is-a-new-version-after-the-handover) |
 | 7 | Singer, conditions and key | the singer agrees, key and harmony are settled and the [recording conditions](#before-recording) below hold | who contacts the singer if needed, and any outstanding decisions | the key changes or a selected comparison was waiting for it |
 | 8 | Record, clean, tune the voice | not verified | not verified | not verified |
-| 9 | Mix, then master | not verified | not verified | not verified |
+| 9 | [Mix, then master](references/master.md) | every file to deliver passes the measurements, came out the same in two exports, and the user has accepted it in full. Not verified with a recorded voice | [how to go on](references/master.md#settle-before-you-begin), which groups to hear, whether a second finish is wanted | a part or the voice changes |
 | 10 | Publish | not verified | whether it may be published | not verified |
+
+A backing for others can go through stage 9 without 7 and 8, before any voice is recorded.
 
 - **Prepare the [playable draft](#from-stems-to-a-playable-draft) across the requested stems without waiting between steps.** Test costly uncertainties on a representative passage as you work. Let the user hear the draft before investing in detailed work across the whole song. Eight bars with the important parts together often suffice. Use separate passages when they never play together, or the whole of a short piece. Include difficult transitions. Extend a successful trial in place when possible. A trial covers only what was heard and checked.
 - **Stage 4 uses only the sounds that come with the DAW, and finishes everything that needs no other instrument:** rhythm, melody, [note length](references/tone.md#match-the-length), stereo width ([chords](references/chords.md)), [left-right movement](references/mix.md#check-left-right-movement), and the reverb and echo that a part has in the original. Whatever is left for stage 5 stays undone in a song that skips it. Sounds that the maker of the DAW offers free of charge count as part of the DAW. When nothing in it suits a part, use the nearest sound and name the part at the end. [Voices that are not sung](references/voice.md) are outside this rule.
@@ -101,7 +103,7 @@ Read this when starting or resuming a song and when a stage ends. Mark progress 
 
 Ask once at the end of stage 4. Only the user selects parts. If the recorded voice later reveals a new problem, reopen the choice only for that part. A required correction stays due even if the user skips optional comparisons.
 
-1. Use the whole-backing listen at the end of stage 4 to identify parts to improve. If the user already heard this version, ask only for missing decisions. Show other measured differences separately. For each proposed trial say what should improve, how to tell, and when to stop. Respect any agreed time or attempt limit. If the user hears no improvement, keep the present sound.
+1. Use the whole-backing listen at the end of stage 4 to identify parts to improve. If the user already heard this version, ask only for missing decisions. Show other measured differences separately, after that. For each proposed trial write into the project notes what should improve, how to tell, and when to stop. [Tell it after the comparison](#the-request-and-the-answer). Respect any agreed time or attempt limit. If the user hears no improvement, keep the present sound.
 2. List what could be tried for each of them:
    - instruments that the user owns ([how to list them](references/start.md#available-tools)), with their [terms of use](references/tone.md#choose-another-instrument)
    - for short sounds such as a single drum hit, a calculated sound ([compare it](references/tone.md#compare-the-first-moment-of-a-drum), [play it from notes](references/tone.md#short-sounds-in-a-sampler))
@@ -140,7 +142,7 @@ Find the row, then read the linked section before you act. The steps of each par
 | Any operation of the DAW | [What the DAW has to do](references/daw.md), then the same name in the [skill of the DAW](references/daw.md#skills-for-single-daws) |
 | Begin or resume a song | [Choose the project folder](references/start.md#choose-the-project-folder), then [set up](references/start.md#set-up) |
 | Start production, including a short trial or a backing without a guide | [Choose the production DAW](references/start.md#choose-the-production-daw) |
-| Create a project, convert or separate a source | [Choose the project sample rate](references/start.md#choose-the-project-sample-rate), [use the DAW for conversion](references/start.md#use-the-daw-for-conversion) if needed and [verify the working file](references/start.md#verify-the-working-file) before analysis |
+| Create a project, convert or separate a source | [Choose the project sample rate](references/start.md#choose-the-project-sample-rate), [use the DAW for conversion](references/start.md#use-the-daw-for-conversion) if needed, [keep 24 bits](references/start.md#keep-24-bits) and [verify the working file](references/start.md#verify-the-working-file) before analysis |
 | Tempo, bar 1, sections | [Tempo and sections](references/start.md#tempo-and-sections) |
 | Split the original | [Split a song](references/start.md#split-a-song), for a separated voice [measure gaps](references/melody.md#measure-gaps-in-the-separated-voice) |
 | Work from new or existing stems, turn sound into notes or assign instruments | [From stems to a playable draft](#from-stems-to-a-playable-draft), [start with the converter of the DAW](#start-with-the-converter-of-the-daw) |
@@ -154,10 +156,13 @@ Find the row, then read the linked section before you act. The steps of each par
 | Make or correct a sound | [Match the sound](references/tone.md) |
 | A note is too long, too short, cut off, or stays | [Match the length](references/tone.md#match-the-length) |
 | Choose or change an instrument | [Choose another instrument](references/tone.md#choose-another-instrument), then [measure the new sound first](references/tone.md#measure-a-new-sound-first) |
-| Drums sound rough, sharp or loose | [First moment of a hit](references/tone.md#compare-the-first-moment-of-a-drum), then [how long it stays](references/tone.md#does-a-drum-stay-too-long) |
+| Drums sound rough, sharp or loose | [First moment of a hit](references/tone.md#compare-the-first-moment-of-a-drum), in the whole mix [its very start](references/mix.md#compare-the-very-start-of-a-hit), then [how long it stays](references/tone.md#does-a-drum-stay-too-long) |
 | Sound and level of a guide | [Sound of a guide](references/tone.md#choose-the-sound-of-a-guide), [level of the harmony guide](references/tone.md#level-of-the-harmony-guide) |
 | Which part to correct first; whether to add an echo or reverb | [How much does it change the song?](references/mix.md#how-much-does-it-change-the-song) |
 | Level, pan and width | [Level and width](references/mix.md) |
+| Compare with an original that has a voice | [Make the original without its voice](references/mix.md#make-the-original-without-its-voice) |
+| The end of stage 4, or sounds were replaced | [Check that no part hides the voice](references/mix.md#check-that-no-part-hides-the-voice) |
+| Mix, master, compressor, equalizer, limiter, the level of a backing for others | [Mix and master in the DAW](references/master.md) |
 | Change the key | [Change the key](references/key.md) |
 | Let the user listen | [Prepare a listening comparison](#prepare-a-listening-comparison) |
 | Change DAWs during production | [Change the DAW](#change-the-daw) |
@@ -272,7 +277,7 @@ A converter for one note at a time (voice, bass) does not work for chords. A bad
    - The original plays it, and it is a `NOT in the key against` row, or you cannot tell: leave it and do step 4.
    - Other rows that agree with the original stay. Tell the user the bars and that the original has the same pitch. If the user hears them as dissonant, do step 4.
    - For parts the user has already approved, measure the overlap and report the notes and bars involved to the user before changing anything.
-4. Give the user two rows in the DAW for the whole song: the pitch of the original, and the version with the pitch adjusted to reduce the clash. Nothing but the pitch may differ ([copy the track](references/daw.md#copy-a-track) without its notes and put the other pitches in). Bounce it and measure pitch and level before you hand over. Say which row is the original and which bars differ. **Do not hand over the corrected version alone.**
+4. Give the user two rows in the DAW for the whole song: the pitch of the original, and the version with the pitch adjusted to reduce the clash. Nothing but the pitch may differ ([copy the track](references/daw.md#copy-a-track) without its notes and put the other pitches in). Bounce it and measure pitch and level before you hand over. Name them `before` and `after`, and give the bars to play. [After the answer](#the-request-and-the-answer) tell that `before` has the pitch of the original and which notes differ. **Do not hand over the corrected version alone.**
 5. Write the chosen pitch into the MIDI file, keep the other row muted, and run step 1 again: only the places that were accepted may remain. Note them in the project and do not ask again.
 
 `clashes.py` compares written notes on different tracks. Check the actual sound for bends, releases and level differences. Look for unintended overlaps within each track separately.
@@ -290,19 +295,19 @@ For a whole backing, check the actual version from beginning to end. In the DAW 
 How the DAW does it is in [Switch between rows](references/daw.md#switch-between-rows).
 
 1. Record the present loop, faders, solo, mute and output state. Use the [screen procedure](references/screen.md#take-over-the-screen) for the access available throughout these steps.
-2. Reuse verified comparison rows for this version and add only missing choices. A typical comparison uses `original`, `sound now`, `new sound`. Put them next to each other, and several tracks of one sound into a [folder](references/daw.md#group-tracks). Use a separate reference row only if the existing one cannot serve. Keep unused rows muted.
-   - For a part alone, `original` is the stem. For a part inside the backing, it is the original without the voice. **Measure first whether the stem is good at that place:** compare stem with `sound now`, and original without voice with the whole backing, with `band_levels.py`. Where the whole agrees but the stem is far off, the separation is bad: take other bars, or compare inside the backing. When the stem holds other instruments too, put the same ones into both of your rows.
-   - Name only the rows that you added. Exports and scripts find tracks by name. Tell the user "the row `bass` is the sound now".
+2. Reuse verified comparison rows for this version and add only missing choices. A typical comparison uses `original`, `before`, `after`: the last two are the sound now and the changed one. Put nothing about the change into a name. Put them next to each other, and several tracks of one sound into a [folder](references/daw.md#group-tracks). Use a separate reference row only if the existing one cannot serve. Keep unused rows muted.
+   - For a part alone, `original` is the stem. For a part inside the backing, it is the original without the voice. **Measure first whether the stem is good at that place:** compare stem with `before`, and original without voice with the whole backing, with `band_levels.py`. Where the whole agrees but the stem is far off, the separation is bad: take other bars, or compare inside the backing. When the stem holds other instruments too, put the same ones into both of your rows.
+   - Name only the rows that you added. Exports and scripts find tracks by name. Tell the user "the row `bass` is before the change".
 3. Play the new sound with instruments and effects of the DAW if that is possible. Add audio only when it was made elsewhere, and only for the bars that are heard.
 4. Align starts. Unless comparing levels, match loudness as follows. Align the added original [at the shared origin](references/daw.md#shift-the-start). Reuse verified measurements for the same state and range. For missing measurements, bounce only the affected rows ([what a bounce holds](#turn-one-track-into-sound)), and move only the fader of the rows you added, for a folder the faders inside it by the same amount. **Do this before you set solo**, because undoing a bounce can change it. A sound turned to one side is softer at the same fader. For drums also compare [the single hits](references/mix.md#strength-of-one-drum-hit).
-5. Use measurements to describe likely differences (`band_levels.py`, for drums `attack_shape.py`, for width `--side`). Similar averages can hide differences in timing, length, echo or reverb.
+5. Measure the likely differences (`band_levels.py`, for drums `attack_shape.py`, for width `--side`) and keep them for [after the answer](#the-request-and-the-answer). Similar averages can hide differences in timing, length, echo or reverb.
 6. [Loop](references/daw.md#loop-a-range) the place, [hide](references/daw.md#hide-rows) other rows, and make the waves visible. For several places, set the first and write down the bars of the others.
 7. [Silence monitoring safely](references/daw.md#switch-between-rows) without changing solo behavior. Test both directions during playback. Verify that only the intended rows reach the output, that the user can identify them and that levels were measured at normal output. Stop, select the first choice, restore levels and monitoring, and save.
 8. Tell the user:
    - **What to press**, in the words of this DAW: how to start, which key or click changes to the other row in one step, how to stop.
    - **How to see it:** what on the screen shows the row that plays.
    - **What must not be pressed**, and whether hidden rows play when no solo is set. Hiding does not have to mean mute.
-   - **What to listen for.** One thing only, with the words for the answer.
+   - **Which row is before the change and which is after, and the one question:** which of the two? Give the words for the answer. [Tell nothing else](#the-request-and-the-answer) before it.
 9. Do not touch the DAW until the answer is there. While you wait, prepare what is needed whatever the answer is and does not use the DAW: read terms of use, measure the original, list candidates, choose the values of a sound. No heavy calculation while the user listens.
 10. **Restore normal playback.** Mute reference and unused comparison rows, clear solo, restore loop and visibility, and verify which tracks play. Follow [the cleanup rules](#keep-the-work-folder-small) before removing any temporary rows or files.
     - Not chosen: leave the accepted part active and the rejected candidate muted.
@@ -310,13 +315,13 @@ How the DAW does it is in [Switch between rows](references/daw.md#switch-between
 
 ### Inside the backing
 
-Good when the part is small in the whole. Set no solo: then everything that is not muted plays. Before you hand over, see that the original, the stems, the guides and unused tracks are muted and no used part is. Hand over with `new sound` and `original` muted. Write for the user:
+Good when the part is small in the whole. Set no solo: then everything that is not muted plays. Before you hand over, see that the original, the stems, the guides and unused tracks are muted and no used part is. Hand over with `after` and `original` muted. Write for the user:
 
-- How to start the backing with `sound now`.
-- To hear the new sound, mute `sound now` and unmute `new sound`; the other way round to go back.
+- How to start the backing with `before`.
+- To hear the other one, mute `before` and unmute `after`; the other way round to go back.
 - For the original, set solo on its row and take it off again. [Find out](references/daw.md#switch-between-rows) first what solo does to a muted row, and tell the user what happens to the mute. If the row stays silent, the user has to take off its mute too, and set it again afterwards.
 
-Say beforehand that the difference is small, and offer "the same, or I cannot tell" as an answer.
+Offer "the same, or I cannot tell" as an answer. Do not say beforehand that the difference is small.
 
 ### Guides
 
@@ -338,7 +343,7 @@ Say beforehand that the difference is small, and offer "the same, or I cannot te
    python3 scripts/band_levels.py original.wav trial.wav --seconds 8 --at 48,64,80
    ```
 
-2. For a single passage without `--at`, `crest` gives the distance from peak to average. If matching loudness would require changing the very sound being judged, explain the difference and keep the original dynamics.
+2. For a single passage without `--at`, `crest` gives the distance from peak to average. If matching loudness would require changing the very sound being judged, keep the original dynamics and [explain the difference after the answer](#the-request-and-the-answer).
 3. For a local file with alternating excerpts, check the joins for silence and unintended repeats. Do not include the original or stems in files for others.
 
    ```bash
@@ -349,9 +354,24 @@ Say beforehand that the difference is small, and offer "the same, or I cannot te
 
 ### The request and the answer
 
-Write what has to be heard to pass. For a new hearing of the whole song, list the sounds that changed and where they are heard. State differences that you know: what, why, and when they will be corrected. **Whether something may stay different is for the user to decide.**
+**Before the user listens, tell only which sound is before the change and which is after, and ask which of the two it should be.** Anything else shapes what is heard. Only the way to play them has to be told as well.
 
-Offer "the same, or I cannot tell" as an answer. Then keep corrections of missing notes and of length, leave the sound itself as it was, and do not ask to listen again. Also offer words, and accept a bar number alone:
+| Tell before | Keep for after the answer |
+|---|---|
+| which row or file is `before` and which is `after` | what was changed, why and with which values, and which instrument or plug-in made it |
+| the words for the answer: "before", "after", "the same, or I cannot tell" | what was measured, known differences from the original, what you expect and what you would choose |
+| how to start, switch and stop, what must not be pressed, when to turn the volume down first, and at which times a separated stem still holds the voice | whether the difference is small or large, where it is heard and what to listen for |
+| the range: bar numbers, or the whole song | what has to be heard to pass, and that an earlier remark was corrected |
+
+- The same holds for the names of rows and files, and for the choices of an answer. Mark none as your suggestion.
+- **With nothing to compare,** such as the whole song, ask only whether it passes or whether something bothers the user. A bar number or a time alone is enough.
+- A question that comes before a comparison, such as which part to try, does not say what difference to expect either.
+- Answer what the user asks, also before listening.
+- The report of a [provisional draft](#from-stems-to-a-playable-draft) still names the places to revisit, because the user jumps to them. There is no before and after in it yet.
+
+**Right after the answer tell everything that was changed:** part or bars, before, after and the reason, in a table, and which instruments or plug-ins made this version. State the weak points and the differences from the original that you know: what, why, and when they will be corrected. Do this before the next stage begins, and say that the answer can still be changed. **Whether something may stay different is for the user to decide.**
+
+At "the same, or I cannot tell", keep corrections of missing notes and of length, leave the sound itself as it was, and do not ask to listen again. When something bothers the user and it is unclear what, offer these words. Do not show them before.
 
 | Word | Listen for |
 |---|---|
@@ -375,7 +395,7 @@ When levels were accepted in a file, move them to the faders of the DAW at once:
 python3 scripts/find_gains.py accepted.wav@-46 no-voice.wav GUIDE-A.wav GUIDE-B.wav
 ```
 
-When you find something better after a part has passed, do not change it silently: compare before and after and ask. What the user has already told you to correct is corrected without asking again. Put a question that you announced before the next stage begins.
+When you find something better after a part has passed, do not change it silently: [compare before and after](#the-request-and-the-answer) and ask. What the user has already told you to correct is corrected without asking again. Put a question that you announced before the next stage begins.
 
 ## Change the DAW
 
@@ -438,10 +458,11 @@ python3 scripts/run_checks.py /path/to/project/checks.txt
 | 5 | What the original plays and the notes do not have | `check_notes.py` with `--song` and `--mix` |
 | 6 | Settings of instruments and effects | no script: [in their windows](references/tone.md#keep-the-settings-of-an-accepted-sound) |
 | 7 | Same as the accepted trial | `same_as_trial.py`, `same_hits.py` |
-| 8 | Level of the whole song in bands | `mix_parts.py`, then `band_levels.py` |
+| 8 | Level of the whole song in bands, and each part at its own pitches | `mix_parts.py`, then `band_levels.py`; `part_levels.py` |
 | 9 | Width | `band_levels.py --side --low`, `note_sides.py`, `hit_width.py` |
-| 10 | Kick and snare: strength, first moment, decay | `hit_balance.py`, `attack_shape.py`, `hit_decay.py` |
+| 10 | Kick and snare: strength, first moment, decay | `hit_balance.py`, `attack_shape.py`, `hit_start.py` in the whole mix, `hit_decay.py` |
 | 11 | Length of the notes | `note_times.py`, `note_ends.py` |
+| 12 | Is the voice hidden more than in the original? Is there room for one? | `voice_overlap.py`, `voice_room.py` |
 
 Do not tell the user that the sound is good because no check failed. The checks count mistakes.
 

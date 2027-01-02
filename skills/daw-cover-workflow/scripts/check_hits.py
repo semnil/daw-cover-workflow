@@ -3,6 +3,7 @@
 usage: check_hits.py drums.mid drums.wav --bpm 120 --repeat 9-40/2 [--repeat 41-56/2 ...]
                      [--bar1 SECONDS] [--late SECONDS] [--tracks NAME,NAME] [--only] [--export] [--all] [--song song.wav[@BAR1]]
 drums.wav is the drum stem BEFORE it is split into single drums (splitting again loses quiet hits), or your own export.
+If your tool gave single drums only, add them up with mix_parts.py and give the original with --song too.
 --repeat  bars that repeat the same pattern, and the length of the pattern in bars; bars outside are not checked
 --bar1    where bar 1 begins in the sound; negative when an export starts later (from bar 8 at 120 BPM: -14)
 --late    how much later than the bar lines the hits lie: a MIDI converted from a sound that was not aligned is late too

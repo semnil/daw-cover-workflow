@@ -1,8 +1,8 @@
 """The text of the skill, what holds for every script, and that no text is made for one DAW"""
-import ast, concurrent.futures, pathlib, re, subprocess, sys, tempfile, unittest
+import ast, concurrent.futures, pathlib, re, shlex, subprocess, sys, tempfile, unittest
 from made import ROOT, SCRIPTS, SKILL, noise, write
 
-SHARED = "midi_notes.py", "sound.py"         # used by the others, no commands of their own
+SHARED = "midi_notes.py", "sound.py", "equal_loud.py"         # used by the others, no commands of their own
 TEXTS, ALL = [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md"))], sorted(SCRIPTS.glob("*.py")); COMMANDS = [path for path in ALL if path.name not in SHARED]
 # the common documents, without the lists of sources: the title of a source can hold the name of a DAW
 DOCUMENTS = [*sorted(ROOT.glob("README*.md")), ROOT / "AGENTS.md", *(path for path in sorted((ROOT / "docs").rglob("*.md")) if path.name != "sources.md")]
@@ -369,6 +369,38 @@ class Texts(unittest.TestCase):
         operation = (SKILL / "references" / "daw.md").read_text().split("### Mark passages for listening\n", 1)[1].split("\n### ", 1)[0]
         for item in ("existing markers", "ranges", "After saving", "incomplete"):
             self.assertIn(item, operation)
+
+    def test_before_listening_only_before_and_after_are_told(self):
+        skill = (SKILL / "SKILL.md").read_text(); request = skill.split("### The request and the answer\n", 1)[1].split("\n## ", 1)[0]
+        before, after = request.split("**Right after the answer", 1)
+        for item in ("tell only which sound is before", '"the same, or I cannot tell"', "Mark none as your suggestion", "With nothing to compare"): self.assertIn(item, before)
+        for item in ("in a table", "differences from the original", "before the next stage begins", "for the user to decide"): self.assertIn(item, after)
+        self.assertLess(request.index("**Right after the answer"), request.index("| Brightness |"))
+        for path in [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md")), *sorted((ROOT / "daws").glob("*/skills/*/references/*.md"))]:
+            with self.subTest(page=path.name): self.assertEqual(re.findall(r"`sound now`|`new sound`|[Ss]ay beforehand that", re.sub("Do not say beforehand that", "", path.read_text())), [])
+
+    def test_the_tempo_is_measured_twice_and_the_drums_are_split_once(self):
+        start = (SKILL / "references" / "start.md").read_text()
+        tempo = start.split("### Measure the tempo in two ways\n", 1)[1].split("\n### ", 1)[0]
+        for item in ("(daw.md#set-up-a-project)", "without looking at that result", "every beat", "Do not trust the average"): self.assertIn(item, tempo)
+        beat = start.split("### When a beat stays undecided\n", 1)[1].split("\n## ", 1)[0]
+        self.assertLess(beat.index("Do not say that beats are undecided"), beat.index("Ask whether to check with another tool"))
+        self.assertIn("The sound does not leave this computer", beat)
+        self.assertIn("kit pieces in this first pass", start.split("## Split a song\n", 1)[1].split("\n## ", 1)[0])
+        for path in sorted((ROOT / "daws").glob("*/skills/*/references/operations.md")):
+            with self.subTest(part=path.parts[-5]):
+                for anchor in ("#measure-the-tempo-in-two-ways", "#keep-24-bits", "#split-a-song"): self.assertIn("references/start.md" + anchor, path.read_text())
+
+    def test_the_24_bit_copy_holds_the_same_sound(self):
+        section = (SKILL / "references" / "start.md").read_text().split("### Keep 24 bits\n", 1)[1].split("\n### ", 1)[0]
+        copy, *sums = re.findall(r"^ *(ffmpeg .*)$", section, re.M); self.assertEqual(len(sums), 2)
+        measure = re.search(r"^ffprobe .*bits_per_raw_sample.*$", (SKILL / "references" / "start.md").read_text(), re.M)[0].replace("/path/to/file/in/the/project", "working-24bit.wav")
+        with tempfile.TemporaryDirectory() as directory:
+            def run(line): return subprocess.run(shlex.split(line), cwd=directory, capture_output=True, text=True, check=True).stdout
+            write(pathlib.Path(directory) / "source.wav", [(0, noise(1, 30, .5), .5, .5)], seconds=1, rate=48000)
+            run("ffmpeg -v error -i source.wav source.flac"); run(copy); first, second = map(run, sums)
+            self.assertRegex(first, r"^MD5=[0-9a-f]{32}$"); self.assertEqual(first, second); self.assertIn("bits_per_sample=24", run(measure))
+            run("ffmpeg -v error -i source.wav -af volume=-1dB -c:a pcm_s24le other.wav"); self.assertNotEqual(first, run(sums[1].replace("working-24bit.wav", "other.wav")))
 
     def test_every_link_leads_somewhere(self):
         for path in TEXTS:

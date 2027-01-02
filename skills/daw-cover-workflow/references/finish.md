@@ -1,6 +1,6 @@
 # Finished files
 
-Use this page to prepare a checked version for practice, recording or later work. For comparisons use [listening comparison](../SKILL.md#prepare-a-listening-comparison). Commands start in the folder of the skill. Read [Screen](screen.md) before screen work.
+Use this page to prepare a checked version for practice, recording or later work. A finished backing to publish goes through [Mix and master](master.md) first. For comparisons use [listening comparison](../SKILL.md#prepare-a-listening-comparison). Commands start in the folder of the skill. Read [Screen](screen.md) before screen work.
 
 ## Agree on what to hand over
 
@@ -139,6 +139,6 @@ Tell the user which version is ready for which use. Keep approval of notes and t
 
 1. Summarize the current backing and any known differences. Use the [stage 5 decision](../SKILL.md#decide-on-stage-5) from the end of stage 4. Ask only if it is missing. A skipped comparison leaves the current sound in place.
 2. Follow [Before recording](../SKILL.md#before-recording). Agree who records what, the files to use, how to align and return the recording, and whether a short test is needed. Early discussions of availability or range need not wait until this point.
-3. For mixing and mastering, pass on the chosen files and any intended differences. If a part no longer fits with the voice, return to it only as agreed. Have the user judge the finished sound before deciding whether to publish. Check the intended use and rights again before publication.
+3. [Mix and master in the DAW](master.md), for the song with the voice and for a backing that others get without one. If somebody else does it, pass on the chosen files and any intended differences. If a part no longer fits with the voice, return to it only as agreed. Have the user judge the finished sound before deciding whether to publish. Check the intended use and rights again before publication.
 
-Steps from the recording on have not been tried with this skill (not verified). The [linked documents](../SKILL.md#rebuild-a-reference-song-in-a-daw) hold background on them.
+Recording a voice, mixing with it and publishing have not been tried with this skill (not verified). [Finishing a backing without a recorded voice](master.md) was tried in one DAW. The [linked documents](../SKILL.md#rebuild-a-reference-song-in-a-daw) hold background on them.
