@@ -243,7 +243,7 @@ With about 36 bars on the screen, drag over the upper half of the ruler from the
 
 1. Save first. Muted tracks give no sound: take `M` off while you measure.
 2. Click the track name and choose `Track in Place…`. Check the name in the small window before `OK` on every bounce.
-3. **The sound already holds the fader and the pan of its track, but not the level of `Stereo Out`.** Note the fader before you measure, and add the result to it. To compare a bounced track with a file from the whole project, add the dB of `Stereo Out` to the bounced one. If you forget it, no error appears.
+3. **The sound already holds the fader and the pan of its track, but not the level of `Stereo Out`.** Note the fader before you measure, and add the result to it. To compare a bounced track with a file from the whole project, add the dB of `Stereo Out` to the bounced one. If you forget it, no error appears. **The sound of a send, such as the reverb on a bus, can be missing too** (inference), although you hear it in the project. In a trial with an open send to a room reverb, the file went fully silent about 1 to 1.6 s after the sound fell below −45 dB. A bounce with the send closed was not compared, and `Stereo Out` was muted: whether that took the reverb away is not verified. Turn a send that you do not want down to `-∞` before you measure ([look at the channel](instruments.md#change-an-instrument)).
 4. **Do not choose the file by its name.** The first is `NAME_bip.wav`. While that one is there, the next becomes `NAME_bip_1.wav`, and you measure the old sound again. The script waits for the new one and copies it. Run `start` once before the first bounce, and `take` after each `OK`.
 
    ```bash
@@ -265,6 +265,7 @@ There are two kinds with different contents.
 |---|---|---|
 | Begins | where the region begins: needs `@` with a negative value | all at bar 1 |
 | Fader and pan | not in it | in it with `Include Volume/Pan Automation` |
+| Sound of a send | not verified | not verified |
 
 - **Tracks:** select them, then `File` → `Export` → `N Tracks as Audio Files…`. Switch on `Include Audio Tail` and `Include Volume/Pan Automation`, switch off `Normalize`, choose 24-bit, and empty the `Custom` field of the file name.
 - **Regions:** read the number of selected regions in the inspector (`N selected`). The number in the menu item can be wrong for regions.

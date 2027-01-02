@@ -223,6 +223,7 @@ Select the part and choose `Bounce Selection` (command and B). What is in the so
 | Fader and pan of the track | in it | not in it |
 | Effects of the track | in it | not in it |
 | Level of `Main Out` | not in it | not in it |
+| Sound of a send | not verified | not verified |
 | Begins | where the part begins: needs `@` when that is not bar 1 | where the event begins |
 | Ends | where the part ends: **the end of an echo is cut off** | at the end of a bar |
 
