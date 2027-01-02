@@ -63,13 +63,32 @@ The slot `Audio FX` answers `cannotComplete`, but its list opens. Take a screens
 
 | What | Where |
 |---|---|
-| Equalizer | `Channel EQ`. The `Gain` slider on its right moves everything. In the background, drag a number up or down for large steps (100 points: about four times the frequency; 10 points: about 1 dB), then click the right or left end of its box for single steps. If dragging does nothing, the box waits for typing: close the window and open it again. Do not begin or end a drag on a pop-up menu |
+| Equalizer | `Channel EQ`. The `Gain` slider on its right moves everything. In the background, drag a number up or down for large steps (100 points: about four times the frequency; 10 points: about 1 dB), then click the right or left end of its box for single steps. If dragging does nothing, the box waits for typing: close the window and open it again. Do not begin or end a drag on a pop-up menu. For the sides only, set `Processing` to `Side Only`. [A calculated cut needs another `Q`](#a-calculated-cut-in-channel-eq) |
 | Widen one band | `Imaging` → `Stereo Spread`. This effect is in a region export; fader and pan are not |
 | Invert one side | `Phase Invert` in the `Gain` effect, for the right channel only |
 | Compressor | `Compressor`. Set `Auto Gain` to `Off` and switch `Auto Release` off. Otherwise it raises the level again and changes the release by itself |
 | Limiter | `Limiter`, with `True Peak Detection` on. **`Output Level` moves the whole sound, not only the ceiling.** For a ceiling of −1 dB set `Gain` to the wanted change plus 1 |
 
 Every effect on `Stereo Out` and on a stack is in the bounce of the whole song. Set and compare the values as in [Mix and master in the DAW](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/master.md).
+
+### A calculated cut in Channel EQ
+
+`Channel EQ` changes its width with the gain, so the same `Q` gives another shape than in ffmpeg. How much depends on `Q-Couple` and on the strength that is chosen for it. With `Q-Couple` on, a cut is narrower than in ffmpeg. Two ways were measured. `dB` is the size of the cut or the raise, without a sign:
+
+| Way | Seen in | For a cut enter | To raise enter |
+|---|---|---|---|
+| A | equalizers added with one click on the slot `EQ` | `Q × 10^(−dB ÷ 40)` | not verified |
+| B | settings made from the default setting of Logic Pro | `Q ÷ (1.26 × 10^(1.2 × dB ÷ 40))` | `Q ÷ (0.92 × 10^(0.46 × dB ÷ 40))` |
+
+A cut of 5 dB calculated with a `Q` of 8 needs 6.0 in way A and 4.5 in way B. In way B a shelf needs `Q ÷ (0.87 × 10^(−0.1 × dB ÷ 40))`. In way A a shelf of −4 dB fitted with the same `Q`.
+
+**Find out which way yours has:** calculate with one row, export, and compare with [`eq_curve.py`](https://github.com/semnil/daw-cover-workflow/blob/main/skills/daw-cover-workflow/references/tune.md#equalizer). If many semitones differ, use the other row. Do this once for every equalizer that was made in another way.
+
+- **Way A:** two exports of the same notes with three cuts of 9 to 18 dB. With the rule all 91 semitones were within 0.3 dB of the calculation. With the same `Q` 34 of them were more than 1 dB off. A third export with four other cuts fitted in 75 of 76 semitones.
+- **Way B:** the rule was fitted to the exports of two pianos, each with four bands and two shelves. It is within 0.2 dB of both. With the rule for A they were up to 4.1 and 1.5 dB off.
+- **`Q-Couple` off:** one cut only. 7 dB at 900 Hz with a `Q` of 1.50 was like a `Q` of 1 in ffmpeg, so the cut is wider there.
+
+Which entry in the menu of `Q-Couple` belongs to which way, and what the other entries do, is not verified.
 
 ## Delay left and right
 

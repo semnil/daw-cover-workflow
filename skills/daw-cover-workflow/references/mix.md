@@ -122,6 +122,8 @@ Too much width can sound as if only one ear hears it. Let the user listen with h
    `mine-other.wav` is the sum of your parts that are in this stem. `--cycle` is the number of bars after which the pattern of sides repeats (4 if you leave it out). Too short a cycle mixes left and right and gives `middle` or `not judged`. Double it, and compare `rows judged`, not the number of `not judged`. Reasons for `not judged`: fewer than three notes at that place, sides that change (use `--bars`), low overtones covered by other sounds, or a sound whose low overtones are very weak. The output does not say which. For tracks with pitch bend add `--bend` with the semitones of a full bend.
 
    A row in which the original is `middle` or within 5 dB, marked `both` or `alone`, has no clear side. Compare other places with the same pitch before you move anything.
+
+   When you calculate the width of a note with vibrato yourself, take in the whole range of its pitch, or a part of the note counts as noise. Before you trust the result, add a sound of known width to the original and see that it comes out.
 3. **Is the quiet side of the original an inverted wave?** The same script prints `turned` (inverted), `alike`, `both` (changes) or `alone` (one side only) for both sounds. `shared with` means that another track plays the same pitch at that time: look at it too. Confirm inversion in the isolated waveforms as well as the mix before trying a change on a copy.
 4. **In a place with drums alone: is there a low drum on one side?**
 

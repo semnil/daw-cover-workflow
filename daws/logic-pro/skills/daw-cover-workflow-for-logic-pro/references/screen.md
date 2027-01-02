@@ -45,7 +45,7 @@ Screen control with Grok is still difficult. Check the value after every action.
 ## What needs the full screen
 
 - `Cut` and `Paste` (the clipboard is closed to background tools; drag instead)
-- the Return that confirms a number in the mixer, and `Transpose` in the inspector: double-click, type, Return
+- the Return that confirms a number in the mixer (for the volume a [click on the track](operations.md#set-fader-and-pan) does it too), and `Transpose` in the inspector: double-click, type, Return
 - `Start` and `End` in the bounce window
 - selecting separate tracks with `command` and a click
 - the pictures in the window for track icons

@@ -191,7 +191,7 @@ Contents: Begin: [Set up](#set-up-a-project) · [Shift the start](#shift-the-sta
 ### Add an effect
 
 - **For:** an equalizer; an effect that widens only one band; one that inverts one side; for the [finish](master.md) a compressor and a limiter.
-- **Find out:** is the effect in each kind of export? Does the ceiling of the limiter only cut the peaks, or does it move the whole sound too?
+- **Find out:** is the effect in each kind of export? Does the ceiling of the limiter only cut the peaks, or does it move the whole sound too? Is a cut of the equalizer as wide as [calculated](tune.md#equalizer)?
 
 ### Delay left and right
 

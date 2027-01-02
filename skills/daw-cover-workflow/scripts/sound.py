@@ -50,6 +50,16 @@ def must_reach(sound, seconds, path, rate=None):
     rate = rate or RATE
     if len(sound[0]) <= seconds * rate: stop(f"{path}: ends {len(sound[0]) / rate:.1f} s after bar 1, but {seconds:.1f} s is needed")
 
+BELOW = 30              # dB below the average of the whole sound: what is weaker than that does not count as sound after the end
+def must_end_together(files, sounds, until=math.inf, other=""):
+    """Stop if one sound goes on after another has ended, up to a moment: what only one of them holds cannot be compared. Silence after the end is no difference."""
+    ends = [len(sound[0]) for sound in sounds]; end, block = min(ends), RATE // 10                 # a rest shorter than a tenth of a block is the rounding of an export
+    for (path, _), sound in zip(files, sounds):
+        last = round(min(len(sound[0]), until * RATE)); whole = [side[:last] for side in sound]; least = sum(dot(side, side) for side in whole) / last * 10 ** (-BELOW / 10)
+        for first in range(end, last - block // 10, block):
+            rest = [side[first:min(first + block, last)] for side in sound]
+            if sum(dot(side, side) for side in rest) > least * block: stop(f"{files[ends.index(end)][0]} ends {end / RATE:.1f} s after bar 1, but {path} goes on with sound: what only one of them holds cannot be compared. Export both to the same end{other}")
+
 def decibel(power): return 10 * math.log10(power) if power > 1e-12 else SILENT
 def covers(low, high, hz, near):
     """Does an overtone of a note come within `near` Hz of hz? The note lies between the pitches low and high (it may slide). Overtones count as far up
@@ -84,6 +94,14 @@ def spectrum(sound, first, size, places):
     """Both sides at these frequencies, as plain numbers, so that sounds can be added and taken away"""
     cuts = [side[first:first + size] for side in sound]; cuts = [cut if len(cut) == size else cut + array.array("f", bytes(4 * (size - len(cut)))) for cut in cuts]
     return [dot(cut, wave) * 2 / size for cut in cuts for k in places for wave in waves(size, k)]
+
+SIZES, CYCLES, TONE = (1280, 2560, 5120, 10240, 20480), 34, .03     # samples measured at once; so many cycles of a note tell it from the next semitone; half of the width of a tone as a ratio
+def window(hz, most=math.inf):
+    """How many samples to measure at once for a note: enough to tell it from the next semitone, but no more than `most`, where that is possible"""
+    return max((size for size in SIZES if size <= min(next((size for size in SIZES if size >= CYCLES / hz * RATE), SIZES[-1]), most)), default=SIZES[0])
+def around(hz, size):
+    """The places of a tone in spectrum(), a little more than it is wide"""
+    return sorted({*range(math.ceil(hz * (1 - TONE) * size / RATE), math.floor(hz * (1 + TONE) * size / RATE) + 1), round(hz * size / RATE)})
 
 def power(channel, at, length, rate=None):
     rate = rate or RATE
