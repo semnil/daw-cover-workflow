@@ -304,10 +304,10 @@ class Lists(made.Case):
         self.expect(0, "run_checks.py", listing, says="known")
 
     def test_known_belongs_to_the_reviewed_check(self):
-        listing = self.d / "checks.txt"
+        listing = self.d / "one-check.txt"
         line = '# v1, reviewed level\nknown hint level: sh -c "echo loud; exit 1"\n'
         listing.write_text(line)
-        old = self.d / "checks-known"; old.mkdir(exist_ok=True)
+        old = self.d / "one-check-known"; old.mkdir(exist_ok=True)
         (old / "level.txt").write_text("loud\n")
         token = self.review_id(listing, says="not accepted yet")
         self.expect(0, "run_checks.py", listing, "--accept", "level", "--review", token)
